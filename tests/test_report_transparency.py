@@ -62,6 +62,12 @@ class ReportTests(unittest.TestCase):
             report.method_block(1, {"question": "q"})
 
 
+class ChecksumTests(unittest.TestCase):
+    def test_release_checksums_list_no_local_tool_files(self):
+        listed = [line.split("  ", 1)[1].strip() for line in (ROOT / "SHA256SUMS.txt").read_text().splitlines() if line.strip()]
+        self.assertFalse([p for p in listed if p.startswith(".claude/")])
+
+
 class PairTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
