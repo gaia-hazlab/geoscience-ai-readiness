@@ -38,6 +38,24 @@ class ReportTests(unittest.TestCase):
         for claim in ("The readiness gap is volume", "Method uptake is not the bottleneck", "largest untapped", "six orders of magnitude"):
             self.assertNotIn(claim, body)
 
+    def test_every_archive_and_benchmark_source_is_linked(self):
+        for name, key in (("archives.json", "archives"), ("benchmarks.json", "datasets"), ("analysis_ready_copies.json", None)):
+            data = json.loads((DOCS / name).read_text())
+            rows = data if isinstance(data, list) else data.get(key) or next(v for v in data.values() if isinstance(v, list))
+            for r in rows:
+                if r.get("source_url"):
+                    self.assertIn(f'href="{r["source_url"]}"', self.html.replace("&amp;", "&"), r.get("name") or r.get("archive"))
+
+    def test_every_author_year_citation_in_the_text_has_a_reference(self):
+        import html as h
+        body, refs = self.html.split("11. References and data sources")
+        text = h.unescape(re.sub(r"<[^>]+>", " ", body))
+        refs = h.unescape(re.sub(r"<[^>]+>", " ", refs))
+        cites = set(re.findall(r"([A-Z][A-Za-z\-']+)(?: et al\.| and [A-Z][A-Za-z\-']+| & [A-Z][A-Za-z\-']+)? \((\d{4})\)", text))
+        self.assertGreater(len(cites), 10)
+        for surname, year in cites:
+            self.assertTrue(re.search(rf"{re.escape(surname)}[^\n]{{0,80}}?\({year}\)", refs), f"{surname} ({year}) has no reference entry")
+
     def test_figure_builder_refuses_a_missing_method_field(self):
         report = load("build_report")
         with self.assertRaises(ValueError):

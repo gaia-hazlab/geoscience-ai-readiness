@@ -1,5 +1,14 @@
 # Unreleased — 2026-11-06
 
+- Report figures, 2026-11-10: tick and axis labels raised from 8-8.5 pt to 11 pt (a leftover
+  setting in `figure_style.py` had kept them small), annotation and legend floor 11 pt, source
+  notes 10 pt. Figures 7 and 9 now stack their panels and Figure 5 is narrower, so no figure
+  exports wider than about 9.5 inches and none is shrunk more than about 1.5 times in the report
+  column. No data changed.
+- Report section 11, 2026-11-10: references and data sources built from the tables' source fields
+  (archives, whole-record copies, benchmarks, simulation corpora, query services, and every paper
+  behind an evidence row, with row ids). All 88 DOIs resolve in the DOI handle API. Tests check that
+  every archive source is linked and that every author-year citation in the text has an entry.
 - Review fixes, 2026-11-10 (Copilot review of PR 4): the OpenAlex key is joined with `?` when a
   URL has no query string (`with_key`); `das_screen_checks.py` returns None instead of dividing
   by zero on empty inputs and counts screen rows with no harvested text

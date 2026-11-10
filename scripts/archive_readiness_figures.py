@@ -114,7 +114,7 @@ def hf_geodesy_count(hf):
 
 
 def fig_archive_vs_packaged(out, rows):
-    fig, ax = plt.subplots(figsize=(9.2, 6.0))
+    fig, ax = plt.subplots(figsize=(8.0, 6.4))
     fig.subplots_adjust(left=0.29, right=0.97, top=0.91, bottom=0.17)
     labels = [r["row"] for r in rows][::-1]
     y = range(len(labels))
@@ -144,7 +144,8 @@ def fig_archive_vs_packaged(out, rows):
     ax.set_xlabel("Bytes (log scale)")
     ax.grid(axis="y", visible=False)
     handles = [plt.Rectangle((0, 0), 1, 1, color=S1), plt.Rectangle((0, 0), 1, 1, color=S2)]
-    ax.legend(handles, ["Source archive", "Curated ML benchmarks drawn from it"], frameon=False, loc="lower right", fontsize=8)
+    ax.legend(handles, ["Source archive", "Curated ML benchmarks drawn from it"], frameon=False, loc="lower left",
+              bbox_to_anchor=(0.0, 1.0), ncol=2, fontsize=8)
     fig.suptitle("From Earth archives to learning datasets", x=0.01, ha="left", fontsize=10, color=INK)
     finish(fig, out, "fig1_archive_vs_ml_ready", NOTE + " Caveats per row are in archive_pairs.csv. Bytes do not map to samples because formats differ. "
            "For data mining and pretraining the archive is the intended population; for a supervised task it may not be.")
@@ -199,21 +200,22 @@ def fig_platforms(out, counts):
              "weather_climate": "Weather, climate", "hydrology": "Hydrology", "ocean": "Ocean",
              "biomedicine": "Biomedicine (comparison)", "materials_chemistry": "Materials (comparison)"}
     hf_geo_sar = hf_geodesy_count(h)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 4.4), sharey=True)
-    fig.subplots_adjust(left=0.22, right=0.97, top=0.84, bottom=0.22, wspace=0.12)
+    # Panels stacked so the figure stays near the report column width (fonts are not shrunk).
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.4, 7.6))
+    fig.subplots_adjust(left=0.36, right=0.95, top=0.88, bottom=0.12, hspace=0.62)
     labels = [names[k] for k in order][::-1]
     shares = [100 * d[k]["mention_ml"] / d[k]["datasets"] for k in order][::-1]
     colors = [S3 if k in ("biomedicine", "materials_chemistry") else S1 for k in order][::-1]
     ax1.barh(labels, shares, color=colors, height=0.62)
     for i, k in enumerate(order[::-1]):
         ax1.text(shares[i] + 0.15, i, f"{shares[i]:.1f}%  n = {d[k]['mention_ai_ready']}", va="center", fontsize=7, color=INK)
-    ax1.set_xlim(0, max(shares) * 1.7); ax1.set_xlabel("DataCite datasets mentioning ML (%)")
+    ax1.set_xlim(0, max(shares) * 1.9); ax1.set_xlabel("DataCite datasets mentioning ML (%)")
     ax1.set_title("A. Registered datasets (DataCite DOIs)")
     hf_n = [hf_geo_sar if k == "geodesy_sar" else h[k]["datasets"] for k in order][::-1]
     ax2.barh(labels, hf_n, color=colors, height=0.62)
     for i, v in enumerate(hf_n):
         ax2.text(v + 40, i, f"{v:,}", va="center", fontsize=7, color=INK)
-    ax2.set_xlim(0, max(hf_n) * 1.2); ax2.set_xlabel("Hugging Face dataset repositories (name match)")
+    ax2.set_xlim(0, max(hf_n) * 1.25); ax2.set_xlabel("Hugging Face dataset repositories (name match)")
     ax2.set_title("B. AI-native hub (Hugging Face)")
     for ax in (ax1, ax2):
         ax.grid(axis="y", visible=False)
@@ -251,7 +253,8 @@ def fig_surrogate_fields(out, sim_counts):
     ax.set_xlabel("ML-surrogate articles per 100 simulation articles")
     ax.grid(axis="y", visible=False)
     handles = [plt.Rectangle((0, 0), 1, 1, color=S1), plt.Rectangle((0, 0), 1, 1, color=NEUTRAL)]
-    ax.legend(handles, ["Earth and environmental fields", "Other fields"], frameon=False, loc="lower right", fontsize=8)
+    ax.legend(handles, ["Earth and environmental fields", "Other fields"], frameon=False, loc="lower left",
+              bbox_to_anchor=(0.0, 1.0), ncol=2, fontsize=8)
     fig.suptitle("ML surrogates leave different footprints across fields", x=0.01, ha="left", fontsize=10, color=INK)
     finish(fig, out, "fig5_surrogate_index_by_field", SURR_NOTE + " Fields with at least 2,000 simulation articles.")
 
@@ -263,8 +266,9 @@ def fig_surrogate_earth(out, sim_counts):
     short = {"Management, Monitoring, Policy and Law": "Environmental management, policy"}
     rows = sorted(((short.get(sim[k]["name"], sim[k]["name"]), *surrogate_index(surr, sim, k)) for k in keys), key=lambda r: r[1])
     solid = {"Geophysics", "Earth-Surface Processes", "Geology", "Geochemistry and Petrology"}
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.8))
-    fig.subplots_adjust(left=0.23, right=0.87, top=0.84, bottom=0.25, wspace=0.85)
+    # Panels stacked so the figure stays near the report column width (fonts are not shrunk).
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.4, 8.4))
+    fig.subplots_adjust(left=0.42, right=0.80, top=0.89, bottom=0.10, hspace=0.6)
     ax1.barh([r[0] for r in rows], [r[1] for r in rows], color=[S2 if r[0] in solid else S1 for r in rows], height=0.62)
     for i, (_, v, m, n) in enumerate(rows):
         ax1.text(v + 0.3, i, f"{v:.1f}  ({m} / {n:,})", va="center", fontsize=7, color=INK)
@@ -278,9 +282,11 @@ def fig_surrogate_earth(out, sim_counts):
         a, b = s[f"surr_ml_{key}_by_year"], s[f"sim_{key}_by_year"]
         ys = [100 * a.get(y, {"count": 0})["count"] / b[y]["count"] for y in years]
         ax2.plot(xs, ys, color=color, lw=2, marker="o", ms=4.5, label=label)
-        ax2.text(xs[-1] + 0.2, ys[-1], f"{label}\n{ys[-1]:.1f}", va="center", fontsize=8, color=INK)
+        ax2.text(xs[-1] + 0.3, ys[-1], f"{label}\n{ys[-1]:.1f}", va="center", fontsize=8, color=INK)
     ax2.set_xticks(xs[::3]); ax2.set_ylim(0, None)
     ax2.set_ylabel("ML-surrogate per 100 simulation articles")
+    # Panel b has no category labels, so it takes the full width left of its end labels.
+    box = ax2.get_position(); ax2.set_position([0.16, box.y0, 0.64, box.height])
     # Series are identified at their endpoints.
     ax2.set_title("b  Change through time")
     fig.suptitle("Solid-earth papers mention fewer ML surrogates, 2023-2025", x=0.01, ha="left", fontsize=10, color=INK)

@@ -66,6 +66,91 @@ def table(header, rows, cls=""):
     return f'<div class="tw"><table class="{cls}"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+def link(url, text=None):
+    """An escaped hyperlink; the visible text defaults to the URL without its scheme."""
+    if not url:
+        return "no URL recorded"
+    shown = text if text is not None else url.split("://", 1)[-1].rstrip("/")
+    return f'<a href="{html.escape(url, quote=True)}">{html.escape(shown)}</a>'
+
+
+def html_table(header, rows):
+    """Like table(), but cells are trusted HTML built with html.escape and link()."""
+    head = "".join(f"<th>{html.escape(str(h))}</th>" for h in header)
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="tw"><table class="refs"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+EVIDENCE_TABLES = ("ai_evidence", "coupled_pdes", "dimensionality", "power_laws", "unobserved_drivers")
+# Papers named in the text that are in no evidence table. Each DOI was checked on Crossref on 2026-11-10.
+EXTRA_PAPERS = [{"source": "DeVries, Viégas, Wattenberg & Meade (2018), Nature (named in the text as an exemplar removed from "
+                           "the evidence table)", "doi": "10.1038/s41586-018-0438-y"}]
+SERVICES = [("OpenAlex", "https://openalex.org", "article counts, ML mention rates, simulation and surrogate counts, DAS topic frame"),
+            ("DataCite REST API", "https://api.datacite.org", "dataset DOI counts and AI-ready labels"),
+            ("Hugging Face Hub", "https://huggingface.co/datasets", "dataset repository name matches")]
+
+
+def paper_url(row):
+    """DOI resolver when a DOI is recorded; otherwise the recorded URL, with OpenAlex API links made human readable."""
+    if row.get("doi"):
+        return "https://doi.org/" + row["doi"].removeprefix("https://doi.org/")
+    url = row.get("url") or ""
+    return url.replace("https://api.openalex.org/works/", "https://openalex.org/") or None
+
+
+def reference_lists():
+    """Papers and data sources behind the report, read from the tables; no entry is typed except EXTRA_PAPERS."""
+    papers = {}
+    for name in EVIDENCE_TABLES:
+        for r in jload(CXDOCS / f"{name}.json")["rows"]:
+            # Rows recording a search that found nothing name no paper.
+            if not r.get("source") or r["source"].lower().startswith(("not found", "none found")):
+                continue
+            url = paper_url(r)
+            key = (url or r["source"]).lower()
+            entry = papers.setdefault(key, {"source": r["source"], "url": url, "rows": []})
+            entry["rows"].append(r["id"])
+    for r in EXTRA_PAPERS:
+        papers.setdefault(paper_url(r).lower(), {"source": r["source"], "url": paper_url(r), "rows": []})
+    rows = lambda f: (lambda d: d if isinstance(d, list) else next(d[k] for k in ("rows", "datasets", "archives", "copies", "corpora") if k in d))(jload(DOCS / f))
+    return {"papers": sorted(papers.values(), key=lambda e: e["source"].lower()),
+            "archives": rows("archives.json"), "copies": rows("analysis_ready_copies.json"),
+            "benchmarks": rows("benchmarks.json"), "corpora": rows("simulation_corpora.json")}
+
+
+def references_section():
+    refs = reference_lists()
+    e = html.escape
+    p = ["<h2>11. References and data sources</h2>",
+         "<p>Built from the source fields of the tables in <code>docs/archive_readiness_2026-10-30/</code> and "
+         "<code>docs/complexity_2026-10-30/</code>, so every number above traces to one of these entries. Archive volumes are "
+         "as stated by each source on the date given; the quote and a read-in-text flag for each are in the JSON tables. "
+         "Links were recorded when each row was read (30 October and 6 November 2026) and are not re-checked at build time.</p>",
+         "<h3>Archives and their stated volumes</h3>",
+         html_table(["Archive", "Stated volume", "As of", "Source"],
+                    [[e(r["archive"]), e(r.get("stated") or ""), e(str(r.get("as_of") or "")), link(r.get("source_url"))] for r in refs["archives"]]),
+         "<h3>Whole-record copies reachable by a compute job</h3>",
+         html_table(["Copy", "Form", "Stated size", "Source"],
+                    [[e(r["name"]), e(r.get("form") or ""), e(r.get("stated") or ""), link(r.get("source_url"))] for r in refs["copies"]]),
+         "<h3>Curated ML benchmarks</h3>",
+         html_table(["Benchmark", "Discipline", "Stated size", "Source"],
+                    [[e(r["name"]), e(r.get("discipline") or ""), e(r.get("stated") or ""), link(r.get("source_url"))] for r in refs["benchmarks"]]),
+         "<h3>Simulation archives and ML-ready simulation corpora</h3>",
+         html_table(["Corpus", "Stated size", "Source"],
+                    [[e(r["name"]), e(r.get("stated") or ""), link(r.get("source_url"))] for r in refs["corpora"]]),
+         "<h3>Query services</h3>",
+         html_table(["Service", "Used for", "Address"], [[e(n), e(u), link(a)] for n, a, u in SERVICES]),
+         f"<h3>Published papers ({len(refs['papers'])})</h3>",
+         "<p>Every paper behind a row of the complexity and AI-evidence tables, with the row ids that cite it.</p><ol class=\"refs\">"]
+    for r in refs["papers"]:
+        ids = f' <span class="meta">({", ".join(r["rows"])})</span>' if r["rows"] else ""
+        # A few rows record two URLs in one field, separated by " ; ".
+        links = "; ".join(link(u.strip()) for u in r["url"].split(" ; ")) if r["url"] else "no link recorded"
+        p.append(f"<li>{e(r['source'])}. {links}{ids}</li>")
+    p.append("</ol>")
+    return p
+
+
 def short_hash(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()[:12]
 
@@ -328,7 +413,7 @@ th{color:var(--muted);font-weight:600}.method{background:var(--card);border-left
 .method dl{margin:.4rem 0 0;display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .7rem}.method dt{color:var(--muted);font-weight:600}.method dd{margin:0}
 figure{margin:.6rem 0 1.4rem}figure img{max-width:100%;height:auto;background:#fff;border-radius:4px}
 figcaption{color:var(--muted);font-size:.86rem;margin-top:.3rem}code{font-size:.86em;background:var(--card);padding:.05rem .3rem;border-radius:3px}
-a{color:var(--accent)}pre{background:var(--card);padding:.7rem .9rem;overflow-x:auto;font-size:.82rem;border-radius:4px}li{margin:.2rem 0}
+a{color:var(--accent)}table.refs td,ol.refs li{overflow-wrap:anywhere}ol.refs{font-size:.9rem;padding-left:1.6rem}pre{background:var(--card);padding:.7rem .9rem;overflow-x:auto;font-size:.82rem;border-radius:4px}li{margin:.2rem 0}
 """
 
 
@@ -629,7 +714,10 @@ def build(n):
              "<li><b>Power laws.</b> The 11 rows described as never tested are split into 7 not tested and 4 unknown, and the tests behind the 13 tested rows are listed.</li>"
              "<li><b>Claims withdrawn.</b> \"The readiness gap is volume\", \"method uptake is not the bottleneck\", \"simulation output is the largest untapped resource\", \"adopt ML surrogates more slowly\" and \"platform counts do not show a geoscience lag\" each said more than their measure supports.</li>"
              "<li><b>Code.</b> The Hugging Face geodesy count is read from the data, not typed. Numbers typed into the text are now computed. The dated re-query summary is written by the re-query script. The contact address is removed from the API User-Agent. The pixi workspace version now matches the package.</li>"
-             "<li><b>Figures.</b> Each figure now follows a method statement, and the build refuses a figure without one.</li></ul>")
+             "<li><b>Figures.</b> Each figure now follows a method statement, and the build refuses a figure without one.</li>"
+             "<li><b>10 November 2026.</b> Figure text enlarged for the report column (two-panel figures stacked), and section 11 "
+             "added: the papers and archive, benchmark and corpus sources behind the tables, with links.</li></ul>")
+    p.extend(references_section())
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             "<title>Geoscience AI Readiness</title><style>" + CSS + "</style></head><body>" + "\n".join(p) + "</body></html>\n")
 

@@ -158,7 +158,7 @@ def fig_pdes(out, pdes):
             "not counted. Light blue: the glacier-ocean composite sums two sources. Counts measure model size, not difficulty.")
     gap = 0.8
     ys = [len(order) - 1 - i + (gap if r in geo else 0) for i, r in enumerate(order)]
-    fig, ax = fs.figure(7.8, 0.25 * (len(order) + gap) + 0.2, note, left=2.95, right=0.35)
+    fig, ax = fs.figure(7.8, 0.3 * (len(order) + gap) + 0.2, note, left=2.95, right=0.35)
     fs.header(fig, "Minimal coupled models need 1 to 17 balance equations; physics comparisons need 4 to 8",
               "Scalar balance equations, plus ODE state variables on the fault or bubble, counted by one rule")
     for r, y in zip(order, ys):
@@ -171,8 +171,9 @@ def fig_pdes(out, pdes):
         else:
             fs.hbar(ax, y, pde, colour, height=0.56)
         count = f"{pde}" + (f" + {ode}" if ode else "")
-        fs.tip(ax, pde + ode, y, count, weight="bold")
-        fs.tip(ax, pde + ode, y, r["dims_tag"], color=fs.MUTED, size=7, dx=10 + fs.text_width_pt(count))
+        # Both labels at the report's 11 pt floor; bold digits run about 15% wider than the width estimate.
+        fs.tip(ax, pde + ode, y, count, weight="bold", size=11)
+        fs.tip(ax, pde + ode, y, r["dims_tag"], color=fs.MUTED, size=11, dx=10 + 1.15 * fs.text_width_pt(count, 11))
     ax.set_yticks(ys, [PDE_LABELS[r["id"]] for r in order])
     ax.set_ylim(-0.7, max(ys) + 0.7); ax.set_xlim(0, 21)
     ax.xaxis.set_major_locator(fs.MaxNLocator(nbins=6, integer=True))
@@ -229,7 +230,7 @@ def fig_profile(out, profile, cells):
             "source text for this discipline; partial = proxy, secondary, small-sample or qualitative evidence; not found = "
             "searched and absent; not assessed = not searched. Labels give the share (\u2264 where the archive volume is a minimum) or the number of sourced rows behind a cell; "
             "values are in readiness_profile.csv and the report.")
-    fig, ax = fs.figure(8.4, 0.46 * len(discs), note, left=2.25, right=0.2, xband=0.45, top=fs.TITLE_BAND + 0.5)
+    fig, ax = fs.figure(9.0, 0.62 * len(discs), note, left=2.0, right=0.2, xband=0.45, top=fs.TITLE_BAND + 0.7)
     fs.header(fig, "AI-readiness profile by discipline",
               "Five separate measures per discipline, each with its own evidence; cells are never summed into a score")
     from matplotlib.patches import FancyBboxPatch
@@ -238,10 +239,12 @@ def fig_profile(out, profile, cells):
         face, ink = STATUS_STYLE[c["status"]]
         ax.add_patch(FancyBboxPatch((x + 0.04, y + 0.08), 0.92, 0.84, boxstyle="round,pad=0,rounding_size=0.08",
                                     fc=face, ec="none", mutation_aspect=1 / 2.2))
-        ax.text(x + 0.5, y + 0.5, "\n".join(textwrap.fill(line, 14) for line in (c["label"] or c["status"]).splitlines()), ha="center", va="center", fontsize=7.2, color=ink,
+        label = c["label"] or c["status"]
+        # Two-line labels (e.g. ERA5 and CMIP6) keep one line each; others wrap to fit the cell at 11 pt.
+        ax.text(x + 0.5, y + 0.5, "\n".join(textwrap.fill(line, 13 if "\n" in label else 10) for line in label.splitlines()), ha="center", va="center", fontsize=11, color=ink,
                 fontweight="bold" if c["status"] == "measured" and c["label"].endswith("%") and "\n" not in c["label"] else "normal")
     ax.set_xlim(0, len(cols)); ax.set_ylim(0, len(discs))
-    ax.set_xticks([i + 0.5 for i in range(len(cols))], [textwrap.fill(c, 15) for c in cols], fontsize=8, color=fs.INK2)
+    ax.set_xticks([i + 0.5 for i in range(len(cols))], [textwrap.fill(c, 12) for c in cols], fontsize=11, color=fs.INK2)
     ax.xaxis.tick_top()
     ax.set_yticks([i + 0.5 for i in range(len(discs))], discs[::-1])
     ax.tick_params(length=0); ax.grid(False)
