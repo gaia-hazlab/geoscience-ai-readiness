@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="986.287455pt" height="545.582109pt" viewBox="0 0 986.287455 545.582109" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1093.703861pt" height="545.582109pt" viewBox="0 0 1093.703861 545.582109" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-08T06:12:25.530913</dc:date>
+    <dc:date>2026-12-08T11:22:30.984728</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -22,8 +22,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 545.582109 
-L 986.287455 545.582109 
-L 986.287455 0 
+L 1093.703861 545.582109 
+L 1093.703861 0 
 L 0 0 
 z
 " style="fill: #fcfbf7"/>
@@ -42,7 +42,7 @@ z
      <g id="line2d_1">
       <path d="M 310.96368 467.46 
 L 310.96368 111.06 
-" clip-path="url(#p6ad6d66b73)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
@@ -53,7 +53,7 @@ L 310.96368 111.06
      <g id="line2d_3">
       <path d="M 450.12888 467.46 
 L 450.12888 111.06 
-" clip-path="url(#p6ad6d66b73)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
@@ -64,7 +64,7 @@ L 450.12888 111.06
      <g id="line2d_5">
       <path d="M 589.29408 467.46 
 L 589.29408 111.06 
-" clip-path="url(#p6ad6d66b73)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
@@ -75,7 +75,7 @@ L 589.29408 111.06
      <g id="line2d_7">
       <path d="M 728.45928 467.46 
 L 728.45928 111.06 
-" clip-path="url(#p6ad6d66b73)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
@@ -86,7 +86,7 @@ L 728.45928 111.06
      <g id="line2d_9">
       <path d="M 867.62448 467.46 
 L 867.62448 111.06 
-" clip-path="url(#p6ad6d66b73)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: none; stroke: #dce2db; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_5">
@@ -101,7 +101,7 @@ L 785.795342 141.409687
 L 785.795342 158.672812 
 L 310.96368 158.672812 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #a9d3dc; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #a9d3dc; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 310.96368 169.253437 
@@ -109,7 +109,7 @@ L 677.246486 169.253437
 L 677.246486 186.516562 
 L 310.96368 186.516562 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #a9d3dc; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #a9d3dc; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 310.96368 197.097187 
@@ -117,7 +117,7 @@ L 525.834749 197.097187
 L 525.834749 214.360312 
 L 310.96368 214.360312 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #a9d3dc; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #a9d3dc; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 310.96368 224.940937 
@@ -125,7 +125,7 @@ L 740.705818 224.940937
 L 740.705818 242.204062 
 L 310.96368 242.204062 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #a9d3dc; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #a9d3dc; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 310.96368 275.059687 
@@ -133,7 +133,7 @@ L 613.230494 275.059687
 L 613.230494 292.322812 
 L 310.96368 292.322812 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 310.96368 302.903437 
@@ -141,7 +141,7 @@ L 462.375418 302.903437
 L 462.375418 320.166562 
 L 310.96368 320.166562 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 310.96368 330.747187 
@@ -149,7 +149,7 @@ L 383.329584 330.747187
 L 383.329584 348.010312 
 L 310.96368 348.010312 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 310.96368 358.590937 
@@ -157,7 +157,7 @@ L 332.11679 358.590937
 L 332.11679 375.854062 
 L 310.96368 375.854062 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 310.96368 386.434687 
@@ -165,7 +165,7 @@ L 673.906522 386.434687
 L 673.906522 403.697812 
 L 310.96368 403.697812 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 310.96368 414.278437 
@@ -173,7 +173,7 @@ L 607.663886 414.278437
 L 607.663886 431.541562 
 L 310.96368 431.541562 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 310.96368 442.122187 
@@ -181,7 +181,7 @@ L 444.005611 442.122187
 L 444.005611 459.385312 
 L 310.96368 459.385312 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #e9c2b2; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
     <path d="M 310.96368 467.46 
@@ -194,7 +194,7 @@ L 422.852501 141.409687
 L 422.852501 158.672812 
 L 310.96368 158.672812 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #00809a; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #00809a; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_6">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="792.475272" y="153.937734" transform="rotate(-0 792.475272 153.937734)">85%</text>
@@ -211,7 +211,7 @@ L 392.792818 169.253437
 L 392.792818 186.516562 
 L 310.96368 186.516562 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #00809a; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #00809a; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_9">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="683.926416" y="181.781484" transform="rotate(-0 683.926416 181.781484)">66%</text>
@@ -228,7 +228,7 @@ L 356.609866 197.097187
 L 356.609866 214.360312 
 L 310.96368 214.360312 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #00809a; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #00809a; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_12">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="532.514678" y="209.625234" transform="rotate(-0 532.514678 209.625234)">39%</text>
@@ -245,7 +245,7 @@ L 431.759074 224.940937
 L 431.759074 242.204062 
 L 310.96368 242.204062 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #00809a; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #00809a; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_15">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="747.385747" y="237.468984" transform="rotate(-0 747.385747 237.468984)">77%</text>
@@ -262,7 +262,7 @@ L 444.005611 275.059687
 L 444.005611 292.322812 
 L 310.96368 292.322812 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_18">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="619.910424" y="287.587734" transform="rotate(-0 619.910424 287.587734)">54%</text>
@@ -279,7 +279,7 @@ L 334.900094 302.903437
 L 334.900094 320.166562 
 L 310.96368 320.166562 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_21">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="469.055347" y="315.431484" transform="rotate(-0 469.055347 315.431484)">27%</text>
@@ -296,7 +296,7 @@ L 325.993522 330.747187
 L 325.993522 348.010312 
 L 310.96368 348.010312 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_24">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="390.009514" y="343.275234" transform="rotate(-0 390.009514 343.275234)">13%</text>
@@ -313,7 +313,7 @@ L 310.96368 358.590937
 L 310.96368 375.854062 
 L 310.96368 375.854062 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_27">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="338.79672" y="371.118984" transform="rotate(-0 338.79672 371.118984)">4%</text>
@@ -330,7 +330,7 @@ L 435.099038 386.434687
 L 435.099038 403.697812 
 L 310.96368 403.697812 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_30">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="680.586451" y="398.962734" transform="rotate(-0 680.586451 398.962734)">65%</text>
@@ -347,7 +347,7 @@ L 416.729232 414.278437
 L 416.729232 431.541562 
 L 310.96368 431.541562 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_33">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="614.343816" y="426.806484" transform="rotate(-0 614.343816 426.806484)">53%</text>
@@ -364,7 +364,7 @@ L 353.269901 442.122187
 L 353.269901 459.385312 
 L 310.96368 459.385312 
 z
-" clip-path="url(#p6ad6d66b73)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p4bf22e1db1)" style="fill: #bb542f; stroke: #fcfbf7; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_36">
     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243c40" x="450.685541" y="454.650234" transform="rotate(-0 450.685541 454.650234)">24%</text>
@@ -471,14 +471,14 @@ z
    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #586663" x="13.43808" y="75.037969" transform="rotate(-0 13.43808 75.037969)">Share of 184 Earth and environmental records labeled AI-ready that state each criterion in their own text</text>
   </g>
   <g id="text_53">
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #586663" x="13.43808" y="537.66" transform="rotate(-0 13.43808 537.66)">DataCite and OpenAlex, retrieved 7 December 2026; model coding, unvalidated. CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation) · github.com/gaia-hazlab/geoscience-ai-readiness</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #586663" x="13.43808" y="537.66" transform="rotate(-0 13.43808 537.66)">DataCite and OpenAlex, retrieved 7 December 2026; model coding, not yet validated by a human coder. CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation) · github.com/gaia-hazlab/geoscience-ai-readiness</text>
   </g>
   <g id="text_54">
    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b23a3a" x="949.20408" y="12.597891" transform="rotate(-0 949.20408 12.597891)">DRAFT</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p6ad6d66b73">
+  <clipPath id="p4bf22e1db1">
    <rect x="310.96368" y="111.06" width="556.6608" height="356.4"/>
   </clipPath>
  </defs>

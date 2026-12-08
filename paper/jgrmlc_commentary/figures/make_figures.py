@@ -80,36 +80,41 @@ def figure1(draft, slide):
               for g in csv.DictReader(open(GRADES))}
     crit = list(CRIT_NAMES)
     # rows: applications trained on curated datasets; columns: criteria
-    w, h, fs = (13.33, 7.5, 17) if slide else (6.5, 4.5, 11)
-    x0, dx, rowh, r = (5.4, 1.42, 1.0, 0.36) if slide else (4.6, 1.12, 1.0, 0.35)
+    # Journal: printed at 6.5 in wide, so the smallest text is about 10 pt and row labels 14 pt.
+    w, h, fs = (13.33, 7.5, 19) if slide else (6.5, 4.6, 14)
+    x0, dx, rowh, r = (4.9, 1.30, 1.0, 0.42) if slide else (4.35, 1.0, 1.0, 0.43)
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0.02, 0.05, 0.96, 0.80] if slide else [0, 0, 1, 1])
     xs, x = {}, x0
     for c in crit:
         if c == "B1":
-            x += 0.5
+            x += 0.45
         xs[c] = x; x += dx
-    ys = [2.45 + k * rowh for k in range(len(tasks))]
+    top = 3.0                                          # room for the group titles, codes and rotated names
+    ys = [top + k * rowh for k in range(len(tasks))]
     y_end = ys[-1] + rowh / 2
-    ax.set_xlim(0, x); ax.set_ylim(y_end + 1.05, -0.35); ax.set_aspect("equal"); ax.axis("off")
+    ty = -0.35 if slide else 0.25                     # group titles; higher on the slide, where the rotated names are taller
+    ax.set_xlim(0, x - dx / 2 + 0.25); ax.set_ylim(y_end + 1.0, ty - 0.35); ax.set_aspect("equal"); ax.axis("off")
     for c in crit:
         ink = TEAL if c.startswith("A") else OCHRE
-        ax.text(xs[c], 0.8, c, fontsize=fs - 1, color=ink, fontweight="bold", ha="center", va="center")
-        ax.text(xs[c], 1.4, CRIT_SHORT[c], fontsize=fs - 5, color=MUTED, ha="center", va="center")
-    ax.text(xs["A1"] - r, 0.0, "Analysis ready", fontsize=fs - 1, color=TEAL, fontweight="bold", va="center")
-    ax.text(xs["B1"] - r, 0.0, "Ready for training", fontsize=fs - 1, color=OCHRE, fontweight="bold", va="center")
+        ax.text(xs[c], top - 0.78, c, fontsize=fs - 2, color=ink, fontweight="bold", ha="center", va="center")
+        ax.text(xs[c] - 0.12, top - 1.2, CRIT_SHORT[c], fontsize=fs - 4, color=MUTED, ha="left", va="bottom",
+                rotation=38, rotation_mode="anchor")
+    ax.text(xs["A1"] - r, ty, "Analysis ready", fontsize=fs - 2, color=TEAL, fontweight="bold", va="center")
+    ax.text(xs["B1"] - r, ty, "Ready for training", fontsize=fs - 2, color=OCHRE, fontweight="bold", va="center")
     for yy, t in zip(ys, tasks):
-        ax.text(0.15, yy, t["application"], fontsize=fs, color=INK, va="center")
+        ax.text(0.1, yy, t["application"], fontsize=fs, color=INK, va="center")
         for c in crit:
             disk(ax, xs[c], yy, grades[(t["task_id"], c)], TEAL if c.startswith("A") else OCHRE, r)
-    ly = y_end + 0.6
+    ly = y_end + 0.55
+    step = 2.0 if slide else 1.95
     for k, pct in enumerate((0, 25, 50, 75, 100)):
-        cx = 0.45 + k * (1.55 if slide else 1.45)
-        disk(ax, cx, ly, pct, MUTED, r * 0.7)
-        ax.text(cx + 0.38, ly, f"{pct}%", fontsize=fs - 5, color=MUTED, va="center")
-    cx = 0.45 + 5 * (1.55 if slide else 1.45)
-    disk(ax, cx, ly, None, MUTED, r * 0.7)
-    ax.text(cx + 0.38, ly, "not applicable", fontsize=fs - 5, color=MUTED, va="center")
+        cx = 0.4 + k * step
+        disk(ax, cx, ly, pct, MUTED, r * 0.72)
+        ax.text(cx + 0.42, ly, f"{pct}%", fontsize=fs - 4, color=MUTED, va="center")
+    cx = 0.4 + 5 * step
+    disk(ax, cx, ly, None, MUTED, r * 0.72)
+    ax.text(cx + 0.42, ly, "not applicable", fontsize=fs - 4, color=MUTED, va="center")
     if slide:
         fig.text(0.02, 0.95, "Training readiness depends on the task", fontsize=26, fontfamily="DejaVu Serif", color=INK, va="top")
         fig.text(0.02, 0.012, "Curated training datasets graded under the task-conditioned readiness rubric. " + LICENSE, fontsize=9, color=MUTED)
@@ -193,24 +198,28 @@ def figure2(draft, slide):
               for g in csv.DictReader(open(GRADES))}
     vols = {v["task_id"]: v for v in csv.DictReader(open(HERE / "data/figure2_volumes.csv"))}
     sims = list(csv.DictReader(open(HERE / "data/figure2_simulations.csv")))
+    # Text sizes in points. Journal: printed at about 6.5 in wide (scale 0.93), so 12 pt prints near 11 pt.
+    T = (dict(tick=16, label=15, legend=15, title=22, note=13) if slide else
+         dict(tick=13, label=13, legend=12, title=15, note=10.5))
     fs = 26 if slide else 15
-    w, h = (13.33, 7.5) if slide else (7.0, 5.6)
+    w, h = (13.33, 7.5) if slide else (7.0, 5.4)
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0.0, 0.06, 1.0, 0.80] if slide else [0.0, 0.0, 1.0, 1.0])
     lx = lambda b: math.log10(float(b)) - 12          # 0 = 1 TB ... 6 = 1 EB
     ymap = lambda pct: (pct - 25) / 12.5               # y axis spans 25 % to 75 % readiness
     gx = -1.0                                          # column for fields whose volume is not sourced yet
-    ax.set_xlim(gx - 2.3, 6.3); ax.set_ylim(-1.0, 4.65); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(gx - 2.3, 6.3); ax.set_ylim(-1.0, 4.65 if slide else 4.08); ax.set_aspect("equal"); ax.axis("off")
     for k in range(5):
         ax.plot([-1, 6], [k, k], color=GRID, lw=0.8, zorder=1)
         if k % 2 == 0:
-            ax.text(-1.15, k, f"{25 + 12.5 * k:.0f}%", ha="right", va="center", fontsize=fs - 6, color=MUTED)
+            ax.text(-1.12, k, f"{25 + 12.5 * k:.0f}%", ha="right", va="center", fontsize=T["tick"], color=MUTED)
     for k, lab in enumerate(("100 GB", "1 TB", "10 TB", "100 TB", "1 PB", "10 PB", "100 PB", "1 EB"), start=-1):
         ax.plot([k, k], [0, 4], color=GRID, lw=0.8, zorder=1)
-        ax.text(k, -0.22, lab, ha="center", va="top", fontsize=fs - 6, color=MUTED)
-    ax.text(2.5, -0.78, "Archive volume", ha="center", va="top", fontsize=fs - 2, color=TEAL, fontweight="bold")
-    ax.text(-1.0, 4.42, "Training readiness", ha="left", va="center", fontsize=fs - 2, color=OCHRE, fontweight="bold")
-    r = 0.13
+        ax.text(k, -0.16, lab, ha="center", va="top", fontsize=T["tick"], color=MUTED)
+    ax.text(2.5, -0.52, "Archive volume", ha="center", va="top", fontsize=T["title"], color=TEAL, fontweight="bold")
+    ax.text(-1.55 if slide else -0.92, 4.42 if slide else 3.8, "Training readiness", ha="left", va="center",
+            fontsize=T["title"], color=OCHRE, fontweight="bold")   # journal: inside the empty top of the plot
+    r = 0.15
     placed, gutter, pts = [], [], []
     for t in tasks:
         score = training_score(grades, t["task_id"])
@@ -230,11 +239,12 @@ def figure2(draft, slide):
         pts.append((xp, ymap(float(sm["readiness_percent"])), float(sm["readiness_percent"]),
                     {"status": "sim_unreleased" if sm["name"] == "Simulation archives" else "sim"}, {"application": sm["label"]}, x0, x1, VIOLET,
                     sm.get("label_pos", "above")))
-    def label(x, y, text, color, where, arrow):
+    def label(x, y, text, color, where, arrow, x_end=None):
         gap = r + 0.08
         spec = {"above": (x, y + gap, "center", "bottom"), "below": (x, y - gap, "center", "top"),
-                "left": (x - gap, y, "right", "center"), "right": (x + gap + (0.5 if arrow else 0), y, "left", "center")}[where]
-        ax.text(spec[0], spec[1], text, ha=spec[2], va=spec[3], fontsize=fs - (10 if slide else 6), color=color)
+                "left": (x - gap, y, "right", "center"), "right": (x + gap + (0.5 if arrow else 0), y, "left", "center"),
+                "end": ((x_end if x_end is not None else x) + 0.12, y, "left", "center")}[where]   # past the range bar
+        ax.text(spec[0], spec[1], text, ha=spec[2], va=spec[3], fontsize=T["label"], color=color)
     for x, y, score, v, t, x0, x1, col, where in sorted(pts, key=lambda p: -p[1]):
         if x1:
             ax.plot([x0, x1], [y, y], color=TEAL if col == OCHRE else col, lw=5, alpha=0.35, solid_capstyle="round", zorder=2)
@@ -243,9 +253,9 @@ def figure2(draft, slide):
             ax.add_patch(Circle((x, y), r + 0.05, facecolor="none", edgecolor=col, lw=1.2, ls=(0, (2, 2)), zorder=5))
         if v["status"].startswith("lower_bound"):
             ax.annotate("", xy=(x + 0.45, y), xytext=(x + r + 0.02, y), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.6))
-        label(x, y, t["application"], INK if col == OCHRE else col, where, v["status"].startswith("lower_bound"))
+        label(x, y, t["application"], INK if col == OCHRE else col, where, v["status"].startswith("lower_bound"), x1)
     if gutter:   # fields whose volume is not sourced yet sit in a labeled side column
-        ax.text(gx - 0.5, 4.42, "volume\nnot sourced", ha="center", va="center", fontsize=fs - 8, color=MUTED, linespacing=1.0)
+        ax.text(gx - 0.5, 4.42, "volume\nnot sourced", ha="center", va="center", fontsize=T["note"], color=MUTED, linespacing=1.0)
         ax.plot([gx + 0.3, gx + 0.3], [0, 4], color=GRID, lw=1.0, ls=(0, (2, 3)))
     else:
         ax.set_xlim(-2.0, 6.3)
@@ -255,21 +265,32 @@ def figure2(draft, slide):
             y = last - 0.45
         last = y
         disk(ax, gx, y, score, MUTED, r * 0.85)
-        ax.text(gx - 0.25, y, t["application"], ha="right", va="center", fontsize=fs - 6, color=MUTED)
+        ax.text(gx - 0.25, y, t["application"], ha="right", va="center", fontsize=T["label"], color=MUTED)
     # legend row: observations, simulations, estimate range, lower bound
-    if True:      # legend in the band above the plot, both versions
+    if slide:     # legend in the band above the plot
         ly, ly2 = 4.42, 4.04
-        x0, s1 = (2.75, 2.3) if slide else (2.55, 1.35)           # row 1: observation and simulation disks
-        x2, a2, c2 = (-0.9, 2.6, 4.4) if slide else (2.55, 1.6, 2.75)   # row 2: range, at least, if curated
+        x0, s1 = 2.75, 2.3
+        x2, a2, c2 = -0.9, 2.6, 4.4
         for k, (col, lab) in enumerate(((OCHRE, "observations"), (VIOLET, "simulations"))):
             disk(ax, x0 + k * s1, ly, 75, col, r * 0.7)
-            ax.text(x0 + 0.2 + k * s1, ly, lab, va="center", fontsize=fs - 8, color=MUTED)
+            ax.text(x0 + 0.2 + k * s1, ly, lab, va="center", fontsize=T["legend"], color=MUTED)
         ax.plot([x2, x2 + 0.4], [ly2, ly2], color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
-        ax.text(x2 + 0.5, ly2, "estimated range", va="center", fontsize=fs - 8, color=MUTED)
+        ax.text(x2 + 0.5, ly2, "estimated range", va="center", fontsize=T["legend"], color=MUTED)
         ax.annotate("", xy=(x2 + a2 + 0.35, ly2), xytext=(x2 + a2, ly2), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.4))
-        ax.text(x2 + a2 + 0.42, ly2, "at least", va="center", fontsize=fs - 8, color=MUTED)
+        ax.text(x2 + a2 + 0.42, ly2, "at least", va="center", fontsize=T["legend"], color=MUTED)
         ax.add_patch(Circle((x2 + c2 + 0.05, ly2), r * 0.75, facecolor="none", edgecolor=VIOLET, lw=1.2, ls=(0, (2, 2))))
-        ax.text(x2 + c2 + 0.25, ly2, "if curated", va="center", fontsize=fs - 8, color=MUTED)
+        ax.text(x2 + c2 + 0.25, ly2, "if curated", va="center", fontsize=T["legend"], color=MUTED)
+    else:         # journal: three short rows in the empty top of the plot, no band above it
+        lx0, rows = 2.35, (3.8, 3.53, 3.26)
+        for k, (col, lab) in enumerate(((OCHRE, "observations"), (VIOLET, "simulations"))):
+            disk(ax, lx0 + 0.15 + k * 1.75, rows[0], 75, col, r * 0.7)
+            ax.text(lx0 + 0.35 + k * 1.75, rows[0], lab, va="center", fontsize=T["legend"], color=MUTED)
+        ax.plot([lx0, lx0 + 0.3], [rows[1]] * 2, color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
+        ax.text(lx0 + 0.45, rows[1], "estimated range", va="center", fontsize=T["legend"], color=MUTED)
+        ax.annotate("", xy=(lx0 + 2.55, rows[1]), xytext=(lx0 + 2.2, rows[1]), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.4))
+        ax.text(lx0 + 2.62, rows[1], "at least", va="center", fontsize=T["legend"], color=MUTED)
+        ax.add_patch(Circle((lx0 + 0.15, rows[2]), r * 0.75, facecolor="none", edgecolor=VIOLET, lw=1.2, ls=(0, (2, 2))))
+        ax.text(lx0 + 0.35, rows[2], "if curated", va="center", fontsize=T["legend"], color=MUTED)
     if slide:
         fig.text(0.02, 0.97, "Where the data are, and how ready they are for training", fontsize=30, fontfamily="DejaVu Serif",
                  color=INK, va="top")
