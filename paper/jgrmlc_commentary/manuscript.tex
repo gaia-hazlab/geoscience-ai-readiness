@@ -1,10 +1,10 @@
 %% Pandoc template for an AGU JGR: Machine Learning and Computation Commentary.
-%% Built by build.sh from manuscript.md. The class file agujournal2019.cls is not in this repository:
-%% on Overleaf, start from AGU's journal template, which provides it, and replace its main .tex with manuscript.tex.
+%% Built by build.sh from manuscript.md. agujournal2019.cls comes from AGU's template (uploaded on Overleaf).
+% agujournal2019.cls loads apacite; natbibapa makes it accept natbib's \citep and \citet, which pandoc writes.
+\PassOptionsToPackage{natbibapa}{apacite}
 \documentclass[draft]{agujournal2019}
 \usepackage{url}
 \usepackage{lineno}
-\usepackage[inline]{trackchanges}
 \usepackage{soul}
 \usepackage{graphicx}
 \usepackage{booktabs}
