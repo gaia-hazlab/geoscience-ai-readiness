@@ -24,7 +24,7 @@ Criterion definitions are those of the task-conditioned readiness instrument (`i
 
 ## Coder 2: adversarial review (adopted)
 
-- Run: workflow `wf_3757468a-f68`, 7 December 2026, 34 AI agents (Claude Opus 5.5), none failed.
+- Run: workflow ` (internal review run)`, 7 December 2026, 34 AI agents (Claude Opus 5.5), none failed.
 - Step 1, three skeptics per dataset. Each received the rubric, the first-pass grades and bases, and the starting sources, and was told to try to refute every grade, to default to lower or cannot-verify when evidence was missing, to quote at most 25 words with a source, and never to invent a fact, quote or URL. Each used a different lens:
   - documentation auditor: find the exact statement in the paper, card, README or repository that supports the grade;
   - practitioner: look for known problems in later literature and issue trackers (label errors, duplicates, leakage, re-splits, bias);

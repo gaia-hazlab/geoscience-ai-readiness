@@ -1,0 +1,1139 @@
+{
+ "retrieved": "2026-12-07",
+ "rows": [
+  {
+   "archive": "NASA Earthdata / ESDS (ESDIS)",
+   "offering": "ESDS AI strategy (infrastructure pillar includes AI-readiness standards and cloud-native formats)",
+   "kind": "ai_ready_program_or_label",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://www.earthdata.nasa.gov/about/ai-strategy",
+   "read_in_source": false
+  },
+  {
+   "archive": "NASA Earthdata / ESDS (ESDIS)",
+   "offering": "ESDIS AI/ML Strategies session, ESIP July 2026 (Earthdata MCP, Earthdata AI Operations, Earthdata AI Update & Plans talks)",
+   "kind": "ai_ready_program_or_label",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://2026julyesipmeeting.sched.com/event/2OZs7/esdis-aiml-strategies",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA Earthdata / LP DAAC",
+   "offering": "Harmonized Landsat Sentinel-2 (HLS) v2.0 L30/S30 surface reflectance as Cloud Optimized GeoTIFF",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://lpdaac.usgs.gov/documents/1698/HLS_User_Guide_V2.pdf",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS) with IBM",
+   "offering": "Prithvi-EO-2.0 geospatial foundation models (100M/300M/600M, TL variants) and fine-tuning datasets on Hugging Face",
+   "kind": "model_or_pretrained",
+   "scope": "satellite",
+   "size_stated": "4.2M global time series samples (pretraining); pretraining data volume not stated",
+   "source_url": "https://github.com/NASA-IMPACT/Prithvi-EO-2.0",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS) with IBM",
+   "offering": "ibm-nasa-geospatial Hugging Face organization: 15 models (Prithvi-EO-1.0/2.0, Prithvi-WxC) and 8 datasets",
+   "kind": "model_or_pretrained",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://huggingface.co/ibm-nasa-geospatial",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS) with IBM",
+   "offering": "hls_burn_scars (HLS Burn Scar Scenes)",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": "804 scenes on card (viewer shows 540 train / 264 validation / 264 test); 2.65 GB",
+   "source_url": "https://huggingface.co/datasets/ibm-nasa-geospatial/hls_burn_scars",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS) with IBM",
+   "offering": "multi-temporal-crop-classification (HLS, CONUS 2022, CDL labels)",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": "3,854 chips; 11.8 GB",
+   "source_url": "https://huggingface.co/datasets/ibm-nasa-geospatial/multi-temporal-crop-classification",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS) with IBM",
+   "offering": "burn_intensity (HLS pre/during/post burn, 5 severity classes)",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": "1,837 rows; 894 MB",
+   "source_url": "https://huggingface.co/datasets/ibm-nasa-geospatial/burn_intensity",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS) with IBM",
+   "offering": "hls_merra2_gppFlux (HLS + MERRA-2 chips with flux-tower GPP targets)",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": "975 chips (688 train / 287 test); about 118 MB",
+   "source_url": "https://huggingface.co/datasets/ibm-nasa-geospatial/hls_merra2_gppFlux",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS) with IBM",
+   "offering": "Rehosted third-party benchmarks used for Prithvi fine-tuning: Landslide4sense, BioMassters (and Sen1Floods11 via fine-tuned model)",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://huggingface.co/ibm-nasa-geospatial",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS)",
+   "offering": "hls-foundation-os GitHub examples for fine-tuning Prithvi",
+   "kind": "sample_or_tutorial",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://github.com/NASA-IMPACT",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA IMPACT (ESDS)",
+   "offering": "marine_debris_ML repository",
+   "kind": "sample_or_tutorial",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://github.com/NASA-IMPACT",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA Earthdata (cross-DAAC, NASA Openscapes)",
+   "offering": "Earthdata Cloud Cookbook",
+   "kind": "sample_or_tutorial",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://nasa-openscapes.github.io/earthdata-cloud-cookbook/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA (Langley POWER project, not a DAAC)",
+   "offering": "NASA POWER analysis-ready Zarr store on NASA-managed S3; AI agent and MCP server in development",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://ntrs.nasa.gov/citations/20260004310",
+   "read_in_source": true
+  },
+  {
+   "archive": "NASA Science Mission Directorate (OCSDO)",
+   "offering": "Suite of open-source foundation models across science divisions (Prithvi-EO, Prithvi-WxC, Surya)",
+   "kind": "model_or_pretrained",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://science.data.nasa.gov/feature-events/data-software-highlights-august-2025",
+   "read_in_source": true
+  },
+  {
+   "archive": "ASF DAAC",
+   "offering": "OPERA RTC-S1 near-global Level-2 backscatter (and other OPERA products) via Vertex, asf_search, SearchAPI",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://docs.asf.alaska.edu/datasets/using_ASF_data/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ASF DAAC",
+   "offering": "ARIA S1 GUNW interferograms",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://docs.asf.alaska.edu/datasets/using_ASF_data/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ASF DAAC",
+   "offering": "HyP3 on-demand SAR processing (RTC, OPERA RTC-S1, InSAR, Burst InSAR, ARIA S1 GUNW, autoRIFT)",
+   "kind": "api_or_service",
+   "scope": "satellite",
+   "size_stated": "HyP3 Basic: 8,000 free credits per month; HyP3+: 1 credit = $0.05",
+   "source_url": "https://hyp3-docs.asf.alaska.edu/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ASF DAAC",
+   "offering": "NISAR pre-calibration sample products",
+   "kind": "sample_or_tutorial",
+   "scope": "satellite",
+   "size_stated": "25 products",
+   "source_url": "https://hyp3-docs.asf.alaska.edu/nisar-docs/availability-overview/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ASF DAAC",
+   "offering": "NISAR L-band BETA, PROVISIONAL and VALIDATED collections",
+   "kind": "api_or_service",
+   "scope": "satellite",
+   "size_stated": "BETA: over 100,000 L1-3 products, over 500 TB",
+   "source_url": "https://nisar-docs.asf.alaska.edu/availability-overview/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ASF DAAC",
+   "offering": "OpenSARLab notebooks (folders ASF, Community, NISAR, SAR_Training)",
+   "kind": "sample_or_tutorial",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://github.com/ASFOpenSARlab/opensarlab-notebooks",
+   "read_in_source": true
+  },
+  {
+   "archive": "ASF DAAC / NASA JPL OPERA project",
+   "offering": "OPERA_Applications notebooks (CSLC, DSWx, DIST, RTC; DISP folder)",
+   "kind": "sample_or_tutorial",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://github.com/OPERA-Cal-Val/OPERA_Applications",
+   "read_in_source": true
+  },
+  {
+   "archive": "ASF DAAC",
+   "offering": "ML-ready or labeled SAR training set published by ASF",
+   "kind": "none_found",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://docs.asf.alaska.edu/datasets/using_ASF_data/",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS EROS / Landsat",
+   "offering": "Landsat Collection 2 on AWS (s3://usgs-landsat, requester pays, us-west-2) with STAC",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://www.usgs.gov/landsat-missions/landsat-commercial-cloud-data-access",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS EROS / Landsat",
+   "offering": "L8 Biome Cloud Validation Masks (Pre-Collection Landsat 8 CCA validation data)",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": "96 scenes",
+   "source_url": "https://www.usgs.gov/landsat-missions/landsat-8-cloud-cover-assessment-validation-data",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS EROS / Landsat",
+   "offering": "Landsat 8 Collection 2 cloud truth mask validation set",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": "48 images",
+   "source_url": "https://catalog.data.gov/dataset/landsat-8-collection-2-cloud-truth-mask-validation-set",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS EROS / Landsat",
+   "offering": "LCMAP CONUS Reference Data Product 1984-2021",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": "25,000 random plus 2,000 stratified random plots",
+   "source_url": "https://www.usgs.gov/data/lcmap-conus-reference-data-product-1984-2021-land-cover-land-use-and-change-process-attributes",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS EROS / Landsat",
+   "offering": "EROS AI work: Annual NLCD (AI-based), foundation models in development",
+   "kind": "model_or_pretrained",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://www.usgs.gov/centers/eros/news/ai-improving-usgs-science-and-efficiency",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS EROS / Landsat",
+   "offering": "AWS Registry of Open Data entry for usgs-landsat: tutorials list",
+   "kind": "sample_or_tutorial",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://registry.opendata.aws/usgs-landsat/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA / Copernicus Data Space Ecosystem (CDSE)",
+   "offering": "Global Embeddings Dataset (Major TOM Core S2L1C/S2L2A/S1RTC embeddings) in EODATA S3",
+   "kind": "ai_ready_program_or_label",
+   "scope": "satellite",
+   "size_stated": "News: over 60 TB. Docs table: 7 sets, e.g. Core-S2L2A-MMEarth 39,727,477,454 embeddings / 60 TB; Core-S2L1C-SSL4EO 56,147,150 / 252.9 GB",
+   "source_url": "https://dataspace.copernicus.eu/node/2794",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA / Copernicus Data Space Ecosystem (CDSE)",
+   "offering": "GEO-AI training datasets made available within CDSE/CREODIAS: MajorTOM, SSL4EO-S12, OlmoEarth, MMEarth, BigEarthNet-S1/S2, EuroSAT MS/RGB, CloudSEN12, SatlasPretrain, TerraMesh",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://eu-space.europa.eu/sites/default/files/2026-06/2.%2020260309-CopernicusAI-CDSE_AI_Capabilities%20Dennis%20Clarijs%20VITO.pdf",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA / Copernicus Data Space Ecosystem (CDSE)",
+   "offering": "openEO AI agent with MCP server (natural language to openEO process graph)",
+   "kind": "api_or_service",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://eu-space.europa.eu/sites/default/files/2026-06/2.%2020260309-CopernicusAI-CDSE_AI_Capabilities%20Dennis%20Clarijs%20VITO.pdf",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA / Copernicus Data Space Ecosystem (CDSE)",
+   "offering": "CDSE platform services: JupyterLab, openEO, Sentinel Hub APIs, free quotas, full Sentinel archive online",
+   "kind": "api_or_service",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://dataspace.copernicus.eu/about",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA / Copernicus (EOPF)",
+   "offering": "EOPF Sentinel Zarr Samples Service (Sentinel-1, -2, -3 samples in Zarr, STAC browser, notebooks)",
+   "kind": "sample_or_tutorial",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://zarr.eopf.copernicus.eu/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA Φ-lab",
+   "offering": "Major TOM Hugging Face organization: Core image sets, embedding sets, expansions",
+   "kind": "ai_ready_program_or_label",
+   "scope": "satellite",
+   "size_stated": "Core-S2L2A 2,245,886 patches ~23 TB; Core-S1RTC 1,469,955 ~16 TB; Core-AlphaEarth-Embeddings 71,276,453,136 embeddings, 6,070 GB",
+   "source_url": "https://huggingface.co/Major-TOM",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA Φ-lab",
+   "offering": "TerraMind generative multimodal foundation model (with IBM, FAST-EO)",
+   "kind": "model_or_pretrained",
+   "scope": "satellite",
+   "size_stated": "more than nine million samples, eight data types (training set)",
+   "source_url": "https://www.esa.int/Applications/Observing_the_Earth/ESA_and_IBM_collaborate_on_TerraMind",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA Φ-lab (funder)",
+   "offering": "TerraMesh pretraining dataset",
+   "kind": "ml_ready_labeled",
+   "scope": "satellite",
+   "size_stated": "9,018,929 rows (8.93M train, 89.1k validation); 17 TB",
+   "source_url": "https://huggingface.co/datasets/ibm-esa-geospatial/TerraMesh",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA Φ-lab",
+   "offering": "Φ-lab foundation model initiatives (data preparation, embeddings, benchmarking: Major TOM, TerraMind, THOR, PANGAEA)",
+   "kind": "ai_ready_program_or_label",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://philab.esa.int/flagship-programmes/φ-lab-foundation-model-initiatives/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA Φ-lab",
+   "offering": "ESA-philab Hugging Face org: phisat2-s2-triplets, OceanDepths datasets; WindFormer model",
+   "kind": "model_or_pretrained",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://huggingface.co/ESA-philab",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESA (news promotion)",
+   "offering": "Tessera global annual embeddings 2017-2025 at 10 m (University of Cambridge)",
+   "kind": "model_or_pretrained",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Tessera_AI_model_offers_accessible_way_to_view_Earth",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA NESDIS (NODD)",
+   "offering": "GOES-R ABI L1b/L2 etc. on AWS via NOAA Open Data Dissemination",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://registry.opendata.aws/noaa-goes/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA / NASA with Brightband",
+   "offering": "NNJA-AI v1: AI-ready NOAA-NASA Joint Archive of reanalysis observations",
+   "kind": "ai_ready_program_or_label",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://epic.noaa.gov/?p=34079",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA NESDIS (NODD)",
+   "offering": "AI-ready or ML-ready GOES/JPSS dataset",
+   "kind": "none_found",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://www.noaa.gov/nodd/datasets",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA NESDIS",
+   "offering": "NCAI community standard for AI-ready data",
+   "kind": "ai_ready_program_or_label",
+   "scope": "satellite",
+   "size_stated": null,
+   "source_url": "https://assets.fcsm.gov/assets/files/docs/2024-conference-docs/D/D1.2_Christensen.pdf",
+   "read_in_source": false
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF; seismic, formerly IRIS DMC / SAGE)",
+   "offering": "AWS Open Data Sponsorship bucket earthscope-geophysical-data (sponsored open copy of a subset of the seismological archive)",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "solid earth",
+   "size_stated": "250+ TBs (initial seismic data)",
+   "source_url": "https://ngf.earthscope.org/news/nsf-ngf-data-are-now-part-of-the-aws-open-data-sponsorship-program",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF; seismic)",
+   "offering": "Sponsored open data documentation page (layout, network list, code examples)",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://docs.earthscope.org/sponsored-open-data",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF; seismic)",
+   "offering": "miniSEED archiving moved from Seattle data center to AWS",
+   "kind": "api_or_service",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://ngf.earthscope.org/news/migrating-miniseed-archiving-to-the-cloud",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF; seismic and geodetic)",
+   "offering": "Download quotas and mandatory authentication for archive downloads (outside AWS Open Data)",
+   "kind": "api_or_service",
+   "scope": "solid earth",
+   "size_stated": "Quotas: from 2026-10-26, 200 GB/hour and 1,000 GB/day registered, 10 GB/hour and 50 GB/day anonymous; from 2026-12-15, anonymous 1 GB/day, account holders 1 TB/day",
+   "source_url": "https://ngf.earthscope.org/news/update-to-user-authentication-requirement-and-download-quotas",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF; geodetic, formerly UNAVCO/GAGE)",
+   "offering": "EarthScope SDK returning GNSS observations as Apache Arrow tables (cloud-native access), with a runnable GNSS reflectometry notebook in GeoLab-learning-hub",
+   "kind": "api_or_service",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://ngf.earthscope.org/news/from-rinex-files-to-cloud-native-data-access-gnss-reflectometry-with-our-sdk",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF)",
+   "offering": "GeoLab (JupyterHub) plus geolab-tutorials notebooks (seismic, geodetic, advanced_compute/dask)",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://github.com/EarthScope/geolab-tutorials",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF)",
+   "offering": "GeoLab Community Library (community notebooks and container images)",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://ngf.earthscope.org/news/new-geolab-community-library",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF)",
+   "offering": "geolab-gpu: GPU GeoLab image with PyTorch and SeisBench pickers",
+   "kind": "model_or_pretrained",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://github.com/EarthScope/geolab-gpu",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF)",
+   "offering": "NGF proposal summary: AI/ML-ready data, AI/ML sandboxes, ARCO data containers, DAS support, DOI repository for AI-enhanced catalogs",
+   "kind": "ai_ready_program_or_label",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://www.earthscope.org/app/uploads/2025/11/NGF-Proposal-Summary.pdf",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (NSF NGF; seismic)",
+   "offering": "Newsletter promotion of the Ni et al. cloud PhaseNet catalog (pilot on >1 PB)",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "over a petabyte of input waveforms (catalog size not stated)",
+   "source_url": "https://groups.google.com/a/earthscope.org/g/earthscope-general/c/IFZfktS9SLw",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (mailing list)",
+   "offering": "CRESCENT Technical Short Course: Machine Learning (May 12-14 2025, UW Seattle) announced on EarthScope General list",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://groups.google.com/a/earthscope.org/g/earthscope-general/c/8K2BulW5noE",
+   "read_in_source": true
+  },
+  {
+   "archive": "EarthScope Consortium (DAS RCN page)",
+   "offering": "Links to PubDAS, a DAS metadata standard, DASCore, and a Google Doc of open DAS datasets",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://www.iris.edu/hq/initiatives/das_rcn",
+   "read_in_source": true
+  },
+  {
+   "archive": "SCEDC (Caltech/USGS)",
+   "offering": "AWS Open Data bucket scedc-pds",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://scedc.caltech.edu/data/cloud.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "SCEDC (Caltech/USGS)",
+   "offering": "Ridgecrest DAS dataset in scedc-pds with access notebook",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://scedc.caltech.edu/data/cloud.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "SCEDC (Caltech/USGS)",
+   "offering": "Training and Validation Data Sets for Deep Learning: Ross et al. 2018 BSSA (Generalized Phase Detection)",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "4.5 million seismograms (bytes not stated)",
+   "source_url": "https://scedc.caltech.edu/data/deeplearning.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "SCEDC (Caltech/USGS)",
+   "offering": "Training and Validation Data Sets for Deep Learning: Meier et al. 2019 signal/noise discrimination",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://scedc.caltech.edu/data/deeplearning.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "SCEDC (Caltech/USGS)",
+   "offering": "SCEDC tutorials GitHub (web services, PySTP, PDS continuous fetch, Lambda APIs, Ridgecrest DAS, boto3, MATLAB)",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://github.com/SCEDC/tutorials",
+   "read_in_source": true
+  },
+  {
+   "archive": "SCEDC (Caltech/USGS)",
+   "offering": "SCSN machine-learning picks used in post-processing (enter archived phase data)",
+   "kind": "api_or_service",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://scedc.caltech.edu/news",
+   "read_in_source": true
+  },
+  {
+   "archive": "NCEDC (Berkeley)",
+   "offering": "Entire NCEDC archive mirrored to AWS (ncedc-pds)",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "solid earth",
+   "size_stated": "more than 184 TB, 29 networks, 2,640 stations",
+   "source_url": "https://ncedc.org/blog/2024/02/09/ncedc-on-aws.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "NCEDC (Berkeley)",
+   "offering": "Getting Started with NCEDC AWS Public Dataset",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://ncedc.org/db/cloud/getstarted-pds.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS Earthquake Hazards Program (NEIC)",
+   "offering": "MLAAPDE data release (already in repo)",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "not re-researched (in repo)",
+   "source_url": "https://www.usgs.gov/data/global-earthquake-machine-learning-dataset-machine-learning-asset-aggregation-pde-mlaapde",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS Earthquake Hazards Program (NEIC)",
+   "offering": "Waveform Data and Metadata used to NEIC Deep-Learning Models",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://www.usgs.gov/data/waveform-data-and-metadata-used-national-earthquake-information-center-deep-learning-models",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS Earthquake Hazards Program (NEIC)",
+   "offering": "neic-machine-learning software release",
+   "kind": "model_or_pretrained",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://www.usgs.gov/data/neic-machine-learning",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS (ScienceBase data release)",
+   "offering": "Shelly and Park: correlation-derived phase arrival times (Yellowstone 2017, Kilauea 2018, Ridgecrest 2019) for developing phase-picking neural networks",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://www.usgs.gov/data/correlation-derived-seismic-phase-arrival-times-matched-filter-studies-yellowstone-wyoming",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS ComCat",
+   "offering": "ComCat (no ML-ready product)",
+   "kind": "none_found",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://earthquake.usgs.gov/data/comcat/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ORFEUS (European Strong-Motion database, ESM; built by INGV)",
+   "offering": "ESM25: machine-learning-ready snapshot of ESM",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://shake.mi.ingv.it/esm25/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ORFEUS / EIDA",
+   "offering": "EIDA distributes DAS deployments alongside conventional stations",
+   "kind": "api_or_service",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://meetingorganizer.copernicus.org/EGU26/EGU26-12355.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "GEOFON (GFZ)",
+   "offering": "GEOFON benchmark dataset distributed via SeisBench (GFZ-developed toolbox)",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "~275,000 waveform examples",
+   "source_url": "https://seisbench.readthedocs.io/en/main/pages/data/benchmark_datasets.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "EPOS (Data Portal / ICS)",
+   "offering": "Jupyter notebooks deployed via SWIRRL API inside EPOS",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://meetingorganizer.copernicus.org/EGU26/EGU26-7667.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "EPOS-PL (Polish EPOS node; Cyfronet)",
+   "offering": "EPOS AI platform: run and retrain GPD and PhaseNet pickers (SeisBench-based) on EPISODES platform data",
+   "kind": "model_or_pretrained",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://docs.cyfronet.pl/display/ISDOC/EPOS+AI+platform",
+   "read_in_source": false
+  },
+  {
+   "archive": "NIED (Japan; Hi-net / MOWLAS)",
+   "offering": "Hi-net continuous and event waveforms (no ML product)",
+   "kind": "none_found",
+   "scope": "solid earth",
+   "size_stated": "n/a",
+   "source_url": "https://www.hinet.bosai.go.jp/?LANG=en",
+   "read_in_source": true
+  },
+  {
+   "archive": "AIST Geological Survey of Japan (GSJ) open-file report 782",
+   "offering": "Campaign Seismic Observation Dataset for Training Machine Learning Models",
+   "kind": "ml_ready_labeled",
+   "scope": "solid earth",
+   "size_stated": "2.3 GB (main ZIP)",
+   "source_url": "https://www.gsj.jp/publications/pub/openfile/openfile0782.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "PubDAS (University of Michigan)",
+   "offering": "Public DAS datasets repository",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "up to ~90 TB",
+   "source_url": "https://par.nsf.gov/biblio/10437086",
+   "read_in_source": true
+  },
+  {
+   "archive": "OOI Regional Cabled Array (NSF OOI, UW-operated)",
+   "offering": "RCA community DAS/DTS test, November 2021",
+   "kind": "sample_or_tutorial",
+   "scope": "solid earth",
+   "size_stated": "about 26 TB",
+   "source_url": "https://oceanobservatories.org/pi-instrument/rapid-a-community-test-of-distributed-acoustic-sensing-on-the-ocean-observatories-initiative-regional-cabled-array/",
+   "read_in_source": true
+  },
+  {
+   "archive": "DOE Geothermal Data Repository (GDR) Data Lake on AWS",
+   "offering": "gdr-data-lake bucket incl. Utah FORGE DAS (Neubrex 16B(78)-32 April 2024; triggered DAS April 2024), Imperial Valley dark fiber DAS, EGS Collab DAS",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://registry.opendata.aws/gdr-data-lake/",
+   "read_in_source": true
+  },
+  {
+   "archive": "DOE OEDI / NLR on AWS",
+   "offering": "PoroTomo DAS (Brady Hot Springs) in nrel-pds-porotomo, with HSDS access and three tutorials",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "solid earth",
+   "size_stated": "not stated",
+   "source_url": "https://registry.opendata.aws/nrel-pds-porotomo/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (NCAI)",
+   "offering": "AI-Ready Data page and link to the ESIP Data Readiness Cluster AI-Ready Data Checklist",
+   "kind": "ai_ready_program_or_label",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://noaa.gov/node/7996",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (agency-wide)",
+   "offering": "Draft NOAA Data Strategy goal 'AI-Ready' and pending Data and AI strategies",
+   "kind": "ai_ready_program_or_label",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://www.noaa.gov/data/data-strategy",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (NCAI)",
+   "offering": "Learning Journey library (notebooks, GitHub org noaa-ncai)",
+   "kind": "sample_or_tutorial",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://www.noaa.gov/ai/resources/learning-journey-library",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (NESDIS / NODD on AWS)",
+   "offering": "TC PRIMED (Tropical Cyclone Precipitation, Infrared, Microwave, and Environmental Dataset)",
+   "kind": "ml_ready_labeled",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "NCAI page: over 197,000 overpasses of 2,300 TCs, 1998-2021 (earlier version). CIRA snippet for v01r01: 242,613 overpasses of 3,552 storms (search snippet only, read_in_source false for that figure).",
+   "source_url": "https://registry.opendata.aws/noaa-nesdis-tcprimed-pds/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (EPIC/PSL, NODD on AWS, GCP, Azure)",
+   "offering": "UFS GEFSv13 Replay (coupled replay to ERA5 and ORAS5) with curated Zarr copy",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://registry.opendata.aws/noaa-ufs-gefsv13replay-pds/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (EPIC/GSL/PSL with NASA; NODD on GCP)",
+   "offering": "NNJA-AI v01: NOAA-NASA Joint Archive of observations in an AI-friendly format",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://epic.noaa.gov/?p=34079",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (NODD on AWS)",
+   "offering": "AI Weather Prediction (AIWP) Model Reforecasts",
+   "kind": "model_or_pretrained",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://registry.opendata.aws/aiwp/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (NWS/NCEP, NODD on AWS)",
+   "offering": "EAGLE / AIGFS / AIGEFS forecast bucket (noaa-nws-graphcastgfs-pds)",
+   "kind": "model_or_pretrained",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://registry.opendata.aws/noaa-nws-graphcastgfs-pds/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA (NWS/NCEP, EPIC)",
+   "offering": "AIGFS v1.0 operational (training data description only)",
+   "kind": "model_or_pretrained",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://epic.noaa.gov/ai/eagle-change-log/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA NCEI",
+   "offering": "Cloud migration with cloud-native formats",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://www.ncei.noaa.gov/news/cloud-migration-FAQ",
+   "read_in_source": true
+  },
+  {
+   "archive": "NOAA NWS Office of Modeling and Development",
+   "offering": "OMD AI/ML Modeling Strategy (2026-2031)",
+   "kind": "ai_ready_program_or_label",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://repository.library.noaa.gov/view/noaa/73582",
+   "read_in_source": false
+  },
+  {
+   "archive": "ECMWF",
+   "offering": "Anemoi training-ready ERA5 (era5-o96-1979-2023-6h-v8.zarr)",
+   "kind": "ml_ready_labeled",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "around half a terabyte of data across more than 65,000 files",
+   "source_url": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2025/introducing-anemoi-training-ready-version-era5",
+   "read_in_source": true
+  },
+  {
+   "archive": "ECMWF",
+   "offering": "Small Anemoi ERA5 sample archive era5-o48-2020-2021-6h-v1.zip in the public anemoi-datasets directory",
+   "kind": "sample_or_tutorial",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "2.38 Gbytes",
+   "source_url": "https://data.ecmwf.int/anemoi-datasets/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ECMWF",
+   "offering": "Anemoi AI-ready dataset pipeline and catalogue (internal count)",
+   "kind": "ai_ready_program_or_label",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "more than 150 curated training datasets (count, not volume)",
+   "source_url": "https://www.ecmwf.int/en/about/media-centre/focus/2026/powering-ai-weather-revolution-era5-ai-ready-pipelines",
+   "read_in_source": true
+  },
+  {
+   "archive": "ECMWF / Copernicus CDS",
+   "offering": "ARCO ERA5 data cubes (geo-chunked and time-chunked Zarr) in the Data Stores",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://confluence.ecmwf.int/display/CKB/Analysis+Ready+Cloud+Optimised+%28ARCO%29+Data",
+   "read_in_source": true
+  },
+  {
+   "archive": "Copernicus C3S (ECMWF-operated)",
+   "offering": "ERA5 and ERA5-Land time-series products built on ARCO",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://climate.copernicus.eu/work-progress-our-data-stores-turn-arco",
+   "read_in_source": true
+  },
+  {
+   "archive": "Destination Earth Earth Data Hub (ECMWF logo among partners)",
+   "offering": "ERA5 Zarr collection, Climate DT gen 2, Copernicus DEM",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "catalogue 'includes petabytes of Earth data' (no per-dataset size)",
+   "source_url": "https://earthdatahub.destine.eu/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ECMWF",
+   "offering": "Open data: IFS and AIFS real-time forecasts",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+   "read_in_source": true
+  },
+  {
+   "archive": "ECMWF",
+   "offering": "AIFS model weights on Hugging Face (aifs-single 0.2.1 Dec 2024; aifs-single-1.0, 1.1; aifs-ens-1.0)",
+   "kind": "model_or_pretrained",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://huggingface.co/ecmwf/aifs-single-1.1",
+   "read_in_source": true
+  },
+  {
+   "archive": "NSF NCAR GDEX",
+   "offering": "'ML-ready data' page and 'AI Ready' search tag",
+   "kind": "ai_ready_program_or_label",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "none stated on the page",
+   "source_url": "https://ncarprojects.ucar.edu/ai/data-infra/data",
+   "read_in_source": true
+  },
+  {
+   "archive": "NSF NCAR GDEX",
+   "offering": "CESM2 LENS Zarr subset (d010092), copy on AWS Open Data",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "GDEX total volume 340.7 TB (atm zarr 284.73 TB, ice 1.65 TB, lnd 4.5 TB, ocn 49.2 TB ...); AWS subset 'currently ~500 TB'",
+   "source_url": "https://gdex.ucar.edu/datasets/d010092/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NSF NCAR GDEX",
+   "offering": "ERA5 Reanalysis 0.25 degree (d633000) with kerchunk quick access",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "Total Volume: 910.59 TB (Entire dataset)",
+   "source_url": "https://gdex.ucar.edu/datasets/d633000/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NSF NCAR GDEX",
+   "offering": "GDEX about page: analysis-ready positioning",
+   "kind": "ai_ready_program_or_label",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://gdex.ucar.edu/about-gdex/",
+   "read_in_source": true
+  },
+  {
+   "archive": "NSF NCAR GDEX",
+   "offering": "gdex-examples usage notebooks (Observations, Analysis, Reanalysis, Simulations, Data Fusion, Zarr background)",
+   "kind": "sample_or_tutorial",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://ncar.github.io/gdex-examples/zarr-format",
+   "read_in_source": true
+  },
+  {
+   "archive": "NSF NCAR GDEX",
+   "offering": "CAMELS (671 catchments) hosted on GDEX",
+   "kind": "ml_ready_labeled",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not re-researched",
+   "source_url": "https://gdex.ucar.edu/dataset/camels.html",
+   "read_in_source": false
+  },
+  {
+   "archive": "NSF NCAR (MILES group, not GDEX)",
+   "offering": "CREDIT processed ERA5 Zarr training data (Globus) and WXFormer/FuXi weights (Hugging Face)",
+   "kind": "model_or_pretrained",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://miles.ucar.edu/projects/credit/",
+   "read_in_source": false
+  },
+  {
+   "archive": "NSF Unidata (UCAR)",
+   "offering": "THREDDS-test 'Preprocessed data' catalog: standardized, normalized and classified fields",
+   "kind": "sample_or_tutorial",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://thredds-test.unidata.ucar.edu/thredds/catalog/preprocessed/catalog.html",
+   "read_in_source": true
+  },
+  {
+   "archive": "CMIP7 / ESGF (CMIP IPO guidance)",
+   "offering": "First CMIP7 data on ESGF",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "5 models, 3 centres, 7 experiments (at announcement)",
+   "source_url": "https://cmip7-guidance.pages.dev/latest/Updates_for_Users/",
+   "read_in_source": true
+  },
+  {
+   "archive": "CMIP7 / ESGF (CMIP IPO guidance)",
+   "offering": "Guidance for users: ARCO / cloud copies",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://cmip7-guidance.pages.dev/latest/CMIP7/Guidance_for_users/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESGF (esg-publisher)",
+   "offering": "Automatic Kerchunk/VirtualiZarr aggregation reference files at publication",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://cmip7-guidance.pages.dev/latest/CMIP7/Guidance_for_ESGF/",
+   "read_in_source": true
+  },
+  {
+   "archive": "ESGF / CMIP IPO",
+   "offering": "ESGF Next Generation (ESGF-NG) launch for CMIP7",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://wcrp-cmip.org/esgf-information/",
+   "read_in_source": false
+  },
+  {
+   "archive": "WCRP / CMIP",
+   "offering": "ML/AI task team, CORDEX ML downscaling task team, AIMIP",
+   "kind": "ai_ready_program_or_label",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://wcrp-cmip.org/cmip-2026-advanced-diagnostics-emulators-and-machine-learning-for-cmip7/",
+   "read_in_source": false
+  },
+  {
+   "archive": "OOI (Regional Cabled Array)",
+   "offering": "RCA DAS community test, November 2021",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "about 26 TB",
+   "source_url": "https://oceanobservatories.org/pi-instrument/rapid-a-community-test-of-distributed-acoustic-sensing-on-the-ocean-observatories-initiative-regional-cabled-array/",
+   "read_in_source": true
+  },
+  {
+   "archive": "OOI (Regional Cabled Array)",
+   "offering": "RCA multiplexed DAS test, May 2024 (das24)",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "about 4 TB",
+   "source_url": "https://oceanobservatories.org/pi-instrument/rapid-multiplexed-distributed-acoustic-sensing-das-at-the-ocean-observatory-initiative-ooi-regional-cabled-array-rca/",
+   "read_in_source": true
+  },
+  {
+   "archive": "OOI (RCA, InteractiveOceans portal, UW)",
+   "offering": "ooi-data S3 bucket in Zarr",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://interactiveoceans.washington.edu/?p=12603",
+   "read_in_source": true
+  },
+  {
+   "archive": "OOI (RCA hydrophones)",
+   "offering": "Broadband hydrophone (HYDBB) MiniSEED on the Raw Data Archive",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://oceanobservatories.org/tag/hydrophones/",
+   "read_in_source": true
+  },
+  {
+   "archive": "OOI (Facilities Board, Earthmover presentation)",
+   "offering": "Statement of OOI distribution format and NSF interest in AI/ML-ready data",
+   "kind": "none_found",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://ooifb.org/wp-content/uploads/2024/12/cherian-earthmover-OOI-facilities-board-zarr-icechunk.pdf",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS Water Data for the Nation",
+   "offering": "Water Data APIs (OGC API - Features) replacing WaterServices",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://waterdata.usgs.gov/blog/api-waterservices-decom",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS Water Data for the Nation",
+   "offering": "Water Data API v1 release",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://waterdata.usgs.gov/blog/api-v1-release/",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS-NCAR HyTEST",
+   "offering": "HyTEST intake catalog of Zarr on the USGS OSN pod, with tutorials",
+   "kind": "analysis_ready_cloud_copy",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://hytest-org.github.io/hytest/dataset-catalog/subcatalogs/readme",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS ScienceBase / data release (Hammond)",
+   "offering": "Model inputs for ML models forecasting streamflow drought across CONUS (ver. 2.0)",
+   "kind": "ml_ready_labeled",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "3,229 feather files (volume not stated)",
+   "source_url": "https://www.usgs.gov/data/model-inputs-machine-learning-models-forecasting-streamflow-drought-across-conterminous-united",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS ScienceBase / data release (Hammond)",
+   "offering": "Model inputs for ML streamflow drought at gaged and ungaged locations across CONUS",
+   "kind": "ml_ready_labeled",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "4,952 files (volume not stated)",
+   "source_url": "https://www.usgs.gov/data/model-inputs-machine-learning-models-forecasting-streamflow-drought-gaged-and-ungaged",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS ScienceBase / data release (Hammond)",
+   "offering": "LSTM streamflow drought model output and code (LSTM<50)",
+   "kind": "model_or_pretrained",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "not stated",
+   "source_url": "https://www.usgs.gov/data/model-output-and-code-a-long-short-term-memory-model-forecasting-streamflow-drought-across",
+   "read_in_source": true
+  },
+  {
+   "archive": "USGS ScienceBase / data release (Rahmani et al.)",
+   "offering": "Deep learning stream temperature data release (site info, observations, inputs, code, predictions)",
+   "kind": "ml_ready_labeled",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": "observations file ~17.8 MB per snippet",
+   "source_url": "https://catalog.data.gov/dataset/deep-learning-approaches-for-improving-prediction-of-daily-stream-temperature-in-data-scar",
+   "read_in_source": true
+  },
+  {
+   "archive": "NERC EDS (CEDA, BODC, NGDC, EIDC)",
+   "offering": "High5 for AI: Croissant metadata, STAC, ML loaders and notebooks",
+   "kind": "ai_ready_program_or_label",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://eds.ukri.org/node/295",
+   "read_in_source": true
+  },
+  {
+   "archive": "UK Met Office (AWS Open Data)",
+   "offering": "Global deterministic 10 km (2-year rolling archive)",
+   "kind": "api_or_service",
+   "scope": "weather, climate, ocean, water",
+   "size_stated": null,
+   "source_url": "https://registry.opendata.aws/met-office-global-deterministic/",
+   "read_in_source": true
+  }
+ ]
+}

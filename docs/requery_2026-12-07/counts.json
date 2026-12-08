@@ -1,0 +1,1487 @@
+{
+ "openalex": {
+  "ai_ready_works_all_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 150
+   },
+   "2024": {
+    "name": "2024",
+    "count": 46
+   },
+   "2023": {
+    "name": "2023",
+    "count": 35
+   },
+   "2022": {
+    "name": "2022",
+    "count": 19
+   },
+   "2020": {
+    "name": "2020",
+    "count": 10
+   },
+   "2021": {
+    "name": "2021",
+    "count": 10
+   },
+   "2019": {
+    "name": "2019",
+    "count": 5
+   },
+   "2017": {
+    "name": "2017",
+    "count": 1
+   }
+  },
+  "ai_ready_works_earth_env_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 4
+   },
+   "2023": {
+    "name": "2023",
+    "count": 3
+   },
+   "2021": {
+    "name": "2021",
+    "count": 1
+   }
+  },
+  "works_all_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 7016372
+   },
+   "2024": {
+    "name": "2024",
+    "count": 6033229
+   },
+   "2020": {
+    "name": "2020",
+    "count": 5807444
+   },
+   "2021": {
+    "name": "2021",
+    "count": 5566566
+   },
+   "2023": {
+    "name": "2023",
+    "count": 5546622
+   },
+   "2019": {
+    "name": "2019",
+    "count": 5514771
+   },
+   "2016": {
+    "name": "2016",
+    "count": 5480194
+   },
+   "2018": {
+    "name": "2018",
+    "count": 5262971
+   },
+   "2017": {
+    "name": "2017",
+    "count": 5239484
+   },
+   "2022": {
+    "name": "2022",
+    "count": 5182853
+   }
+  },
+  "works_earth_env_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 374410
+   },
+   "2024": {
+    "name": "2024",
+    "count": 331966
+   },
+   "2020": {
+    "name": "2020",
+    "count": 313062
+   },
+   "2021": {
+    "name": "2021",
+    "count": 309870
+   },
+   "2023": {
+    "name": "2023",
+    "count": 302054
+   },
+   "2019": {
+    "name": "2019",
+    "count": 299683
+   },
+   "2016": {
+    "name": "2016",
+    "count": 298123
+   },
+   "2022": {
+    "name": "2022",
+    "count": 295592
+   },
+   "2018": {
+    "name": "2018",
+    "count": 288072
+   },
+   "2017": {
+    "name": "2017",
+    "count": 281255
+   }
+  },
+  "ml_works_all_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 273169
+   },
+   "2024": {
+    "name": "2024",
+    "count": 208248
+   },
+   "2023": {
+    "name": "2023",
+    "count": 161105
+   },
+   "2022": {
+    "name": "2022",
+    "count": 134901
+   },
+   "2021": {
+    "name": "2021",
+    "count": 112381
+   },
+   "2020": {
+    "name": "2020",
+    "count": 87290
+   },
+   "2019": {
+    "name": "2019",
+    "count": 62291
+   },
+   "2018": {
+    "name": "2018",
+    "count": 41315
+   },
+   "2017": {
+    "name": "2017",
+    "count": 27106
+   },
+   "2016": {
+    "name": "2016",
+    "count": 20920
+   }
+  },
+  "ml_works_earth_env_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 19830
+   },
+   "2024": {
+    "name": "2024",
+    "count": 14312
+   },
+   "2023": {
+    "name": "2023",
+    "count": 10862
+   },
+   "2022": {
+    "name": "2022",
+    "count": 9128
+   },
+   "2021": {
+    "name": "2021",
+    "count": 7256
+   },
+   "2020": {
+    "name": "2020",
+    "count": 5342
+   },
+   "2019": {
+    "name": "2019",
+    "count": 3637
+   },
+   "2018": {
+    "name": "2018",
+    "count": 2446
+   },
+   "2017": {
+    "name": "2017",
+    "count": 1772
+   },
+   "2016": {
+    "name": "2016",
+    "count": 1486
+   }
+  },
+  "subfield_works_2023_2025": {
+   "2312": {
+    "name": "Water Science and Technology",
+    "count": 131311
+   },
+   "2303": {
+    "name": "Ecology",
+    "count": 104723
+   },
+   "2306": {
+    "name": "Global and Planetary Change",
+    "count": 97957
+   },
+   "2305": {
+    "name": "Environmental Engineering",
+    "count": 80148
+   },
+   "2310": {
+    "name": "Pollution",
+    "count": 76845
+   },
+   "2308": {
+    "name": "Management, Monitoring, Policy and Law",
+    "count": 75913
+   },
+   "2307": {
+    "name": "Health, Toxicology and Mutagenesis",
+    "count": 66246
+   },
+   "1902": {
+    "name": "Atmospheric Science",
+    "count": 51787
+   },
+   "2311": {
+    "name": "Waste Management and Disposal",
+    "count": 50631
+   },
+   "1908": {
+    "name": "Geophysics",
+    "count": 42314
+   },
+   "1906": {
+    "name": "Geochemistry and Petrology",
+    "count": 37744
+   },
+   "1910": {
+    "name": "Oceanography",
+    "count": 33583
+   },
+   "2304": {
+    "name": "Environmental Chemistry",
+    "count": 30087
+   },
+   "1907": {
+    "name": "Geology",
+    "count": 29122
+   },
+   "2309": {
+    "name": "Nature and Landscape Conservation",
+    "count": 29075
+   },
+   "1904": {
+    "name": "Earth-Surface Processes",
+    "count": 27895
+   },
+   "1912": {
+    "name": "Space and Planetary Science",
+    "count": 19182
+   },
+   "1911": {
+    "name": "Paleontology",
+    "count": 16709
+   },
+   "2302": {
+    "name": "Ecological Modeling",
+    "count": 7158
+   }
+  },
+  "subfield_ml_works_2023_2025": {
+   "2305": {
+    "name": "Environmental Engineering",
+    "count": 10526
+   },
+   "2306": {
+    "name": "Global and Planetary Change",
+    "count": 5266
+   },
+   "2303": {
+    "name": "Ecology",
+    "count": 4133
+   },
+   "2312": {
+    "name": "Water Science and Technology",
+    "count": 4120
+   },
+   "1902": {
+    "name": "Atmospheric Science",
+    "count": 3507
+   },
+   "1908": {
+    "name": "Geophysics",
+    "count": 3398
+   },
+   "2308": {
+    "name": "Management, Monitoring, Policy and Law",
+    "count": 2186
+   },
+   "1910": {
+    "name": "Oceanography",
+    "count": 2029
+   },
+   "1907": {
+    "name": "Geology",
+    "count": 1702
+   },
+   "2310": {
+    "name": "Pollution",
+    "count": 1605
+   },
+   "2307": {
+    "name": "Health, Toxicology and Mutagenesis",
+    "count": 1143
+   },
+   "2311": {
+    "name": "Waste Management and Disposal",
+    "count": 1136
+   },
+   "1906": {
+    "name": "Geochemistry and Petrology",
+    "count": 1015
+   },
+   "1904": {
+    "name": "Earth-Surface Processes",
+    "count": 962
+   },
+   "2304": {
+    "name": "Environmental Chemistry",
+    "count": 820
+   },
+   "1912": {
+    "name": "Space and Planetary Science",
+    "count": 774
+   },
+   "2302": {
+    "name": "Ecological Modeling",
+    "count": 343
+   },
+   "2309": {
+    "name": "Nature and Landscape Conservation",
+    "count": 287
+   },
+   "1911": {
+    "name": "Paleontology",
+    "count": 52
+   }
+  }
+ },
+ "simulation": {
+  "field_works_2023_2025": {
+   "33": {
+    "name": "Social Sciences",
+    "count": 3313200
+   },
+   "27": {
+    "name": "Medicine",
+    "count": 3284089
+   },
+   "22": {
+    "name": "Engineering",
+    "count": 1813849
+   },
+   "12": {
+    "name": "Arts and Humanities",
+    "count": 1328779
+   },
+   "14": {
+    "name": "Business, Management and Accounting",
+    "count": 1053281
+   },
+   "11": {
+    "name": "Agricultural and Biological Sciences",
+    "count": 1000746
+   },
+   "17": {
+    "name": "Computer Science",
+    "count": 830417
+   },
+   "23": {
+    "name": "Environmental Science",
+    "count": 750094
+   },
+   "25": {
+    "name": "Materials Science",
+    "count": 581023
+   },
+   "32": {
+    "name": "Psychology",
+    "count": 571562
+   },
+   "13": {
+    "name": "Biochemistry, Genetics and Molecular Biology",
+    "count": 525883
+   },
+   "20": {
+    "name": "Economics, Econometrics and Finance",
+    "count": 468899
+   },
+   "31": {
+    "name": "Physics and Astronomy",
+    "count": 420706
+   },
+   "16": {
+    "name": "Chemistry",
+    "count": 289925
+   },
+   "21": {
+    "name": "Energy",
+    "count": 266555
+   },
+   "19": {
+    "name": "Earth and Planetary Sciences",
+    "count": 258336
+   },
+   "26": {
+    "name": "Mathematics",
+    "count": 257166
+   },
+   "36": {
+    "name": "Health Professions",
+    "count": 249921
+   },
+   "18": {
+    "name": "Decision Sciences",
+    "count": 185153
+   },
+   "28": {
+    "name": "Neuroscience",
+    "count": 183905
+   },
+   "24": {
+    "name": "Immunology and Microbiology",
+    "count": 176941
+   },
+   "35": {
+    "name": "Dentistry",
+    "count": 152144
+   },
+   "29": {
+    "name": "Nursing",
+    "count": 118139
+   },
+   "30": {
+    "name": "Pharmacology, Toxicology and Pharmaceutics",
+    "count": 105692
+   },
+   "15": {
+    "name": "Chemical Engineering",
+    "count": 101074
+   },
+   "34": {
+    "name": "Veterinary",
+    "count": 26600
+   }
+  },
+  "field_sim_2023_2025": {
+   "22": {
+    "name": "Engineering",
+    "count": 138573
+   },
+   "31": {
+    "name": "Physics and Astronomy",
+    "count": 17590
+   },
+   "26": {
+    "name": "Mathematics",
+    "count": 11870
+   },
+   "25": {
+    "name": "Materials Science",
+    "count": 10136
+   },
+   "21": {
+    "name": "Energy",
+    "count": 6548
+   },
+   "19": {
+    "name": "Earth and Planetary Sciences",
+    "count": 6041
+   },
+   "15": {
+    "name": "Chemical Engineering",
+    "count": 5719
+   },
+   "27": {
+    "name": "Medicine",
+    "count": 5169
+   },
+   "23": {
+    "name": "Environmental Science",
+    "count": 4463
+   },
+   "17": {
+    "name": "Computer Science",
+    "count": 3486
+   },
+   "35": {
+    "name": "Dentistry",
+    "count": 1919
+   },
+   "16": {
+    "name": "Chemistry",
+    "count": 844
+   },
+   "11": {
+    "name": "Agricultural and Biological Sciences",
+    "count": 834
+   },
+   "13": {
+    "name": "Biochemistry, Genetics and Molecular Biology",
+    "count": 754
+   },
+   "20": {
+    "name": "Economics, Econometrics and Finance",
+    "count": 710
+   },
+   "33": {
+    "name": "Social Sciences",
+    "count": 657
+   },
+   "18": {
+    "name": "Decision Sciences",
+    "count": 577
+   },
+   "28": {
+    "name": "Neuroscience",
+    "count": 432
+   },
+   "14": {
+    "name": "Business, Management and Accounting",
+    "count": 295
+   },
+   "12": {
+    "name": "Arts and Humanities",
+    "count": 99
+   },
+   "30": {
+    "name": "Pharmacology, Toxicology and Pharmaceutics",
+    "count": 91
+   },
+   "36": {
+    "name": "Health Professions",
+    "count": 61
+   },
+   "24": {
+    "name": "Immunology and Microbiology",
+    "count": 38
+   },
+   "34": {
+    "name": "Veterinary",
+    "count": 24
+   },
+   "32": {
+    "name": "Psychology",
+    "count": 20
+   },
+   "29": {
+    "name": "Nursing",
+    "count": 7
+   }
+  },
+  "field_surr_ml_2023_2025": {
+   "31": {
+    "name": "Physics and Astronomy",
+    "count": 4095
+   },
+   "22": {
+    "name": "Engineering",
+    "count": 3812
+   },
+   "17": {
+    "name": "Computer Science",
+    "count": 1188
+   },
+   "23": {
+    "name": "Environmental Science",
+    "count": 418
+   },
+   "25": {
+    "name": "Materials Science",
+    "count": 383
+   },
+   "19": {
+    "name": "Earth and Planetary Sciences",
+    "count": 337
+   },
+   "21": {
+    "name": "Energy",
+    "count": 306
+   },
+   "27": {
+    "name": "Medicine",
+    "count": 189
+   },
+   "26": {
+    "name": "Mathematics",
+    "count": 146
+   },
+   "15": {
+    "name": "Chemical Engineering",
+    "count": 103
+   },
+   "33": {
+    "name": "Social Sciences",
+    "count": 63
+   },
+   "13": {
+    "name": "Biochemistry, Genetics and Molecular Biology",
+    "count": 56
+   },
+   "18": {
+    "name": "Decision Sciences",
+    "count": 45
+   },
+   "11": {
+    "name": "Agricultural and Biological Sciences",
+    "count": 43
+   },
+   "16": {
+    "name": "Chemistry",
+    "count": 40
+   },
+   "28": {
+    "name": "Neuroscience",
+    "count": 39
+   },
+   "20": {
+    "name": "Economics, Econometrics and Finance",
+    "count": 31
+   },
+   "12": {
+    "name": "Arts and Humanities",
+    "count": 20
+   },
+   "30": {
+    "name": "Pharmacology, Toxicology and Pharmaceutics",
+    "count": 16
+   },
+   "36": {
+    "name": "Health Professions",
+    "count": 15
+   },
+   "14": {
+    "name": "Business, Management and Accounting",
+    "count": 13
+   },
+   "35": {
+    "name": "Dentistry",
+    "count": 6
+   },
+   "32": {
+    "name": "Psychology",
+    "count": 5
+   },
+   "24": {
+    "name": "Immunology and Microbiology",
+    "count": 3
+   }
+  },
+  "subfield_sim_2023_2025": {
+   "2305": {
+    "name": "Environmental Engineering",
+    "count": 2193
+   },
+   "1908": {
+    "name": "Geophysics",
+    "count": 1937
+   },
+   "1902": {
+    "name": "Atmospheric Science",
+    "count": 1102
+   },
+   "1904": {
+    "name": "Earth-Surface Processes",
+    "count": 1056
+   },
+   "1910": {
+    "name": "Oceanography",
+    "count": 825
+   },
+   "2308": {
+    "name": "Management, Monitoring, Policy and Law",
+    "count": 734
+   },
+   "2306": {
+    "name": "Global and Planetary Change",
+    "count": 536
+   },
+   "1912": {
+    "name": "Space and Planetary Science",
+    "count": 472
+   },
+   "1907": {
+    "name": "Geology",
+    "count": 459
+   },
+   "2312": {
+    "name": "Water Science and Technology",
+    "count": 278
+   },
+   "2304": {
+    "name": "Environmental Chemistry",
+    "count": 261
+   },
+   "2311": {
+    "name": "Waste Management and Disposal",
+    "count": 163
+   },
+   "2310": {
+    "name": "Pollution",
+    "count": 145
+   },
+   "1906": {
+    "name": "Geochemistry and Petrology",
+    "count": 128
+   },
+   "1911": {
+    "name": "Paleontology",
+    "count": 62
+   },
+   "2307": {
+    "name": "Health, Toxicology and Mutagenesis",
+    "count": 59
+   },
+   "2303": {
+    "name": "Ecology",
+    "count": 51
+   },
+   "2309": {
+    "name": "Nature and Landscape Conservation",
+    "count": 39
+   },
+   "2302": {
+    "name": "Ecological Modeling",
+    "count": 4
+   }
+  },
+  "subfield_surr_ml_2023_2025": {
+   "2305": {
+    "name": "Environmental Engineering",
+    "count": 240
+   },
+   "1902": {
+    "name": "Atmospheric Science",
+    "count": 128
+   },
+   "1908": {
+    "name": "Geophysics",
+    "count": 106
+   },
+   "2306": {
+    "name": "Global and Planetary Change",
+    "count": 91
+   },
+   "1910": {
+    "name": "Oceanography",
+    "count": 53
+   },
+   "2312": {
+    "name": "Water Science and Technology",
+    "count": 31
+   },
+   "1904": {
+    "name": "Earth-Surface Processes",
+    "count": 23
+   },
+   "1912": {
+    "name": "Space and Planetary Science",
+    "count": 19
+   },
+   "2303": {
+    "name": "Ecology",
+    "count": 18
+   },
+   "2308": {
+    "name": "Management, Monitoring, Policy and Law",
+    "count": 11
+   },
+   "2311": {
+    "name": "Waste Management and Disposal",
+    "count": 11
+   },
+   "2310": {
+    "name": "Pollution",
+    "count": 8
+   },
+   "1907": {
+    "name": "Geology",
+    "count": 7
+   },
+   "2304": {
+    "name": "Environmental Chemistry",
+    "count": 6
+   },
+   "2307": {
+    "name": "Health, Toxicology and Mutagenesis",
+    "count": 2
+   },
+   "1906": {
+    "name": "Geochemistry and Petrology",
+    "count": 1
+   }
+  },
+  "surr_ml_all_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 5778
+   },
+   "2024": {
+    "name": "2024",
+    "count": 3390
+   },
+   "2023": {
+    "name": "2023",
+    "count": 2204
+   },
+   "2022": {
+    "name": "2022",
+    "count": 1531
+   },
+   "2021": {
+    "name": "2021",
+    "count": 994
+   },
+   "2020": {
+    "name": "2020",
+    "count": 652
+   },
+   "2019": {
+    "name": "2019",
+    "count": 411
+   },
+   "2018": {
+    "name": "2018",
+    "count": 248
+   },
+   "2017": {
+    "name": "2017",
+    "count": 136
+   },
+   "2016": {
+    "name": "2016",
+    "count": 110
+   }
+  },
+  "surr_ml_earth_env_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 395
+   },
+   "2024": {
+    "name": "2024",
+    "count": 212
+   },
+   "2023": {
+    "name": "2023",
+    "count": 148
+   },
+   "2022": {
+    "name": "2022",
+    "count": 132
+   },
+   "2021": {
+    "name": "2021",
+    "count": 95
+   },
+   "2020": {
+    "name": "2020",
+    "count": 48
+   },
+   "2019": {
+    "name": "2019",
+    "count": 25
+   },
+   "2018": {
+    "name": "2018",
+    "count": 15
+   },
+   "2017": {
+    "name": "2017",
+    "count": 13
+   },
+   "2016": {
+    "name": "2016",
+    "count": 11
+   }
+  },
+  "sim_all_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 82044
+   },
+   "2024": {
+    "name": "2024",
+    "count": 71017
+   },
+   "2023": {
+    "name": "2023",
+    "count": 63904
+   },
+   "2022": {
+    "name": "2022",
+    "count": 62634
+   },
+   "2021": {
+    "name": "2021",
+    "count": 60223
+   },
+   "2020": {
+    "name": "2020",
+    "count": 56205
+   },
+   "2019": {
+    "name": "2019",
+    "count": 52418
+   },
+   "2018": {
+    "name": "2018",
+    "count": 49164
+   },
+   "2017": {
+    "name": "2017",
+    "count": 44859
+   },
+   "2016": {
+    "name": "2016",
+    "count": 43451
+   }
+  },
+  "sim_earth_env_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 3900
+   },
+   "2024": {
+    "name": "2024",
+    "count": 3520
+   },
+   "2022": {
+    "name": "2022",
+    "count": 3195
+   },
+   "2023": {
+    "name": "2023",
+    "count": 3084
+   },
+   "2021": {
+    "name": "2021",
+    "count": 3077
+   },
+   "2020": {
+    "name": "2020",
+    "count": 2884
+   },
+   "2019": {
+    "name": "2019",
+    "count": 2778
+   },
+   "2018": {
+    "name": "2018",
+    "count": 2619
+   },
+   "2017": {
+    "name": "2017",
+    "count": 2442
+   },
+   "2016": {
+    "name": "2016",
+    "count": 2365
+   }
+  }
+ },
+ "datacite": {
+  "all_datasets": 80067039,
+  "earth_fos_datasets": 199877,
+  "ai_ready_all": 812,
+  "ai_ready_earth_fos": 3,
+  "ml_all": 674331,
+  "ml_earth_fos": 918,
+  "disciplines": {
+   "seismology": {
+    "datasets": 44807,
+    "mention_ml": 1180,
+    "mention_ai_ready": 14
+   },
+   "geodesy_sar": {
+    "datasets": 53656,
+    "mention_ml": 825,
+    "mention_ai_ready": 7
+   },
+   "optical_remote_sensing": {
+    "datasets": 87007,
+    "mention_ml": 8979,
+    "mention_ai_ready": 89
+   },
+   "weather_climate": {
+    "datasets": 331665,
+    "mention_ml": 7710,
+    "mention_ai_ready": 83
+   },
+   "hydrology": {
+    "datasets": 56918,
+    "mention_ml": 2280,
+    "mention_ai_ready": 16
+   },
+   "ocean": {
+    "datasets": 150284,
+    "mention_ml": 1156,
+    "mention_ai_ready": 11
+   },
+   "biomedicine": {
+    "datasets": 479995,
+    "mention_ml": 12953,
+    "mention_ai_ready": 94
+   },
+   "materials_chemistry": {
+    "datasets": 1937959,
+    "mention_ml": 9358,
+    "mention_ai_ready": 103
+   }
+  },
+  "ai_ready_all_by_year": {
+   "2016": 0,
+   "2017": 0,
+   "2018": 0,
+   "2019": 0,
+   "2020": 5,
+   "2021": 0,
+   "2022": 13,
+   "2023": 28,
+   "2024": 50,
+   "2025": 154
+  },
+  "ai_ready_earth_fos_by_year": {
+   "2016": 0,
+   "2017": 0,
+   "2018": 0,
+   "2019": 0,
+   "2020": 0,
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 3
+  }
+ },
+ "hf": {
+  "seismology": {
+   "datasets": 419,
+   "downloads_30d": 82385,
+   "per_term": {
+    "seismic": 56,
+    "seismo": 5,
+    "earthquake": 333,
+    "quake": 26
+   },
+   "truncated": false
+  },
+  "geodesy_sar": {
+   "datasets": 2601,
+   "downloads_30d": 790995,
+   "per_term": {
+    "insar": 4,
+    "gnss": 22,
+    "sar-": 2446,
+    "geodes": 129
+   },
+   "truncated": false
+  },
+  "optical_remote_sensing": {
+   "datasets": 677,
+   "downloads_30d": 122417,
+   "per_term": {
+    "satellite": 374,
+    "sentinel": 237,
+    "landsat": 29,
+    "remote-sensing": 42,
+    "remote_sensing": 42,
+    "remotesensing": 33
+   },
+   "truncated": false
+  },
+  "weather_climate": {
+   "datasets": 1593,
+   "downloads_30d": 698060,
+   "per_term": {
+    "weather": 573,
+    "climate": 826,
+    "era5": 192,
+    "cmip": 16
+   },
+   "truncated": false
+  },
+  "hydrology": {
+   "datasets": 1206,
+   "downloads_30d": 311320,
+   "per_term": {
+    "hydro": 220,
+    "streamflow": 5,
+    "flood": 981
+   },
+   "truncated": false
+  },
+  "ocean": {
+   "datasets": 546,
+   "downloads_30d": 168230,
+   "per_term": {
+    "ocean": 414,
+    "marine": 136
+   },
+   "truncated": false
+  },
+  "biomedicine": {
+   "datasets": 4833,
+   "downloads_30d": 689707,
+   "per_term": {
+    "medical": 3329,
+    "clinical": 1416,
+    "radiology": 97
+   },
+   "truncated": false
+  },
+  "materials_chemistry": {
+   "datasets": 955,
+   "downloads_30d": 203192,
+   "per_term": {
+    "molecul": 389,
+    "chemistry": 324,
+    "materials": 244
+   },
+   "truncated": false
+  }
+ },
+ "ml_share_abstract": {
+  "works_all_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 5613261
+   },
+   "2024": {
+    "name": "2024",
+    "count": 4880027
+   },
+   "2023": {
+    "name": "2023",
+    "count": 4473431
+   },
+   "2021": {
+    "name": "2021",
+    "count": 4210304
+   },
+   "2022": {
+    "name": "2022",
+    "count": 4169056
+   },
+   "2020": {
+    "name": "2020",
+    "count": 4078478
+   },
+   "2019": {
+    "name": "2019",
+    "count": 3714639
+   },
+   "2018": {
+    "name": "2018",
+    "count": 3446061
+   },
+   "2016": {
+    "name": "2016",
+    "count": 3330632
+   },
+   "2017": {
+    "name": "2017",
+    "count": 3269298
+   }
+  },
+  "works_earth_env_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 287746
+   },
+   "2024": {
+    "name": "2024",
+    "count": 250474
+   },
+   "2023": {
+    "name": "2023",
+    "count": 230044
+   },
+   "2021": {
+    "name": "2021",
+    "count": 220633
+   },
+   "2022": {
+    "name": "2022",
+    "count": 219573
+   },
+   "2020": {
+    "name": "2020",
+    "count": 209421
+   },
+   "2019": {
+    "name": "2019",
+    "count": 194731
+   },
+   "2018": {
+    "name": "2018",
+    "count": 183141
+   },
+   "2016": {
+    "name": "2016",
+    "count": 172926
+   },
+   "2017": {
+    "name": "2017",
+    "count": 172234
+   }
+  },
+  "ml_works_all_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 225144
+   },
+   "2024": {
+    "name": "2024",
+    "count": 169559
+   },
+   "2023": {
+    "name": "2023",
+    "count": 129567
+   },
+   "2022": {
+    "name": "2022",
+    "count": 107020
+   },
+   "2021": {
+    "name": "2021",
+    "count": 88013
+   },
+   "2020": {
+    "name": "2020",
+    "count": 66958
+   },
+   "2019": {
+    "name": "2019",
+    "count": 46768
+   },
+   "2018": {
+    "name": "2018",
+    "count": 30300
+   },
+   "2017": {
+    "name": "2017",
+    "count": 19418
+   },
+   "2016": {
+    "name": "2016",
+    "count": 14843
+   }
+  },
+  "ml_works_earth_env_by_year": {
+   "2025": {
+    "name": "2025",
+    "count": 14919
+   },
+   "2024": {
+    "name": "2024",
+    "count": 10527
+   },
+   "2023": {
+    "name": "2023",
+    "count": 8037
+   },
+   "2022": {
+    "name": "2022",
+    "count": 6773
+   },
+   "2021": {
+    "name": "2021",
+    "count": 5207
+   },
+   "2020": {
+    "name": "2020",
+    "count": 3755
+   },
+   "2019": {
+    "name": "2019",
+    "count": 2574
+   },
+   "2018": {
+    "name": "2018",
+    "count": 1679
+   },
+   "2017": {
+    "name": "2017",
+    "count": 1181
+   },
+   "2016": {
+    "name": "2016",
+    "count": 943
+   }
+  },
+  "subfield_works_2023_2025": {
+   "2312": {
+    "name": "Water Science and Technology",
+    "count": 89723
+   },
+   "2303": {
+    "name": "Ecology",
+    "count": 84444
+   },
+   "2306": {
+    "name": "Global and Planetary Change",
+    "count": 79907
+   },
+   "2308": {
+    "name": "Management, Monitoring, Policy and Law",
+    "count": 63709
+   },
+   "2305": {
+    "name": "Environmental Engineering",
+    "count": 57821
+   },
+   "2310": {
+    "name": "Pollution",
+    "count": 50147
+   },
+   "2307": {
+    "name": "Health, Toxicology and Mutagenesis",
+    "count": 47954
+   },
+   "2311": {
+    "name": "Waste Management and Disposal",
+    "count": 42545
+   },
+   "1902": {
+    "name": "Atmospheric Science",
+    "count": 40176
+   },
+   "1908": {
+    "name": "Geophysics",
+    "count": 34545
+   },
+   "1906": {
+    "name": "Geochemistry and Petrology",
+    "count": 27344
+   },
+   "1910": {
+    "name": "Oceanography",
+    "count": 26608
+   },
+   "2309": {
+    "name": "Nature and Landscape Conservation",
+    "count": 24308
+   },
+   "1907": {
+    "name": "Geology",
+    "count": 23157
+   },
+   "1904": {
+    "name": "Earth-Surface Processes",
+    "count": 21962
+   },
+   "2304": {
+    "name": "Environmental Chemistry",
+    "count": 20437
+   },
+   "1912": {
+    "name": "Space and Planetary Science",
+    "count": 16039
+   },
+   "1911": {
+    "name": "Paleontology",
+    "count": 12577
+   },
+   "2302": {
+    "name": "Ecological Modeling",
+    "count": 4861
+   }
+  },
+  "subfield_ml_works_2023_2025": {
+   "2305": {
+    "name": "Environmental Engineering",
+    "count": 7511
+   },
+   "2306": {
+    "name": "Global and Planetary Change",
+    "count": 4052
+   },
+   "2303": {
+    "name": "Ecology",
+    "count": 3416
+   },
+   "1902": {
+    "name": "Atmospheric Science",
+    "count": 2854
+   },
+   "1908": {
+    "name": "Geophysics",
+    "count": 2800
+   },
+   "2312": {
+    "name": "Water Science and Technology",
+    "count": 2720
+   },
+   "1910": {
+    "name": "Oceanography",
+    "count": 1607
+   },
+   "2308": {
+    "name": "Management, Monitoring, Policy and Law",
+    "count": 1597
+   },
+   "1907": {
+    "name": "Geology",
+    "count": 1300
+   },
+   "2310": {
+    "name": "Pollution",
+    "count": 887
+   },
+   "2311": {
+    "name": "Waste Management and Disposal",
+    "count": 818
+   },
+   "2307": {
+    "name": "Health, Toxicology and Mutagenesis",
+    "count": 766
+   },
+   "1906": {
+    "name": "Geochemistry and Petrology",
+    "count": 710
+   },
+   "1904": {
+    "name": "Earth-Surface Processes",
+    "count": 709
+   },
+   "1912": {
+    "name": "Space and Planetary Science",
+    "count": 638
+   },
+   "2304": {
+    "name": "Environmental Chemistry",
+    "count": 533
+   },
+   "2302": {
+    "name": "Ecological Modeling",
+    "count": 286
+   },
+   "2309": {
+    "name": "Nature and Landscape Conservation",
+    "count": 240
+   },
+   "1911": {
+    "name": "Paleontology",
+    "count": 39
+   }
+  }
+ }
+}

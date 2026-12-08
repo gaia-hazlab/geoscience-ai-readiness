@@ -1,0 +1,39 @@
+{
+ "retrieved_utc": "2026-12-07T22:31:44+00:00",
+ "ai_ready_query": "(\"AI-ready\" OR \"AI ready\" OR \"ML-ready\" OR \"ML ready\" OR \"machine learning ready\" OR \"machine-learning-ready\")",
+ "datacite": {
+  "by_discipline": {
+   "seismology": {
+    "api_total": 14,
+    "harvested": 14
+   },
+   "geodesy_sar": {
+    "api_total": 7,
+    "harvested": 7
+   },
+   "optical_remote_sensing": {
+    "api_total": 89,
+    "harvested": 89
+   },
+   "weather_climate": {
+    "api_total": 83,
+    "harvested": 83
+   },
+   "hydrology": {
+    "api_total": 16,
+    "harvested": 16
+   },
+   "ocean": {
+    "api_total": 11,
+    "harvested": 11
+   }
+  },
+  "unique_records": 181
+ },
+ "openalex": {
+  "search": "(\"AI-ready\" OR \"AI ready\" OR \"ML-ready\" OR \"ML ready\" OR \"machine learning ready\" OR \"machine-learning-ready\") AND (seismic OR seismology OR earthquake OR \"distributed acoustic sensing\" OR InSAR OR GNSS OR geodetic OR \"synthetic aperture radar\" OR \"remote sensing\" OR Landsat OR \"Sentinel-2\" OR multispectral OR hyperspectral OR weather OR climate OR reanalysis OR ERA5 OR CMIP6 OR hydrology OR streamflow OR groundwater OR \"soil moisture\" OR oceanography OR \"sea surface\" OR Argo OR \"ocean model\")",
+  "api_count": 2830,
+  "harvested": 2830
+ },
+ "requests": 21
+}

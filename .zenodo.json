@@ -1,7 +1,7 @@
 {
   "title": "Measuring the AI readiness of the geosciences: technical report, data and toolkit",
   "upload_type": "software",
-  "description": "Technical report (docs/report/ai_readiness_solid_earth.html, also served at the repository's GitHub Pages site), frozen hash-checked snapshots and query receipts, and the scripts that compute every number in it: ML adoption in the literature, archive volumes against curated benchmarks and whole-record cloud copies, simulation corpora, dataset platforms, a task-conditioned readiness instrument, a semantic screen of distributed acoustic sensing literature, and an audit of records labeled AI-ready. Companion to a Commentary submitted to JGR: Machine Learning and Computation.",
+  "description": "Technical report (docs/report/ai_readiness_solid_earth.html, also served at the repository's GitHub Pages site), frozen hash-checked snapshots and query receipts, and the scripts that compute every number in it: ML adoption in the literature, archive volumes against curated benchmarks and whole-record cloud copies, simulation corpora, dataset platforms, a task-conditioned readiness instrument, a semantic screen of distributed acoustic sensing literature, and an audit of records labeled AI-ready. Also holds the figure code, input data and grade tables of a Commentary in preparation for JGR: Machine Learning and Computation (paper/jgrmlc_commentary/figures/). The Commentary manuscript text is not part of this archive. The Commentary figures and their data (paper/jgrmlc_commentary/figures/) are licensed CC BY 4.0 (see the LICENSE file in that folder); everything else is MIT.",
   "creators": [
     {
       "name": "Denolle, Marine",
@@ -28,6 +28,8 @@
     "analysis-ready data",
     "cloud archives",
     "machine learning",
-    "distributed acoustic sensing"
+    "distributed acoustic sensing",
+    "research data audit",
+    "reproducible figures"
   ]
 }

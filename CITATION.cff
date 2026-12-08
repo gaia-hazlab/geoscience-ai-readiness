@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
-message: "Cite this software; add the release DOI after archiving."
+message: "Cite this release; the DOI is added after archiving."
 type: software
-title: "Geoscience AI-readiness research toolkit"
+title: "Measuring the AI readiness of the geosciences: technical report, data and toolkit"
 authors:
   - family-names: "Denolle"
     given-names: "Marine"
@@ -13,7 +13,10 @@ repository-code: "https://github.com/gaia-hazlab/geoscience-ai-readiness"
 keywords:
   - "geoscience"
   - "AI readiness"
-  - "multimodal research"
-  - "literature analysis"
+  - "analysis-ready data"
+  - "cloud archives"
+  - "machine learning"
+  - "distributed acoustic sensing"
+  - "research data audit"
   - "reproducible figures"
-abstract: "Evidence-first literature analysis, a task-conditioned readiness instrument and reproducible frozen DAS publication-activity figures. Broader AI/multimodality adoption review has not been run on a reviewed corpus."
+abstract: "Technical report on the AI readiness of the geosciences, with frozen hash-checked snapshots and query receipts and the scripts that compute its numbers: ML mention rates in the literature, archive volumes against curated benchmarks and whole-record cloud copies, simulation corpora and dataset platforms. Also holds a task-conditioned readiness instrument, an audit of records labeled AI-ready, a semantic screen of distributed acoustic sensing (DAS) abstracts, and the figure code and data of a Commentary in preparation for JGR: Machine Learning and Computation. The model coding of the audit and of the DAS screen is unvalidated until human coding is returned, and the human-reviewed full-text adoption study in protocols/ has not been run."

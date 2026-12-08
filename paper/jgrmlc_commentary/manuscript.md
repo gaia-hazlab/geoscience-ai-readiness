@@ -57,8 +57,8 @@ acknowledgments: |
 Length budget (AGU Commentary: at most 6 publication units, PU = words/500 + figures + tables).
 Two figures = 2 PU, so at most about 2,000 words including abstract, captions and in-text citations.
 Abstract 200 | 1 Introduction 250 | 2 Two kinds of readiness 350 | 3 Four dimensions 750 | 4 Opportunities 250 | 5 A shared rubric 200 | captions 150.
-Sources for every number: docs/report/ai_readiness_solid_earth.html, runs/requery_2026-12-07, runs/archive_offerings_2026-12-07,
-runs/ai_ready_audit_2026-12-07 (unvalidated until the 40-record human coding is done).
+Sources for every number: docs/report/ai_readiness_solid_earth.html, docs/requery_2026-12-07, docs/archive_offerings_2026-12-07,
+docs/ai_ready_audit_2026-12-07 (unvalidated until the 40-record human coding is done).
 -->
 
 # A label without a definition

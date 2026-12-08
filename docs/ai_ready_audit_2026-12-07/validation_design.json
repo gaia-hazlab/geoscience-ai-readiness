@@ -1,0 +1,237 @@
+{
+ "seed": "ai-ready-audit-validation-2026-12-07",
+ "n": 40,
+ "labeled_rows": 253,
+ "unlabeled_rows": 0,
+ "strata": [
+  {
+   "stratum": "dataset|analysis_only",
+   "N": 6,
+   "n": 6
+  },
+  {
+   "stratum": "dataset|not_analysis_only",
+   "N": 53,
+   "n": 8
+  },
+  {
+   "stratum": "out_of_scope",
+   "N": 69,
+   "n": 6
+  },
+  {
+   "stratum": "publication|analysis_only",
+   "N": 32,
+   "n": 8
+  },
+  {
+   "stratum": "publication|not_analysis_only",
+   "N": 93,
+   "n": 12
+  }
+ ],
+ "sample": [
+  {
+   "sample_id": "v01",
+   "custom_id": "rec0052",
+   "stratum": "dataset|not_analysis_only"
+  },
+  {
+   "sample_id": "v02",
+   "custom_id": "rec0042",
+   "stratum": "dataset|not_analysis_only"
+  },
+  {
+   "sample_id": "v03",
+   "custom_id": "rec0203",
+   "stratum": "publication|analysis_only"
+  },
+  {
+   "sample_id": "v04",
+   "custom_id": "rec0109",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v05",
+   "custom_id": "rec0074",
+   "stratum": "dataset|analysis_only"
+  },
+  {
+   "sample_id": "v06",
+   "custom_id": "rec0061",
+   "stratum": "dataset|analysis_only"
+  },
+  {
+   "sample_id": "v07",
+   "custom_id": "rec0128",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v08",
+   "custom_id": "rec0080",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v09",
+   "custom_id": "rec0047",
+   "stratum": "dataset|not_analysis_only"
+  },
+  {
+   "sample_id": "v10",
+   "custom_id": "rec0091",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v11",
+   "custom_id": "rec0026",
+   "stratum": "dataset|not_analysis_only"
+  },
+  {
+   "sample_id": "v12",
+   "custom_id": "rec0051",
+   "stratum": "dataset|analysis_only"
+  },
+  {
+   "sample_id": "v13",
+   "custom_id": "rec0134",
+   "stratum": "publication|analysis_only"
+  },
+  {
+   "sample_id": "v14",
+   "custom_id": "rec0154",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v15",
+   "custom_id": "rec0206",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v16",
+   "custom_id": "rec0233",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v17",
+   "custom_id": "rec0229",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v18",
+   "custom_id": "rec0118",
+   "stratum": "publication|analysis_only"
+  },
+  {
+   "sample_id": "v19",
+   "custom_id": "rec0023",
+   "stratum": "out_of_scope"
+  },
+  {
+   "sample_id": "v20",
+   "custom_id": "rec0209",
+   "stratum": "publication|analysis_only"
+  },
+  {
+   "sample_id": "v21",
+   "custom_id": "rec0225",
+   "stratum": "out_of_scope"
+  },
+  {
+   "sample_id": "v22",
+   "custom_id": "rec0189",
+   "stratum": "publication|analysis_only"
+  },
+  {
+   "sample_id": "v23",
+   "custom_id": "rec0015",
+   "stratum": "dataset|not_analysis_only"
+  },
+  {
+   "sample_id": "v24",
+   "custom_id": "rec0119",
+   "stratum": "out_of_scope"
+  },
+  {
+   "sample_id": "v25",
+   "custom_id": "rec0124",
+   "stratum": "publication|analysis_only"
+  },
+  {
+   "sample_id": "v26",
+   "custom_id": "rec0083",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v27",
+   "custom_id": "rec0004",
+   "stratum": "dataset|analysis_only"
+  },
+  {
+   "sample_id": "v28",
+   "custom_id": "rec0149",
+   "stratum": "publication|analysis_only"
+  },
+  {
+   "sample_id": "v29",
+   "custom_id": "rec0035",
+   "stratum": "dataset|not_analysis_only"
+  },
+  {
+   "sample_id": "v30",
+   "custom_id": "rec0111",
+   "stratum": "out_of_scope"
+  },
+  {
+   "sample_id": "v31",
+   "custom_id": "rec0145",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v32",
+   "custom_id": "rec0179",
+   "stratum": "out_of_scope"
+  },
+  {
+   "sample_id": "v33",
+   "custom_id": "rec0017",
+   "stratum": "dataset|not_analysis_only"
+  },
+  {
+   "sample_id": "v34",
+   "custom_id": "rec0167",
+   "stratum": "publication|analysis_only"
+  },
+  {
+   "sample_id": "v35",
+   "custom_id": "rec0168",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v36",
+   "custom_id": "rec0077",
+   "stratum": "dataset|analysis_only"
+  },
+  {
+   "sample_id": "v37",
+   "custom_id": "rec0241",
+   "stratum": "publication|not_analysis_only"
+  },
+  {
+   "sample_id": "v38",
+   "custom_id": "rec0195",
+   "stratum": "out_of_scope"
+  },
+  {
+   "sample_id": "v39",
+   "custom_id": "rec0025",
+   "stratum": "dataset|not_analysis_only"
+  },
+  {
+   "sample_id": "v40",
+   "custom_id": "rec0053",
+   "stratum": "dataset|analysis_only"
+  }
+ ],
+ "screen_sha256": "5a43af241f72087ee09ac99adf98f37ed549adc2d90d21d9ea89d0939c8370c3",
+ "note": "Coder sees record text only. Weight each stratum by N/n when comparing with the model."
+}

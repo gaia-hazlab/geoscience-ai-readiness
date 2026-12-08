@@ -1,16 +1,42 @@
 # 0.5.0 — 2026-12-08
 
 - Audit of records labeled AI-ready (`scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py`
-  with codebook v0.1): DataCite and OpenAlex harvest, frame of 253 records, model coding of what each
-  record states against criteria A1 to B7, and a blind 40-record validation sheet. Model coding is
-  unvalidated until the human sheet is returned.
-- Live re-query of 7 December 2026 (`runs/`, not published to `docs/`): 2025 ML share 4.01% all fields,
-  5.18% Earth and environmental; DataCite AI-ready records 812; OpenAlex subfield counts reclassified.
-- Commentary figures and grade tables live in `paper/`, which `.gitattributes` keeps out of the
-  release archives (`export-ignore`); `scripts/build_release.py` honors the same rule.
-- Pixi tasks `commentary-figures` and `commentary-figures-check`.
+  with codebook v0.1): DataCite and OpenAlex harvest of 7 December 2026, a frame of 253 records, model
+  coding of what each record states against criteria A1 to B7, and a blind validation sheet of 40 records
+  drawn in five strata. All shares from this coding are model coding, not validated, until the human
+  sheet is returned. Harvest totals, coding summary
+  and validation design in `docs/ai_ready_audit_2026-12-07/`.
+- Live re-query of 7 December 2026 (`scripts/requery_check.py --with-hf`, without `--publish`), summary in `docs/requery_2026-12-07/`:
+  2025 ML share 4.01% of all fields and 5.18% of Earth and environmental science (frozen: 4.02% and
+  5.03%); DataCite records mentioning AI-ready 812 (frozen 707); OpenAlex subfield counts changed
+  because OpenAlex reclassified works.
+- Archive offerings of 7 December 2026: what each archive offers or plans under an AI-ready or
+  analysis-ready label (programs, datasets, formats, access), with source quotes. Summary in
+  `docs/archive_offerings_2026-12-07/`.
+- JGR: Machine Learning and Computation Commentary in `paper/jgrmlc_commentary/`. The manuscript
+  text (`manuscript.md`, `manuscript.tex`, `references.bib`, `agu-template.tex`, `build.sh`, AGU class
+  and style files) is `export-ignore` in `.gitattributes`: it is not in the GitHub source archive that
+  Zenodo deposits, nor in `scripts/build_release.py` packages. Figure code, figure data and grade
+  tables in `paper/jgrmlc_commentary/figures/` are in the release, because the Commentary cites them.
+- Bibliography: the 32 entries of `references.bib` were fetched from DOI registries, arXiv or the
+  cited page and checked field by field on 8 December 2026. The file stays out of the archive (above).
+- Commentary figures (`figures/make_figures.py`): text sized for print at 6.5 in wide (Figure 1 row
+  labels 14 pt, smallest text about 10 pt; Figure 2 labels and ticks 13 pt, legend 12 pt), white
+  background, Figure 2 legend in two rows below the plot, and final exports (`--final`) without the
+  DRAFT stamp. Pixi tasks `commentary-figures` and `commentary-figures-check`.
+- `scripts/overleaf_sync.py` replaces the `git subtree` script (`overleaf_sync.sh`, removed). It keeps
+  a private clone of the Overleaf project in `.git/overleaf/`, merges Overleaf edits and committed
+  local changes three-way, and pushes to Overleaf only as a fast-forward (Overleaf refuses force
+  pushes). If the same lines changed on both sides it stops and changes nothing. Usage in
+  `paper/jgrmlc_commentary/OVERLEAF_SYNC.md`.
+- Claude Code plugin `gaia-overleaf-bridge` (an `overleaf-publisher` agent, sync, compile and
+  bibliography checks) moved to gaia-hazlab/gaia-skills (`community-plugins/gaia-overleaf-bridge`). `.claude/settings.json`
+  installs it at project scope from the branch `add-gaia-overleaf-bridge` until that pull request merges. The in-repo copy under `plugins/overleaf-bridge/` was removed.
+- `scripts/update_checksums.py` honors `export-ignore` (files left out of the archive are not
+  listed in `SHA256SUMS.txt`) and skips `.claude/`; `scripts/build_release.py` honors the same rule.
 - Version 0.5.0 in `pyproject.toml`, `pixi.toml`, `CITATION.cff`, `citation.bib`, `.zenodo.json`
-  (now filed under the gaia-hazlab Zenodo community), README and `aidatasets_figures`.
+  (now filed under the gaia-hazlab Zenodo community), README and `aidatasets_figures`. DOI added
+  after archiving.
 
 # 0.4.x corrections — 2026-11-06 (included in 0.5.0)
 
@@ -28,6 +54,11 @@
   by zero on empty inputs and counts screen rows with no harvested text
   (`screen_rows_without_text`, 0 in every year) instead of raising KeyError; the
   `ml_share_abstract_counts.py` docstring states the optional key. Frozen DAS numbers unchanged.
+- ERA5 volumes, 2026-11-10 (`docs/archive_readiness_2026-10-30/archives.json`): both ERA5 volume
+  rows re-read in their source text. The ECMWF "about 10 PB" covers ERA5-complete and
+  ERA5.1-complete raw output on the MARS tape archive and may include ERA5-Land; the ARCO-ERA5
+  README's "about 5 PB" is marked likely stale. 14 of the 20 archive rows are still not checked
+  in their source text.
 - Archive shares: curated benchmarks and whole-record copies are separate
   (`analysis_ready_copies.json`). Row labels now name their denominators, and benchmarks
   are matched to them. Seismology uses the 1.3 PB of EarthScope, NCEDC and SCEDC data in

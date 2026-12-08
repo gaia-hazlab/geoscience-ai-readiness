@@ -1,7 +1,7 @@
 [workspace]
 name = "geoscience-ai-readiness"
 version = "0.5.0"
-description = "Evidence-first geoscience AI-readiness literature tools, rubric and reproducible figures"
+description = "Measuring the AI readiness of the geosciences: technical report, frozen data, readiness instrument and audit scripts"
 authors = ["Marine Denolle <mdenolle@uw.edu>"]
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "osx-64", "linux-64", "linux-aarch64"]

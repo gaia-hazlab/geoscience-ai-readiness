@@ -17,8 +17,11 @@ Only matplotlib and numpy are needed; fonts are the DejaVu family shipped with m
 | `data/figure1_tasks.csv` | The eight curated training datasets in Figure 1: application label, discipline, dataset, training task |
 | `data/figure1_grades.csv` | Readiness per dataset and criterion (0, 25, 50, 75, 100, blank = not applicable) with the evidence for each grade. Adopted 2026-12-07 from the adversarial review; first-pass grades kept in `data/review/figure1_grades_v1_firstpass.csv`. How both coders worked and how they differ: `data/review/GRADING_METHODS.md` |
 | `data/review/` | Review report, reviewed table, raw verdicts, coder agreement (`coder_agreement.json`) |
-| `data/figure2_volumes.csv`, `data/figure2_simulations.csv` | Archive volumes (with status: sourced, lower bound, estimate) and simulation datasets for Figure 2, each with its source |
+| `data/figure2_volumes.csv`, `data/figure2_simulations.csv` | Archive volumes (with status: sourced, lower bound, estimate) and simulation datasets for Figure 2. The `source` column names the publication and the committed JSON record behind each number |
+| `data/figure2_simulation_sources.json`, `data/figure2_sourcing_round2.json`, `data/figure2_volume_sourcing.json` | Evidence for Figure 2: per-dataset size, access, curation and B1 to B7 grades with quotes and URLs (`figure2_simulation_sources.json`, `simulations` in `figure2_sourcing_round2.json`); archive volume ranges per field (`fields` in `figure2_sourcing_round2.json`, and `figure2_volume_sourcing.json` for air quality) |
 | `data/figure2_audit_summary_unvalidated.json` | Model coding of 184 AI-ready records; replace with design-weighted values after human validation |
 | `check_figures.py` | Input validation and rebuild test |
 
-Colors: teal `#00809A` = analysis readiness (A), ochre `#BB542F` = readiness for training (B); the pair passes colorblind-separation and contrast checks on the paper surface `#FCFBF7`. Figures are CC BY 4.0.
+Colors: teal `#00809A` = analysis readiness (A), ochre `#BB542F` = readiness for training (B), violet = simulations in Figure 2. Background is white (`#FFFFFF`, constant `PAPER` in `make_figures.py`); on white, teal and ochre have WCAG contrast ratios of 4.61 and 4.75 (computed 2026-12-08 from the hex values). The journal version of Figure 2 puts its legend below the plot, in two centered rows (observations, simulations, if curated; estimated range, at least); the slide version keeps its legend in a band above the plot. Figures, their PDF/SVG/PNG exports and the tables in `data/` are licensed CC BY 4.0 (`LICENSE` in this folder); the code is MIT like the rest of the repository.
+
+The figures in `out/` were exported with `--final` (no DRAFT stamp); rerun with `--final` before replacing them.
