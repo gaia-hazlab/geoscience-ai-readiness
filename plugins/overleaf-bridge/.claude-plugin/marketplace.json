@@ -1,0 +1,8 @@
+{
+  "name": "overleaf-bridge-marketplace",
+  "owner": { "name": "Marine Denolle" },
+  "description": "Single-plugin marketplace for overleaf-bridge",
+  "plugins": [
+    { "name": "overleaf-bridge", "source": "./", "description": "Sync a repository's paper folder with Overleaf, check compilation, fetch verified BibTeX" }
+  ]
+}
