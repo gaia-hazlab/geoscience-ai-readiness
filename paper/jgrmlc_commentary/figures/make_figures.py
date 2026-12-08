@@ -117,7 +117,9 @@ def figure1(draft, slide):
 
 
 def audit(draft, slide):
-    s = json.load(open(HERE / "data/figure2_audit_summary_unvalidated.json"))["in_scope_all"]
+    summary = json.load(open(HERE / "data/figure2_audit_summary_unvalidated.json"))
+    validated = bool(summary.get("validated"))       # the label follows the data, not the --final flag
+    s = summary["in_scope_all"]
     crit = list(s["criterion_stated_any"])
     n = s["n"]
     names = {"A1": "Provenance and permission", "A2": "Comparability", "A3": "Quality and gaps", "A4": "Structure and access",
@@ -161,7 +163,8 @@ def audit(draft, slide):
             fig.patches.append(FancyBboxPatch((x0 + j * 0.014, ly - 0.012), 0.011, 0.024, transform=fig.transFigure,
                                               boxstyle="round,pad=0,rounding_size=0.002", facecolor=col, edgecolor="none"))
         fig.text(x0 + 0.033, ly, lab, fontsize=fs - 2, color=MUTED, va="center")
-    status = "model coding, unvalidated" if draft else "model coding validated on a stratified sample of 40"
+    status = ("model coding validated on a stratified sample of 40" if validated
+              else "model coding, not yet validated by a human coder")
     if slide:
         fig.text(0.02, 0.95, "“AI-ready” records describe the data, not how to test generalization",
                  fontsize=22, fontfamily="DejaVu Serif", color=INK, va="top")
