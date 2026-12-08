@@ -35,7 +35,7 @@ GRADES = HERE / "data/figure1_grades.csv"      # --grades overrides, for preview
 TEAL, OCHRE = "#00809A", "#BB542F"
 TEAL_LIGHT, OCHRE_LIGHT = "#A9D3DC", "#E9C2B2"
 TEAL_BAND, OCHRE_BAND = "#EAF4F6", "#F8EDE8"
-PAPER, INK, MUTED, GRID = "#FCFBF7", "#243C40", "#586663", "#DCE2DB"
+PAPER, INK, MUTED, GRID = "#FFFFFF", "#243C40", "#586663", "#DCE2DB"
 # adequacy is a state, so it wears status colors, always with its word beside it
 STATUS = {"S": ("#2E7D32", "supported"), "C": ("#B7791F", "conditional"), "N": ("#B23A3A", "not supported"),
           "U": ("#8A8F8C", "unresolved"), "NA": ("#B8BCB9", "not applicable")}
@@ -280,17 +280,34 @@ def figure2(draft, slide):
         ax.text(x2 + a2 + 0.42, ly2, "at least", va="center", fontsize=T["legend"], color=MUTED)
         ax.add_patch(Circle((x2 + c2 + 0.05, ly2), r * 0.75, facecolor="none", edgecolor=VIOLET, lw=1.2, ls=(0, (2, 2))))
         ax.text(x2 + c2 + 0.25, ly2, "if curated", va="center", fontsize=T["legend"], color=MUTED)
-    else:         # journal: three short rows in the empty top of the plot, no band above it
-        lx0, rows = 2.35, (3.8, 3.53, 3.26)
-        for k, (col, lab) in enumerate(((OCHRE, "observations"), (VIOLET, "simulations"))):
-            disk(ax, lx0 + 0.15 + k * 1.75, rows[0], 75, col, r * 0.7)
-            ax.text(lx0 + 0.35 + k * 1.75, rows[0], lab, va="center", fontsize=T["legend"], color=MUTED)
-        ax.plot([lx0, lx0 + 0.3], [rows[1]] * 2, color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
-        ax.text(lx0 + 0.45, rows[1], "estimated range", va="center", fontsize=T["legend"], color=MUTED)
-        ax.annotate("", xy=(lx0 + 2.55, rows[1]), xytext=(lx0 + 2.2, rows[1]), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.4))
-        ax.text(lx0 + 2.62, rows[1], "at least", va="center", fontsize=T["legend"], color=MUTED)
-        ax.add_patch(Circle((lx0 + 0.15, rows[2]), r * 0.75, facecolor="none", edgecolor=VIOLET, lw=1.2, ls=(0, (2, 2))))
-        ax.text(lx0 + 0.35, rows[2], "if curated", va="center", fontsize=T["legend"], color=MUTED)
+    else:         # journal: legend outside the plot, two centered rows under the axis title
+        fig.canvas.draw()
+        rend = fig.canvas.get_renderer()
+        inv = ax.transData.inverted()
+        def width(txt):   # text width in data units
+            bb = txt.get_window_extent(rend)
+            return inv.transform((bb.x1, 0))[0] - inv.transform((bb.x0, 0))[0]
+        def glyph(kind, x, y):
+            if kind in ("obs", "sim"):
+                disk(ax, x + 0.15, y, 75, OCHRE if kind == "obs" else VIOLET, r * 0.7)
+            elif kind == "range":
+                ax.plot([x, x + 0.3], [y, y], color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
+            elif kind == "least":
+                ax.annotate("", xy=(x + 0.35, y), xytext=(x, y), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.4))
+            else:
+                ax.add_patch(Circle((x + 0.15, y), r * 0.75, facecolor="none", edgecolor=VIOLET, lw=1.2, ls=(0, (2, 2))))
+        rows = ((-1.02, (("obs", "observations"), ("sim", "simulations"), ("curated", "if curated"))),
+                (-1.34, (("range", "estimated range"), ("least", "at least"))))
+        gl, gap, cx = 0.42, 0.4, 2.5                      # glyph width, gap between entries, row center
+        for y, items in rows:
+            texts = [ax.text(0, y, lab, va="center", fontsize=T["legend"], color=MUTED) for _, lab in items]
+            ws = [width(t) for t in texts]
+            x = cx - (sum(ws) + gl * len(items) + gap * (len(items) - 1)) / 2
+            for (kind, _), t, wd in zip(items, texts, ws):
+                glyph(kind, x, y)
+                t.set_x(x + gl)
+                x += gl + wd + gap
+        ax.set_ylim(-1.5, 4.08)
     if slide:
         fig.text(0.02, 0.97, "Where the data are, and how ready they are for training", fontsize=30, fontfamily="DejaVu Serif",
                  color=INK, va="top")

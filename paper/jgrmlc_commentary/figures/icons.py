@@ -7,7 +7,7 @@ Icons: seismology, weather, radar, hydrology, oceanography, das, archive, datase
 import numpy as np
 from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon, Rectangle
 
-PAPER = "#FCFBF7"
+PAPER = "#FFFFFF"
 
 
 def _frame(ax, cx, cy, s):
