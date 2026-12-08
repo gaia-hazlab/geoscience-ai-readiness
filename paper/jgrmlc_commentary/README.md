@@ -16,7 +16,7 @@ Two publications: this Commentary, and the full technical report (`docs/report/`
 ## Workflow: md, then tex, then Overleaf
 
 1. Edit `manuscript.md`, run `./build.sh` (until Overleaf takes over).
-2. Sync with Overleaf from this repository with `overleaf_sync.sh` (git subtree against Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
+2. Sync with Overleaf with `python3 scripts/overleaf_sync.py sync` (Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
 3. From then on `manuscript.tex` on Overleaf is the master copy: pull before editing here, and do not rebuild it from markdown.
 4. This folder is excluded from the Zenodo release archive (`.gitattributes`, `export-ignore`).
 
