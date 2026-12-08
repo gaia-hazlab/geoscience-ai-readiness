@@ -3,9 +3,41 @@ title: "Analysis Ready Is Not AI Ready: Taking Stock of the Geosciences"
 author:
   - name: "Marine A. Denolle"
     affil: 1
+    orcid: "0000-0002-1610-2250"
+  - name: "Nicoleta C. Cristea"
+    affil: 2
+    orcid: "0000-0002-9091-0280"
+  - name: "Alice-Agnes Gabriel"
+    affil: 3
+    orcid: "0000-0003-0112-8412"
+  - name: "Scott Henderson"
+    affil: 1
+    orcid: "0000-0003-0624-4965"
+  - name: "Vikram Iyer"
+    affil: 4
+    orcid: "0000-0002-3025-7953"
+  - name: "Bradley P. Lipovsky"
+    affil: 1
+    orcid: "0000-0003-4940-0745"
+  - name: "Zia Mehrabi"
+    affil: 5
+    orcid: "0000-0001-9574-0420"
+  - name: "David J. Mencin"
+    affil: 6
+    orcid: "0000-0001-9984-6724"
 affiliation:
   - id: 1
-    name: "Department of Earth and Space Sciences, University of Washington, Seattle, WA, USA"
+    name: "Department of Earth and Space Sciences, University of Washington, Seattle, WA 98195, USA"
+  - id: 2
+    name: "Department of Civil and Environmental Engineering, University of Washington, Seattle, WA 98195, USA"
+  - id: 3
+    name: "Institute of Geophysics and Planetary Physics, Scripps Institution of Oceanography, University of California San Diego, La Jolla, CA 92093, USA"
+  - id: 4
+    name: "Paul G. Allen School of Computer Science and Engineering, University of Washington, Seattle, WA 98195, USA"
+  - id: 5
+    name: "Department of Environmental Studies and Better Planet Laboratory, University of Colorado Boulder, Boulder, CO 80309, USA"
+  - id: 6
+    name: "EarthScope Consortium, Washington, DC, USA"
 corresponding:
   name: "Marine A. Denolle"
   email: "mdenolle@uw.edu"
