@@ -1,19 +1,33 @@
 {
-  "title": "Geoscience AI-readiness research toolkit",
+  "title": "Measuring the AI readiness of the geosciences: technical report, data and toolkit",
   "upload_type": "software",
-  "description": "Evidence-first literature-study tools, task-conditioned instrument, frozen DAS publication-activity analysis and reproducible figures. The broad reviewed-corpus study is not yet run.",
+  "description": "Technical report (docs/report/ai_readiness_solid_earth.html, also served at the repository's GitHub Pages site), frozen hash-checked snapshots and query receipts, and the scripts that compute every number in it: ML adoption in the literature, archive volumes against curated benchmarks and whole-record cloud copies, simulation corpora, dataset platforms, a task-conditioned readiness instrument, a semantic screen of distributed acoustic sensing literature, and an audit of records labeled AI-ready. Companion to a Commentary submitted to JGR: Machine Learning and Computation.",
   "creators": [
     {
       "name": "Denolle, Marine",
       "affiliation": "University of Washington"
     }
   ],
-  "version": "0.4.0",
+  "communities": [
+    {
+      "identifier": "gaia-hazlab"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gaia-hazlab/geoscience-ai-readiness",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "version": "0.5.0",
   "license": "mit",
   "keywords": [
     "geoscience",
     "AI readiness",
-    "multimodal research",
-    "literature analysis"
+    "analysis-ready data",
+    "cloud archives",
+    "machine learning",
+    "distributed acoustic sensing"
   ]
 }

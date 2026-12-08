@@ -1,0 +1,907 @@
+{
+ "fields": [
+  {
+   "application": "Ecology (vegetation, agriculture and forestry machine learning): stored volume of the satellite and aerial archives behind it, inside and outside the United States",
+   "kept": [
+    {
+     "archive": "Copernicus Sentinel-2, online at the Copernicus Data Space Ecosystem (CDSE)",
+     "bytes": 50890000000000000,
+     "stated": "50.89 petabytes of Sentinel-2 data immediately available to users",
+     "as_of": "2025-06-25 (talk date on title slide; PDF created 2025-07-02)",
+     "public": "yes, free and open",
+     "source_url": "https://lps25.esa.int/lps25-presentations/presentations/2505/_2505.pdf",
+     "quote": "50.89 petabytes of Sentinel-2 data immediately available to users",
+     "read_in_source": true
+    },
+    {
+     "archive": "Copernicus Data Space Ecosystem, all Sentinel missions (S1, S2, S3, S5P), stated combined total; supersedes the 78 PB figures",
+     "bytes": 91000000000000000,
+     "stated": "Around 91 PB of online data",
+     "as_of": "end of 2025 (CDSE Annual Report 2025; news item published 2026-09-24)",
+     "public": "yes, free and open",
+     "source_url": "https://dataspace.copernicus.eu/news/2026-9-24-copernicus-data-space-ecosystem-cdse-releases-annual-report-2025",
+     "quote": "Around 91 PB of online data and more than 120 million Sentinel products in the archive.",
+     "read_in_source": true
+    },
+    {
+     "archive": "Copernicus Data Space Ecosystem, all Sentinel missions (older value, superseded by 91 PB)",
+     "bytes": 78000000000000000,
+     "stated": "More than 78 PB of online data",
+     "as_of": "end of 2024 (CDSE Annual Report 2024; news item published 2025-12-04)",
+     "public": "yes, free and open",
+     "source_url": "https://dataspace.copernicus.eu/node/2872",
+     "quote": "More than 78 PB of online data",
+     "read_in_source": true
+    },
+    {
+     "archive": "USDA FPAC NAIP aerial imagery, total holdings",
+     "bytes": 16000000000000000,
+     "stated": "NAIP 2024: 16 petabytes (total); expected volume increase 1 PB/Yr",
+     "as_of": "2024 (FGDC NGAC slide deck, PDF created 2024-04-09)",
+     "public": "yes, public domain imagery",
+     "source_url": "https://www.fgdc.gov/ngac/meetings/april-2024/the-national-agriculture-imagery-program-naip-ngac.pdf",
+     "quote": "NAIP 2024: 16 petabytes (total) Expected volume increase: 1 PB/Yr.",
+     "read_in_source": true
+    },
+    {
+     "archive": "USGS EROS Landsat archive, all holdings",
+     "bytes": 16000000000000000,
+     "stated": "nearly 16 petabytes (PB)",
+     "as_of": "undated page, read 2026-12-07 (page embeds media dated up to 2026-07-17)",
+     "public": "yes, free and open",
+     "source_url": "https://www.usgs.gov/landsat-missions/landsat-product-processing-archive-and-distribution",
+     "quote": "The Landsat archive contains nearly 16 petabytes (PB) of data and requires daily management.",
+     "read_in_source": true
+    },
+    {
+     "archive": "USGS EROS Landsat archive, all holdings (dated alternative)",
+     "bytes": 13800000000000000,
+     "stated": "more than 13.8 Petabytes (PB)",
+     "as_of": "2025-09-02",
+     "public": "yes, free and open",
+     "source_url": "https://www.usgs.gov/landsat-missions/news/landsat-celebrates-major-open-data-milestone",
+     "quote": "Today, the USGS archive contains more than 13.8 Petabytes (PB) of Landsat satellite data",
+     "read_in_source": true
+    },
+    {
+     "archive": "USGS Landsat Collection 2 only",
+     "bytes": 9000000000000000,
+     "stated": ">9 petabytes, >10.2 million images",
+     "as_of": "2023 (Crawford et al., Science of Remote Sensing 8, 100103, 'at the time of writing')",
+     "public": "yes, free and open",
+     "source_url": "https://ntrs.nasa.gov/api/citations/20240008648/downloads/document.pdf",
+     "quote": "At the time of writing, Collection 2 is composed of >10.2 million images that occupy >9 petabytes of data",
+     "read_in_source": true
+    },
+    {
+     "archive": "ESA Climate Change Initiative Open Data Portal, all Essential Climate Variables",
+     "bytes": 100000000000000,
+     "stated": ">100 TB",
+     "as_of": "2020 (Kershaw et al., Data Science Journal 19, doi:10.5334/dsj-2020-016)",
+     "public": "yes, open",
+     "source_url": "https://datascience.codata.org/article/10.5334/dsj-2020-016/",
+     "quote": "provides a single point of access for the (>100 TB) data for broad dissemination",
+     "read_in_source": true
+    },
+    {
+     "archive": "NASA GEDI Level 4A footprint aboveground biomass v2.1, ORNL DAAC (one product only)",
+     "bytes": 14266000000000,
+     "stated": "14.266 TB, 74,860 granules",
+     "as_of": "2023-10 (ORNL DAAC slides, GEDI Science Team Meeting; product published 2022-03-17)",
+     "public": "yes, open",
+     "source_url": "https://gedi.umd.edu/wp-content/uploads/2024/05/GEDI_STI_ORNLDAAC_20231018_final.pptx.pdf",
+     "quote": "GEDI Level 4A 2.1 2022-03-17 10.3334/ORNLDAAC/2056 MW 19-223 74,860 14.266 [Size (TB)]",
+     "read_in_source": true
+    },
+    {
+     "archive": "ESA CCI Biomass above-ground biomass v7.0 (2005-2012, 2015-2024)",
+     "bytes": 816280000000,
+     "stated": "Catalogue size: 816.28 GB; 11417 files",
+     "as_of": "v7.0, read 2026-12-07 (no page date)",
+     "public": "yes, open",
+     "source_url": "https://climate.esa.int/en/catalogue/6429d1aafe1e43b9b414e4a5a7f8b903/",
+     "quote": "Catalogue size: 816.28 GB ... Number of files: 11417",
+     "read_in_source": true
+    },
+    {
+     "archive": "ESA CCI Land Cover global maps v2.0.7 (1992-2015), CEDA",
+     "bytes": 67000000000,
+     "stated": "58 files, 67 GB",
+     "as_of": "2019-11-29",
+     "public": "yes, open",
+     "source_url": "https://catalogue.ceda.ac.uk/uuid/b382ebe6679d44b8b0e68ea4ef4b701c",
+     "quote": "58 Files | 67GB",
+     "read_in_source": true
+    }
+   ],
+   "plot_low_bytes": 16000000000000000,
+   "plot_high_bytes": 83000000000000000,
+   "plot_basis": "The low end, 16 PB, is the largest single archive inside the United States. NAIP (USDA slide, 2024) and the USGS Landsat archive (undated USGS page) each state about 16 PB. The centre value is Sentinel-2 at 50.89 PB (ESA Living Planet Symposium talk, 25 June 2025). It is the largest archive that is specific to vegetation and land, and it sits outside the United States. The high end, 83 PB, is my own sum of three volumes: Sentinel-2 50.89 PB + NAIP 16 PB + Landsat 16 PB. No agency publishes that total. The three dates differ (2025-06, 2024, undated) and the sum is not deduplicated. HLS is left out of the sum because it is derived from Landsat and Sentinel-2 and would be counted twice. The CCI and GEDI products are below 1 PB and do not move the bar. If the plot needs a published combined figure instead of my arithmetic, use CDSE at about 91 PB (end of 2025, read in source). That figure includes Sentinel-5P atmospheric data and Sentinel-3 ocean data, so it overstates the Ecology share. All conversions are decimal (1 PB = 1e15 bytes). On a log axis the bar spans about 1.6e16 to 8.3e16 bytes, with 5.1e16 as the point value.",
+   "author_estimate_check": "The task gives no numeric estimate for Ecology. The user's instruction was to treat Ecology as the US agriculture database plus satellite datasets for plants and forestry, and to look beyond US archives. The evidence supports that framing, and it matters for the result. The USDA side alone is about 16 PB (NAIP). The Cropland Data Layer has no published size, and as 30 m national rasters it is at most tens of GB. Adding Sentinel-2 moves the bar from about 16 PB to 51-83 PB, which places Ecology in the 10-100 PB decade, not 1-10 PB. The repository's existing archives.json row for Landsat is 13.8 PB (2025-09). The undated USGS page now says nearly 16 PB, so that row is probably stale but not demonstrably wrong.",
+   "refutations": "Rejected:\n- HLS 1.5 PB (https://www.earthdata.nasa.gov/news/hls-historic-processing-complete). The page returned HTTP 403 to both curl and WebFetch on 2026-12-07, so the number is not on any page I could read. The snippet itself says it is the increment added by the 2023 Sentinel-2 back-processing, not the archive's holdings, and HLS duplicates Landsat and Sentinel-2 anyway. The 2026-05 HLS fact sheet also returned 403. No HLS total was found.\n- USDA NASS Cropland Data Layer: no stored size is published in the NASS FAQ, the metadata or catalog.data.gov. The only figure seen was a 2008 snippet giving 10.6 GB, which is out of date and was not read.\n- GEDI pre-launch \"16 TB per month\": a projected rate, not stored volume.\n\nCorrected or superseded:\n- CDSE 78 PB (eo4society Belem deck, PDF created 2025-01-17). The slide text reads \">78 PB immediately available (>110 Million products)\". The phrase \"Total volume of published products since the start of operations 78 PB\" is not in the extracted text; it may be in an image. The \"Status 8 July 2024\" label sits on the slide before, so the date link is weak. The value is superseded by the CDSE Annual Report 2025 (published 2026-09-24): \"Around 91 PB of online data\", read in source. The 78 PB from the 2024 annual report (published 2025-12-04) is kept only as the older value.\n- Landsat Collection 2 at >9 PB: the source is Crawford et al. 2023, not a 2024 NTRS document. I read it in the local PDF text.\n- Landsat 16 PB against 13.8 PB: both quotes are on their pages. WebFetch read them on 2026-12-07; curl got 403. The 16 PB page has no date of its own, so the dated 13.8 PB (2025-09-02) is the safer number for a dated label.\n\nVerified unchanged:\n- Sentinel-2 50.89 PB: confirmed in local pdftotext of the LPS25 deck (talk 2025-06-25). It counts online, \"immediately available\" holdings, so it is holdings and not a projection.\n- NAIP 16 PB: confirmed in pdftotext of the FGDC deck (created 2024-04-09). It is on a \"Future of NAIP?\" slide next to a projected 64 PB. The 16 PB is labelled \"NAIP 2024 (total)\", so it is current holdings, but it comes from a slide, not an archive statistic.\n- Smaller rows, read on their pages: GEDI L4A 14.266 TB, CCI Biomass 816.28 GB, CCI Land Cover 67 GB. The CCI portal-wide figure of >100 TB (2020) was read in the article HTML.\n\nWorking files are under /private/tmp/claude-501/s/705007983858/scratchpad/ecosk/ and /private/tmp/claude-501/s/705007983858/scratchpad/lps/, naip/ and ntrs/.",
+   "confidence": "medium"
+  },
+  {
+   "application": "Sea level (satellite altimetry and tide gauges at NOAA and European agencies)",
+   "kept": [
+    {
+     "archive": "EUMETSAT Copernicus Sentinel-6 Michael Freilich, total data available online in the EUMETSAT Data Store. Covers all Sentinel-6 product streams: Poseidon-4 altimeter, AMR-C radiometer and GNSS-RO. Not split by instrument, but the mission is altimetry-dominated, so this is the closest stated sea-level holding.",
+     "bytes": 802000000000000,
+     "stated": "Sentinel-6: 802 TB",
+     "as_of": "2024 (Copernicus data user uptake 2024 report, file posted 2025-09)",
+     "public": "yes, free and open Copernicus data via the EUMETSAT Data Store",
+     "source_url": "https://www-cdn.eumetsat.int/files/2025-09/Copernicus%20Report_2024.pdf",
+     "quote": "Total data available online 2024 ... Sentinel-3: 4.3 PB Sentinel-6: 802 TB",
+     "read_in_source": true
+    },
+    {
+     "archive": "NOAA NCEI CLASS (Comprehensive Large Array-data Stewardship System) Jason-3 products archive, one year of ingest only. Covers 21 file types, including restricted telemetry. This is not the cumulative holding and is a lower-bound anchor only.",
+     "bytes": 851084000000,
+     "stated": "Total = 851.084 GB",
+     "as_of": "2016-04-01 to 2017-03-31 (Zhang, Zhao & Zhang poster, OSTST 2017)",
+     "public": "partly: Level-2 O/I/GDRs are public via NCEI; raw telemetry and ancillary file types are restricted",
+     "source_url": "https://meetings.aviso.altimetry.fr/fileadmin/user_upload/tx_ausyclsseminar/files/Poster_2017_OSTST_Meeting_Yongsheng_Zhang_NOAA.pdf",
+     "quote": "NOAA/CLASS Jason-3 Products Archive: 2016-04-01 to 2017-03-31 Total = 851.084 GB",
+     "read_in_source": true
+    }
+   ],
+   "plot_low_bytes": 800000000000000,
+   "plot_high_bytes": 5100000000000000,
+   "plot_basis": "Verdict: plot sea level as a bar from about 0.8 PB to about 5 PB.\n\nLow end, 8e14 bytes: EUMETSAT's Sentinel-6 online holding of 802 TB in 2024. That is one altimetry mission at one European agency, so total sea-level holdings cannot be smaller.\n\nHigh end, 5.1e15 bytes: the sum of the two 2024 holdings EUMETSAT states, Sentinel-3 at 4.3 PB and Sentinel-6 at 802 TB. This overstates EUMETSAT's own altimetry, because most of the Sentinel-3 volume is OLCI and SLSTR rather than the SRAL altimeter. That surplus roughly offsets the holdings no source states, which I left out:\n- AVISO+/CNES: no total volume found.\n- NOAA STAR's Laboratory for Satellite Altimetry and the Radar Altimeter Database System (RADS): no volume found.\n- Cumulative Jason-1/2/3 at NCEI: no volume found. The one-year Jason-3 ingest of 0.85 TB implies a multi-mission NCEI total of tens of TB.\n- Copernicus Marine Service sea-level products: no volume found.\n- Tide gauges (PSMSL, GESLA, UHSLC/JASL, CO-OPS): MB to GB scale, negligible on a log axis.\n\nTwo caveats:\n- SWOT could move the upper end toward 1e16. A NASA search snippet says more than 6 PB of SWOT products had been generated by July 2024, and AVISO+ distributes SWOT. I did not open that page, so it is not used for the bound.\n- CNES says SSALTO (the French altimetry ground segment) produces 20 TB a day. That is a production flow, not storage, and is not used.",
+   "author_estimate_check": "Cannot test. The task gives no numeric author estimate for sea level. The user's request only says to use NOAA and European agencies. The evidence covers the European side (EUMETSAT) at 0.8 to 5 PB. It cannot test the NOAA side, because no NOAA operator states a sea-level-specific stored volume. The only NOAA figure is a one-year Jason-3 ingest at CLASS of 0.85 TB.",
+   "refutations": "I re-checked every candidate on 2026-12-07 by downloading the sources with curl and running pdftotext. NCEI was fetched as HTML. All quotes are on the page; the question was whether each figure measures sea-level holdings.\n\nRejected:\n- EUMETSAT Sentinel-3, 4.3 PB (2024 report): wrong scope. The quote is on page, but the figure is the whole Sentinel-3 online holding, mostly OLCI and SLSTR. The 2023 report gives file downloads, not bytes: SLSTR 13,946,075 files, OLCI 4,687,744 and SRAL 3,223,188, so the altimeter is a minority stream. I kept it only as the ceiling context in plot_high.\n- EUMETSAT combined Copernicus online holdings, 2,805 TB (2023 report): wrong scope. It covers all Sentinel-3 instruments plus Sentinel-6 and Jason-3, so it is not a sea-level figure. The label-to-number mapping is consistent in the raw text: the labels run NRT availability, EUMETCast 580.17 TB, downloaded 2,396.151 TB, online 2,805 TB. It also conflicts with the 2024 figures, which sum to 5.1 PB, a rise of about 2.3 PB in one year. That suggests reprocessing or a change in definition, so treat year-to-year comparison with caution.\n- NOAA NCEI, over 60 PB as of late 2023 (https://www.ncei.noaa.gov/news/NOAAArchive): wrong archive. It covers all NCEI holdings, and per the NCEI About page that includes the backup copy. Sea-level data is an unstated, small fraction.\n\nKept with caveats:\n- Sentinel-6, 802 TB: the figure is not split by instrument, so a small share is AMR-C and GNSS-RO.\n- NOAA CLASS Jason-3, 851.084 GB: one year of ingest from 2016-04-01 to 2017-03-31, including restricted file types. It is not the cumulative holding.\n\nGaps confirmed, no stored volume found: Copernicus Marine Service. A fresh web search found product counts (about 200 products), user counts and VM RAM (2.1 Pb RAM, which is not storage), but no archive size.\n\nExcluded as flows, not holdings:\n- Download volumes: EUMETSAT 2.22 PB in 2024; Copernicus Marine 4,432 TB in 2022.\n- SWOT production rates.\n- SSALTO 20 TB a day.",
+   "confidence": "medium"
+  },
+  {
+   "application": "Rivers and surface water (SWOT hydrology, USGS NWIS, GRDC, GloFAS reanalysis, JRC Global Surface Water)",
+   "kept": [
+    {
+     "archive": "SWOT science data products, all levels, ocean (LR) plus hydrology (HR) combined, NASA PO.DAAC / CNES",
+     "bytes": 6000000000000000,
+     "stated": "More than 6 petabytes (PB)",
+     "as_of": "2024-07-31 (Earthdata news item published 2024-08-14)",
+     "public": "yes: open via NASA Earthdata Search, PO.DAAC and CNES",
+     "source_url": "https://www.earthdata.nasa.gov/news/swot-data-products-fully-validated",
+     "quote": "More than 6 petabytes (PB) of SWOT science data products have been generated through the end of July 2024.",
+     "read_in_source": false
+    },
+    {
+     "archive": "GloFAS-ERA5 global river discharge reanalysis v2.1, 0.1 deg daily, Copernicus CDS (Harrigan et al. 2020, ESSD 12, 2043-2060)",
+     "bytes": 320000000000,
+     "stated": "~320 GB (uncompressed, Jan 1979 to Oct 2019)",
+     "as_of": "2019-10 data extent; paper published 2020-09-07",
+     "public": "yes: Copernicus CDS/EWDS, DOI 10.24381/cds.a4fdd6b9",
+     "source_url": "https://essd.copernicus.org/articles/12/2043/2020/",
+     "quote": "the estimated size of the dataset from January 1979 to October 2019 is ~320 GB.",
+     "read_in_source": true
+    },
+    {
+     "archive": "GloFAS historical/reanalysis as listed on ECMWF 'CDS - Best Practices' (cems-glofas-historical, 'GloFAS climatology'); same dataset as the 320 GB row, download size, do not sum both",
+     "bytes": 86000000000,
+     "stated": "86GB (Overall Size)",
+     "as_of": "page version 27, last modified 2022-06-17; predates GloFAS v4.0 (0.05 deg) and v5.0",
+     "public": "yes: free after registration (now EWDS)",
+     "source_url": "https://confluence.ecmwf.int/x/h27KF",
+     "quote": "GloFAS climatology | [CDS form] | 86GB",
+     "read_in_source": true
+    }
+   ],
+   "plot_low_bytes": 1000000000000000,
+   "plot_high_bytes": 20000000000000000,
+   "plot_basis": "Only SWOT reaches the petabyte scale. Dedicated river archives with a stated size (GloFAS reanalysis, 86 to 320 GB) add less than 0.001 PB. GRDC, USGS NWIS, Hydroweb, JRC Global Surface Water (GSW) and OPERA Dynamic Surface Water Extent (DSWx) state no byte totals.\n\nLow end, 1 PB. The one stated total is SWOT at more than 6 PB through July 2024, ocean and hydrology combined. No source splits out the hydrology (HR) share, so the floor assumes hydrology could be as little as about 1/6 of that.\n\nHigh end, 20 PB. This is my own extrapolation; no operator states it. It assumes all SWOT products count, ocean included. The pace observed to July 2024 is about 6 PB in roughly 13 months of science operations, so about 5 to 6 PB/yr. The Theia page of 2025-03-26 (read in the saved copy at /private/tmp/claude-501/s/705007983858/scratchpad/dl5/t.html) says the ground segment processes 'approximately 20 TB of data' per day, an upper rate of about 7 PB/yr. Version D reprocessing is also under way. Together these give roughly 15 to 20 PB by December 2026.\n\nMark the 6 PB point as the only stated value. Draw the range as a bar from 1 to 20 PB.",
+   "author_estimate_check": "Not supported by stated figures, but not excluded either. The only stated total is SWOT at more than 6 PB (July 2024). That is below 10 PB and includes the ocean products. Every dedicated river or discharge archive with a stated size is at the GB scale. 10 to 20 PB is reachable only by extrapolating all of SWOT, ocean included, to late 2026 at the 2024 pace or at the 20 TB/day processing rate. No operator publishes that number. The comparison with the flood (SAR) archives is therefore at best a projection for SWOT as a whole. River-specific holdings, as stated, sit one to four orders of magnitude lower.",
+   "refutations": "Rejected candidates:\n- SWOT 20 TB/day (JPL news, 2021-10-13). This is a pre-launch projection of a daily rate, not stored holdings.\n- SWOT 'approximately 20 TB of data' per day (Theia, 2025-03-26). The quote checks out in the saved page, but it is a processing rate, not an archive total. I used it only to bound the high end.\n- JRC Global Surface Water, 1,823 TB (ScienceDaily copy of the JRC release, 2016). The quote checks out, but the figure is the volume of Landsat input scenes, not the GSW product. It belongs to the Landsat archive, and counting it here would double-count with the satellite domain.\n\nNot refuted, but weak:\n- SWOT more than 6 PB. The Earthdata page returns HTTP 403 to WebFetch, and the auto-mode classifier refused a Wayback fetch, so read_in_source is false. The same sentence appears in two separate search-engine extracts. The figure says 'generated', not 'archived'. It includes L1B and ocean products and may include more than one processing version.\n\nChecked and confirmed in source:\n- GloFAS 320 GB: ESSD article page, fetched 2026-12-07.\n- GloFAS 86 GB: Confluence version 27, 2022-06-17, fetched 2026-12-07. It is the same dataset as the 320 GB row, given as the download size of the older 0.1 deg version. The two rows should not be summed.\n\nExcluded, not in scope:\n- CNES 35 PB datalake and the 'over 30 PB' slide. Both cover all of CNES, not hydrology.\n- Third-party claim of 'almost 4 PB per year' (GMD 2026). This is a rate, not from the operator, and I did not open it.",
+   "confidence": "medium"
+  },
+  {
+   "application": "Fiber sensing (distributed acoustic sensing, DAS): total volume recorded by the research community, public or not",
+   "kept": [
+    {
+     "archive": "Penn State/Mines/UAF Utqiagvik, Alaska DAS (McGuire et al. 2026, SRL 97(3), Table 1)",
+     "bytes": 150000000000000,
+     "stated": ">150 TB so far (floor; still recording)",
+     "as_of": "2021-09-03 to present at writing; article May 2026",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "Penn State, Utqiaġvik, >36 2021/09/03 >90% so far >150 ... so far",
+     "read_in_source": true
+    },
+    {
+     "archive": "Caltech Ridgecrest long-duration DAS (McGuire et al. 2026 Table 1; Table 2 gives 122 TB over 1095 d)",
+     "bytes": 160000000000000,
+     "stated": "160 TB (Table 1); 122 TB (Table 2), same paper",
+     "as_of": "2021-08-10 to 2024-03-12",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "Caltech Ridgecrest, 30 2021/08/10– >95% 160 Power reboots Atterholt et al.",
+     "read_in_source": true
+    },
+    {
+     "archive": "Caltech Mammoth Lakes / Long Valley DAS (McGuire et al. 2026 Table 1; Table 2 gives 152 TB over 730 d)",
+     "bytes": 97000000000000,
+     "stated": "97 TB (Table 1); 152 TB (Table 2), same paper",
+     "as_of": "2022-03-08 to 2024-03-12",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "Caltech Mammoth Lk, 24 2022/03/08– >99% 97 Power reboots Li et al. (2023)",
+     "read_in_source": true
+    },
+    {
+     "archive": "USGS/Cal Poly Humboldt Arcata DAS (McGuire et al. 2026 Table 1; Table 2 gives 28 TB over 244 d)",
+     "bytes": 40000000000000,
+     "stated": "40 TB (Table 1); 28 TB (Table 2)",
+     "as_of": "2022-12-22 to 2024-12-31",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "USGS, Cal Poly Arcata, California 24 2022/12/22– >99% 40 Power reboots",
+     "read_in_source": true
+    },
+    {
+     "archive": "UNAM/UMich Mexico City DAS (McGuire et al. 2026 Table 1)",
+     "bytes": 124000000000000,
+     "stated": "124 TB",
+     "as_of": "2022-05-06 to 2023-07-26",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "UNAM University Mexico City 15 2022/05/06– ∼93% 124 GPS failure Li et al. (2024)",
+     "read_in_source": true
+    },
+    {
+     "archive": "UW Mt. Rainier National Park DAS (McGuire et al. 2026 Table 1)",
+     "bytes": 100000000000000,
+     "stated": "100 TB",
+     "as_of": "2023-08-15 to 2024-09-18",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "UW Mt. Rainier Ntl. 12 2023/08/15– 98% 100 Power reboots Ni et al. (2024)",
+     "read_in_source": true
+    },
+    {
+     "archive": "UW Homer, Alaska DAS (McGuire et al. 2026 Table 1)",
+     "bytes": 120000000000000,
+     "stated": "120 TB",
+     "as_of": "2023-06-08 to 2024-11-06",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "UW Homer, Alaska 12 2023/06/08– 95% 120 Power reboots Williams et al.",
+     "read_in_source": true
+    },
+    {
+     "archive": "UCB/MBARI Monterey Bay SeaFOAM DAS on MARS cable (McGuire et al. 2026 Table 1)",
+     "bytes": 300000000000000,
+     "stated": ">300 TB so far (floor; supersedes the 130 TB one-year pre-deployment estimate in Romanowicz et al. 2023)",
+     "as_of": "2022-07-21 to present at writing; article May 2026",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "UCB MBARI Monterey Bay, >12 2022/07/21 99% >300 Power outage and Romanowicz",
+     "read_in_source": true
+    },
+    {
+     "archive": "MARS cable 2018 DAS test (Lindsey et al. 2019, as stated in Romanowicz et al. 2023)",
+     "bytes": 3500000000000,
+     "stated": "3.5 TB",
+     "as_of": "2018",
+     "public": "unknown",
+     "source_url": "https://par.nsf.gov/servlets/purl/10457332",
+     "quote": "collected 3.5 TB of DAS data over a 20 km span of the cable",
+     "read_in_source": true
+    },
+    {
+     "archive": "Svalbard Longyearbyen-Ny-Alesund cable, 44-day 2020 campaign (Landro et al. 2022; McGuire 2026 Table 2 lists 308 TB = 44 d x 7000 GB/d)",
+     "bytes": 250000000000000,
+     "stated": "250 TB streamed over 44 days (Landro); 308 TB (McGuire Table 2, rate x duration)",
+     "as_of": "summer 2020; published 2022-11",
+     "public": "subsets only (DAS4Whale 37.6 GB, DAS4Microseism on PubDAS)",
+     "source_url": "https://doi.org/10.1038/s41598-022-23606-x",
+     "quote": "We live-streamed 250 TB of DAS data from Svalbard to mid-Norway via Uninett's research network over 44 days",
+     "read_in_source": true
+    },
+    {
+     "archive": "LBL Imperial Valley dark fiber DAS (McGuire et al. 2026 Table 2)",
+     "bytes": 240000000000000,
+     "stated": "240 TB, 440 days",
+     "as_of": "2020 onward; article May 2026",
+     "public": "2-day subset only (1.09 TB on GDR submission 1499)",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "LBL Imperial Valley California Dark fiber 240 440 1 10 4 28 500 545 Ajo-Franklin et al. (2022)",
+     "read_in_source": true
+    },
+    {
+     "archive": "PoroTomo DAS, Brady Hot Springs (McGuire 2026 Table 2; PubDAS 2023 Table 3: 81,000 GB)",
+     "bytes": 81000000000000,
+     "stated": "81 TB, 15 days (GDR listing: original DASH SEG-Y 46.4 TB; DASH hdf5 copy 81.21 TB)",
+     "as_of": "March 2016",
+     "public": "yes (GDR/OEDI, doi:10.15121/1778858)",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "University of Wisconsin PoroTomo Nevada Custom 81 15 1 10 2 8.4 1000 5400 Wang et al. (2018)",
+     "read_in_source": true
+    },
+    {
+     "archive": "FOSSA Sacramento dark fiber DAS (Ajo-Franklin et al. 2019; Spica et al. 2023 gives 210 TB raw uncompressed)",
+     "bytes": 300000000000000,
+     "stated": "~0.3 PB raw at demobilization (Ajo-Franklin); 210 TB raw, ~300 TB incl. minimally processed secondary data (Spica)",
+     "as_of": "2017-07-28 to 2018-01-18",
+     "public": "11,680 GB subset on PubDAS",
+     "source_url": "https://doi.org/10.1038/s41598-018-36675-8",
+     "quote": "generated 128 TB of raw data in the first 3 months of operation and approximately 0.3 PB of raw data when the system was demobilized",
+     "read_in_source": true
+    },
+    {
+     "archive": "FORESEE Penn State campus dark fiber DAS (Zhu et al. preprint; McGuire 2026 Table 2 gives 46 TB over 270 d)",
+     "bytes": 75000000000000,
+     "stated": "75 TB over ~360 days (preprint); 46 TB (McGuire Table 2)",
+     "as_of": "2019-04-05 to ~2020-03",
+     "public": "29,338 GB on PubDAS",
+     "source_url": "https://se.copernicus.org/preprints/se-2020-103/se-2020-103-manuscript-version6.pdf",
+     "quote": "acquired 75 TB of data over the course of about 360 days since April 05 2019",
+     "read_in_source": true
+    },
+    {
+     "archive": "Caltech Pasadena DAS (McGuire et al. 2026 Table 2)",
+     "bytes": 22000000000000,
+     "stated": "22 TB, 365 days",
+     "as_of": "article May 2026",
+     "public": "not stated",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "Caltech Pasadena California Dark fiber 22 365 1 16 10 10 100 60 Wang et al. (2020)",
+     "read_in_source": true
+    },
+    {
+     "archive": "OOI Regional Cabled Array RAPID community DAS test",
+     "bytes": 26000000000000,
+     "stated": "about 26 TB, 4 days",
+     "as_of": "2021-11-01 to 2021-11-05",
+     "public": "yes (UW repository, doi:10.58046/5J60-FJ89)",
+     "source_url": "https://oceanobservatories.org/pi-instrument/rapid-a-community-test-of-distributed-acoustic-sensing-on-the-ocean-observatories-initiative-regional-cabled-array/",
+     "quote": "Note that the total volume of data is about 26 TB.",
+     "read_in_source": true
+    },
+    {
+     "archive": "OOI RCA multiplexed DAS test",
+     "bytes": 4000000000000,
+     "stated": "about 4 TB",
+     "as_of": "2024-05-06 to 2024-05-10",
+     "public": "yes",
+     "source_url": "https://oceanobservatories.org/pi-instrument/rapid-multiplexed-distributed-acoustic-sensing-das-at-the-ocean-observatory-initiative-ooi-regional-cabled-array-rca/",
+     "quote": "Note that the total volume of data is about 4 TB.",
+     "read_in_source": true
+    },
+    {
+     "archive": "OOI RCA multi-span DAS (Nokia 3.9 TB + OptoDAS 1.2 TB)",
+     "bytes": 5100000000000,
+     "stated": "3.9 TB + 1.2 TB",
+     "as_of": "2025-11-05 to 2026-01-28; news 2026-03",
+     "public": "yes",
+     "source_url": "https://oceanobservatories.org/2026/03/multi-span-fiber-sensing-expands-reach-of-ooi-regional-cabled-array/",
+     "quote": "Datasets include 3.9 TB of Nokia multi-span DAS data from both cables",
+     "read_in_source": true
+    },
+    {
+     "archive": "Santorini-Ios dark telecom fiber DAS (Igel et al. 2024, JGR Solid Earth)",
+     "bytes": 50000000000000,
+     "stated": "roughly 50 TB",
+     "as_of": "2021-10 to 2021-12",
+     "public": "unknown",
+     "source_url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/4c99a31f-533c-49f2-94db-e5fd270a4bbf/content",
+     "quote": "resulting in a total data volume of roughly 50 TB",
+     "read_in_source": true
+    },
+    {
+     "archive": "Vulcano/Sicily Telecom Italia submarine cable DAS (GFZ, INGV, TIM)",
+     "bytes": 20000000000000,
+     "stated": "around 20 TB, ~1 month",
+     "as_of": "press release 2022-04-26",
+     "public": "unknown",
+     "source_url": "https://www.gfz.de/en/press/news/details/echtzeitueberwachung-seismischer-ereignisse-mit-unterseeischem-glasfaserkabel-von-telecom-italia",
+     "quote": "During the experiment, around 20 Terabytes of data were continuously acquired",
+     "read_in_source": true
+    },
+    {
+     "archive": "Rhonegletscher glacier DAS, 9 km cable",
+     "bytes": 17600000000000,
+     "stated": "17.6 TB over 31 d",
+     "as_of": "2020-07-04 to 2020-08-04; published 2026-02-23",
+     "public": "unknown",
+     "source_url": "https://iopscience.iop.org/article/10.1088/3049-4753/ae375b",
+     "quote": "resulted in a total of 17.6 TB of data",
+     "read_in_source": true
+    },
+    {
+     "archive": "Global DAS Month, 32 DAS systems",
+     "bytes": 6800000000000,
+     "stated": "6.8 TB",
+     "as_of": "February 2023; published Nov 2023",
+     "public": "yes",
+     "source_url": "https://eprints.whiterose.ac.uk/id/eprint/204200",
+     "quote": "The data has a total size of 6.8 TB, and are available for free download.",
+     "read_in_source": true
+    },
+    {
+     "archive": "Faial-Flores submarine cable DAS, Azores (Matias et al. 2026)",
+     "bytes": 6680000000000,
+     "stated": "6.68 TB, ~40.7 GB/day",
+     "as_of": "Dec 2023 to Dec 2024; published 2026-09-24",
+     "public": "on request from the corresponding author",
+     "source_url": "https://www.mdpi.com/2076-3263/16/10/392",
+     "quote": "Over the deployment period, a total of 6.68 TB of DAS data were obtained, typically 40.7 GB/day.",
+     "read_in_source": true
+    },
+    {
+     "archive": "PubDAS repository, 2023 (8 datasets; non-FOSSA, non-FORESEE rows sum to 35.6 TB: Fairbanks 10,441 GB, Stanford-1 18,908 GB, Stanford-2 2,887 GB, Valencia 3,213 GB, others)",
+     "bytes": 90000000000000,
+     "stated": "~90 TB",
+     "as_of": "2023-03 (Spica et al., SRL 94(2A))",
+     "public": "yes",
+     "source_url": "https://doi.org/10.1785/0220220279",
+     "quote": "presently hosting eight DAS datasets, for a total of ∼90 TB",
+     "read_in_source": true
+    },
+    {
+     "archive": "PubDAS repository, 2026 (holdings, overlaps experiments above)",
+     "bytes": 110000000000000,
+     "stated": "about 110 TB, 9 datasets",
+     "as_of": "article May 2026 (Fig. 8 caption)",
+     "public": "yes",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "The repository contains 9 different DAS datasets, including 32 subsets from the Global DAS Month initiative (Wuestefeld et al., 2024) and about 110 TB of DAS data.",
+     "read_in_source": true
+    },
+    {
+     "archive": "DOE Geothermal Data Repository DAS holdings (McGuire et al. 2026; conflicts with DAS RCN 80 TB)",
+     "bytes": 275000000000000,
+     "stated": "about 275 TB from a few experiments (cited source Taverna et al. 2023 gives no DAS volume)",
+     "as_of": "article May 2026",
+     "public": "yes",
+     "source_url": "https://doi.org/10.1785/0220250067",
+     "quote": "about 275 TB of DAS data from just a few experiments and is rapidly expanding (Taverna et al., 2023)",
+     "read_in_source": true
+    },
+    {
+     "archive": "DOE GDR DAS for PoroTomo and Utah FORGE (DAS RCN Final Report)",
+     "bytes": 80000000000000,
+     "stated": "80 TB",
+     "as_of": "Zenodo 16924687, Aug-Sep 2025",
+     "public": "yes",
+     "source_url": "https://zenodo.org/records/16924687",
+     "quote": "Geothermal Data Repository provides storage of 80 TB of DAS data for the PoroTomo experiment at Brady Hot Springs, NV (Feigl et al., 2016) and the currently active FORGE experiment",
+     "read_in_source": true
+    },
+    {
+     "archive": "Imperial Valley Dark Fiber continuous DAS, public 2-day subset (GDR 1499; subset of the 240 TB row)",
+     "bytes": 1090000000000,
+     "stated": "1.09 TB",
+     "as_of": "recorded 2020-11-12/13; submitted 2023-12-14",
+     "public": "yes",
+     "source_url": "https://gdr.openei.org/submissions/1499",
+     "quote": "View Data Lake 1.09 TB",
+     "read_in_source": true
+    }
+   ],
+   "plot_low_bytes": 2000000000000000,
+   "plot_high_bytes": 10000000000000000,
+   "plot_basis": "Low end, 2.0e15 bytes: the deduplicated sum of experiment rows that survived, taking the smaller value wherever a source conflicts. The rows are Utqiagvik 150, Ridgecrest 122, Mammoth 97, Arcata 28, Mexico City 124, Rainier 100, Homer 120, Monterey ≥300, MARS 2018 3.5, Svalbard 250, Imperial Valley 240, PoroTomo 46.4 (the original SEG-Y), FOSSA 210, FORESEE 46, Pasadena 22, three OOI tests 35.1, Santorini 50, Vulcano 20, Rhonegletscher 17.6, Global DAS Month 6.8, Azores 6.68, and PubDAS datasets not counted elsewhere 35.6 (all TB). That gives 2,031 TB. Taking the larger value at each conflict gives 2,347 TB. These sums are my arithmetic on stated figures (TB = 1e12 bytes); no source states the total. Repository holdings (PubDAS 90/110 TB, GDR 80/275 TB) overlap these experiments and are left out of the sum. High end, 1e16 bytes: this is the author's upper bound, not a number derived from evidence. Several sources are absent from the floor. Utqiagvik and Monterey were still recording, and both are entered as 'so far' floors. Japan, China, Chile and European telecom campaigns are missing, and so is all oil and gas industry DAS. Data rates of about 100 TB/yr per long array (Table 1) and McGuire's projection of 'could feasibly reach 1000 TB/yr' make several more PB plausible, but no source documents it. Recommend the bar from 2e15 (documented) to 1e16 (author upper bound), with the 2 to 10 PB part marked as unverified.",
+   "author_estimate_check": "The evidence supports the lower half and cannot test the upper. Named, sourced experiments alone add to 2.0 to 2.3 PB (my computed sum, decimal), which is inside 1 to 10 PB and above its floor. So the claim of at least 1 PB is supported. 10 PB is neither supported nor contradicted, because no survey or review gives a community total and the largest likely pools (industry, Asia, arrays still recording) have no published volumes. The earlier candidate note that put the documented sum at about 1 PB was too low: it left out McGuire et al. 2026 Table 1, which adds about 1 PB on its own.",
+   "refutations": "Dropped or demoted after checking sources (read on 2026-12-07 from local pdftotext copies in /private/tmp/claude-501/s/705007983858/scratchpad/das and /private/tmp/claude-501/s/705007983858/scratchpad/dasvol, plus WebFetch of the OOI, GFZ, IOP, MDPI and White Rose pages):\n- Projected volumes, not holdings: McGuire 'data archiving needs could feasibly reach 1000 TB/yr' (1e15) and the Caltech Ridgecrest 2019 news release ('10 to 20 TB ... over the next few months', an expectation; I did not re-read the page).\n- PoroTomo OEDI bucket at 172.15 TB: duplicated formats. On the GDR 980 page the per-prefix listings show DASH SEG-Y at 46.4 TB, standardized H5 at 38.88 TB and hdf5 at 81.21 TB (plus about 3.3 TB DASV). The bucket holds about three copies of a single 81 TB (or 46 TB original) experiment.\n- SeaFOAM 130 TB (Romanowicz 2023): an 'estimated' one-year figure made at the start of recording, superseded by McGuire Table 1 at >300 TB for the same MARS array.\n- Arief et al. 2021, 128 TB: a restatement of FOSSA's first 3 months (Ajo-Franklin 2019 says '128 TB of raw data in the first 3 months', 12000 channels, 500 Hz). It double counts FOSSA, and its quote was partly rebuilt from search snippets.\n- Svalbard 308 TB vs 250 TB: the same campaign. 308 = 44 d x 7000 GB/d in McGuire Table 2; 250 TB is the volume Landro et al. stated as streamed. I kept 250 with 308 as the high value.\n- McGuire et al. contradicts itself between Table 1 and Table 2 (verified in pdftotext -raw of PDF p.16): Ridgecrest 160 vs 122, Mammoth 97 vs 152, Arcata 40 vs 28. Both enter the low/high sums.\n- FOSSA: 0.3 PB raw (Ajo-Franklin) vs 210 TB raw uncompressed and about 300 TB including secondary products (Spica 2023). Range kept.\n- GDR 275 TB (McGuire): the cited Taverna et al. 2023 paper contains no DAS volume (grep of its text), and the DAS RCN final report gives 80 TB. Kept as a holdings figure with that caveat and not summed.\n- Imperial Valley 1.09 TB, SAFOD 1.54 GB and the PubDAS subsets are public subsets of larger recordings, so they are excluded from the total.\n- Wilcock et al. 26 TB is the same OOI 2021 dataset as the OOI page.\n- The Azores public status is corrected from 'no' to 'on request' per the MDPI data availability statement.\nNot re-fetched this pass: the FORESEE preprint and Landro PMC pages online (both verified in local PDF text) and the Caltech news page (dropped).",
+   "confidence": "medium"
+  },
+  {
+   "application": "Simulations (geoscience and physics model-output archives). All 20 cited sources were downloaded on 2026-12-07 into /private/tmp/claude-501/s/705007983858/scratchpad/sim_dl, converted to text with pdftotext or an HTML strip, and searched for each quoted number. Every kept quote below was found verbatim, or with only whitespace differences, in that text.",
+   "kept": [
+    {
+     "archive": "CMIP6 on ESGF, distinct published datasets (federation-wide)",
+     "bytes": 16000000000000000,
+     "stated": "more than 16 PB of distinct datasets published (lower bound)",
+     "as_of": "2025-11-15 (ESGF Data Statistics, last access cited in the paper; CMIP6 submission closed 2025)",
+     "public": "yes (ESGF open access)",
+     "source_url": "https://gmd.copernicus.org/articles/19/8977/2026/gmd-19-8977-2026.html",
+     "quote": "Submission to CMIP6 closed in 2025 with more than 16 PB of distinct datasets published according to the ESGF Data Statistics service",
+     "read_in_source": true
+    },
+    {
+     "archive": "CMIP6 on ESGF, including replicas",
+     "bytes": 28000000000000000,
+     "stated": "almost 28 PB (14.8 million datasets, about 7.6 million distinct)",
+     "as_of": "2025-11-15 (last access date printed right after the sentence)",
+     "public": "yes; replicas double-count the 16 PB",
+     "source_url": "https://gmd.copernicus.org/articles/19/8977/2026/gmd-19-8977-2026.html",
+     "quote": "For CMIP6, more than 14.8 million datasets are available for a total of almost 28 PB of data, out of which about 7.6 million are distinct datasets and the remainder replicas",
+     "read_in_source": true
+    },
+    {
+     "archive": "CMIP6 on ESGF, including replicas (operator slide, ESGF2-US)",
+     "bytes": 25000000000000000,
+     "stated": ">25 PB including replicas; CMIP7 expected ~100 PB (projection, not plotted)",
+     "as_of": "2023-04-11",
+     "public": "yes",
+     "source_url": "https://science.osti.gov/-/media/ber/berac/pdf/202304/Hoffman_ESGF2_Data_BERAC_202304.pdf",
+     "quote": "CMIP6 totals >25 PB (including replicas) ... As of April 11, 2023",
+     "read_in_source": true
+    },
+    {
+     "archive": "LLNL primary US ESGF node collection (CMIP6, CMIP5 and related output, much of it replicas), copied to ANL and ORNL",
+     "bytes": 7500000000000000,
+     "stated": "~7.5 PB collection",
+     "as_of": "2022-05-04",
+     "public": "yes (ESGF); subset of the ESGF totals above, do not add",
+     "source_url": "https://science.osti.gov/-/media/ber/berac/pdf/202304/Hoffman_ESGF2_Data_BERAC_202304.pdf",
+     "quote": "replicate the entire ~7.5 PB collection of data to Argonne National Laboratory (ANL) and Oak Ridge National Laboratory (ORNL) ... 7.5 PB transferred between mid-Feb and May 4",
+     "read_in_source": true
+    },
+    {
+     "archive": "CEDA Archive CMIP6 holdings (UK ESGF node)",
+     "bytes": 3000000000000000,
+     "stated": "approximately three petabytes (of a total 20 PB produced across CMIP6)",
+     "as_of": "2021-10-05",
+     "public": "yes; subset of ESGF totals",
+     "source_url": "https://www.ceda.ac.uk/news/updates/2021/2021-10-05-cmip-and-esgf/",
+     "quote": "Currently, the CEDA Archive holds approximately three petabytes of CMIP6 data (of a total 20 Petabytes produced across the project).",
+     "read_in_source": true
+    },
+    {
+     "archive": "DKRZ ESGF node, original data (cited by Lavoie et al. 2026 from Kindermann et al. 2023)",
+     "bytes": 1500000000000000,
+     "stated": "1500 TB original, 2400 TB replicated",
+     "as_of": "2023-03",
+     "public": "yes; subset of ESGF totals",
+     "source_url": "https://gmd.copernicus.org/articles/19/8977/2026/gmd-19-8977-2026.html",
+     "quote": "For example, in March 2023, DKRZ hosted 1500 TB of original data and 2400 TB of replicated data (Kindermann et al., 2023).",
+     "read_in_source": true
+    },
+    {
+     "archive": "ECMWF MARS meteorological archive (operational and research data; mostly model fields, also observations)",
+     "bytes": 731000000000000000,
+     "stated": "around 731 petabytes; about 400 TB added daily",
+     "as_of": "2025-12",
+     "public": "mostly restricted; the open-data share is not stated on the cited page (not verified here)",
+     "source_url": "https://www.ecmwf.int/en/about/media-centre/key-facts-and-figures",
+     "quote": "As of December 2025, it contains around 731 petabytes of operational and research data, with about 400 terabytes being added daily.",
+     "read_in_source": true
+    },
+    {
+     "archive": "ECMWF Data Handling System (DHS: MARS about 75% of volume plus ECFS about 25%), primary copies",
+     "bytes": 510000000000000000,
+     "stated": "Total amount of primary data: 510 PB; secondary data: 188 PB",
+     "as_of": "2022-10",
+     "public": "mostly restricted",
+     "source_url": "https://www.ecmwf.int/en/computing/our-facilities/data-handling-system",
+     "quote": "MARS data represents about 75% of the volume of data stored in the DHS ... Total amount of primary data: 510 PB Secondary data: 188 PB",
+     "read_in_source": true
+    },
+    {
+     "archive": "ECMWF MARS at its relocation to Bologna",
+     "bytes": 450000000000000000,
+     "stated": "more than 450 PB primary (around 700 PB including backup copies); article now calls it exabyte-scale, growing ~480 TB/day",
+     "as_of": "2022 (move year stated in the article dated 2026-03-23)",
+     "public": "mostly restricted",
+     "source_url": "https://www.ecmwf.int/node/31124",
+     "quote": "In 2022, ECMWF completed one of the most complex infrastructure migrations ... At the time, the archive contained more than 450 petabytes of primary data (around 700 petabytes including backup copies).",
+     "read_in_source": true
+    },
+    {
+     "archive": "NCAR HPSS tape archive (curated data archives and modelling data; retired 2021-10-01)",
+     "bytes": 93000000000000000,
+     "stated": "more than 93 petabytes and 300 million files at peak",
+     "as_of": "early 2020",
+     "public": "no (allocation-based project storage)",
+     "source_url": "https://cisl.ucar.edu/news/the-end-of-archive-ncar-powers-hpss",
+     "quote": "At its peak in early 2020, the volume of data archived in HPSS had grown to more than 93 petabytes and 300 million files.",
+     "read_in_source": true
+    },
+    {
+     "archive": "NCAR Campaign Storage (/glade/campaign, successor project storage)",
+     "bytes": 21000000000000000,
+     "stated": "over 21 PB stored of 43 PB capacity (48% full)",
+     "as_of": "2020-04-20",
+     "public": "no (project storage)",
+     "source_url": "https://www.cisl.ucar.edu/sites/default/files/2025-05/StorageSpacesTutorial.pdf",
+     "quote": "43 PB total capacity (as of 4/20/20) ● Currently over 21 PB of data stored",
+     "read_in_source": true
+    },
+    {
+     "archive": "NCAR Research Data Archive (RDA, now inside GDEX); mixes observations, reanalyses and model output",
+     "bytes": 14000000000000000,
+     "stated": "over 14 PB archived; staff published over 5 PB of new datasets during GDEX development",
+     "as_of": "FY2025",
+     "public": "largely yes (public share not stated)",
+     "source_url": "https://www.cisl.ucar.edu/cisl-annual-report-fy2025",
+     "quote": "In FY25, the popular Research Data Archive (RDA) had grown to over 14 PB of archived data",
+     "read_in_source": true
+    },
+    {
+     "archive": "E3SM (DOE Energy Exascale Earth System Model) published native output",
+     "bytes": 1500000000000000,
+     "stated": "nearly 1.5 PB published native data; over 60 TB published CMIP6 (45 TB E3SM-generated)",
+     "as_of": "2024-05-23",
+     "public": "yes (published)",
+     "source_url": "https://e3sm.org/?p=71712",
+     "quote": "Nearly 1.5 petabytes of published native data (Fig. 1a). Over 60 terabytes of published CMIP6 data: 45 terabytes E3SM-generated",
+     "read_in_source": true
+    },
+    {
+     "archive": "E3SM v1 campaigns, long-term zstash archive at LLNL (project wiki)",
+     "bytes": 1429700000000000,
+     "stated": "TOTAL ALL MODELS-CAMPAIGNS 1429.7 TB (1_0-HR 742.0 TB, still growing)",
+     "as_of": "2021-11-23 (page update date)",
+     "public": "partly (subsets on ESGF; the full zstash archive is not stated as public)",
+     "source_url": "https://e3sm.atlassian.net/wiki/spaces/DOC/pages/1237680874/E3SM+Archive+-+Data+Source+and+Transfer+Status",
+     "quote": "TOTAL ALL MODELS-CAMPAIGNS 1429.7 TB",
+     "read_in_source": true
+    },
+    {
+     "archive": "SCEC CyberShake Study 22.12 (Southern California) retained data products",
+     "bytes": 75000000000000,
+     "stated": "75 TB, 16 million files, 40 billion records (15 TB LF seismograms, 60 TB broadband seismograms)",
+     "as_of": "2024-09-02 (slides)",
+     "public": "partial: stored at USC CARC; the slides say full download is difficult and offer subsets through the CyberShake Data Access Tool",
+     "source_url": "https://strike.scec.org/scecwiki/images/3/32/CyberShake_Data_Lake_workshop.pdf",
+     "quote": "Total 40 billion 16 million 75 TB ● Data currently stored at Center for Advanced Research Computing at USC",
+     "read_in_source": true
+    },
+    {
+     "archive": "SCEC CyberShake Study 22.12 output staged to USC CARC (peer-reviewed paper, Callaghan et al. 2024, Front. HPC)",
+     "bytes": 74000000000000,
+     "stated": "19 million output files totalling 74 TB",
+     "as_of": "2023-04 (study end)",
+     "public": "partial: the Data Availability Statement names a Globus Collection 'SCEC CyberShake Study 22.12 BB'; open (no-login) access not verified",
+     "source_url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2024.1360720/pdf",
+     "quote": "automatically staged 19 million output files totaling 74 TB back to archival storage on the University of Southern California's Center for Advanced Research Computing systems",
+     "read_in_source": true
+    },
+    {
+     "archive": "SCEC CyberShake Study 24.8 (Northern California) output data products",
+     "bytes": 36000000000000,
+     "stated": "36 TB / 9 million files",
+     "as_of": "2024-12 (AGU24 slides; study ran 45 days in 2024)",
+     "public": "partial",
+     "source_url": "https://strike.scec.org/scecwiki/images/a/ae/AGU24_CyberShake_24_8_presentation.pdf",
+     "quote": "Produced 36 TB / 9 million files of output data products",
+     "read_in_source": true
+    },
+    {
+     "archive": "Johns Hopkins Turbulence Database (JHTDB), 32,768^3 forced isotropic DNS (one snapshot, per the homepage)",
+     "bytes": 500000000000000,
+     "stated": "approximately 1/2 petabyte",
+     "as_of": "2025 (README undated)",
+     "public": "yes (JHTDB web services; zarr on ceph)",
+     "source_url": "https://turbulence.idies.jhu.edu/docs/README_isotropic32768.pdf",
+     "quote": "The dataset is approximately 1/2 Petabytes in size.",
+     "read_in_source": true
+    },
+    {
+     "archive": "JHTDB channel flow DNS (homepage also lists isotropic 100 TB, transitional BL 105 TB, MHD 50 TB, LES ABL 40 TB, buoyancy 27 TB, high-Re channel 20 TB, rotating stratified 5 TB)",
+     "bytes": 130000000000000,
+     "stated": "130 TB",
+     "as_of": "undated homepage, read 2026-12-07",
+     "public": "yes",
+     "source_url": "https://turbulence.idies.jhu.edu/home",
+     "quote": "a DNS of forced, fully developed turbulent channel flow (130 TB)",
+     "read_in_source": true
+    },
+    {
+     "archive": "EarthScope/IRIS Syngine Instaseis (AxiSEM) database iasp91_2s, largest Earth model; the 10 listed Earth databases sum to about 9.2 TB (my arithmetic)",
+     "bytes": 2000000000000,
+     "stated": "2.0 TB",
+     "as_of": "2024-12-19 (Wayback snapshot)",
+     "public": "yes as an on-demand synthetics service; bulk download not stated",
+     "source_url": "https://web.archive.org/web/20241219203312/https://ds.iris.edu/ds/products/syngine/",
+     "quote": "iasp91_2s 2-100 0.483 0.1 3699 0-700000 vertical and horizontal IASP 91 2.0 TB",
+     "read_in_source": true
+    },
+    {
+     "archive": "Instaseis complete global reciprocal database at 2 s period, 1 h length (design size)",
+     "bytes": 1000000000000,
+     "stated": "about 1 TB",
+     "as_of": "2015 (van Driel et al., Solid Earth 6)",
+     "public": "yes (served through Syngine)",
+     "source_url": "https://se.copernicus.org/articles/6/701/2015/se-6-701-2015.pdf",
+     "quote": "a complete reciprocal database including all three components, all epicentral distances and sources down to 700 km and 1 h of seismogram length accurate down to 2 s period, is about 1 TB in size.",
+     "read_in_source": true
+    }
+   ],
+   "plot_low_bytes": 16000000000000000,
+   "plot_high_bytes": 1000000000000000000,
+   "plot_basis": "The two ends of the bar map onto the two colour classes the user asked for. The low end is what is already public: CMIP6 distinct at 16 PB (a lower bound). Adding E3SM native (1.5 PB), JHTDB (about 1.0 PB, my sum of the listed datasets), CyberShake (0.11 PB) and Syngine (0.009 PB) gives about 18.6 PB, which on a log axis is the same point as 16 PB. The high end is what exists but is mostly not public. ECMWF MARS at 731 PB (Dec 2025) plus NCAR HPSS at 93 PB (2020 peak) plus CMIP6 with replicas at 28 PB comes to about 0.85 EB. ECMWF's 2026 article calls MARS alone 'exabyte-scale', so I round the high end to 1e18 B. This is a floor on what exists, not a ceiling: DKRZ, the Met Office, NOAA GFDL and DOE leadership-facility project storage have no stated totals in this evidence. Caveats: MARS includes observations, so not all of it is simulation output. The NCAR figures are from 2020. The ESGF node holdings (LLNL, CEDA, DKRZ) are subsets of the ESGF totals and must not be added. The ESGF and ECMWF numbers are lower bounds or rounded 'around' values.",
+   "author_estimate_check": "Cannot test a number. The user request gives no figure for simulations. It only asks for a separate colour scale showing the potential if simulation archives were made public. The evidence supports that framing. Public, curated simulation data (ESGF CMIP6, E3SM, JHTDB, CyberShake, Syngine) totals about 19 PB. Known non-public or restricted holdings (ECMWF and NCAR) are about 0.8 EB. So roughly 2% of the stated volume is public, a gap of about 1.6 orders of magnitude. The physics-curated sets the user mentions are small: JHTDB is about 1 PB in total and its largest single set is 0.5 PB.",
+   "refutations": "Rejected as holdings:\n(1) JHTDB 'more than 2.5 petabytes' is a planned scope at the 2021 NSF award, not a measured holding. The page metadata dates it 2021-05-01, not 2021-04-30.\n(2) CyberShake 22.12 '2.5 PB managed' and 24.8 '1 PB managed' are working volumes during the runs, mostly strain Green tensors, and were not retained. The Frontiers paper says 'about 2.5 PB of total temporary and output data, of which 74 TB was output data products'.\n(3) Hoffman's 'CMIP7 ~100 PB' is a projection, so it is not plotted.\n\nCorrections to kept rows:\n(a) Candidate set 2 labelled 510 PB as 'ECMWF MARS primary data'. The page says 510 PB is all primary data in the DHS, where MARS is about 75% of the volume and ECFS the rest. It is relabelled.\n(b) Candidate set 1 said the Bologna-move year was not quoted. The article says 'In 2022', so the 450 PB / 700 PB figure is dated 2022.\n(c) Candidate set 2 said the CMIP6 28 PB sentence carried no date. The GMD page prints 'last access: 15 November 2025' right after it.\n(d) The RDA '5 PB of new datasets' wording is confirmed as 'over 5PB of new datasets'. A separate '5 PB of new tape' sentence on the same page is about tape capacity, not data.\n(e) CyberShake public access: the paper names a Globus Collection, but I did not test whether it opens without a login. It is marked partial.\n\nNot refuted but caveated: MARS holds observations as well as model output, and RDA mixes observations, reanalysis and model output. ESGF node figures overlap with the federation totals. No source states an ECMWF open-data share by volume. No source in either candidate set gives a stored volume for DOE exascale SCREAM output.",
+   "confidence": "medium"
+  }
+ ],
+ "simulations": [
+  {
+   "dataset": "The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",
+   "bytes": 15000000000000,
+   "grades": [
+    {
+     "criterion": "B1 diversity and independence",
+     "percent": "75",
+     "votes": "lens1 75, lens2 75, lens3 75; median 75, kept",
+     "evidence": "All three lenses agree. Table 1 and Table 4 list 16 datasets from at least 9 solver families (Clawpack, Dedalus, Athena++, ASURA-FDPS, nu-bhlight, TurMix3D, Fortran MPI, Matlab, Python). App. C gives explicit parameter grids: rayleigh_benard has 35 Ra x Pr sets x 50 ICs = 1750 runs, MHD has 10 Mach settings, and gray_scott has 6 (f,k) pairs x 200 ICs. Independence is weak for some datasets. convective_envelope_rsg is '29 (they are cuts of one long trajectory)' with the 'same physical parameters'. post_neutron_star_merger has 8 trajectories. viscoelastic_instability has one Re/Wi, supernova_explosion has one T0/rho0, and planetswe varies only its ICs. GitHub issue #106 (verified open on 2026-12-07, 0 comments) reports that shear_flow u_x, u_y and p are identical across Schmidt numbers to float32 rounding (max |du| 6.0e-8), so nominally separate trajectories duplicate 3 of 4 fields. No dataset gives a count of effectively independent samples.",
+     "source": "arXiv:2412.00568 Table 1, Table 4, App. C, Datasheet Q7; polymathic-ai.org dataset pages; GitHub issue #106"
+    },
+    {
+     "criterion": "B2 distribution",
+     "percent": "50",
+     "votes": "lens1 50, lens2 50, lens3 50; median 50, kept",
+     "evidence": "All three lenses agree. App. C states how each parameter space is sampled, as discrete grids chosen 'across a sensible range of simulation parameters' (App. B.1). The answer to Datasheet Q24 (sampling strategy) is 'N/A', and Q7 says the collection is not representative of anything larger. The paper analyses none of the following: imbalance across parameter cells, field-value or target distributions, or how often rare regimes occur. Viscoelastic edge states and the four attractors are named, but their frequencies are not given. Two counts do not reconcile: helmholtz_staircase gives 32 source positions in one place and lists a 9 x 7 = 63 grid in another, and several datasets do not state ICs per cell. Temporal downsampling of up to 100x or more was tuned so the identity predictor keeps non-negligible error (Q30-31). That choice shapes the stored distribution of step-to-step change.",
+     "source": "arXiv:2412.00568 App. B.1, App. C, Datasheet Q7, Q24, Q30-31"
+    },
+    {
+     "criterion": "B3 noise",
+     "percent": "50",
+     "votes": "lens1 50, lens2 50, lens3 50; median 50, kept",
+     "evidence": "All three lenses agree. Datasheet Q13 says 'many of these simulations are under-resolved given the equation parameters used', which acts as implicit-LES numerical viscosity. Q38 advises against inverse parameter estimation for that reason. Raw time steps were discarded after downsampling 'upwards of 100' (Q30-31). MHD was run at 256^3 and stored at 64^3 after an ideal low-pass filter. Storage is fp32. helmholtz_staircase quotes 7-8 digit accuracy. Quality checks cover only NaNs, grid and time-step uniformity, and file consistency. Otherwise the paper relies on solvers being 'validated extensively within their own projects' (Q23). No dataset reports a convergence study or a quantified error. Defects found after release: viscoelastic_instability was deprecated for 'processing errors' (README; issue #74, duplicated frames from an HPC I/O fault), and one acoustic_scattering_inclusions trajectory was replaced in v1.1.0.",
+     "source": "arXiv:2412.00568 Datasheet Q13, Q23, Q30, Q31, Q38; Sec. 3.1; App. C; GitHub README, issue #74, release v1.1.0"
+    },
+    {
+     "criterion": "B5 labels or learning structure",
+     "percent": "75",
+     "votes": "lens1 75, lens2 75, lens3 75; median 75, kept",
+     "evidence": "All three lenses agree. Q9 says 'There are not fixed labels', but the learning structure is defined: next-snapshot prediction from a 4-step history (Sec. 3-4), scored by VRMSE per field, with rollout windows 6-12 and 13-30 (Tables 2-3, App. E.3). The HDF5 schema (App. B.3) is self-describing, with typed scalar, vector and tensor fields, and a format checker is provided. Provenance is given for each dataset: solver, equations, parameters, hardware and run time (Table 4, App. C). Gaps: the choice of input and target is left to the user ('outputs all fields as a dictionary'), and generating code is released only 'when possible' (Q32). There are also open coordinate-metadata errors that matter for physics-aware losses: #98 (rayleigh_benard Chebyshev axis) and #100 (euler_multi_quadrants time stores frame indices).",
+     "source": "arXiv:2412.00568 Sec. 3, Sec. 4, Tables 2-4, App. B.3, App. C, App. E.3, Datasheet Q9, Q32; GitHub issues #98, #100"
+    },
+    {
+     "criterion": "B6 dimensionality",
+     "percent": "75",
+     "votes": "lens1 100, lens2 75, lens3 75; median 75, kept",
+     "evidence": "Lens 1's 100 was not adopted, because the other two lenses quote checkable gaps. Table 1 gives coordinates, resolution, n_steps and n_traj for every dataset; grids run from 64^3 to 1024x256 and n_traj from 8 to 10,000. Array shape is (n_traj, n_steps, coord1, coord2[, coord3]) in fp32. Table 4 gives per-dataset sizes from 6.9 GB to 5170 GB, 15 TB in total. Benchmark compute is stated: models of 15-20M parameters, each capped at 12 h on one H100 (App. E.1). The gaps: n_traj overstates independent samples (convective_envelope_rsg is one run cut into 29 pieces). Counts conflict: helmholtz_staircase sources are 32 vs 63, and issue #85 reports that n_trajectories_per_file does not match the total. MHD_64 run time and hardware are blank in Table 4. Four large datasets got fewer than 5 epochs within the 12 h cap.",
+     "source": "arXiv:2412.00568 Sec. 3, Table 1, Table 4, App. B.3, App. E.1; GitHub issue #85"
+    },
+    {
+     "criterion": "B7 partitioning",
+     "percent": "50",
+     "votes": "lens1 50, lens2 25, lens3 50; median 50, kept",
+     "evidence": "The median of 50 holds: grouped splits are partly met, and held-out regimes and transfer tests are absent. Q12 reads: 'for each set of simulation parameters, we apply an 80/10/10 split along the initial conditions'. Whole trajectories are therefore grouped, and the split ships as train/valid/test folders. Lens 1 confirmed from the Hugging Face listing that rayleigh_benard data/test holds all 35 parameter files, so every regime appears in every split. Datasets with too few runs use temporal blocks 'not necessarily in order', so one trajectory (convective_envelope_rsg is a single run) spans splits. Transfer across parameters, dimensionality and time step is only proposed in App. D, and Tables 2-3 report only in-distribution results. Lens 2's leakage evidence is real. I verified on 2026-12-07 that issue #106 is open with 0 comments; it reports that in shear_flow v2.0, 28/28 validation and 28/28 test ICs at every Re are in train at another Schmidt number. It was not used to drop the grade, for two reasons: it affects 1 of 16 datasets, and it is a user report the maintainers have not confirmed. Downstream users should treat shear_flow test scores for u_x, u_y and p as contaminated.",
+     "source": "arXiv:2412.00568 Sec. 3, Datasheet Q12, App. D, Tables 2-3; huggingface.co/api/datasets/polymathic-ai/rayleigh_benard/tree/main/data/test; GitHub issue #106 (state checked 2026-12-07)"
+    }
+   ],
+   "summary": "I kept the median on all six criteria for The Well. The final grades are B1 75, B2 50, B3 50, B5 75, B6 75 and B7 50. Two criteria had a dissenting lens. On B6, lens 1 gave 100, but I kept 75 because lenses 2 and 3 quote checkable gaps: n_traj overstates the number of independent samples, the helmholtz_staircase counts conflict (32 vs 63) and issue #85 reports a mismatch in trajectory counts. On B7, lens 2 gave 25 for the shear_flow leak reported in GitHub issue #106. I checked the issue with gh on 2026-12-07: it is open with 0 maintainer comments. I kept 50 because it affects 1 of 16 datasets and the maintainers have not confirmed it; the leak is still recorded in the evidence. The authors state the size as '15 TB across 16 datasets', which is 1.5e13 bytes. That matches the repo record docs/archive_readiness_2026-10-30/simulation_corpora.json (bytes 15e12, computed false) and paper/jgrmlc_commentary/figures/data/figure2_simulations.csv. It is the authors' stated total, not a sum of file sizes."
+  },
+  {
+   "dataset": "PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",
+   "bytes": 3902903970421,
+   "grades": [
+    {
+     "criterion": "B1 diversity and independence",
+     "percent": "75",
+     "votes": "L1 75 / L2 75 / L3 75; median 75, kept",
+     "evidence": "Table 1 lists 11 PDE families in 1D, 2D and 3D, with 'different parametrizations leading to 35 datasets'. Datasheet K.2 counts the parameter files: advection 6 (beta), Burgers 12 (nu), 1D diffusion-reaction 16 (nu, rho), compressible NS with 15 (eta, zeta, M, IC, BC) configurations. Solver families are documented in App. D: upwind FD, HLLC+MUSCL, PyClaw FVM, PhiFlow, FVM with RK4. Samples are independent random initial conditions (K.2 item 7). Gaps: each family has a coarse discrete grid of 4 to 16 values. Diffusion-sorption, 2D diffusion-reaction, incompressible NS (nu=0.01) and shallow water (only dam radius ~U(0.3,0.7)) each have one physics setting. 3D has only 100 runs. GitHub issue #102 (open, no maintainer reply) reports byte-identical Darcy coefficient fields at indices 9676/9825 and 1214/4029 in 2D_DarcyFlow_beta0.01_Train.hdf5. That issue was read by Lens 2, not rerun. It does not move the grade off the 75 median.",
+     "source": "arXiv:2210.07182v7 Table 1, Sec. 2, App. D, App. K.2 items 2 and 7, K.5 item 4; GitHub issue #102"
+    },
+    {
+     "criterion": "B2 distribution",
+     "percent": "50",
+     "votes": "L1 50 / L2 50 / L3 50; median 50, kept",
+     "evidence": "Input distributions are specified and can be checked. Eq. 8 sinusoid ICs: A~U[0,1], phi~U(0,2pi), integer k up to k_max, with abs-value and window operations at 10% (App. D.1). Incompressible NS uses Gaussian random fields (tau_v0=-3, sigma_v0=0.15). Shallow-water radius ~U(0.3,0.7). Riemann shock tubes use random states and a random discontinuity location (D.5). The parameter space is a hand-picked log-spaced grid with no stated design. Missing: target or solution distributions, any rare-regime or imbalance analysis, and a justification for the grid. Sample counts are unequal: 10,000 (1D), 1,000 (2D), 100 (3D), with 3D limited by storage (K.5). GitHub issue #94 (open, reproduced by two users with matching MD5s) reports frozen, spatially uniform samples for rho >= 5 in 1D reaction-diffusion, caused by float32 stagnation. If correct, the stiff regime is missing from the targets. Read from the issue, not rerun.",
+     "source": "arXiv:2210.07182v7 Table 1, App. D.1, D.5-D.7, App. K.5; GitHub issue #94"
+    },
+    {
+     "criterion": "B3 noise",
+     "percent": "25",
+     "votes": "L1 25 / L2 25 / L3 50; median 25, kept",
+     "evidence": "Datasheet K.2 item 9 answers 'No' on errors and noise and says discretization error 'should be minimal because our dataset was generated with a relatively high resolution'. Nothing supports this claim. Solver schemes and orders are named (App. D). The only quantitative check is App. H, Table 18, and it covers 2D diffusion-reaction only (512x512 reference vs 128x128; low-resolution solver nRMSE 2.8). The authors write there that 'further sensitivity analysis ... is required ... to determine if the resolution is fine enough to be assumed as the ground truth.' The other 10 PDEs have no convergence study or error bars. K.4 screened only for all-zero or NaN outputs. Two open issues (#94 float32 freezing, #102 unconverged Darcy pseudo-steady states) contradict the 'minimal error' claim. Both were read, not rerun. Lens 3's 50 credits the named schemes and the single App. H check. That evidence is the same evidence the 25 lenses cited, so it does not justify leaving the median.",
+     "source": "arXiv:2210.07182v7 App. D, App. H Table 18, App. K.2 item 9, K.4; GitHub issues #94, #102"
+    },
+    {
+     "criterion": "B5 labels or learning structure",
+     "percent": "75",
+     "votes": "L1 75 / L2 75 / L3 75; median 75, kept",
+     "evidence": "Targets are formally defined. Sec. 3.1 Eq. 1 sets up the forward propagator v(t-l..t-1) -> v(t), with one-step, autoregressive and pushforward variants, plus inverse problems for the IC or parameter (App. C.1). Metrics are defined: RMSE, nRMSE, max error, cRMSE, bRMSE, and fRMSE in bands k 0-4, 5-12 and 13+ (Sec. 3.3, App. B). Layout is [b,t,x1..xd,v] in HDF5, with physical parameters as YAML attribute strings (K.10). Provenance: generation scripts and Hydra configs are in the GitHub repo, solvers are named, data are at DaRUS doi:10.18419/darus-2986 and models at darus-2987. Gaps: no per-sample seed is stated, so one sample cannot be regenerated from metadata. Parameters are often only in filenames (issue #56, missing 'nu'). Darcy targets are a pseudo-time slice, not a verified steady state (#102). Nt differs between Table 1 and K.2 (advection 200 vs 201; diffusion-sorption 100 vs 101).",
+     "source": "arXiv:2210.07182v7 Sec. 3.1, 3.3, App. B, C.1, K.2 item 5, K.10; GitHub README; issues #56, #102, #103"
+    },
+    {
+     "criterion": "B6 dimensionality",
+     "percent": "75",
+     "votes": "L1 75 / L2 75 / L3 75; median 75, kept",
+     "evidence": "Shape, resolution and count are given per dataset (Table 1, K.2). Examples: 1D 1024 x 200 steps x 10,000; 2D CFD 512^2 x 21 x 1,000; incompressible NS 256^2 x 1000 x 1,000; 3D CFD 128^3 x 21 x 100 with 5 variables; Darcy 128^2 with no time axis. Per-file sizes are 1D 4-20 GB, 2D 6-100 GB, 3D 60-80 GB (K.9). Compute: GPUs are named (RTX 2080; 3090 for 3D), and simulation, inference and training times are in Table 17 and App. F/G (e.g. 2D CFD training 107,567 s). The README exposes reduced_resolution and reduced_batch. Gaps: the paper states no total volume. 3D baselines were trained at 64^3, not the released 128^3 (App. F). 2D/3D CFD has only 21 time steps. There is no scaling analysis.",
+     "source": "arXiv:2210.07182v7 Table 1, Sec. 4.4, App. D, F, G, K.2, K.9, K.10; GitHub README"
+    },
+    {
+     "criterion": "B7 partitioning",
+     "percent": "25",
+     "votes": "L1 25 / L2 25 / L3 50; median 25, kept",
+     "evidence": "The split is a 90/10 split by sample index inside each parameter file (Sec. 4.1, App. C). Datasheet K.2 item 8 says: 'There are no recommendations for the data split. Users can experiment defining the data split as a hyperparameter.' Code, read directly by all three lenses (pdebench/models/fno/utils.py lines 512-566): FNODatasetSingle takes the first int(N*0.1) samples as test, while FNODatasetMult takes the last fraction of sorted seed keys. The two loaders use opposite conventions. Train and test always share PDE, parameters and BC. No grouped or held-out parameter, physics or BC split exists. 'Unseen physical parameters' is listed only as a possible future use (K.5 item 3). The one transfer test is temporal extrapolation (FNO, 1D advection and Burgers, trained to half the horizon), reported separately in Sec. 4.3, Fig. 5c. Lens 3's 50 rests on the split being documented and checkable. The rubric asks for grouped or held-out partitioning, and the authors decline to recommend any split, so the median stands.",
+     "source": "arXiv:2210.07182v7 Sec. 4.1, 4.3 Fig. 5c, App. C, K.2 item 8, K.5 item 3; github.com/pdebench/PDEBench pdebench/models/fno/utils.py"
+    }
+   ],
+   "summary": "All six PDEBench criteria (arXiv:2210.07182v7) stay at the median of the three gradings, so no evidence-based change was needed: B1 75, B2 50, B3 25, B5 75, B6 75, B7 25. Lenses 1 and 2 agreed everywhere. Lens 3 graded B3 and B7 at 50, citing the named solver schemes, the one App. H resolution check and a split that can be checked in code. Those are the same facts the 25 graders cited, so they do not justify moving off the median.\n\nSize: the authors give no total in their own words. The paper states only per-file ranges (App. K.9: 1D 4-20 GB, 2D 6-100 GB, 3D 60-80 GB), and the GitHub README gives no size. The bytes field (3,902,903,970,421, about 3.90 TB) is my sum of the filesize fields for the 336 files in the authors' own DaRUS deposit, doi:10.18419/darus-2986, version 8.0, released 2024-02-13. I fetched it today from the Dataverse API into /private/tmp/claude-501/s/705007983858/scratchpad/darus/meta.json. It is a figure derived from the archive's file listing, not a sentence the authors wrote. Label it that way if it goes into the figure or text.\n\nLens 2 drew on GitHub issues #94 (frozen 1D reaction-diffusion samples for rho >= 5) and #102 (duplicate Darcy inputs with different targets). Those issues were read, not rerun. They support the B2, B3 and B5 gaps but did not set any grade."
+  },
+  {
+   "dataset": "ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",
+   "bytes": 41200000000000,
+   "grades": [
+    {
+     "criterion": "B1 diversity and independence",
+     "percent": "50",
+     "votes": "lens1=50, lens2=25, lens3=50; median 50 kept",
+     "evidence": "All three lenses agree on the facts. There is one simulator (E3SM-MMF v2.1.0) under one forcing (2005-2014 SST and sea-ice climatology). Each of three configurations (high-res real geography, low-res real geography, low-res aquaplanet) is a single 10-year run plus 2 months, and the first month is spin-up. No ensemble or perturbed-parameter family is released. The authors write that 'the impacts of global climate change and inter-annual variability are absent in this initial version'. Lens 2's 25 rests on the same facts, so it does not justify leaving the median. Independence is partly handled: a one-month gap 'to prevent test set contamination via temporal correlation' and every-7th-timestep subsampling. No effective number of independent samples is given; 5.7e9 counts columns x timesteps. The diversity is acknowledged and narrow, and independence is treated in part, which fits 50.",
+     "source": "arXiv:2306.08754v6 Secs. 3, 4, 6, 7 and datasheet; leap-stc.github.io/ClimSim/dataset.html; arXiv:2605.22248 Sec. 5 (cited by lens 2)"
+    },
+    {
+     "criterion": "B2 distribution",
+     "percent": "50",
+     "votes": "lens1=50, lens2=50, lens3=50; unanimous",
+     "evidence": "Inputs and targets are defined: 124/128 in the standard set and 617/368 in the expanded set, 60 levels (SI Table 1). Per-variable 100-bin histograms with moments and quantiles ship in dataset_statistics/; lens 3 confirmed the folder exists through a GitHub API listing. Normalization is described. Long-tailed precipitation and near-zero-variability upper-level dq/dt and PRECSC are flagged qualitatively. Missing: counts of rare regimes and imbalance, any stratified sampling, and any sampling of a parameter space (there is a single forcing state). Lens 2 adds that Stanley-Clamp et al. 2026 (arXiv:2605.22248, App. C.1.1) find year-to-year drift in the upper atmosphere that the dataset documentation does not flag.",
+     "source": "arXiv:2306.08754v6 Secs. 4.1, 6, SI Sec. 2; github.com/leap-stc/ClimSim dataset_statistics/; arXiv:2605.22248 App. C.1.1"
+    },
+    {
+     "criterion": "B3 noise",
+     "percent": "50",
+     "votes": "lens1=75, lens2=50, lens3=50; median 50 kept",
+     "evidence": "The sources of noise are named. Targets are chaotic and depend on sub-grid CRM state that the dataset does not contain. The reference runs are not bit-for-bit reproducible, and three control runs estimate the spread. Resolution limits are listed (2D CRM, 64 columns at 2 km, scale separation, no ocean coupling, no aerosol radiative effects), and water conservation is off by a few percent. Lens 1's 75 is outweighed by quoted evidence from lens 2. There is no per-variable noise floor. Upper-level targets are noise in practice: Hu et al. (arXiv:2407.00124) call stratospheric tendencies 'too small and noisy to predict'. Stanley-Clamp et al. say the top 15 levels 'contribute noise rather than signal'. Downstream papers zero those levels, but the release ships no documented mask. Users must discover what is signal, so 50.",
+     "source": "arXiv:2306.08754v6 Secs. 4.5, 5.3, 6, SI 5.1, 6.3.5; arXiv:2407.00124v4; arXiv:2511.20963; arXiv:2605.22248 App. C.1.1"
+    },
+    {
+     "criterion": "B5 labels / learning structure",
+     "percent": "75",
+     "votes": "lens1=75, lens2=75, lens3=75; unanimous",
+     "evidence": "The supervised structure is explicit. Each sample is one column at one 20-minute step: inputs are the host-model state, and targets are tendencies from the embedded CRM plus surface fluxes. Input and output files are paired as E3SM-MMF.mli.* and .mlo.*. Variables, units and dimensions are in SI Table 1. Provenance is E3SM-MMF v2.1.0 on NERSC Perlmutter; Lin et al. give the compset as F2010-MMF1, ne4pg2. Licences are CC-BY-4.0 for data and Apache-2.0 for code, and the preprocessing notebooks are in the repo. Minor gaps: precipitating water species are missing, so conservation cannot be closed exactly; no restart files were released; and no pinned source commit or namelist was found.",
+     "source": "arXiv:2306.08754v6 Secs. 3-4, SI Table 1, datasheet; leap-stc.github.io/ClimSim/dataset.html; arXiv:2511.20963"
+    },
+    {
+     "criterion": "B6 dimensionality",
+     "percent": "75",
+     "votes": "lens1=75, lens2=75, lens3=75; unanimous",
+     "evidence": "Shape and scale are stated and can be checked. High-res: 21,600 columns, 5,676,480,000 instances, 41.2 TB. Low-res: 384 columns, 100,915,200 instances, 744 GB per configuration. Both have 60 levels at a 20-minute step. Generation took about 9,800 A100 GPU-hours. Per-model training cost is reported, for example MLP 1.75M parameters and 3.50 MFLOPs per sample, and a CNN search of 12 h on 8 V100s. Gaps: no effective-sample-size estimate despite autocorrelation, and baselines and follow-up work train on low-res 'for computational reasons', so the 41 TB headline overstates what is used at scale.",
+     "source": "arXiv:2306.08754v6 Sec. 3, SI Sec. 3, datasheet; leap-stc.github.io/ClimSim/dataset.html; arXiv:2407.00124v4; arXiv:2511.20963"
+    },
+    {
+     "criterion": "B7 partitioning",
+     "percent": "50",
+     "votes": "lens1=50, lens2=50, lens3=50; unanimous",
+     "evidence": "The split is a temporal block split. Train runs 0001-02 to 0008-01, validation 0008-02 to 0009-01, and test 0009-03 to 0011-02, with a one-month gap; the authors call it 'chosen somewhat arbitrarily'. A 20% holdout is reserved for later release. Online hybrid tests are reported separately from offline skill. Missing: any held-out climate, physics, geography or resolution regime. Aquaplanet-to-real and cold-to-warm transfers are only suggested, and Stanley-Clamp et al. 2026 state ClimSim 'has no OOD evaluation'. Lens 2 also notes that the README does not say whether the normalization statistics come from training years only. Lens 2 read that from the README and did not check the code.",
+     "source": "arXiv:2306.08754v6 Secs. 3-4, 5.3-5.4, 6, datasheet; github.com/leap-stc/ClimSim/tree/main/preprocessing; arXiv:2605.22248 Sec. 5"
+    }
+   ],
+   "summary": "I settled ClimSim at B1 50, B2 50, B3 50, B5 75, B6 75 and B7 50. Every final grade equals the three-lens median.\n\n**Disagreements**\n- **B1:** lens 2 gave 25, the others 50. Its evidence (one stationary run per configuration, no ensemble) is the same evidence lenses 1 and 3 cite. Independence is partly handled through the one-month gap and the 7-step subsampling, so 50 holds.\n- **B3:** lens 1 gave 75, the others 50. Lens 2 quoted downstream papers showing that the top 15 levels are noise. Users have to find that out themselves, because the release ships no documented mask. That keeps B3 at 50.\n\n**Size**\nThe bytes field is 41.2 TB (41,200,000,000,000 bytes). This is the authors' stated size for the high-res set in the datasheet and on the dataset page, read by all three lenses. I did not re-read the source to verify it.\n\nEach low-res configuration (real geography and aquaplanet) is stated as 744 GB. The high-res set plus those two would be about 42.69 TB. That total is my sum, not a figure the authors state."
+  },
+  {
+   "dataset": "OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",
+   "bytes": 2100000000000,
+   "grades": [
+    {
+     "criterion": "B1 diversity and independence",
+     "percent": "50",
+     "votes": "lens1=50, lens2=50, lens3=50; median 50, kept",
+     "evidence": "All three lenses agree. The generator families are documented (arXiv v6 Sec. 3, App. B, Table 2): Vel (flat and curved layers with sinusoidal warps), Fault (Vel plus random linear faults), Style (COCO images style-transferred, with Marmousi as the only style image) and Kimberlina-CO2 (reservoir simulation plus a petrophysical transform), each with A/B variants, plus 3D Kimberlina-V1. That makes 12 datasets. There is one physics: constant-density acoustic, 2-4 finite differences. Each family has one fixed acquisition (5 sources, 70 receivers, 15 Hz Ricker, isFS=false in App. C). Kimberlina-CO2 samples are snapshots of the same sim{n} run every 10 years from t10 to t200 (App. D.4), and neither the paper nor the website gives the number of distinct simulations. The authors call coverage limited themselves (App. P.2: 'synthesized from only a few prior knowledge'). SubsurfaceGen (arXiv:2605.30541 App. A.1) notes that 3D 'represents a single geological scenario'. Diversity across families is documented; independence within a family is never analyzed.",
+     "source": "arXiv:2111.02926v6 Sec. 3, App. B, C, D.4, P.2, Table 2; arXiv:2605.30541 App. A.1"
+    },
+    {
+     "criterion": "B2 distribution",
+     "percent": "50",
+     "votes": "lens1=50, lens2=25, lens3=50; median 50, kept",
+     "evidence": "Dataset-level distribution is reported. Velocity ranges are 1500-4500 m/s (Vel/Fault/Style), 947-2545 m/s (Kimberlina-CO2) and 1975-3892 m/s (3D). The seismic amplitude range is -20 to 60, normalized to [-1,1] (App. F). Table 8 gives three complexity metrics per dataset (SI, GSI and Shannon entropy: about 2.3-3.5 for Vel/Fault, about 12.2 for Style), and B variants score higher than A. Lens 2's lower grade rests on gaps the other two lenses also record: the random variables s_i, s'_i, k_i, a_i and the layer count in Eq. 2-3 have no stated ranges or distributions; the generator code is unreleased (maintainer in GitHub issue #12: 'The data generation code is not released'); Kimberlina leakage levels are only illustrated (Fig. 12), with no counts; and imbalance and rare regimes are not discussed. None of this is new evidence that would justify leaving the median: the target distribution is partly described and the sampling of the parameter space is not, which is 'partly'.",
+     "source": "arXiv:2111.02926v6 Sec. 3, Eq. 2-3, App. F, Table 8, Fig. 12, App. P.2; github.com/lanl/OpenFWI issue #12"
+    },
+    {
+     "criterion": "B3 noise",
+     "percent": "25",
+     "votes": "lens1=50, lens2=25, lens3=25; median 25, kept",
+     "evidence": "The released data are noise-free synthetics, so the clean simulation counts as signal only by implication. The solver is tabulated: 2nd order in time and 4th order in space, Engquist-Majda absorbing boundary of 120 cells, dx=10 m, Ricker source at 15 Hz (10 Hz for Kimberlina-CO2), dt and nt (App. C, Tables 3 and 7). Numerical dispersion, boundary reflections and resolution limits are never analyzed. Lens 2's arithmetic, which nobody reran, gives about 4 grid points per minimum wavelength (vmin 1500 m/s, energy up to about 37.5 Hz), close to the dispersion limit. Noise appears only as a robustness test: Gaussian noise with sigma 1e-5 to 5e-4 added at test time, plus training at 1e-4 and 5e-4 (App. K, Tables 14-15). Checkability problems: source spacing is 140 m in Table 3 but 175 m in Table 7, and users report polarity and amplitude-norm mismatches when they re-model the released data (GitHub issues #7, #15). Lens 1's 50 counts the solver documentation, but the criterion's core items (numerical error, resolution limits) are missing, so 'mentioned' fits better.",
+     "source": "arXiv:2111.02926v6 Eq. 1, Tables 3 and 7, App. C, App. K; github.com/lanl/OpenFWI issues #7, #15"
+    },
+    {
+     "criterion": "B5 labels or learning structure",
+     "percent": "75",
+     "votes": "lens1=75, lens2=50, lens3=75; median 75, kept",
+     "evidence": "The target is exact by construction. Each velocity map is paired with the gathers forward-modeled from it, file-paired as dataN.npy (500,5,1000,70) and modelN.npy (500,1,70,70) per the README, with seis/vel pairs for Kimberlina (App. D). The datasheet states that velocity maps are the labels. Provenance is described per family: math priors, COCO+Marmousi style transfer, and NRAP Kimberlina via a petrophysical transform with citations. Lens 2's gaps are real but are minor gaps in provenance, not an undefined target. They are: the velocity generator and Python forward code are unreleased (issue #12; lens 3 confirmed with a repo root listing on 2026-12-07); users cannot reproduce the released amplitudes (#7, #15); no per-sample generator parameters or seeds are shipped; nt is 1001 in App. C but the README shows 1000 samples; and App. P.1 says older same-name versions differ ('slight difference from the previously reported experimental results'). Lenses 1 and 3 weighed the same unreleased-code gap and still gave 75. Labels cannot be regenerated, which is why this is not 100.",
+     "source": "arXiv:2111.02926v6 Sec. 3, App. B, C, D, P.1, datasheet; github.com/lanl/OpenFWI README and repo listing; issues #7, #12, #15"
+    },
+    {
+     "criterion": "B6 dimensionality",
+     "percent": "75",
+     "votes": "lens1=75, lens2=75, lens3=75; median 75, kept",
+     "evidence": "Shapes, counts and sizes are tabulated (Tables 2, 3): 2D input 5x1000x70 to 70x70 output, in .npy files of 500 samples. Vel: 24K/6K, 43 GB. Fault: 48K/6K, 77 GB. Style: 60K/7K, 95 GB. Kimberlina-CO2: 9x1251x101 to 141x401, 15K/4,430, 96 GB. 3D Kimberlina-V1: 25x5001x40x40 to 350x400x400, 1,664/163, about 1.4 TB. Training compute is reported in Table 5 (P100 GPUs): InversionNet 2-5.5 h, VelocityGAN 8.6-32 h, UPFWI 30-60 h, and 32 GPUs for UPFWI and InversionNet3D. App. L gives inference and physics-FWI cost. Gaps: the number of independent samples is not stated (Kimberlina snapshots, single 3D scenario); InversionNet3D down-samples to 8 of 25 source channels (Table 6); data-generation compute is not reported; and the abstract's '2K-67K' samples conflicts with the 1,827 total for 3D.",
+     "source": "arXiv:2111.02926v6 abstract, Tables 2, 3, 5, 6, App. L; openfwi-lanl.github.io/docs/data.html; github.com/lanl/OpenFWI README"
+    },
+    {
+     "criterion": "B7 partitioning",
+     "percent": "50",
+     "votes": "lens1=50, lens2=50, lens3=50; median 50, kept",
+     "evidence": "Fixed splits are shipped in split_files/*_train.txt and *_val.txt, split by file index within one generator: Vel files 1-48 train and 49-60 held out; Style 1-120 and 121-134. For Fault, lens 2 read flatfault_a_val.txt and curvefault_b_val.txt and found files 32-35 of every layer count held out, so every generator setting appears on both sides. The held-out set is called 'val' in the repo and on the website but 'test' in the paper. There is no separate validation set, and 'best-trained models' are selected without naming the split (Sec. 5.2). Kimberlina-CO2 (15K/4,430) has no split file and no stated grouping by simulation, so leakage between time snapshots cannot be excluded. Transfer tests are reported separately: a 10x10 cross-dataset SSIM matrix (Fig. 6; App. I, Tables 9-11), unseen noise levels (App. K) and a pseudo-real Gulf of Mexico model (App. N). All held-out regimes use the same acoustic physics. There is no held-out physics or geometry and no field-data test (App. P.2).",
+     "source": "github.com/lanl/OpenFWI split_files; arXiv:2111.02926v6 Sec. 5.2, Fig. 6, App. I, K, N, P.2; openfwi-lanl.github.io/docs/data.html"
+    }
+   ],
+   "summary": "OpenFWI: B1 50, B2 50, B3 25, B5 75, B6 75, B7 50. Every final grade is the median of the three lenses; no change was warranted. B2 (lens 2 gave 25) and B5 (lens 2 gave 50) kept their medians because lens 2's gaps were the same ones the other two lenses had already weighed: no parameter ranges, generator code unreleased (GitHub issue #12), and forward-modeling mismatches (issues #7, #15). B3 kept the median of 25 over lens 1's 50 because numerical error and resolution limits are never analyzed. Size: 2.1 TB (2.1e12 bytes, decimal TB assumed), the authors' total in the arXiv:2111.02926v6 abstract as read by lens 1. I did not refetch it. It matches Table 2 if each listed size is per dataset: 4x43 + 4x77 + 2x95 + 96 + 1400 GB = 2166 GB."
+  }
+ ]
+}

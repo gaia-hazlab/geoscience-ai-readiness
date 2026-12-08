@@ -1,4 +1,18 @@
-# Unreleased — 2026-11-06
+# 0.5.0 — 2026-12-08
+
+- Audit of records labeled AI-ready (`scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py`
+  with codebook v0.1): DataCite and OpenAlex harvest, frame of 253 records, model coding of what each
+  record states against criteria A1 to B7, and a blind 40-record validation sheet. Model coding is
+  unvalidated until the human sheet is returned.
+- Live re-query of 7 December 2026 (`runs/`, not published to `docs/`): 2025 ML share 4.01% all fields,
+  5.18% Earth and environmental; DataCite AI-ready records 812; OpenAlex subfield counts reclassified.
+- Commentary figures and grade tables live in `paper/`, which `.gitattributes` keeps out of the
+  release archives (`export-ignore`); `scripts/build_release.py` honors the same rule.
+- Pixi tasks `commentary-figures` and `commentary-figures-check`.
+- Version 0.5.0 in `pyproject.toml`, `pixi.toml`, `CITATION.cff`, `citation.bib`, `.zenodo.json`
+  (now filed under the gaia-hazlab Zenodo community), README and `aidatasets_figures`.
+
+# 0.4.x corrections — 2026-11-06 (included in 0.5.0)
 
 - Report figures, 2026-11-10: tick and axis labels raised from 8-8.5 pt to 11 pt (a leftover
   setting in `figure_style.py` had kept them small), annotation and legend floor 11 pt, source

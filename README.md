@@ -1,6 +1,6 @@
 # Geoscience AI-readiness research toolkit
 
-**Version 0.4.0 · October 30, 2026** · Marine Denolle, University of Washington.
+**Version 0.5.0 · December 8, 2026** · Marine Denolle, University of Washington.
 
 Collected code used or prepared for the proposal's investigation of data
 readiness, multimodal research and AI adoption. Includes the metascience analysis
@@ -156,12 +156,13 @@ The repository is hosted at <https://github.com/gaia-hazlab/geoscience-ai-readin
 Python sources, tests, frozen inputs, the pixi manifest and lock file, and citation
 metadata are under version control. The ignore file excludes environments,
 credentials, working corpora and generated outputs. No emails, budgets, personnel disclosures, author proposal text,
-private partner inventories or article PDFs are included.
+private partner inventories or article PDFs are included, apart from the corresponding-author address in the draft
+Commentary under `paper/`, which the release archives exclude.
 
-`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.4.0. Tag a
+`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.5.0. Tag a
 release and archive it on Zenodo if a DOI is wanted; no DOI has been registered.
 
-> Denolle, M. (2026). *Geoscience AI-readiness research toolkit* (Version 0.4.0)
+> Denolle, M. (2026). *Geoscience AI-readiness research toolkit* (Version 0.5.0)
 > [Computer software].
 
 Append the real repository URL or release DOI once available. Cite OpenAlex

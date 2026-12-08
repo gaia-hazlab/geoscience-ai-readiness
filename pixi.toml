@@ -1,6 +1,6 @@
 [workspace]
 name = "geoscience-ai-readiness"
-version = "0.4.0"
+version = "0.5.0"
 description = "Evidence-first geoscience AI-readiness literature tools, rubric and reproducible figures"
 authors = ["Marine Denolle <mdenolle@uw.edu>"]
 channels = ["conda-forge"]
@@ -50,6 +50,8 @@ ipykernel = ">=6.29"
 notebooks = { cmd = "python scripts/run_notebooks.py", description = "Execute notebooks/ in place (offline; set READINESS_LIVE=1 to re-query OpenAlex/DataCite)" }
 figures-readiness = { cmd = "python scripts/archive_readiness_figures.py", description = "Domain-readiness figures into build/archive_readiness" }
 report = { cmd = "python scripts/build_report.py", description = "Build docs/report/ai_readiness_solid_earth.html", depends-on = ["figures-readiness"] }
+commentary-figures = { cmd = "python paper/jgrmlc_commentary/figures/make_figures.py", description = "Rebuild the Commentary figures and teaser into paper/jgrmlc_commentary/figures/out (add --final to drop the DRAFT stamp)" }
+commentary-figures-check = { cmd = "python paper/jgrmlc_commentary/figures/check_figures.py", description = "Validate the Commentary figure inputs and rebuild every figure into a temporary folder" }
 requery-offline = { cmd = "python scripts/requery_check.py --offline", description = "Verify frozen-snapshot hashes" }
 requery-live = { cmd = "python scripts/requery_check.py --out runs/requery_$(date +%Y-%m-%d) --with-hf --publish", description = "Re-query OpenAlex, DataCite, Hugging Face and the DAS series live, compare with frozen counts, write the dated summary to docs/" }
 

@@ -1,0 +1,102 @@
+%% Pandoc template for an AGU JGR: Machine Learning and Computation Commentary.
+%% Built by build.sh from manuscript.md. The class file agujournal2019.cls is not in this repository:
+%% on Overleaf, start from AGU's journal template, which provides it, and replace its main .tex with manuscript.tex.
+\documentclass[draft]{agujournal2019}
+\usepackage{url}
+\usepackage{lineno}
+\usepackage[inline]{trackchanges}
+\usepackage{soul}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\linenumbers
+
+%% pandoc helpers
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\draftfalse
+\journalname{JGR: Machine Learning and Computation}
+
+\begin{document}
+
+\title{Analysis Ready Is Not AI Ready: Taking Stock of the Geosciences}
+
+\authors{Marine A. Denolle\affil{1}}
+
+\affiliation{1}{Department of Earth and Space Sciences, University of Washington, Seattle, WA, USA}
+
+\correspondingauthor{Marine A. Denolle}{mdenolle@uw.edu}
+
+\begin{keypoints}
+\item Geoscience archives now serve whole records in the cloud; that is analysis readiness, and it is the archives' job
+\item Readiness for machine learning depends on the intended use, so no dataset has a single readiness score
+\item Records labeled AI-ready rarely state distribution, noise or domain partitions; the community needs a shared rubric
+\end{keypoints}
+
+\begin{abstract}
+DRAFT. ``AI-ready'' now appears on geoscience datasets, papers and agency plans, yet nobody says ready for which use. We take stock of the community along four dimensions: observational data, cloud archives, simulations, and what dataset records claim. Machine learning appears in 5.2\% of 2025 Earth and environmental articles, against 4.0\% across all fields, so interest is not what holds us back. National archives now serve whole records in cloud object storage; a single job can read a petabyte. Curated training sets stay small next to the archives they come from, and the solid-earth community rarely publishes its simulations as training data. Records labeled AI-ready mostly describe provenance, format and labels. Few state how samples are distributed, what counts as noise, or how to partition the data into the domain a model learns from and the domain it must generalize to. We argue for separating analysis readiness, which archives provide, from readiness for a declared learning task, which falls to those who build and use training sets, and we propose a shared rubric that grades documentation and adequacy separately for each use. The measurements sit in a companion report.
+\end{abstract}
+
+
+\section{A label without a definition}\label{a-label-without-a-definition}
+
+DRAFT. In 2026 the label ``AI-ready'' spread through geoscience. Agencies promise it in their data strategies and archives use it to describe cloud migrations; dataset authors now put it in titles. In our audit (Section 3.4), Earth and environmental records carrying the label went from 30 in 2025 to 119 in 2026. None of them came with a definition a reviewer could check. The debate has started elsewhere \citep{weigel2026framework, kuznetsov2026aware}, and we think geoscience should take part in it with its own evidence.
+
+Here we take stock along four dimensions: observational data, cloud archives, simulations, and what AI-ready claims actually document. The measurements are in a companion report \citep{denolle2026report}. This Commentary makes one distinction and asks the community for one step.
+
+\section{Two kinds of readiness}\label{two-kinds-of-readiness}
+
+DRAFT. Analysis readiness makes data interpretable and usable: provenance and permission, homogenized units and reference frames, documented quality and gaps, and a structure a program can read (criteria A1 to A4 in Figure 1). Archives own this layer, and most now deliver it.
+
+Readiness for model training adds evidence about learning and generalization: how many independent events, sites or years a curated dataset contains, how samples are distributed, what counts as noise for the task, how labels were made, and how the data are partitioned to test the claim (criteria B1 to B7). We call this a domain partition rather than a data split, to make the choice explicit: which domain the training and validation data represent, and which domain the test leaves, whether statistically (distance from the training distribution), in space and time (new places or periods) or physically (new event sizes, processes or physics). A random hold-out measures performance within the domain; generalization claims need an out-of-domain test stated in advance. Archives serve a different activity, deploying trained models over whole records, and for that analysis readiness and scale are what count. Training needs a curated dataset that documents B1 to B7 for its task. Figure 1 grades curated training datasets in eight areas, from earthquakes and fiber sensing to weather, air quality, floods, rivers, sea level and ecology. No dataset reaches full readiness on any criterion. Analysis readiness is mostly partial, because licenses, versions and processing steps are missing or inconsistent, and readiness for training is weakest where generalization is tested: none of the eight defines a domain partition another team could check without caveats, and two define none at all.
+
+Each disk is one judgement, for one criterion and one application. We do not add them up: a dataset can score well on ten criteria and still fail the one its task depends on, as a picker trained in one region fails on its domain partition when it is meant for another.
+
+\section{Four dimensions}\label{four-dimensions}
+
+\subsection{Observational data}\label{observational-data}
+
+DRAFT. Interest is not the bottleneck. In 2025, 5.2\% of Earth and environmental articles with an abstract mentioned machine learning, against 4.0\% across all fields (OpenAlex, queried 7 December 2026). Curated training sets, by contrast, hold a sliver of their sources. They cover at most 0.19\% of the more than 1.3 PB in US seismic archives and 0.07\% of the 91 PB Sentinel archive. For synthetic aperture radar at the Alaska Satellite Facility the figure is at most 0.08\% of more than 20 PB, and for the sixth Coupled Model Intercomparison Project (CMIP6) it is below 0.001\%. We found no curated benchmark for Global Navigation Satellite System (GNSS) data or for ocean observatories. Distributed acoustic sensing (DAS) has four machine-learning datasets, 680 GB in total, and no central archive. These shares matter when a supervised task needs labeled events; when the task is to mine the whole archive, what matters is whether a job can reach it.
+
+\subsection{Cloud archives}\label{cloud-archives}
+
+DRAFT. Archives now serve whole records in object storage. EarthScope opened 250+ TB of seismic data on AWS in September 2026; NCEDC mirrors more than 184 TB; ERA5 is available as analysis-ready Zarr; NSF NCAR lists 15 cloud-optimized datasets; ECMWF released a training-ready ERA5 for its Anemoi framework. One study read more than 1.3 PB of continuous seismic data from 47,354 stations without moving it out of the cloud \citep{ni2025seismica}. With download quotas in place (1 TB per day with an EarthScope account from 15 December 2026), reading in the cloud is the only practical way to a whole record. We see this as analysis readiness done well, and it is the archives' job.
+
+\subsection{Simulations}\label{simulations}
+
+DRAFT. Simulation output is a training resource the solid-earth community rarely publishes. Among simulation articles from 2023 to 2025, those using machine-learning surrogates numbered 5.3 per 100 in geophysics and 1.9 in Earth-surface science, against 13.5 in atmospheric science and 32 in physics. Machine-learning-ready simulation corpora in solid earth total about 2.5 TB, against about 101 TB in other fields, while a single CyberShake study kept 75 TB. Curated physics and climate benchmarks such as The Well, ClimSim, OpenFWI and HEMEW-3D hold 0.3 to 41 TB and are about as ready for training as the best observational sets (Figure 2). Geoscience simulation releases are published but not curated: an 835 GB set of dynamic rupture scenarios and the CyberShake products score 29\% and 38\%, with one simulation family each and no domain partition, against 54 to 63\% for the curated benchmarks. Public simulation output totals about 19 PB, mostly CMIP6, while model output held at ECMWF and NCAR approaches an exabyte: if even part of it were curated to the same standard, simulations would be the largest training resource in the geosciences. {[}TODO: re-freeze; the 7 December re-query moved several field counts.{]}
+
+\subsection{What AI-ready claims document}\label{what-ai-ready-claims-document}
+
+DRAFT. We audited 253 records that call themselves AI-ready or ML-ready (DataCite datasets and OpenAlex works, retrieved 7 December 2026); 184 concern Earth or environmental data. We coded each record from its own text against the eleven criteria (audit chart in the companion report). {[}Numbers below are from the model coding; replace with design-weighted values after the 40-record human validation.{]} Most records state provenance (85\%) and structure (77\%), and most mention labels (65\%). Few state the distribution of samples (27\%; 4\% in a form another team could check), noise (13\%; 3\%), or a domain partition (24\%; 8\%). Only 5\% state both labels and a domain partition in a checkable form. The label usually means analysis-ready data with labels attached; the evidence that decides generalization is missing from the record.
+
+\section{Opportunities}\label{opportunities}
+
+DRAFT. Whole-record cloud access opens archive-scale self-supervised pretraining in seismology. Inference at that scale exists; we found no training run of the same size. Solid-earth simulation output, kept for hazard studies, could become training data if published with its design space. DAS needs a home and a published volume. Transfer tests should be reported separately from in-domain scores; regional pickers can drop well below their in-domain skill on a new network {[}TODO cite ai-28{]}. Nobody has yet measured the effective dimension of seismic, DAS or reanalysis data, which would tell us how much data a model needs.
+
+\section{Toward a shared rubric}\label{toward-a-shared-rubric}
+
+DRAFT. Archives should keep doing what they do well, serving open data that any job can read in the cloud. Readiness for learning is a claim about a use, and whoever makes the claim should document it. We ask four things. Dataset authors: declare the use and report criteria B1 to B7 beside the data. Editors and reviewers: ask ``ready for which use?'' Funders: tie AI-ready deliverables to a declared use. The community: co-design and test a rubric, starting from the instrument in our companion report, at meetings and through worked reviews.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{figures/out/figure1_journal.pdf}
+\caption{DRAFT. Readiness for training depends on the task. Each disk shows how ready a curated training dataset is for one criterion: analysis readiness (A1 to A4, teal) and readiness for training (B1 to B7, ochre). Datasets, top to bottom: STEAD, QuakeFlow DAS, WeatherBench 2, AQ-Bench, Sen1Floods11, Caravan, OceanBench and GeoPlant. Grades were coded from each dataset's public documentation by an adversarial review (three independent AI readers per dataset, a resolver and a calibration check across datasets) and accepted by the authors; the coding protocol and its comparison with a first-pass coder are in the companion archive.}
+\label{fig:rubric}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{figures/out/figure2_journal.pdf}
+\caption{DRAFT. Where the data are and how ready they are for training. Horizontal position: volume of the archives behind each field (log scale), with a bar for estimated ranges and an arrow for lower bounds. Disk fill and vertical position: training readiness of the field's curated dataset, the mean of criteria B1 to B3 and B5 to B7 from Figure 1. Ochre: observations; violet: curated simulation benchmarks, and simulation archives drawn at the readiness those benchmarks reach (dashed ring: potential if curated). Volumes and their sources are listed in the companion archive.}
+\label{fig:potential}
+\end{figure}
+
+\section*{Open Research Section}
+DRAFT. The companion technical report, all frozen snapshots, query receipts and the scripts that compute every number in this Commentary are archived at Zenodo (DOI TODO) and developed at https://github.com/gaia-hazlab/geoscience-ai-readiness. The audit of AI-ready records uses DataCite and OpenAlex metadata retrieved on 7 December 2026; its frame, model coding and human validation are in the same archive.
+
+\acknowledgments
+DRAFT. TODO funding. Use of AI tools: Claude (Anthropic, model Opus 5.5) was used to retrieve and tabulate public metadata, to code the audit records under the published codebook with human validation of a stratified sample, to grade the curated datasets in Figure 1 through an adversarial multi-agent review of their public documentation, and to draft parts of the text. The authors checked every number against its source and take responsibility for the content.
+
+\bibliography{references}
+
+\end{document}

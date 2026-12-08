@@ -17,6 +17,11 @@ def main():
     subprocess.run([sys.executable, str(ROOT / 'scripts/verify_release.py')], check=True)
     tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
     tracked = [p for p in tracked if p]
+    # Honor .gitattributes export-ignore (the paper/ folder), as GitHub's release archive does.
+    attrs = subprocess.run(['git', 'check-attr', '--stdin', '-z', 'export-ignore'], cwd=ROOT, check=True,
+                           input='\0'.join(tracked).encode(), capture_output=True).stdout.decode().split('\0')
+    ignored = {attrs[i] for i in range(0, len(attrs) - 2, 3) if attrs[i + 2] == 'set'}
+    tracked = [p for p in tracked if p not in ignored]
     figures = sorted(p for folder in ('archive_readiness', 'das_semantic', 'complexity')
                      for p in (ROOT / 'build' / folder).glob('*')
                      if p.suffix in ('.png', '.svg', '.pdf'))

@@ -1,0 +1,3 @@
+# Kept out of the GitHub source archive that Zenodo deposits, and out of scripts/build_release.py packages.
+# The Commentary manuscript is a separate publication; it syncs with Overleaf (paper/jgrmlc_commentary/OVERLEAF_SYNC.md).
+/paper/** export-ignore

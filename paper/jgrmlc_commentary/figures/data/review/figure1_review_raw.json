@@ -1,0 +1,1082 @@
+{
+  "resolved_grades": [
+    {
+      "task_id": "fig1-readiness-adversarial-review-STEAD",
+      "dataset": "STEAD",
+      "criteria": [
+        {
+          "criterion": "A1 Provenance and permission",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation uphold 75; practitioner lower 50; rubric lower 50",
+          "evidence": "No version number, release or changelog. The dataset was updated in place (README: 'Last Update in the Dataset: May 25, 2020'), and in that update the noise class grew from ~100,000 traces (paper) to ~200k (README chunk1); SeisBench Table 1 counts 235,426. The CC BY 4.0 license was added only in 2021 (STEAD issue #7). Nothing addresses redistribution rights for data from 144 networks. On the credit side, the paper lists ten metadata sources and gives the IRIS DMC access date as August 2018.",
+          "source": "STEAD README lines 75-76 and LICENSE; github.com/smousavi05/STEAD issue #7; Mousavi et al. 2019 Sec. III.A (authors' copy ACCESS2947848.pdf in the STEAD repo)",
+          "dissent": "Documentation lens: 75 holds because sources, access date, citation and CC BY 4.0 are documented. It also says the undocumented noise-class change supports 75 rather than 100, not a drop below 75. Two skeptics lowered on the same evidence (no versioning, in-place update), so the change stands.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A2 Homogenization and physical comparability",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner lower 25; rubric uphold 50",
+          "evidence": "For earthquake traces the paper says only: 'We then detrended and removed the mean from all the waveforms, and resampled them at 100 Hz.' The noise section mentions a band-pass with no band given. The dataset owner (issue #12) and Ni et al. 2023 say all data were band-passed at 1-45 Hz. Amplitudes are raw counts, and no instrument response is shipped (the README code fetches responses from IRIS). The depth reference varies by source catalog.",
+          "source": "Mousavi et al. 2019 Sec. II, III.B, III.D; STEAD issue #12; Ni et al. 2023 Seismica doi:10.26443/seismica.v2i1.368; README unit-conversion example",
+          "dissent": "Practitioner: lower to 25, because the 1-45 Hz filter appears only in a GitHub issue and companion papers, and filter causality matters for onset picking. The other two skeptics did not dispute these facts but judged them consistent with 'partly documented'. One lower vote is not enough for a change. Basis text should add: 1-45 Hz band-pass documented only outside the paper; band-pass stated in the paper for noise traces only; amplitudes in counts.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A3 Quality and gaps",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "The paper defines four error types. Post-processing quality control (QC) with PhaseNet and CRED removed ~8% of traces, and a visual check of 116,000 traces found residual errors below 1%. The removed traces and per-trace QC flags are not released. An independent audit found 149 of 1,030,231 earthquake traces are multiplets and 194 of 235,426 noise traces are faulty. Back azimuths are wrong for ~8% of traces (issue #8), and the data are not corrected.",
+          "source": "Mousavi et al. 2019 Sec. III.C; Aguilar Suarez and Beroza arXiv 2511.09805 Tables 1-2; STEAD issue #8; README Note3",
+          "dissent": "None on the grade. Documentation and practitioner lenses: the basis 'noise class provided' is not a quality measure and should be replaced with the four error types, the ~8% removal and the <1% residual error. Practitioner flags that QC by the same model family being benchmarked may bias the population toward easy examples.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A4 Structure and metadata",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 75",
+          "evidence": "The format is HDF5 plus CSV, and a loader exists (the SeisBench map covers 34 fields). Gaps: no full data dictionary, so p_status, p_weight, snr_db and coda_end are not defined in the repo (coda_end is open issue #23). The back-azimuth field is known to be wrong. Downloads go through link-shortener URLs with no checksums. The paper's noise count (~100,000) does not match the released manifest (235,426).",
+          "source": "STEAD README lines 27, 41-65; issue #23; Mousavi et al. 2019 Sec. II; arXiv 2511.09805 Table 2; SeisBench stead.py",
+          "dissent": "None. All three skeptics agree that another team could not fully check the structure from STEAD's own documents.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B1 Diversity and independence",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "'~450,000 earthquakes... recorded by 2,613 receivers', 144 networks, 1984-2018, within 350 km; 'Most... recorded since 2000... in the United States and Europe'. No per-region counts. The dependence from ~2.3 traces per event (about 2 per event in Münchmeyer et al.) is not discussed.",
+          "source": "Mousavi et al. 2019 Sec. II, Figs. 3-6; Münchmeyer et al. arXiv 2110.13671 Sec. 3",
+          "dissent": "None. The rubric lens worked from search excerpts only (paper unreachable, HTTP 418). The documentation lens read the paper in full.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B2 Distribution",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric cannot_verify 50",
+          "evidence": "Distributions are shown for magnitude, distance, depth, SNR, back azimuth, instrument type and year; 'small earthquakes (magnitudes < 2.5) comprise the majority'. No reference population or sampling policy is stated. The P arrival always falls 5-10 s into the window, which is described as a convenience and not treated as a learnable bias (EQTransformer paper: P arrivals 'clustered at the first quarter'; issue #25).",
+          "source": "Mousavi et al. 2019 Sec. II, III.B, Figs. 9-17; PMC7415159 (EQTransformer); STEAD issue #25",
+          "dissent": "Rubric lens could not open the paper and marked B2 cannot_verify, without arguing for a different grade.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B3 Noise",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "SNR is defined per component (Eq. 1). A pick 'weight (a number between 0 and 1) is provided for most cases', with no mapping to seconds and no harmonization across networks. The paper states 'uncertainties for magnitude estimations have not been reported'.",
+          "source": "Mousavi et al. 2019 Sec. II, III.B-C, Eq. 1",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B4 Augmentation",
+          "original": "0",
+          "final": "0",
+          "changed": false,
+          "votes": "documentation uphold 0; practitioner uphold 0; rubric uphold 0",
+          "evidence": "Neither the paper nor the README gives augmentation guidance (full-text grep). The only related remark is that the random 5-10 s pre-P offset 'reduces the data preparation process'.",
+          "source": "Mousavi et al. 2019 Sec. IV; STEAD README",
+          "dissent": "Practitioner: the companion EQTransformer paper (PMC7415159) justifies shift, second-event, gap and channel-drop augmentations against STEAD's P-position clustering. If companion papers count as dataset documentation, B4 would rise to 25-50. Under the stated rule (the dataset's own documentation), 0 holds.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B5 Labels or learning structure",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner uphold 75; rubric uphold 75",
+          "evidence": "p_status and s_status flag every pick as manual, automatic or 'autopicker' (the authors' PhaseNet model); 'About 70% of the picks are manually picked'. Coda end is given, and noise traces serve as negatives. Theoretical arrivals for small events were replaced by PhaseNet picks, and PhaseNet and CRED also did the QC.",
+          "source": "Mousavi et al. 2019 Sec. II (Fig. 14), III.A, III.C; SeisBench stead.py metadata map",
+          "dissent": "None on the grade. All lenses correct the basis: picks are not 'partly flagged', since every pick carries a status flag. The real gap is circularity: some labels come from a deep-learning picker, which is circular for a phase-picking benchmark.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B6 Dimensionality",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner uphold 75; rubric lower 50",
+          "evidence": "'three-component, resampled to 100 HZ... same 60 second (6000 samples) duration'. Trace and event counts and chunk sizes (~70 GB HDF5) are stated. Native sampling rates and the resampling method are not recorded. No throughput figures are given.",
+          "source": "Mousavi et al. 2019 Sec. II; README lines 41-57; SeisBench docs",
+          "dissent": "Rubric lens: lower to 50, because the original sampling rate is not among the metadata fields and there is no statement on independent samples or throughput. The other two lenses cited the same gaps as minor. One lower vote, no new source, so the grade is kept.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B7 Partitioning",
+          "original": "25",
+          "final": "0",
+          "changed": true,
+          "votes": "documentation lower 0; practitioner lower 0; rubric lower 0",
+          "evidence": "Neither the paper nor the README defines any train/dev/test split. The de facto split comes from the EQTransformer work: a random 85/5/10 split by trace, with test.npy as the test list. SeisBench takes every 18th remaining row as the dev set, not grouped by source_id or station. With ~2 traces per event, traces from one event fall on both sides of the split. No transfer test exists. About 3% of STEAD is Pacific Northwest Seismic Network data, which can leak into regional transfer tests.",
+          "source": "Mousavi et al. 2019 (no split text); STEAD README; SeisBench stead.py; PMC7415159; Ni et al. 2023 Seismica",
+          "dissent": "Documentation and practitioner lenses: 25 is defensible only if companion EQTransformer and SeisBench documents count as STEAD's own documentation. The figure must apply one rule to both A4 (which credited the SeisBench loader) and B7. Rubric lens: the basis 'random splits leak' is inaccurate for SeisBench, whose dev set is a deterministic every-18th-row slice. The leakage comes from trace-level splitting, not randomness.",
+          "confidence": "high"
+        }
+      ],
+      "summary": "Three of the 11 STEAD grades change: A1 drops from 75 to 50, A4 from 100 to 75 and B7 from 25 to 0. The other eight hold.\n\n| Criterion | Original | Final | Votes (documentation / practitioner / rubric) |\n|---|---|---|---|\n| A1 | 75 | 50 | uphold / lower 50 / lower 50 |\n| A4 | 100 | 75 | lower 75 / lower 75 / lower 75 |\n| B7 | 25 | 0 | lower 0 / lower 0 / lower 0 |\n| A2 | 50 | 50 | uphold / lower 25 / uphold |\n| B6 | 75 | 75 | uphold / uphold / lower 50 |\n\n**How the votes were resolved.** A2 and B6 each had a single dissenting skeptic. Neither brought a source the other two contradicted, so both grades stay. The facts behind the A2 dissent (1-45 Hz band-pass stated only in GitHub issue #12 and in Ni et al. 2023) were not disputed and belong in the basis text.\n\n**Source quality.**\n- The documentation lens read the authors' copy of Mousavi et al. 2019 (ACCESS2947848.pdf in the STEAD repository).\n- The practitioner lens read the IEEE PDF plus GitHub issues and third-party audits.\n- The rubric lens could not open the paper (IEEE returned HTTP 418) and graded A2, B1-B3 and B5 from search excerpts.\n- No reviewer downloaded the HDF5 or CSV files or reran anything. All evidence comes from reading documents.\n\n**Basis text to fix even where grades hold.**\n- A3: replace \"noise class provided\" with the four error types, the ~8% removed by QC and the <1% residual error.\n- B5: every pick carries a manual, automatic or autopicker flag. The real gap is that some labels come from PhaseNet, which is circular for a phase-picking benchmark.\n- B7: the leak comes from splitting by trace rather than by event, not from random splitting.\n- A2: add the 1-45 Hz band-pass, documented only outside the paper.\n\n**Noise-class count disagrees across sources.** This affects A1, A4 and B1.\n\n| Source | Noise traces |\n|---|---|\n| Paper (2019) | ~100,000 |\n| README (May 2020) | ~200k |\n| SeisBench Table 1 | 235,426 |\n\n**One decision for Marine:** do companion EQTransformer and SeisBench documents count as STEAD's own documentation? Under the stated rule (the dataset's own documents) B4 = 0 and B7 = 0. If companions count, B4 rises to 25-50 and B7 returns to 25. Whichever rule is chosen must also apply to A4, which credits the SeisBench loader."
+    },
+    {
+      "task_id": "fig1-readiness-review/QuakeFlow DAS/Fiber sensing",
+      "dataset": "QuakeFlow DAS (Hugging Face AI4EPS/quakeflow_das, sha 371206800b1316c49034a7f794afc17b829044d2, lastModified 2026-10-31; paper Zhu et al. 2023 Nat Commun 14:8192, doi:10.1038/s41467-023-43355-3)",
+      "criteria": [
+        {
+          "criterion": "A1 Provenance and permission",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The card gives an MIT license and 'Please inform the authors'. It has no retrieval dates and no processing trace. DOI 10.57967/hf/0962 was minted in 2023 for the Ridgecrest north example only. The repo now holds six subsets, has no version tags and was changed through 2026-10-31. MIT is laid over USGS, SeaFOAM and SCEDC upstream data whose terms were not checked.",
+          "source": "HF README.md; HF commits API (sha 3712068); PMC10713581 Data availability",
+          "dissent": "None on the grade. All three left the upstream licence compatibility unchecked.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A2 Homogenization and physical comparability",
+          "original": "50",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation lower 25; practitioner lower 25; rubric uphold 50",
+          "evidence": "The card gives the unit (microstrain/s) and the attribute names dt_s and dx_m, but no values. It has no gauge length, no channel coordinates (das_info.csv, required by the DAS event format spec, is absent) and no processing description. The interrogator is named for Arcata only. The original basis ('sampling interval and channel spacing given') is factually wrong; all three reviews say so.",
+          "source": "HF README.md; HF file manifest; ai4eps seismic_event_format_das page",
+          "dissent": "Rubric upheld 50 on the same facts and gave no counter-evidence, so the two-vote lowering stands.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A3 Quality and gaps",
+          "original": "25",
+          "final": "25",
+          "changed": false,
+          "votes": "documentation uphold 25; practitioner uphold 25; rubric uphold 25",
+          "evidence": "Card: 'Some files (especially in the arcata subset) may have missing event attributes', not quantified. arcata/events.csv has 2467 rows. 1716 rows (70%) lack location and magnitude; 1069 rows of type 'ML' have a blank event_id. Paper selection rule: events kept 'with at least 500 P and S picks'.",
+          "source": "HF README.md; arcata/events.csv counted 2026-12-07 by the practitioner and rubric reviewers; PMC10713581 Methods",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A4 Structure and metadata",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The attribute table and the example.py loader exist, but example.py reads waveforms only. The repo holds subsets the card does not mention: eureka 147, polarity 179 plus 175 labels, ridgecrest_south 3, and Arcata pick parquet folders (about 2467 phasenet, about 1147 phasenet_das). There is no manifest. The spec's das_info.csv, catalog.csv, phase_picks and meta_info.txt are absent except arcata/events.csv.",
+          "source": "HF API file listing (7698 files); example.py; DAS event format spec",
+          "dissent": "None. Pick-folder counts differ by one between reviewers (2467 vs 2468, 1147 vs 1148), probably a listing artefact; this does not affect the grade.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B1 Diversity and independence",
+          "original": "50",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation lower 25; practitioner lower 25; rubric lower 25",
+          "evidence": "The card counts files, not events: Arcata 2470, Ridgecrest 751, Monterey none (33 files). Arcata has about 1398-1399 unique catalog event IDs; the other 1069 rows have no ID. Arcata is an aftershock sequence and all arrays are in California. Nothing on dependence or coverage. The original basis says three arrays, but the repo has six data subsets.",
+          "source": "HF README.md; HF API listing; arcata/events.csv tallied 2026-12-07",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B2 Distribution",
+          "original": "25",
+          "final": "25",
+          "changed": false,
+          "votes": "documentation lower 0; practitioner uphold 25; rubric uphold 25",
+          "evidence": "The card has no magnitude, distance or SNR distribution. Arcata events.csv has magnitudes for 751 of 2467 rows (M0.56 to M5.35, median 2.06), computed by reviewers, not documented. The paper's distribution figures (Figs 2, 4) cover Long Valley and Ridgecrest detections, not this release. The paper notes pseudo labels come from high-SNR events.",
+          "source": "HF README.md; arcata/events.csv; PMC10713581 Results and Discussion",
+          "dissent": "Documentation proposed 0 because nothing on the card describes the distribution. The other two reviewers upheld 25 citing the paper's high-SNR bias statement, so the lowering lacks a second vote and keeps the original. 0 is defensible if the paper is excluded.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B3 Noise",
+          "original": "0",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation raise 25; practitioner raise 25; rubric raise 25",
+          "evidence": "Paper: traffic is the main background noise and causes 'many false detections'. It also cites 'poor ground coupling and instrumental noise', reports SNR distributions for Ridgecrest north and P differential-time error std 0.06 s, and superposes 'various real noises'. Nothing is on the card and no noise windows are shipped. Commit 2026-03-27 'Add single example for ship noise'.",
+          "source": "PMC10713581 Results, Fig. 2, Methods; HF commits API",
+          "dissent": "All three tie the raise to counting the 2023 paper as documentation. The paper covers only the ridgecrest_north part of the release (Arcata and Monterey are not in it). If Figure 1 grades the HF card only, this returns to 0.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B4 Augmentation",
+          "original": "0",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation raise 50; practitioner raise 25; rubric raise 25",
+          "evidence": "Paper Methods list the augmentations: superposing real noise, spatial flipping, masking, double events, and temporal and spatial stretching. Motivation: pseudo labels are biased toward high SNR. No parameters, little physical justification, and the release does not ship the noise windows needed to reproduce it.",
+          "source": "PMC10713581 Methods (Semi-supervised learning) and Discussion",
+          "dissent": "Documentation proposed 50, counting the high-SNR motivation as justification. The other two put it at 25 because no parameters are given, the physics justification is thin, and the paper covers only ridgecrest_north. The same card-only caveat as B3 applies: it returns to 0 if the paper is excluded.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B5 Labels or learning structure",
+          "original": "25",
+          "final": "25",
+          "changed": false,
+          "votes": "documentation uphold 25; practitioner uphold 25; rubric uphold 25",
+          "evidence": "Paper: PhaseNet+GaMMA pseudo labels, 1 s window, sigma 1.5 s. Release: Arcata has undocumented machine picks (PhaseNet 2467; 'PhaseNet-DAS-Plus v27' 1147) with phase_score, plus labels.txt training subsets (136 and 760 lines). ridgecrest_north has no picks and no noise-only negatives are shipped. The original basis is inaccurate: the card never mentions picks at all, so it does not merely omit how they were made.",
+          "source": "PMC10713581 Methods; HF API file listing; commits 2026-03-22/24; arcata/events.csv",
+          "dissent": "None on the grade. Fix the basis text.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B6 Dimensionality",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The card gives shape (nch, nt) and the attribute names dt_s and dx_m, but no values; the original basis is wrong on this. Paper: 100 Hz, about 10 m spacing, 3072 x 5120 patches, about 3.5 h on 8 V100, for its own cables. Eureka filenames say 250 Hz and 2 m. Total size 674 GB per the page summary (not checked). Nothing relates independent samples to features.",
+          "source": "HF README.md; HF API file listing; PMC10713581 Methods and Results",
+          "dissent": "None. No reviewer opened an HDF5 file, so the per-subset dt_s and dx_m values are unverified.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B7 Partitioning",
+          "original": "0",
+          "final": "0",
+          "changed": false,
+          "votes": "documentation raise 25; practitioner uphold 0; rubric uphold 0",
+          "evidence": "The release has no split files; labels.txt is only 'subset of picks filenames for training'. Paper: 'we only split each dataset into 90% training and 10% validation sets'. The grouping unit is unstated, there is no held-out test, no cross-array transfer test, and the authors say generalization 'may be limited'. That split applies to the paper's four-cable set, not this release.",
+          "source": "HF API file listing; HF commits API (2026-03-22); PMC10713581 Methods, Training data",
+          "dissent": "Documentation proposed 25 at low confidence, counting the paper's 90/10 statement as a mention. Two reviewers upheld 0 at medium to high confidence, so the original stands.",
+          "confidence": "high"
+        }
+      ],
+      "summary": "Result: 7 of 11 grades change. Lowered: A1 75 to 50, A2 50 to 25, A4 75 to 50, B1 50 to 25, B6 75 to 50. Raised: B3 0 to 25, B4 0 to 25. Unchanged: A3 25, B2 25, B5 25, B7 0.\n\nEvery change has at least two reviewers agreeing on its direction. Two lone proposals lacked a second vote and kept the original grade: documentation's B2 to 0 and B7 to 25. On B4, all three reviewers raised; the grade is set at the 25 that two of them proposed, not documentation's 50.\n\nScope issue the figure must resolve: the three reviews agree that the Hugging Face repo (sha 3712068, last modified 2026-10-31) is not the PhaseNet-DAS training set described in Zhu et al. 2023. The paper trained on four cables (Mammoth N and S, Ridgecrest N and S) and released only the Ridgecrest north example under doi 10.57967/hf/0962. The repo has since been refilled with Arcata, Monterey, Eureka, polarity and ridgecrest_south subsets, with no versioning. The B3 and B4 raises depend on counting the paper as documentation. If Figure 1 grades the HF card alone, set both back to 0.\n\nBases to correct:\n- A2 and B6: the card gives only the names dt_s and dx_m, with no values.\n- B1: the repo has six data subsets, not three.\n- B5: the card never mentions picks at all.\n\nUnverified by any reviewer: dt_s and dx_m values (no HDF5 file opened), upstream USGS, SeaFOAM and SCEDC licence terms, the 674 GB total size, and the paper's supplementary tables. Everything here was resolved from the three review records. Nothing was rerun at the resolution step. The reviewers' local counts are in /private/tmp/claude-501/s/705007983858/scratchpad/qfdas."
+    },
+    {
+      "task_id": "WeatherBench 2 (ERA5) | Weather | Medium-range forecasting",
+      "dataset": "WeatherBench 2 (ERA5)",
+      "criteria": [
+        {
+          "criterion": "A1 Provenance and permission",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 75",
+          "evidence": "All three found the ERA5 source named ('downloaded from the Copernicus Climate Data Store'), Hersbach 2020 cited and the Copernicus licence present in the bucket. None found a CDS dataset DOI (10.24381) or a retrieval date. There is no ERA5 vs ERA5T/ERA5.1 statement, and the note 'Older version of the ERA5 files exist' has no changelog. The practitioner reread the metadata on 2026-12-07 and found global .zattrs = {} on the 1959-2023_01_10 0.25 deg and 1.5 deg stores, so the files carry no provenance.",
+          "source": "WB2 data guide (ERA5 section); arXiv 2308.15560v2 Sec. 3.1; gs://weatherbench2/datasets/era5/LICENSE; .zmetadata of the 1959-2023_01_10 stores (practitioner rerun 2026-12-07)",
+          "dissent": "None. The rubric skeptic did not see the reference list, but the documentation skeptic confirms the Hersbach 2020 citation, so the citation is present and only the version and retrieval detail is missing.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A2 Homogenization and physical comparability",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 75",
+          "evidence": "The guide documents first-order conservative regridding and states that ERA5 is a model simulation. Missing: any discussion of observing-system changes over 1959-2023, including the pre-satellite era. From issues: #171 reports SST land-sea smearing, and #254/#318 report that the paper's below-ground mask was never released, with T850 differing by 0.8-3.2%. In the practitioner's rerun, 13 of the 66 arrays in the 0.25 deg derived store have no units attribute.",
+          "source": "WB2 data guide 'A note on resolutions'; arXiv v2 Sec. 3.1, 6.1; WB2 issues #171, #254, #318; .zmetadata of the 0.25 deg derived store (rerun 2026-12-07)",
+          "dissent": "None",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A3 Quality and gaps",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The original basis ('documented upstream') relies on ERA5 documentation, not WB2's own, so it does not count under the rubric. WB2 itself documents the precipitation 'placeholder' and the masking of below-ground points. It gives no quality flags and no NaN, sentinel or gap statement. Issues #124, #161 and #290 (still open) report all-NaN variables (radiation fluxes, PV, 2m dewpoint, LAI) in the 0.25 deg store. Issue #215 reports negative precipitation. PR #295, which added a warning to the data guide, was closed unmerged.",
+          "source": "arXiv v2 Sec. 3.1, 4.2.1, 6.1; WB2 data guide; WB2 issues #124, #161, #215, #290; PR #295 (issues read, not rerun)",
+          "dissent": "The practitioner notes that the defects mostly hit derived or secondary variables and that the headline variables (Z500, T850, T2m, winds) look clean. A headline-only grade could argue 75. Not adopted, because the gaps are undocumented in WB2's own docs.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A4 Structure and metadata",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric uphold 100",
+          "evidence": "An anonymous xr.open_zarr loader works, dims are shown, and long_name/units are given for the 0.25 deg file. In the practitioner's rerun, global attrs are empty and 13 of 66 arrays lack units. There is no manifest and no checksums. About 23 ERA5 stores sit in the bucket with undocumented versions, and broken older stores are kept 'to ensure continuity'. Sizes are not given for the 240x121 and 64x32 grids.",
+          "source": ".zmetadata reads (practitioner rerun 2026-12-07); GCS bucket listing datasets/era5/; WB2 data guide; WB2 issues #290, #162",
+          "dissent": "The rubric skeptic upholds 100: Zarr on GCS, 62 named variables, 13 levels, an Apache-2.0 loader, with only a small HRES filename/time-index mismatch. It did not inspect the store metadata, so the rerun evidence was not contradicted.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B1 Diversity and independence",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "Global coverage for 1959-2023 is stated. The test set is one year (2020, 732 initializations). The paper says 'one year is a small sample to compute bias statistics' and that extremes 'require larger sample sizes'. There is no autocorrelation or effective-sample-size analysis.",
+          "source": "arXiv v2 Sec. 4.1, 5.2; WB2 data guide",
+          "dissent": "None",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B2 Distribution",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "Climatology baselines are a reference forecast, not documentation of the target distribution. The paper covers climate drift in the 1990-2019 climatology, the sample size needed for extremes and the shift between ERA5 and operational analyses. It gives no target distributions, imbalance or rare-condition statistics. Scores are computed 'over all global grid points', and regions are coarse rectangles.",
+          "source": "arXiv v2 Sec. 3.2, 4.1, 6.2",
+          "dissent": "The practitioner's regional-disparity point (SAFE, arXiv 2510.26099) rests on a search snippet only and is not used.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B3 Noise",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "The paper says ERA5 is 'closer to the truth for some variables than for others' and attributes the 6 h zig-zag to the 12 h assimilation window. The FAQ says analyses are 'not equivalent to direct observation'. The ERA5 EDA spread is not supplied or carried into the scores.",
+          "source": "arXiv v2 Sec. 3.1, 5.1, 6.1; WB2 FAQ; WB2 issue #257",
+          "dissent": "None",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B4 Augmentation",
+          "original": "NA",
+          "final": "0",
+          "changed": true,
+          "votes": "documentation uphold NA; practitioner lower 0; rubric lower 0",
+          "evidence": "No WB2 source discusses augmentation. The NA basis is just 'Not applicable', which the rubric does not accept as a justification. Augmentation does apply to this training task: initial-condition perturbations and ERA5 EDA members are used by the probabilistic models that WB2 scores with CRPS. So under the scale it reads as 'not addressed'.",
+          "source": "arXiv v2 Sec. 2; sites.research.google/weatherbench; data-guide.ipynb grep (practitioner)",
+          "dissent": "The documentation skeptic would keep NA, citing Sec. 2: 'While WB2 defines the targets to be evaluated, it leaves the remaining modeling setup open.' It concedes that 0 is arguable. NA stays defensible only if the figure carries that written justification, so this is a framing choice for Marine.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B5 Labels or learning structure",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 75",
+          "evidence": "Targets are defined: headline variables, lead times, ERA5 as truth for ERA5-initialized models, HRES scored against its own t=0 analysis, and init vs valid time documented. But labels are model output with unquantified uncertainty. The precipitation target 'should really be seen as a placeholder'. Several target variables are all-NaN or negative (issues #124, #215).",
+          "source": "arXiv v2 Sec. 2, 3.3.1, 4.6, 6.1; WB2 issues #124, #215, #235",
+          "dissent": "None",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B6 Dimensionality",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner uphold 75; rubric lower 50",
+          "evidence": "Shapes are stated: 93544x721x1440 per surface field (the practitioner reread the .zarray), 0.25/1.5 deg and 64x32 grids, 13 levels, 6 h and 1 h steps, and chunk sizes (361.80 GiB per 2D variable, 4.59 TiB). Table 1 includes training resources. Independent samples relative to features are not discussed.",
+          "source": "WB2 data guide; arXiv v2 Sec. 3 Table 1; .zarray of 2m_dewpoint_temperature (rerun 2026-12-07)",
+          "dissent": "The rubric skeptic proposes 50 (low confidence), saying compute at the tested scale is undocumented. The documentation skeptic cites Table 1 training resources against that, so the grade is kept.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B7 Partitioning",
+          "original": "100",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The basis 'Train, validation and test by year' is not true of WB2. Only the evaluation year is fixed ('WB2 uses the year 2020'; the live scorecards now show 2022). Training and validation are left to submitters. The FAQ lists WeatherMesh 4 'trained on years 1971-2019 and 2021-2023; and evaluated on 2020', and Keisler trains on years around 2020. Nothing guards the test year against tuning or leakage. 50 rather than 25 because ERA5-initialized and operational-initialized results are reported separately and Fig. S1 compares 2018 with 2020.",
+          "source": "sites.research.google/weatherbench/faq; arXiv v2 Sec. 2, 4.1",
+          "dissent": "None",
+          "confidence": "high"
+        }
+      ],
+      "summary": "I changed 8 of the 11 grades for WeatherBench 2 (WB2, ERA5) and kept 3. All 8 changes go down or to 0. Final grades: A1 75, A2 75, A3 50, A4 75, B1 50, B2 50, B3 50, B4 0, B5 75, B6 75, B7 50. The originals were A1 100, A2 100, A3 75, A4 100, B1 50, B2 75, B3 50, B4 NA, B5 100, B6 75, B7 100.\n\n**Agreement:**\n- A1, A2, A3, B2, B5 and B7: all three skeptics proposed the same grade.\n- A4: two of three agreed, backed by the practitioner's rerun of the store metadata.\n- B4: two of three agreed. This one is a judgement call. NA can be restored if the figure states the justification 'WB2 leaves the modeling setup open' (arXiv Sec. 2).\n- B6: kept at 75. The rubric skeptic's 50 was low confidence and was contradicted by Table 1 training resources.\n\n**Biggest correction:** B7, 100 to 50. WB2 fixes only the test year. Submitters choose their own training years, and the FAQ shows WeatherMesh 4 trained on years on both sides of the 2020 test year.\n\n**Source caveats:**\n- No skeptic could read the JAMES version (doi:10.1029/2023MS004019 returned 403). Every paper quote comes from arXiv 2308.15560v2.\n- Rerun on 2026-12-07 by the practitioner, from the public bucket: the .zmetadata/.zarray reads (empty global attrs, 13 of 66 arrays without units, shapes).\n- Read from the GitHub tracker, not rerun: the issue-tracker defects (#124, #161, #215, #254, #290, #318).\n- A3 and B5 could be argued one step higher if the figure grades only the headline variables (Z500, T850, T2m, winds)."
+    },
+    {
+      "task_id": "fig1-air-quality-AQ-Bench",
+      "dataset": "AQ-Bench",
+      "criteria": [
+        {
+          "criterion": "A1",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner uphold 75; rubric uphold 75",
+          "evidence": "B2SHARE record v1 (5 Nov 2020) states 'Creative Commons Attribution (CC-BY)' 4.0 and the GitLab code is MIT, so the current basis 'dataset license not stated separately' is wrong. The grade stays at 75 because no TOAR database snapshot or version is named for the 2010-2014 metrics ('last access: 21 June 2021' is the access date of the JOIN URL), and no upstream data-provider terms are stated.",
+          "source": "B2SHARE API record xp9ww-efm51 (DOI 10.23728/b2share.30d42b5a87344e82855a486bf2123e9f); GitLab LICENSE.md; ESSD paper Sect. 3-4 and Table A1",
+          "dissent": "None on the grade. All three flag the wrong basis text; replace it with: CC-BY 4.0 dataset, MIT code; TOAR snapshot and provider terms missing.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A2",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner uphold 75; rubric lower 50",
+          "evidence": "Units (ppb or days) and solar-time windows are defined in Tables 1-2, and derived inputs are traced in Table A1. Instrument types and calibration or homogenization across monitoring networks are not documented, and input epochs differ (2000, 2010, 2012, 2013). The paper says 'the input metadata are fixed and have no temporal evolution'. Referee RC2 asked which period each metadata variable represents.",
+          "source": "ESSD paper Tables 1, 2, A1 and limitations section; resources/AQbench_variables.csv; ESSD discussion RC2",
+          "dissent": "Practitioner upheld 75, but its own cited evidence (fixed metadata, RC2's question about the period) names the same gap. Two of three lowered to 50.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A3",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation lower 50; practitioner uphold 75; rubric uphold 75",
+          "evidence": "Documented: 75% hourly capture, at least 2 of 5 yearly values, -999 sentinel, two stations removed with stated causes (IDs 4587, 4589), category merges, trend bias noted. The documentation reviewer's main quote ('No data capture criterion is applied' for average values) is offset in the paper's own Appendix B: 'we have verified that more than 2200 hourly values are processed ... and that the average hourly data capture of all stations is above 50 %'. Still missing: the rule for selecting 5,577 stations from TOAR, and any analysis of how dropping rows with missing targets changes the population. Rerun recount: 1,150 of 5,577 stations miss at least one target; 1,013 to 1,130 miss each metric except o3_average_values (0) and o3_drmdmax1h (32).",
+          "source": "ESSD paper Sect. 4, Table 2, Appendices B and C (checked 2026-12-07 in the cached paper text); recount by rerunning aq_check.py on the cached repository CSVs",
+          "dissent": "Documentation reviewer proposed 50 because the selection rule and row loss are undocumented. Its strongest quote is partly contradicted by Appendix B, and the other two upheld, so 75 holds. A 50 is defensible if Marine weights the missing selection rule heavily.",
+          "confidence": "low"
+        },
+        {
+          "criterion": "A4",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner uphold 75; rubric uphold 75",
+          "evidence": "AQbench_variables.csv gives description, unit, input/target role, fill value and preparation for all 53 columns. The repository ships datasplit.csv, a Jupyter quickstart with Binder, and environment.yml (Python 3.6). Gaps: datasplit.csv lists 16 IDs not in the dataset (5,593 vs 5,577); the conclusion says the code is on GitHub but links to FZ Juelich GitLab.",
+          "source": "GitLab repo README.md, resources/AQbench_variables.csv, datasplit.csv (recount rerun 2026-12-07); ESSD paper Sect. 7",
+          "dissent": "None. Only the documentation reviewer could open the GitLab repository; the other two graded from the paper's description.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B1",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 50",
+          "evidence": "5,577 counts stations (rows). The paper does not report how many independent 50 km clusters there are. It states coverage is low outside the USA, Europe and East Asia, and that tropical, boreal and polar zones are poorly represented. Rerun recount: 803 single-linkage 50 km groups, the two largest holding 1,133 and 1,127 stations; EUR+NAM+EAS hold 5,366 of 5,577 stations; 70 countries.",
+          "source": "ESSD paper Sect. 5.2, 6.2; Stadtler et al. 2022 MAKE doi:10.3390/make4010008; recount by rerunning aq_check.py on AQbench_dataset.csv and station_distances.csv",
+          "dissent": "Rubric reviewer proposed 50 on the same evidence. Two of three agree on 75, and the stations are real independent sites with regional coverage discussed, which fits 'mostly, minor gaps'.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B2",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner uphold 75; rubric uphold 75",
+          "evidence": "The paper describes zero inflation in the exceedance counts, but its quantitative claim does not match the released data: it says 'very few (<25 %) stations ... experience occasional ozone values above 100 ppb' and that 70 ppb is exceeded 'at approx. 75 % of the stations'. Rerun recount: o3_nvgt100 > 0 at 2,006 of 4,490 valid stations (44.7%; 36% of all 5,577); o3_nvgt070 > 0 at 3,930 of 4,552 valid (86%; 70.5% of all). No target distributions, no per-metric missing counts, no reference population and no sampling policy are given; the rubric reviewer concedes the last two.",
+          "source": "ESSD paper Sect. 6.3 (quote checked in the cached paper text); recount by rerunning aq_check.py on AQbench_dataset.csv; rubric review notes",
+          "dissent": "Practitioner and rubric upheld 75, relying on the paper's '<25 %' statement, which the rerun contradicts. Neither disputes the missing sampling policy or reference population. Note: the documentation reviewer's 36% uses all 5,577 stations as the denominator, not the 4,490 valid ones it named.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B3",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric lower 25",
+          "evidence": "'Measurement errors, interannual changes and drift result in noisy ozone metrics'. The paper defines the signal as climatological site conditions and notes the bias of the 2-of-5-year rule, but gives no magnitudes. A 5 ppb error estimate appears only in the follow-up paper, Betancourt et al. 2022 GMD 15:4331.",
+          "source": "ESSD paper Sect. 4, 6.2, Appendix B; Betancourt et al. 2022 GMD",
+          "dissent": "Rubric reviewer proposed 25 (single sentence, no estimate). Two upheld, citing the signal definition and the trend-bias discussion, which goes beyond a bare mention.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B4",
+          "original": "NA",
+          "final": "NA",
+          "changed": false,
+          "votes": "documentation uphold NA; practitioner uphold NA; rubric lower 0",
+          "evidence": "No augmentation is described. Justification for NA: AQ-Bench is a fixed tabular benchmark mapping static station metadata to 5-year aggregated ozone metrics, with no time or space axis to perturb. Augmentation would be a modelling choice made downstream, not a property of the dataset. Replace the bare 'Not applicable' basis with this sentence.",
+          "source": "ESSD paper full text; GitLab README",
+          "dissent": "Rubric reviewer: the basis gave no reason, and with 5,577 samples augmentation is a live design choice, so grade 0. The documentation reviewer called NA defensible but noted that the paper's small-sample limitation argues for 0. Kept NA, now with a written justification.",
+          "confidence": "low"
+        },
+        {
+          "criterion": "B5",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 75",
+          "evidence": "Table 2 defines all 15 ozone metrics with units and capture rules. No label uncertainty is quantified. The paper flags trend bias from the lax 2-of-5-year rule. AQbench_variables.csv gives unit '-' for dma8eu, w90 and aot40, where the paper says ppb. Stadtler et al. 2022 flag about 22% of test predictions as untrustworthy, but attribute this to missing features, not label error.",
+          "source": "ESSD paper Table 2, Appendix B; resources/AQbench_variables.csv; Stadtler et al. 2022 MAKE",
+          "dissent": "None. The documentation reviewer's sub-point that average values have no capture rule is partly offset by the Appendix B check (more than 2200 hourly values, capture above 50%), but the grade does not rest on it.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B6",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner uphold 75; rubric uphold 75",
+          "evidence": "'resulting in 135 input features in total'; deep networks 'cannot be trained on a dataset with only 5577 samples'; models train 'in less than a minute on a common personal computer without GPUs'; native input resolutions in Table A1. The post-dropna sample count per metric is not reported (recount: 4,447 to 5,577 valid stations per target).",
+          "source": "ESSD paper Sect. 5.3, 6.2, 8, Table A1; recount by rerunning aq_check.py",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B7",
+          "original": "100",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 75; rubric lower 50",
+          "evidence": "Section 5.2 builds 50 km clusters, then: 'Large station clusters were split again into smaller ones ... The final clusters were randomly assigned ... This way, all stations within a spatially dependent cluster are allocated to the same dataset.' The rerun recount contradicts that last claim at the 50 km criterion: 6,120 of 61,339 station pairs within 50 km fall in different splits, including 810 of 23,775 pairs within the 25 km 'radius of influence' the paper names (Sect. 2.4); none within 10 km. Clusters are assigned at random, so the test is spatial interpolation. No held-out-region test is reported, although the authors question generalization 'to regions that are not included'. Test isolation from tuning is stated: the validation set is for 'validation and hyperparameter tuning'.",
+          "source": "ESSD paper Sect. 2.4, 5.1, 5.2, 6.2 (quotes checked in the cached paper text); recount by rerunning aq_check.py on datasplit and station_distances.csv; Betancourt et al. 2022 GMD 15:4331 for the cross-region drop",
+          "dissent": "Practitioner proposed 75; it graded from the paper alone and did not have the distance recount. The practitioner and rubric reviewers' claim that test isolation from tuning is not stated is wrong; the paper assigns tuning to the validation set.",
+          "confidence": "high"
+        }
+      ],
+      "summary": "AQ-Bench (Air quality cell, Figure 1): 5 of 11 grades change, all downward. A2 75→50, B1 100→75, B2 75→50, B5 100→75, B7 100→50. A1, A3, A4, B3, B4 (NA) and B6 keep their grades.\n\n**How the numbers were checked.** On 2026-12-07 I reran the documentation reviewer's recount script against the repository CSVs cached from GitLab:\n- Script: /private/tmp/claude-501/s/705007983858/scratchpad/aq_check.py\n- Data: /private/tmp/claude-501/s/705007983858/scratchpad/aqbench/repo\n- Paper quotes were checked against the cached text in /private/tmp/claude-501/s/705007983858/scratchpad/aqbench/paper.txt.\n\n**What the rerun confirmed:**\n- 5,577 stations, split 3,348 / 1,114 / 1,115.\n- 6,120 of 61,339 station pairs within 50 km fall in different splits, 810 of them within 25 km.\n- 803 single-linkage groups at 50 km.\n- EUR, NAM and EAS hold 5,366 of the 5,577 stations.\n\n**One correction to the documentation review.** Its nvgt100 and nvgt070 shares (36% and 70.5%) are fractions of all 5,577 stations. Of valid stations only, they are 44.7% (2,006 of 4,490) and 86% (3,930 of 4,552). Either way the data contradict the paper's '<25 %' and 'approx. 75 %'.\n\n**Two reviewer claims the paper text contradicts:**\n- Test isolation from tuning is stated: the validation set is assigned to hyperparameter tuning.\n- Average values do have a check (more than 2200 hourly values, capture above 50%). This is why A3 stays at 75.\n\n**Basis text to update:**\n- A1: the dataset licence is CC-BY 4.0 on B2SHARE and the code is MIT.\n- B4: needs a written NA justification, for example 'fixed tabular benchmark of static metadata to 5-year aggregates; augmentation is a downstream modelling choice'.\n\n**Judgment calls for Marine:**\n- A3: 75 kept against one reviewer's 50.\n- B4: NA kept against one reviewer's 0.\n\nNothing was written to the repository."
+    },
+    {
+      "task_id": "fig1-readiness-review_Sen1Floods11_floods_flood-mapping",
+      "dataset": "Sen1Floods11",
+      "criteria": [
+        {
+          "criterion": "A1 Provenance and permission",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "No license in the dataset's own documentation. The GitHub API returns license null, the repo tree has no LICENSE file, and the README has no terms for learning use or redistribution. All three v1.1 STAC collections (hand_labeled_label, hand_labeled_source, weak_labeled_label) declare license 'proprietary'. Issue #18, open since 2024-10-04 with no maintainer reply, says third-party mirrors list CC BY 4.0 but this could not be verified. Provenance apart from the license is good: sensors, per-event S1 and S2 dates, label algorithms, and v1.0 to v1.1 history. The original basis ('Sentinel-1 sources and license') does not hold for the license part.",
+          "source": "api.github.com/repos/cloudtostreet/Sen1Floods11 (license: null); README.md; storage.googleapis.com/sen1floods11/v1.1/catalog/*/collection.json (fetched by practitioner 2026-12-07); github.com/cloudtostreet/Sen1Floods11/issues/18",
+          "dissent": "None on the grade. The STAC 'proprietary' finding comes from one reviewer (practitioner). The other two did not open the catalog and did not contradict it.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A2 Homogenization and physical comparability",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner lower 50; rubric uphold 75",
+          "evidence": "README layer table: S1 IW GRD, VV/VH in dB; S2 L1C TOA scaled by 10000; WGS 84 (EPSG:4326) at 10 m; orbit and dates per event in the metadata geojson. Gaps: S1 preprocessing is only documented through an external Earth Engine page. The resampling method for the 20 m and 60 m S2 bands, incidence angle, and S1A/S1B are not stated.",
+          "source": "README.md layer table; Sen1Floods11_Metadata.geojson; Bonafilia et al. 2020 Sec. 2.2",
+          "dissent": "Practitioner proposed 50 for the missing resampling method and incidence angle. Both other reviewers named the same gaps and judged them minor, so there is no evidence that the others lacked. The grade stays at 75.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A3 Quality and gaps",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "QC label -1 'No Data / Not Valid'. 'Chips with majority cloud cover were removed'. Weak chips 'were not quality controlled' and were kept only if they contained water. S2 'Does not contain QA mask'. S1 NaNs are handled in Train.ipynb (nan_to_num) but not documented. The effect of analyst subsetting on the population is not quantified.",
+          "source": "README.md; Bonafilia et al. 2020 Sec. 2.2 (Chip Creation and Sampling); Train.ipynb loader",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A4 Structure and metadata",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner lower 50; rubric uphold 75",
+          "evidence": "Documented structure: band, unit and dtype tables; EVENT_CHIPID_LAYER.tif naming; split CSVs; a STAC catalog (v1.0.0-beta.2); and the Train.ipynb loader, which has hardcoded paths. Gaps: the manifest 'does not contain weakly-labeled data', and CNN_Chips_FTC.geojson returned 404 at three bucket paths (it may be inside catalog.zip, which was not opened). Counts disagree: 4,370 vs 4,385 weak chips, 814 vs 815 JRC chips, and 336+112=448 vs 446.",
+          "source": "README.md; docs/README.md; Train.ipynb; v1.1 bucket listing; paper abstract, Sec. 1, 2.2",
+          "dissent": "Practitioner proposed 50, citing open issues #10 and #13 (notebook errors) and the count disagreements. The count disagreements were also seen by the documentation reviewer and judged minor. The issue reports were cited by number, not quoted, and the loader was not rerun. Grade held at 75. If the loader fails when rerun, 50 is justified.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B1 Diversity and independence",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The paper claims '11 flood events', 14 biomes and 357 ecoregions. The metadata geojson has 12 event records: Colombia has 534 weak (train_chip) and 0 hand-labeled (val_chip) chips, val_chip sums to 446 and train_chip to 4,384. Each event has one S1 acquisition date, so about 11 independent scenes underlie the hand labels. Adjacent chips share a scene and their dependence is never discussed. 'Does not include any urban flood events'. Iselborn et al. 2023 report spatial imbalance (verified in the abstract only).",
+          "source": "Bonafilia et al. 2020 abstract, Sec. 2.2, 5.4; Sen1Floods11_Metadata.geojson (v1.1 and master); arXiv 2303.00691 abstract",
+          "dissent": "None on the grade.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B2 Distribution",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "The hand-label sample is stratified: 75% (336) of chips have more than 0.02 sq km of S2 water and 25% (112) have 0.02 sq km or less. Pixel class fractions are not reported, and the notebook uses class weights [1,8]. Cambodia holds 1,353 of 4,384 weak chips. There are no urban floods. Requiring S2 within 2 days selects cloud-free conditions, an unstated shift if the dataset is used for cloudy-flood SAR mapping.",
+          "source": "Bonafilia et al. 2020 Sec. 2.2, 5.4; Sen1Floods11_Metadata.geojson train_chip; Train.ipynb",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B3 Noise",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "Weak S1 (Otsu) and S2 index labels are kept separate from hand labels. Speckle and cloud-shadow confusion are named. Cited accuracy is 80-83% for S2 vs 66-73% for S1, and the per-event S1/S2 offset (0-2 days) is listed. There is no hand-label error estimate, no inter-analyst agreement and no S1 noise floor.",
+          "source": "Bonafilia et al. 2020 Sec. 1, 2.2, Fig. 5; metadata geojson s1_date/s2_date; docs/README.md",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B4 Augmentation",
+          "original": "0",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation raise 25; practitioner raise 25; rubric raise 25 (noted 50 defensible)",
+          "evidence": "Sec. 3.2 quote: 'For data augmentation, we randomly crop the images from 512x512 chips to 256x256 and randomly apply horizontal and vertical flips.' This is implemented in processAndAugment in Train.ipynb. It is used for the baseline model only, with no physical justification, and flips reverse SAR look geometry. Mentioned without justification is 25 on the scale, not 0 (not addressed).",
+          "source": "Bonafilia et al. 2020 Sec. 3.2; Train.ipynb processAndAugment",
+          "dissent": "The rubric reviewer called 50 defensible but proposed 25. No reviewer supports 0.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B5 Labels or learning structure",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 50; rubric lower 75",
+          "evidence": "Hand labels were made by trained analysts editing an S2 reference classification in the GEE GUI, with uncertain areas marked 'no data'. S2 can be up to 2 days from S1. Analyst count, labeling protocol, inter-annotator agreement and the per-chip labeler are not reported, so an outside team cannot check consistency. That rules out 100.",
+          "source": "Bonafilia et al. 2020 Sec. 2.2 'Hand Labeling'; README.md QC layer",
+          "dissent": "All three lower the grade. Practitioner goes to 50 on the same evidence the other two used for 75; there is no extra source. Final is 75, the magnitude two reviewers agree on.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B6 Dimensionality",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "4,831 chips of 512x512 at 10 m, with 2 S1 bands and 13 S2 bands, about 14 GB, batch size 16. The effective sample is 446 hand chips from about 11 scenes. Chip independence, independent samples relative to features, and compute or throughput are not stated.",
+          "source": "Bonafilia et al. 2020 abstract, Sec. 2.2, 3.2; README.md",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B7 Partitioning",
+          "original": "100",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "Two reviewers independently counted rows in the v1.1 hand-labeled split CSVs: train 252, valid 89, test 90, Bolivia 15, total 446. The same 10 events appear in train, valid and test, a random 60-20-20 chip split within scenes. The Bolivia transfer test is one event of 15 chips. Sec. 2.2: 'we do include Sentinel-1 based flood maps... for Bolivia' in training (224 weak chips per the metadata). Sec. 5.2 credits the S1 Weak model's Bolivia result to this. The checkpoint was picked on 'validation data of 11 flood events', but the valid CSV has 10, so possible leakage of the holdout into tuning is ambiguous. Within-domain (Tables 1, 3) and Bolivia (Tables 2, 4) results are reported separately, which keeps the grade at 50 rather than 25.",
+          "source": "storage.googleapis.com/sen1floods11/v1.1/splits/flood_handlabeled/flood_{train,valid,test,bolivia}_data.csv (counted 2026-12-07); Sen1Floods11_Metadata.geojson; Bonafilia et al. 2020 Sec. 2.2, 3.2, 5.2, Tables 1-4",
+          "dissent": "None on the grade. The tuning-set ambiguity ('11 events') is unresolved and could argue for 25 if Bolivia was used in checkpoint selection.",
+          "confidence": "high"
+        }
+      ],
+      "summary": "Five of the 11 grades change: A1 75 to 50, B1 75 to 50, B5 100 to 75 and B7 100 to 50 go down; B4 0 to 25 goes up. A2 75, A3 50, A4 75, B2 50, B3 50 and B6 50 hold.\n\nBasis for each change:\n- A1, B1, B4 and B7: all three reviewers (documentation, practitioner, rubric) agreed on direction and value.\n- B5: all three lowered it; two proposed 75 and the practitioner proposed 50 on the same evidence, so the final is 75.\n- A2 and A4: in each, one reviewer (practitioner) proposed 50 and two upheld 75. The dissent rests on gaps the other two had already weighed, or on GitHub issues cited by number but not quoted (#10, #13). The original grades are kept.\n\nEvidence status: this resolution reads the three review records only. I reran nothing. The split-CSV counts (252/89/90/15 = 446, the same 10 events in train, valid and test) were counted independently by the documentation and practitioner reviewers. The STAC 'proprietary' license comes from the practitioner alone, fetched 2026-12-07, and was not contradicted. The rubric reviewer did not open the bucket or the STAC catalog.\n\nTwo arXiv figures were not used because no reviewer confirmed them in the abstracts or full texts: a 0.198 IoU cross-event gap (arXiv 2610.34904) and an mIoU of 0.691 with a 7.9% flip rate (arXiv 2611.30215).\n\nInternal count conflicts that Figure 1 captions should not repeat:\n| Quantity | Conflicting values |\n|---|---|\n| Events | 11 vs 12 (Colombia: weak chips only) |\n| Weak chips | 4,370 vs 4,385 |\n| JRC chips | 814 vs 815 |\n| Hand-label sample | 446 vs 336+112=448 |\n\nThe A1 basis text ('Sentinel-1 sources and license') is wrong about the license and should be reworded."
+    },
+    {
+      "task_id": "fig1-readiness-review-caravan-rivers",
+      "dataset": "Caravan (Kratzert et al. 2023, Scientific Data, doi:10.1038/s41597-023-01975-w; Zenodo v1.0 record 7540792 described in the paper, current release v1.6 records 6522634 netCDF and 15530021 CSV). Application: Rivers. Task: streamflow in ungauged basins.",
+      "criteria": [
+        {
+          "criterion": "A1 Provenance and permission",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 75",
+          "evidence": "Licenses are documented per source dataset (licenses folder; sources chosen because 'their licenses allow redistribution'), not per basin. Zenodo data is CC-BY-4.0 with a dated changelog v0.2 to v1.6 and code commit 6eab036 recorded. Only CAMELS-CL (January 2022) and CAMELS-AUS v2 have named source versions. No streamflow retrieval dates and no explicit learning-use statement.",
+          "source": "Kratzert et al. 2023, Methods and Data Records; Zenodo 6522634 metadata and changelog",
+          "dissent": "None on direction. All three note the licenses/README.md inside the Zenodo archive was not opened; it could raise A1 if it states learning use and per-source retrieval dates. The PROPOSED basis 'per basin' is wrong and should read 'per source dataset'.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A2 Homogenization and physical comparability",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation uphold 75; practitioner lower 50; rubric uphold 75",
+          "evidence": "Practitioner quotes the paper's own Table 1 warning that ERA5-Land PET has 'unrealistically high values', and Clerc-Schwarzenbach et al. 2024 finding Caravan potential evaporation 'not reliable for any hydrological application' and precipitation differing from CAMELS products by -53% to +101%. The documentation skeptic independently notes gauge rating and instrument changes across the 7 sources are undocumented. Neither upholding skeptic contradicted this evidence; their support covers units (mm/day by catchment area) and the local non-DST time base, which stay documented.",
+          "source": "Kratzert et al. 2023, Table 1 and Methods; Clerc-Schwarzenbach et al. 2024, HESS 28:4219; Zenodo v1.0 README 'Units' and 'Time zones'",
+          "dissent": "Documentation and rubric skeptics keep 75 because units, time base, local-time shift and area weighting are documented and ERA5-Land states are labelled as modelled. The change rests on the single-skeptic-with-quoted-source rule. FAO Penman-Monteith PET was added in v1.5 (January 2025), so a figure grading v1.5 or later could argue for 75.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A3 Quality and gaps",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner lower 25; rubric uphold 50",
+          "evidence": "Exclusions are stated with causes (100 to 2000 km2 area rule, no data before 1981, redistributable licenses only). Changelog v0.4 replaced CAMELS-US -999 sentinels with NaN. No streamflow quality flags; gaps are plain NaN.",
+          "source": "Kratzert et al. 2023, Methods and Technical Validation; Zenodo 6522634 / 15529786 changelog v0.4",
+          "dissent": "Practitioner proposes 25: no flags passed through, sentinels shipped until v0.4, and the area filter changed the population until v1.4. The two upholds rebut this with the documented exclusions and causes, so the grade stays. All three agree the PROPOSED basis 'Gauge gaps flagged' is unsupported; it should read 'Exclusions documented with causes; no quality flags, gaps are NaN'.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A4 Structure and metadata",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 75",
+          "evidence": "One netCDF or CSV per basin with units, time zones and sources in attributes, gauge_id keys, shapefiles, variables in Tables 1 to 6. No documented loader (the code folder derives the data). GitHub issue #33: about 6000 netCDF files in one release lacked Units/Timezone/Source attributes (fixed March 2025). Issue #15: HydroATLAS tmp_dc_syr scaled x10. Attribute definitions point to an external HydroATLAS catalogue.",
+          "source": "Kratzert et al. 2023, Data Records; Zenodo v1.0 README 'Dataset structure'; github.com/kratzert/Caravan issues 15 and 33",
+          "dissent": "None. Caravan-code.zip was not opened, so the absence of a loader is from the README and paper only. Minor doc inconsistency: v1.0 README lists streamflow as 'Daily min, max, mean' while the paper describes daily average.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B1 Diversity and independence",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "6830 basins counted per source (CAMELS-US 482, AUS 150, BR 376, CL 314, GB 408, HYSETS 4621, LamaH-CE 479). 5103 of 6830 (74.7%, practitioner's arithmetic from these counts) are North American; none in Africa or Asia; arctic, extreme cold and arid zones excluded. Nested basins and HYSETS/CAMELS-US gauge overlap are never discussed; GRDC-Caravan reports 1589 duplicates with the core set.",
+          "source": "Kratzert et al. 2023, Background and Summary (Fig. 1), Methods, Usage Notes; GRDC-Caravan, ESSD 17:4613 (2025)",
+          "dissent": "None on direction. Whether HYSETS and CAMELS-US share USGS gauges inside the 6830 core is unverified; a gauge_id and polygon comparison on the Zenodo data would settle it. Counts are v1.0; v1.4 added 9130 gauges outside the area rule.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B2 Distribution",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "Fig. 1 compares basin counts per GEnS (Global Environmental Stratification) climate zone with each zone's share of land mass; Fig. 3 gives record-length distribution; Usage Notes concede spatial distribution is 'limited to a few regions'. Flow-regime and extremes balance are not documented.",
+          "source": "Kratzert et al. 2023, Figs. 1 to 3 and Usage Notes",
+          "dissent": "None on grade. All three say the PROPOSED basis 'flow regime balance partial' is wrong: flow-regime balance is not documented at all. Basis should read 'Climate-zone coverage vs land mass; flow regimes not analysed'.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B3 Noise",
+          "original": "25",
+          "final": "25",
+          "changed": false,
+          "votes": "documentation uphold 25; practitioner uphold 25; rubric uphold 25",
+          "evidence": "'the missing desideratum is to have uncertainty estimates on all data components'; uncertainty quantification called 'outside the scope'. Forcings checked only by correlation against three CAMELS-US products. Streamflow uncertainty absent.",
+          "source": "Kratzert et al. 2023, Technical Validation and Usage Notes",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B4 Augmentation",
+          "original": "NA",
+          "final": "0",
+          "changed": true,
+          "votes": "documentation lower 0; practitioner lower 0; rubric lower 0",
+          "evidence": "The NA basis 'Not applicable' carries no justification, which the rubric requires. Paper, README and Zenodo record never mention augmentation or perturbation. MultiMet supplies alternative forcings (CPC, IMERG, CHIRPS) that could serve as physically grounded input perturbation, so the criterion plausibly applies to this task.",
+          "source": "Kratzert et al. 2023 full text; Caravan GitHub README (MultiMet section); Zenodo 6522634",
+          "dissent": "All three rate this low confidence and say NA is defensible if Figure 1 adopts a written cross-dataset rule that augmentation is out of scope for dataset documentation, or states that the documented use trains on observed forcing-streamflow pairs. If such a rule is written, restore NA with that justification.",
+          "confidence": "low"
+        },
+        {
+          "criterion": "B5 Labels or learning structure",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "Target defined (observed daily streamflow, mm/day) and traced to each agency source. No label uncertainty, no quality flags, no cross-source consistency check. GRDC-Caravan attributes deviations between duplicate gauges often to 'recalculated rating curves'.",
+          "source": "Zenodo v1.0 README units table; Kratzert et al. 2023, Methods, Data Records, Usage Notes; GRDC-Caravan ESSD 2025",
+          "dissent": "None on direction.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B6 Dimensionality",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner uphold 75; rubric lower 50",
+          "evidence": "Axes and shape are stated: 6830 basins by daily time 1981 to 2020, median record 31 years, ERA5-Land hourly at about 9 km aggregated to basin-daily, attributes in Tables 1 to 6. No dataset size, compute or throughput figures, and no ratio of independent samples (basins) to features.",
+          "source": "Kratzert et al. 2023, Methods and Tables 1 to 6; Zenodo 6522634",
+          "dissent": "Practitioner keeps 75: axes, resolution and variable tables are stated and one file per basin is clear; missing compute figures are a minor gap. Also notes v1.4 changed the period to 1950 to 2023, so the figure must name the version.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B7 Partitioning",
+          "original": "25",
+          "final": "0",
+          "changed": true,
+          "votes": "documentation lower 0; practitioner lower 0; rubric lower 0",
+          "evidence": "No train/test split, held-out basin set, cross-validation or ungauged-basin test protocol in paper, README or Zenodo; the paper reports no model results. 'Ungauged' appears only in the title of cited reference 14. No group or nesting IDs provided. Bouri et al. 2022 found random k-fold 'wanting' for ungauged basins and built their own splits.",
+          "source": "Kratzert et al. 2023 full text (grep); GitHub README; Zenodo descriptions; arXiv 2212.00719",
+          "dissent": "None. Rationale: 25 requires a mention; there is none in the dataset's own documentation.",
+          "confidence": "high"
+        }
+      ],
+      "summary": "Caravan / Rivers / ungauged-basin streamflow: 8 of 11 grades change, 3 stand, none rise. All judgments come from the three reviewers' reading of the sources; nothing was rerun or loaded.\n\n| Criterion | Original | Final | Rule applied |\n|---|---|---|---|\n| A1 | 100 | 75 | 3 of 3 lower |\n| A2 | 75 | 50 | 1 skeptic, quoted sources (paper Table 1 PET warning; Clerc-Schwarzenbach 2024 HESS), not contradicted |\n| A3 | 50 | 50 | 2 upholds with evidence vs 1 lower |\n| A4 | 100 | 75 | 3 of 3 lower |\n| B1 | 75 | 50 | 3 of 3 lower |\n| B2 | 50 | 50 | 3 of 3 uphold |\n| B3 | 25 | 25 | 3 of 3 uphold |\n| B4 | NA | 0 | 3 of 3 lower, all low confidence |\n| B5 | 75 | 50 | 3 of 3 lower |\n| B6 | 75 | 50 | 2 of 3 lower |\n| B7 | 25 | 0 | 3 of 3 lower |\n\nBasis text to fix even where the grade stands: A1 says 'per basin' but licenses are per source dataset; A3 says 'gauge gaps flagged' but Caravan has no quality flags (gaps are NaN); B2 says 'flow regime balance partial' but flow regime is not documented at all.\n\nTwo weakest calls: A2 rests on one skeptic's quoted sources (medium confidence), and B4 moves from NA to 0 only because the NA has no written justification. If Figure 1 adopts a cross-dataset rule that augmentation is out of scope, restore NA with that reason.\n\nVersion caveat from all three reviewers: the paper grades v1.0 (Zenodo 7540792: 6830 basins, 1981 to 2020, 100 to 2000 km2). The current release is v1.6 (Zenodo 6522634 / 15530021): v1.4 added 9130 gauges and extended forcing to 1950 to 2023, v1.5 added FAO Penman-Monteith PET, and v1.6 moved to CAMELS-AUS v2. B1, B6, A3 and possibly A2 depend on the version, so Figure 1 should name it.\n\nNot opened: the licenses folder inside the Zenodo archive (could raise A1), Caravan-code.zip (loader check for A4), and page 2 of the GitHub issue tracker. Whether HYSETS and CAMELS-US gauges overlap (B1, B7 leakage) is unverified."
+    },
+    {
+      "task_id": "fig1-readiness-review-OceanBench-sea-level",
+      "dataset": "OceanBench (Johnson et al. 2023, NeurIPS Datasets and Benchmarks, arXiv:2309.15599); task: sea-surface height from sparse altimetry",
+      "criteria": [
+        {
+          "criterion": "A1 Provenance and permission",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "Licensing is not settled. The paper claims CC-BY 4.0, but the registry's issue #4 'Licensing For Hosted Datasets' has been open since 2023-06-06, with the 4DVarNet map licence listed as '?' and the note 'we have to cite aviso in some moment...not sure'. The CMEMS/AVISO L3 along-track product is cited without a DOI, version or retrieval date. The registry README gives no providers, DOIs or versions.",
+          "source": "github.com/quentinf00/oceanbench-data-registry/issues/4; arXiv:2309.15599 v1 Table 4 and App. A.5; registry README",
+          "dissent": "Documentation lens: upstream AVISO DOIs (10.24400/527896/a01-2020.002, a01-2021.005) exist in the ocean-data-challenges READMEs. If the rubric credits cited upstream cards, A1 could return to 75. None of the three reviewers read the NeurIPS camera-ready (DOI 10.52202/075280-3422).",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A2 Homogenization and physical comparability",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "Observed and simulated origins are explicit (Table 4), and the units and the 1/60 deg hourly to 1/20 deg daily regridding are stated. Gaps: SSH is referenced only as a 'deviation... from the geoid'. No MDT or MSS reference is given, and no mission-to-mission corrections. SLA is defined as SSH minus the per-time spatial mean. Eq. 6 assumes observed SSH equals state SSH. The altimetry corrections live in ocn_tools.alongtrack_ssh, which has no documentation. NATL60 has no tidal forcing, and the paper does not reconcile this with the real altimetry.",
+          "source": "arXiv:2309.15599 Sec 4.1, App. A.1, App. B eqs. 6, 9-10; config/processing/components/nadirtrack_prepro.yaml",
+          "dissent": "none",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "A3 Quality and gaps",
+          "original": "50",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation lower 25; practitioner lower 25 (low confidence); rubric uphold 50",
+          "evidence": "The paper describes no L3 quality flags, editing, sentinels or exclusion causes. 'There is no observation error considered within the challenge.' Evaluation fills NaNs with a Gauss-Seidel scheme, a cleaning step whose effect on the scored population is not documented. The only documented exclusion is the held-out Cryosat-2 track.",
+          "source": "arXiv:2309.15599 App. A.1, A.3, D.3 (documentation lens quotes)",
+          "dissent": "Rubric lens upholds 50: orbit-based sparsity (<5% daily coverage) is documented by design. The practitioner's supporting evidence was mostly date inconsistencies, which bear on B6 rather than A3. The documentation lens carries the downgrade alone with a quoted source. Two lenses agree on the direction, so the change stands, but 50 remains defensible if sampling-mask gaps count as gap documentation.",
+          "confidence": "low"
+        },
+        {
+          "criterion": "A4 Structure and metadata",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 50; rubric lower 75",
+          "evidence": "The working parts exist: xarray datasets, XRPatcher to PyTorch loaders, Hydra configs and DVC pointers. The data are still retrievable: on 2026-12-07 a live HEAD request to the Wasabi DVC remote returned 200 and 708,322,336 bytes for gf_obs_nadir.nc, matching its .dvc pointer. Against 100: the README marks the ocn-tools docs as '(**TODO**)', the repository has no release tags, pip has 'known dependency issues', and the registry has no variable names, units, manifest or data card.",
+          "source": "jejjohnson/oceanbench README and tags API; quentinf00/oceanbench-data-registry README; HEAD check by documentation lens",
+          "dissent": "Practitioner proposes 50 because three issues remain open: #62 'Fix + ReRun all Notebooks' (labelled Urgent/bug, open since 2023-10-09), #67 (reproducible DataLoaders) and #21 (Dataset Documentation). That reviewer read only page 1 of the tracker (25 of 37 issues).",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B1 Diversity and independence",
+          "original": "50",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation lower 25; practitioner lower 25; rubric lower 25",
+          "evidence": "The authors write: 'We only feature a small region and period over the Gulfstream which is not representative of the different global regimes.' Every task uses one 10x10 deg box ([-65,-55]x[33,43]), one simulated NATL60 year and one OSE year (2017). There is no count of independent eddies or events.",
+          "source": "arXiv:2309.15599 App. H.2, Table 1, Table 4, Sec. 4.3",
+          "dissent": "none",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B2 Distribution",
+          "original": "25",
+          "final": "25",
+          "changed": false,
+          "votes": "documentation uphold 25; practitioner uphold 25; rubric uphold 25",
+          "evidence": "No SSH or regime statistics are given. The OSSE test window (22 Oct to 2 Dec 2012) and the training period (Jan to Sep 2013) sit in different seasons, and the shift is not discussed. The paper says it 'does not take into account... data drift'.",
+          "source": "arXiv:2309.15599 App. A.1, H.2",
+          "dissent": "none",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B3 Noise",
+          "original": "50",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation lower 25; practitioner lower 25; rubric lower 25",
+          "evidence": "The paper says 'Real data has noise to content with and we do not account for that', and the OSSE has no observation error, confirmed by the 2020a README ('No observation error is considered'). On real data the only statement is that 'unresolved noise could still be present'. The only signal-content statement is the tide-free NATL60 run resolving about 15 km.",
+          "source": "arXiv:2309.15599 App. H.2, A.1, Sec. 4.1; ocean-data-challenges/2020a_SSH_mapping_NATL60 README",
+          "dissent": "Rubric lens: part of the arXiv HTML appendix (after A.4 through Table 3, parts of D and E) came back truncated through a summarizing fetch tool. If that stretch documents SWOT-simulator noise, B3 could return to 50. The documentation lens read the full PDF and reported no such content.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B4 Augmentation",
+          "original": "NA",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation raise (NA to) 25; practitioner lower (NA to) 25; rubric lower (NA to) 25",
+          "evidence": "The NA has no stated justification. Masking along real satellite orbits is the core corruption of the task. The paper names one physics-based perturbation, that experts could 'add a certain noise level to the observation tracks based on the satellite specifications', but gives no augmentation policy. Only orbit masking and XRPatcher patch/stride settings are documented.",
+          "source": "arXiv:2309.15599 Sec 4.3 (OSSE paragraph), App. A.2",
+          "dissent": "No reviewer defends NA. The lenses disagree only on the label, because the schema has no NA-to-number verdict: documentation calls it 'raise', the other two 'lower'. Replacing NA with 25 lowers the Figure 1 row mean.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B5 Labels or learning structure",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric uphold 75",
+          "evidence": "The OSSE target (daily NATL60 SSH) is well defined. The declared task, however, is SSH from real sparse altimetry, and the OSE has no gridded target: only Cryosat-2 along-track data, held out. The 2021a upstream README lets full-field learners train on the DUACS reconstruction for 2017-01-01 to 2017-12-31, the same year as evaluation. The paper concedes 'we have not addressed any notion of uncertainty at all'.",
+          "source": "arXiv:2309.15599 App. A.1, A.3, H.2; github.com/ocean-data-challenges/2021a_SSH_mapping_OSE README",
+          "dissent": "Rubric lens upholds 75 on the clarity of the OSSE target. Unverified leakage risk, raised by the practitioner: if the DUACS DT allsat maps include Cryosat-2, the held-out labels leak into the training target. No reviewer opened the DUACS product documentation.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B6 Dimensionality",
+          "original": "50",
+          "final": "50",
+          "changed": false,
+          "votes": "documentation uphold 50; practitioner uphold 50; rubric uphold 50",
+          "evidence": "The paper states a 365x200x200 grid (about 14.6M points) at 0.05 deg, the native 1/60 deg hourly resolution and the datapoint counts. It gives no analysis of independent samples against features and no compute figures ('We do not do any model training'). Its own counts disagree: OSE datapoints are about 1.6M in Table 1 and 1.79M in Table 4; the OSSE evaluation window is 41 days (App. A.1), 45 days (Table 4) and 42 days (2020a README); the OSSE start is 2012-10-10 in the text and 2012-10-01 in Table 1.",
+          "source": "arXiv:2309.15599 Tables 1 and 4, App. A.1, checklist 3(d); 2020a README",
+          "dissent": "none",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B7 Partitioning",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The OSSE split is temporal only, within the same box and the same simulation: one test window of about six weeks with a one-month gap, no validation split and no error bars. The config 'trainval' period starts 2013-01-01, while the paper gives 2013-01-02. For the OSE, the paper states that the 'test period is a complete subset of the train period', with only one satellite held out. There is no spatial transfer test. The simulation-to-observation experiment is defined, but no reviewer saw transfer results reported.",
+          "source": "arXiv:2309.15599 App. A.1, D.1, Table 4, checklist 3(c); config/task/osse_gf_nadir/task.yaml; 2020a and 2021a READMEs",
+          "dissent": "Rubric lens: the truncated appendix stretch might contain OSSE-to-OSE transfer rows, which would justify 75. The practitioner's DUACS 2017 leakage question, if confirmed, would push B7 below 50.",
+          "confidence": "medium"
+        }
+      ],
+      "summary": "I changed 9 of the 11 OceanBench grades and kept 2. The final grades are A1 50, A2 50, A3 25, A4 75, B1 25, B2 25, B3 25, B4 25 (was NA), B5 50, B6 50 and B7 50; B2 and B6 are unchanged.\n\nHow each decision was reached:\n- **Unanimous among the three reviewers:** A1, A2, B1, B3, B4 and B7 (all lowered), and B2 and B6 (both kept).\n- **A4:** all three lowered it. I chose 75 because two lenses proposed 75; the practitioner lens proposed 50, citing open issue #62 (notebooks need rerunning, labelled Urgent).\n- **A3 and B5:** lowered by two of three, against a rubric-lens dissent. A3 is the weakest change: its downgrade rests mainly on the documentation lens's quotes, and 50 is still defensible.\n\nAll grades come from reading arXiv:2309.15599 v1, the jejjohnson/oceanbench and quentinf00/oceanbench-data-registry repositories, and the ocean-data-challenges 2020a and 2021a READMEs. No pipeline was rerun. The only live check was an HTTP HEAD request to the Wasabi DVC remote on 2026-12-07: it returned 200 and 708,322,336 bytes for gf_obs_nadir.nc.\n\nOpen items that could still move grades:\n1. **NeurIPS camera-ready not read** (DOI 10.52202/075280-3422). A1, A3 and B3 could rise if it adds a data card or a noise treatment.\n2. **Possible DUACS leakage, unverified.** The OSE task allows training on the 2017 DUACS reconstruction, the evaluation year. If DUACS includes Cryosat-2, the held-out labels leak. This bears on B5 and B7.\n3. **Truncated appendix in the rubric lens's fetch.** If that stretch reports OSSE-to-OSE transfer results, B7 could return to 75.\n\nFigure 1 fixes beyond the grades:\n- **Application label:** 'Sea level' overstates the task, which is mesoscale SSH mapping in one 10x10 deg Gulf Stream box over one year.\n- **Citation:** cite Johnson et al. 2023 (DOI 10.52202/075280-3422), not the 2025 Mercator 'OceanBench' (DOI 10.52202/085713-0303).\n- **Source figures:** the paper's own counts and dates disagree with each other: OSSE evaluation window 41, 45 or 42 days; OSE about 1.6M or 1.79M datapoints; OSSE start 2012-10-10 or 2012-10-01."
+    },
+    {
+      "task_id": "GeoPlant (GeoLifeCLEF 2024) readiness review, Figure 1, Ecology",
+      "dataset": "GeoPlant (GeoLifeCLEF 2024), plant species distribution in Europe",
+      "criteria": [
+        {
+          "criterion": "A1 Provenance and permission",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The licence statements conflict. The NeurIPS datasheet says 'published under the GPL license' and 'No' third-party restrictions. The docs License page and the GitHub repo say MIT. The GBIF download behind the presence-only (PO) records (doi:10.15468/dl.8wvzqf) is CC BY-NC 4.0 according to the GBIF API. The GLC2023 data reference says 'academic use or other non-commercial use'. There are no version identifiers, and older monthly versions 'should not be used'.",
+          "source": "arXiv:2408.13928 v2 Datasheet p.23; plantnet.github.io/GeoPlant/license; GBIF API download 0144742-220831081235567; CEUR Vol-3740 paper-186 ref [15]",
+          "dissent": "None on the grade. Small factual split: the practitioner says the GBIF download is cited without a DOI (true for arXiv ref [28]), while the documentation reviewer found the DOI in CEUR ref 17. Only the practitioner raises the EVA redistribution-permission point, as background.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A2 Homogenization and physical comparability",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The transforms are stated: EPSG:4326 reprojection and Sentinel-2 thresholded at 10,000 with gamma 2.5. Missing: variable units, a date range for the presence-absence (PA) surveys, and Landsat sensor-change handling. The GLC2025 overview says SoilGrids was 'incorrectly exported in the 2024 dataset' and that 2024 Sentinel-2 patches were lossy JPEG uint8, so they are not reflectance.",
+          "source": "arXiv:2408.13928 Sec. 3.2-3.3.1; CEUR Vol-4038 paper_234 Sec. 2 items 3-4; CEUR Vol-3740 paper-186 Sec. 2.3",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A3 Quality and gaps",
+          "original": "50",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation lower 25; practitioner lower 25; rubric lower 25",
+          "evidence": "The datasheet says records were 'subsampled... based on diverse criteria described in our methodology', but the criteria never appear. The cuts are large and unexplained: 18,224,390 GBIF records become 5,079,797, and the EVA selection of 1,683,768 plots becomes 93,703 surveys. The GLC2025 overview says 2024 land-cover and soil features held 'identical, non-informative values due to a processing error', which the 2024 documentation does not mention.",
+          "source": "arXiv:2408.13928 Datasheet pp.20-22; GBIF API download record; euroveg.org/eva-database/project-selection/29; CEUR Vol-4038 paper_234 item 3",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "A4 Structure and metadata",
+          "original": "100",
+          "final": "75",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 75; rubric lower 75",
+          "evidence": "Loaders, relational IDs and tensor axes exist. Gaps: no data dictionary with units (deferred to 'ReadMe files inside each folder'); the cube shape is inconsistent ('19 years' against Jan 2000-Dec 2019, and [4x19x12] against 19x12x4); Kaggle holds only the PA subset. GitHub issue #3 (2026-04-24, open) reports no local train/test split outside Kaggle and missing PO-training code.",
+          "source": "arXiv:2408.13928 Sec. 4, Fig. 4-5, Appendix A; github.com/plantnet/GeoPlant/issues/3; plantnet/GeoPlant dataset/README.md",
+          "dissent": "None. The rubric reviewer did not open the repo or Kaggle; the other two did and found the same gaps.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B1 Diversity and independence",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The basis is a row count: 93,703 surveys (88,987 train and 4,716 test) from 29 EVA datasets. PA sites are 'primarily from France, Denmark, Switzerland, and Czechia' (plus Italy in the overview). No counts are given for 10 km blocks, survey years or regions, and spatial dependence is not analyzed, although the stated population is Europe-wide. GLC2025 later added plots from 'previously unseen regions'.",
+          "source": "arXiv:2408.13928 Sec. 3.1, Fig. 2; CEUR Vol-3740 paper-186 Fig. 1; CEUR Vol-4038 paper_234 Fig. 2",
+          "dissent": "None.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B2 Distribution",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "Imbalance is described only qualitatively: 'most species only being observed once or twice'. The PA set covers 5,016 of about 11,000 European species. The PO-to-PA shift shows only through baseline F1 (0.116 against 0.081). There is no species-frequency table, covariate distribution or per-country count. The MaxEnt baseline caps Denmark and the Netherlands at 5,000, which implies oversampling there.",
+          "source": "arXiv:2408.13928 Sec. 3.1, Limitations, App. B; CEUR Vol-3740 paper-186 Sec. 1, 3.1",
+          "dissent": "None.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B3 Noise",
+          "original": "50",
+          "final": "25",
+          "changed": true,
+          "votes": "documentation lower 25; practitioner lower 25; rubric uphold 50",
+          "evidence": "The datasheet only lists error types: 'there may be errors in the name of the reported species... geolocation, or in the satellite or environmental values'. No error rates are given, absences are only 'likely truly absent', and the 10x10 m test plots are not compared with the model's scale. Two reviewers agree on lowering, with quoted text.",
+          "source": "arXiv:2408.13928 Datasheet p.21, Sec. 3.1; CEUR Vol-3740 paper-186 Sec. 4",
+          "dissent": "The rubric reviewer keeps 50 because per-record geolocation uncertainty is supplied, which is one quantified noise component. That does not contradict the missing label and detection error, so the change stands. A case for 50 remains if per-record spatial uncertainty is weighted heavily.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B4 Augmentation",
+          "original": "0",
+          "final": "0",
+          "changed": false,
+          "votes": "documentation uphold 0; practitioner uphold 0; rubric uphold 0",
+          "evidence": "The dataset paper and the baseline hyperparameters contain no augmentation. The only mention is one competition participant using 'various data augmentation techniques, including mixup', with no physical justification, and it appears in the overview, not the dataset documentation.",
+          "source": "CEUR Vol-3740 paper-186 Sec. 3.2; arXiv:2408.13928 full text, App. C",
+          "dissent": "None. NA was considered and rejected: augmentation matters for image and time-series training on this task.",
+          "confidence": "high"
+        },
+        {
+          "criterion": "B5 Labels or learning structure",
+          "original": "75",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 50; practitioner lower 50; rubric lower 50",
+          "evidence": "The multi-label PA targets and their provenance (EVA botanists, GBIF) are defined. Not documented: plot sizes vary ('usually 10-400 square meters'), the 29 sources target 'different habitats', absences are only 'likely', and taxonomic matching between EVA and GBIF is not described. The organizers say plots 'do not necessarily reflect the presence of all the species'. Label uncertainty is unquantified.",
+          "source": "arXiv:2408.13928 Sec. 3.1, Datasheet (labels); CEUR Vol-3740 paper-186 Sec. 4",
+          "dissent": "None.",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B6 Dimensionality",
+          "original": "75",
+          "final": "75",
+          "changed": false,
+          "votes": "documentation uphold 75; practitioner lower 50; rubric uphold 75",
+          "evidence": "Shapes are stated ([4x128x128], [4x19x12], [6x4x21]), with resolutions of 10 m, 30 m and 1 km, a split of 88,987 train and 4,716 test, and compute on a single NVIDIA 3090 (Checklist item 8). Two reviewers uphold with these quotes.",
+          "source": "arXiv:2408.13928 Fig. 5, Sec. 3, Checklist item 8",
+          "dissent": "The practitioner proposes 50, for two reasons. First, compute is described only as 'considerable computational resources'; the other two cite the checklist's single-3090 statement, which partly contradicts this. Second, 2024 Sentinel-2 was lossy JPEG (CEUR Vol-4038 paper_234 item 4); that is a radiometric fidelity issue already counted under A2, not shape or resolution. Unresolved minor point: the output layer is [1x11255] while PA has 5,016 species and PO 9,709, and the label space is not explained (rubric reviewer).",
+          "confidence": "medium"
+        },
+        {
+          "criterion": "B7 Partitioning",
+          "original": "100",
+          "final": "50",
+          "changed": true,
+          "votes": "documentation lower 75; practitioner lower 50; rubric lower 50",
+          "evidence": "There is a 10x10 km spatial-block hold-out (95/5), balanced by bioregion, but: the 5% baseline validation and early-stopping split is not stated to be blocked; the block size is unjustified against 1 km covariates; there is no buffer; PO records are not block-split; and there is no out-of-region or temporal transfer test. The GLC2025 overview says the 2024 'test samples were geographically closer to the training data'. A naive regional-frequency baseline scores F1 0.20 on the 2024 test and 0.08 on the 2025 shifted test.",
+          "source": "arXiv:2408.13928 Sec. 3.1, Appendix C; CEUR Vol-4038 paper_234 Sec. 3; CEUR Vol-3740 paper-186 Sec. 2-3",
+          "dissent": "The documentation reviewer proposes 75, crediting the named spatial-block method and the separately reported PO-to-PA results (Table 6). All three agree on lowering; two of three reach 50, and the GLC2025 quote is not contradicted. The practitioner's point that test labels are now public (issue #4, 2026-05-05) concerns the current release, not the 2024 documentation, so the final grade does not rest on it.",
+          "confidence": "high"
+        }
+      ],
+      "summary": "I changed 9 of the 11 GeoPlant grades, all downward; B4 (0) and B6 (75) stay. Unweighted mean across A1-B7 goes from 68.2 to 45.5.\n\n| Criterion | Original | Final | Votes (doc / prac / rubric) |\n|---|---|---|---|\n| A1 | 75 | 50 | 50 / 50 / 50 |\n| A2 | 75 | 50 | 50 / 50 / 50 |\n| A3 | 50 | 25 | 25 / 25 / 25 |\n| A4 | 100 | 75 | 75 / 75 / 75 |\n| B1 | 75 | 50 | 50 / 50 / 50 |\n| B2 | 75 | 50 | 50 / 50 / 50 |\n| B3 | 50 | 25 | 25 / 25 / 50 |\n| B4 | 0 | 0 | 0 / 0 / 0 |\n| B5 | 75 | 50 | 50 / 50 / 50 |\n| B6 | 75 | 75 | 75 / 50 / 75 |\n| B7 | 100 | 50 | 75 / 50 / 50 |\n\nSeven changes were unanimous in both direction and value.\n- **B3:** two reviewers agreed on 25, quoting the datasheet's unquantified error list. The rubric reviewer's argument for keeping 50 (per-record geolocation uncertainty is supplied) is recorded as dissent.\n- **B7:** all three lowered it. Two chose 50, supported by the GLC2025 overview (CEUR Vol-4038 paper_234), which says the 2024 test was 'geographically closer to the training data'. The documentation reviewer's 75 is recorded as dissent.\n- **B6:** stays at 75. The practitioner's case for 50 rests on two points. The compute point is partly contradicted by the checklist's single-NVIDIA-3090 statement. The JPEG-compression point is about radiometry, which A2 already covers.\n\nThe heaviest evidence comes from a later source. The GLC2025 overview reports the 2024 SoilGrids export error and the identical land-cover and soil values. Those findings drive A2, A3 and B7.\n\nFor the figure, you need to decide whether A1 shows the licence conflict (GPL in the datasheet, MIT on the docs page and repo, CC BY-NC 4.0 on the GBIF download) or only the lower grade.\n\nAll final grades come from reading the three reviewers' quoted evidence. I did not re-fetch or re-check any source in this step."
+    }
+  ],
+  "calibration": {
+    "issues": [
+      {
+        "task_id": "fig1-readiness-review/QuakeFlow DAS/Fiber sensing",
+        "criterion": "B7 Partitioning",
+        "current_final": "0",
+        "suggested": "25",
+        "reason": "This row counts Zhu et al. 2023 as documentation for B2 (kept at 25), B3 (raised to 25) and B4 (raised to 25). Under that same rule, the paper's sentence 'we only split each dataset into 90% training and 10% validation sets' is a partitioning statement with no grouping unit and no held-out test, which the scale calls 'mentioned without detail' (25). STEAD B7 and Caravan B7 are 0 because their own documents say nothing about splits; QuakeFlow DAS does not match that case. The caveat that the paper covers only the four-cable set applies equally to B3 and B4, which were not set back to 0."
+      },
+      {
+        "task_id": "fig1-air-quality-AQ-Bench",
+        "criterion": "B4",
+        "current_final": "NA",
+        "suggested": "0",
+        "reason": "AQ-Bench keeps NA on the grounds that augmentation is a downstream modelling choice for a fixed benchmark. WeatherBench 2 B4 had the same argument ('WB2 leaves the modeling setup open', arXiv Sec. 2) and so did Caravan B4 (a written out-of-scope rule). Both were set to 0 because no documentation mentions augmentation. GeoPlant B4 is also 0 for no mention. AQ-Bench's documents say nothing about augmentation either, so 0 matches the other rows. If Figure 1 adopts NA with this written justification, it must apply to WB2 and Caravan as well."
+      },
+      {
+        "task_id": "fig1-readiness-adversarial-review-STEAD",
+        "criterion": "B6 Dimensionality",
+        "current_final": "75",
+        "suggested": "50",
+        "reason": "In the other rows, 75 always comes with compute or throughput at the tested scale: WB2 (Table 1 training resources), AQ-Bench (under a minute on a CPU) and GeoPlant (one NVIDIA 3090). Rows that state shape, resolution and size but give no compute and no independent-samples statement are at 50: Sen1Floods11, Caravan and OceanBench. STEAD states shape (6000 samples, 100 Hz), counts and chunk sizes but gives no throughput or independent-sample discussion, and it also omits the native sampling rates. Its own rubric reviewer proposed 50 on these points."
+      },
+      {
+        "task_id": "WeatherBench 2 (ERA5) | Weather | Medium-range forecasting",
+        "criterion": "A1 Provenance and permission",
+        "current_final": "75",
+        "suggested": "50",
+        "reason": "Across rows, an unversioned dataset with silent updates gets 50: STEAD (in-place update, no version), QuakeFlow DAS (no version tags, refilled repo), OceanBench and GeoPlant. The rows at 75 have a versioned release: Caravan (dated Zenodo changelog v0.2 to v1.6) and AQ-Bench (versioned B2SHARE DOI). WB2 has no dataset DOI, no retrieval date, no ERA5/ERA5T statement and about 23 bucket stores with undocumented versions and no changelog. That matches the 50 rows. Its upstream Copernicus licence offsets STEAD's missing upstream terms, but STEAD has an access date that WB2 lacks."
+      },
+      {
+        "task_id": "WeatherBench 2 (ERA5) | Weather | Medium-range forecasting",
+        "criterion": "A2 Homogenization and physical comparability",
+        "current_final": "75",
+        "suggested": "50",
+        "reason": "AQ-Bench A2 (instrument calibration across networks undocumented) and Caravan A2 (gauge and instrument changes across 7 sources undocumented, plus a known-bad PET variable) are both at 50, with units and transformations documented. WB2 has the same pattern: regridding and model origin are documented, but observing-system changes over 1959-2023 are not, there are known variable defects (issue #171 SST smearing, unreleased mask #254/#318), and 13 of 66 arrays have no units attribute. GeoPlant was also lowered to 50 partly for missing units. WB2 has at least as many gaps as the 50 rows."
+      },
+      {
+        "task_id": "GeoPlant (GeoLifeCLEF 2024) readiness review, Figure 1, Ecology",
+        "criterion": "B3 Noise",
+        "current_final": "25",
+        "suggested": "50",
+        "reason": "AQ-Bench B3 is 50 for naming its noise sources (measurement error, interannual change, drift) and defining the signal, with no magnitudes. GeoPlant names its label-error types (species name, geolocation, covariate values) and also supplies per-record geolocation uncertainty, which is one quantified noise component AQ-Bench lacks. At least as much evidence should not get a lower grade. STEAD (SNR, pick weights) and Sen1Floods11 (cited label accuracies) are at 50 for one quantified component."
+      },
+      {
+        "task_id": "fig1-readiness-review-caravan-rivers",
+        "criterion": "B3 Noise",
+        "current_final": "25",
+        "suggested": "50",
+        "reason": "WB2 B3 is 50: it says reanalysis truth varies by variable and analyses are 'not equivalent to direct observation', without supplying an uncertainty (no EDA spread). Caravan has the same acknowledgement for reanalysis-derived forcing and missing streamflow uncertainty. It adds a quantitative cross-check: forcings correlated against three CAMELS-US products. Evidence equal to or better than WB2's should carry the same grade. OceanBench stays at 25 because it only states that noise is not accounted for, with no quantified component."
+      }
+    ],
+    "summary": "I found 7 calibration inconsistencies across the 8 Figure 1 rows. Five suggestions lower a grade and two raise one. I worked only from the resolved-grades JSON in this task. Nothing was rerun or re-fetched, and no file was written.\n\n| Row | Criterion | Now | Suggested | Cross-row rule applied |\n|---|---|---|---|---|\n| QuakeFlow DAS | B7 | 0 | 25 | The row already counts the 2023 paper for B2-B4; its 90/10 split sentence is a mention |\n| AQ-Bench | B4 | NA | 0 | The 'downstream modelling choice' argument was rejected for WB2 and Caravan |\n| STEAD | B6 | 75 | 50 | 75 needs compute or throughput (WB2, AQ-Bench, GeoPlant) |\n| WB2 | A1 | 75 | 50 | No version, DOI or changelog gives 50 (STEAD, QuakeFlow DAS, OceanBench, GeoPlant) |\n| WB2 | A2 | 75 | 50 | Undocumented instrument or observing changes plus variable defects gives 50 (AQ-Bench, Caravan) |\n| GeoPlant | B3 | 25 | 50 | One quantified noise component or a defined signal gives 50 (STEAD, AQ-Bench, Sen1Floods11) |\n| Caravan | B3 | 25 | 50 | Same evidence as WB2 B3 (50), plus a forcing cross-check |\n\nChecked and found consistent, so not flagged:\n- B7 for spatially grouped splits with no held-out region (AQ-Bench and GeoPlant, both 50).\n- Sen1Floods11 B7 at 50: random chip split, but a separate Bolivia holdout reported on its own.\n- B4 at 25 for documented but unjustified augmentation (Sen1Floods11, QuakeFlow DAS, OceanBench), and B4 at 0 wherever augmentation goes unmentioned.\n- A4 at 75 for rows without a data dictionary (STEAD, OceanBench, GeoPlant). QuakeFlow DAS is lower at 50 because most of its repository subsets are undocumented.\n\nTwo points where the result depends on a rule rather than on the evidence:\n- **STEAD A4 and the SeisBench loader.** STEAD A4 credits the SeisBench loader, while STEAD B4 and B7 exclude companion documents. A4 stays at 75 only if STEAD's own README reading example is the loader being credited.\n- **QuakeFlow DAS B3.** On content alone it matches STEAD's 50 (SNR distributions, pick-error std 0.06 s). It sits at 25 because the paper covers only the ridgecrest_north subset. I left it unflagged because that is a coverage discount, not a difference in the kind of evidence.\n\nThird-party sources (Clerc-Schwarzenbach 2024, the STEAD audit) were used only to lower or contradict grades, never to supply missing documentation. That asymmetry holds in every row.\n\nDecision for Marine: confirm the two rules these flags rest on. First, a dataset's own paper counts as documentation and companion papers do not. Second, B6 at 75 requires a compute or throughput figure."
+  }
+}
