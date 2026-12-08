@@ -5,6 +5,11 @@ project through Overleaf's own git remote. No second GitHub repository is needed
 integration needs a paid or institutional plan and an Overleaf git token (Account settings,
 Git integration; the token starts with `olp_`).
 
+The same script, generalized to any folder, ships in the `gaia-overleaf-bridge` Claude Code plugin
+(gaia-hazlab/gaia-skills), which `.claude/settings.json` installs for this repository with an
+`overleaf-publisher` agent and compile and bibliography checks. This copy stays as the one the
+commands below use.
+
 Everything in this folder is public once pushed to GitHub, including what colleagues write on
 Overleaf. Keep reviewer replies and private comments out of the Overleaf project.
 

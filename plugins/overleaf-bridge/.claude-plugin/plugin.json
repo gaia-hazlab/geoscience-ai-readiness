@@ -1,9 +1,0 @@
-{
-  "name": "overleaf-bridge",
-  "displayName": "Overleaf bridge",
-  "version": "0.1.0",
-  "description": "Take a paper kept in a git repository to a compiling Overleaf project and keep both in step: three-way sync over Overleaf's git remote, local compile check with fixes for known journal-template traps, and registry-verified BibTeX.",
-  "author": { "name": "Marine Denolle" },
-  "license": "MIT",
-  "keywords": ["overleaf", "latex", "bibtex", "git", "manuscript", "agu"]
-}
