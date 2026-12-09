@@ -1,6 +1,6 @@
 # JGR: Machine Learning and Computation Commentary
 
-Working title: "Analysis Ready Is Not AI Ready: Taking Stock of the Geosciences".
+Title on Overleaf: "Assessing AI-readiness in Geosciences".
 Two publications: this Commentary, and the full technical report (`docs/report/`), archived on Zenodo with the repository release (version 0.5.0; DOI added after archiving) and cited by the Commentary as `denolle2026report`.
 
 ## Files
@@ -9,7 +9,7 @@ Two publications: this Commentary, and the full technical report (`docs/report/`
 |---|---|
 | `manuscript.md` | Source of the first draft: front matter (title, key points, abstract, Open Research, acknowledgments with the AI-use disclosure) and body |
 | `agu-template.tex` | Pandoc template that wraps the body in AGU's `agujournal2019` structure |
-| `references.bib` | Bibliography; entries marked `TODO verify` are not checked against the publisher |
+| `references.bib` | Bibliography; 32 entries checked field by field on 8 December 2026 |
 | `build.sh` | `manuscript.md` to `manuscript.tex` with pandoc (`--natbib`, so `[@key]` becomes `\citep{key}`) |
 | `manuscript.tex` | Master copy since the move to Overleaf; synced both ways with `scripts/overleaf_sync.py` |
 | `OVERLEAF_SYNC.md` | How to sync between Overleaf and this repository |
@@ -20,7 +20,7 @@ Two publications: this Commentary, and the full technical report (`docs/report/`
 1. Edit `manuscript.md`, run `./build.sh` (until Overleaf takes over).
 2. Sync with Overleaf with `python3 scripts/overleaf_sync.py sync` (Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
 3. From then on `manuscript.tex` on Overleaf is the master copy: pull before editing here, and do not rebuild it from markdown.
-4. This folder is excluded from the Zenodo release archive (`.gitattributes`, `export-ignore`).
+4. The manuscript text and this README are excluded from the Zenodo release archive (`.gitattributes`, `export-ignore`); `figures/` and `OVERLEAF_SYNC.md` are in it.
 
 ## AGU limits (read on agu.org, 7 December 2026)
 
@@ -51,7 +51,7 @@ How counted: `texcount -sum <part>.tex` (TeX Live texcount) on each part cut out
 | 3.1 Observational data | observations | ML share (`docs/requery_2026-12-07`); benchmark shares (report section 3) |
 | 3.2 Cloud archives | cloud readiness | archive sweep (`docs/archive_offerings_2026-12-07`) |
 | 3.3 Simulations | simulations | report section 4; re-freeze before submission |
-| 3.4 What AI-ready claims document | AI-ready claims | audit screen and validation; audit chart in the report |
+| 3.4 What AI-ready claims document | AI-ready claims | audit screen and validation; audit charts in `figures/out/audit_*` and `docs/ai_ready_audit_2026-12-07/` |
 | 4 Opportunities | all | report sections 3, 4, 6 |
 | 5 Toward a shared rubric | community step | |
 

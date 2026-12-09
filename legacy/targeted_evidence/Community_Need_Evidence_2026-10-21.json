@@ -1,6 +1,6 @@
 {
   "date": "2026-10-21",
-  "purpose": "Targeted auditable evidence sample for Section 1.2; not a systematic review or representative prevalence estimate",
+  "purpose": "Targeted auditable evidence sample of documented community need; not a systematic review or representative prevalence estimate",
   "method": "Targeted primary-source searches across DAS metadata/data management, ML seismology benchmarks, hydrology, geodetic event/noise records, food-system expert priorities and Earth-science agent evaluation. Need statements screened and surrounding scope checked. Discussion quoted only where open full text was directly read. RCN report passage transparently labeled indexed primary-PDF retrieval.",
   "independence": "D01 and D02 are the same 2022 DAS survey process; do not count as two independent samples.",
   "sources": [
@@ -31,7 +31,7 @@
       "short_exact_quote": "Respondents also indicated that training and support of experimental design and data processing and storage continue to be needed.",
       "quote_word_count": 19,
       "evidence_type": "Community coordination report / capstone workshop synthesis; repeats the D01 survey",
-      "interpretation": "Records multi-community needs and continuity of access, storage and processing priorities through the RCN; useful Flagship stewardship and support rationale.",
+      "interpretation": "Records multi-community needs and continuity of access, storage and processing priorities through the RCN.",
       "limitation": "Not an independent second survey. Report rounds 95 responses to ~100. Do not add D01/D02 respondent counts. Published record describes June 2023 capstone process, but a capstone participant/institution count was not verified. No AI-ready-data preference percentage was measured.",
       "existing_or_competing_resources": "Approximately a dozen working groups, community forums, training activities and a DAS instrument collaborative; these are infrastructure/community foundations, not commitments to this proposal.",
       "quantitative_evidence": "Report says mailing list eventually exceeded 500; ~100 survey responses, 60% early-career, 90% considering DAS within five years. Prefer original D01 N=95 when quoting the survey. Verified participation breadth includes geomorphology, cryosphere, hydrology and volcanology.",
@@ -66,7 +66,7 @@
       "quote_word_count": 11,
       "evidence_type": "Peer-reviewed software/framework paper; primary author preprint abstract used for passage",
       "interpretation": "Direct need for representative benchmarks and common model/data access. Supports measuring class coverage, distributions and loading burden as readiness dimensions.",
-      "limitation": "Passage verified in author preprint abstract, not re-read in publisher version. Existing SeisBench already standardizes model/data access: proposal must complement it, not erase it.",
+      "limitation": "Passage verified in author preprint abstract, not re-read in publisher version. Existing SeisBench already standardizes model/data access.",
       "existing_or_competing_resources": "SeisBench common API, models, datasets, preprocessing and augmentation. Published journal record DOI verified separately.",
       "quantitative_evidence": "No quantitative user-demand estimate extracted. Repository citation counts intentionally not used as adoption evidence.",
       "access_note": "KIT primary institutional records: preprint https://publikationen.bibliothek.kit.edu/1000146910 and published article https://publikationen.bibliothek.kit.edu/1000146886.",

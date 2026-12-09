@@ -24,6 +24,11 @@
   labels 14 pt, smallest text about 10 pt; Figure 2 labels and ticks 13 pt, legend 12 pt), white
   background, Figure 2 legend in two rows below the plot, and final exports (`--final`) without the
   DRAFT stamp. Pixi tasks `commentary-figures` and `commentary-figures-check`.
+- Proposal-specific wording removed before archiving (8 December 2026): a drafted proposal paragraph
+  and section references in `legacy/targeted_evidence/` (script, CSV, JSON), and review-comment labels
+  in `standalone/` and `docs/semantic_scan_workflow_2026-10-29.md`. Evidence rows, sources and quotes
+  are unchanged; details in `docs/provenance.md`. The Commentary folder's README (drafting checklist)
+  is now `export-ignore`.
 - `scripts/overleaf_sync.py` replaces the `git subtree` script (`overleaf_sync.sh`, removed). It keeps
   a private clone of the Overleaf project in `.git/overleaf/`, merges Overleaf edits and committed
   local changes three-way, and pushes to Overleaf only as a fast-forward (Overleaf refuses force
@@ -104,7 +109,7 @@
 - Standalone harvester 0.3.0: `frame.kind: "topic"` harvests a quoted
   title/abstract phrase per year (AI/ML terms refused in the phrase); manifests,
   plans and sample designs label the frame kind and population. Added
-  `standalone/config.das_topic.json`, the DAS topic frame for Comment 4.
+  `standalone/config.das_topic.json`, the DAS topic frame for the DAS adoption measurement.
 - New `ai_readiness.semantic_screen`: abstract-level semantic screen through the
   Claude API Message Batches (prepare, pilot, submit, collect, aggregate,
   validation-sample, validate, plot) with `semantic_screen_codebook_v0.1.md`.

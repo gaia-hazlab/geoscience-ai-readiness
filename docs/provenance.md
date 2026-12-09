@@ -86,7 +86,15 @@ review into results. The wider public exploratory inputs are quarantined in
 
 `provenance/source_manifest.json` maps copied files to original relative paths
 and hashes, with intentional derivative changes recorded. The integration
-snapshot records source commit and hashes separately. `SHA256SUMS.txt` verifies
+snapshot records source commit and hashes separately. Its `release_sha256` values are
+those of the 0.3.0 import (29 October 2026). Files changed since then are
+verified by `SHA256SUMS.txt`, not by this manifest. On 8 December 2026, before
+release 0.5.0, proposal-specific wording (a drafted proposal paragraph, section
+references and review-comment labels) was removed from
+`legacy/targeted_evidence/` (the builder script and its CSV and JSON outputs),
+`legacy/README.md`, `standalone/README.md`, `standalone/config.das_topic.json` and
+`docs/semantic_scan_workflow_2026-10-29.md`. The evidence rows, sources and quotes
+are unchanged. `SHA256SUMS.txt` verifies
 the full prepared release except the checksum file itself.
 
 ## December 7 public summaries of private runs

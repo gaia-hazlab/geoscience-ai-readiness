@@ -15,8 +15,8 @@ Unchanged October 21 sources, frozen for audit:
   percentages of a field. The separate frozen DAS keyword series measures activity.
 - `targeted_evidence/build_need_evidence.py` assembles hand-curated public-source
   evidence and reference suggestions, not a systematic review. It writes files
-  beside itself at top level, including a historical proposed text insert;
-  it never edits a live proposal.
+  beside itself at top level (evidence tables and a short synthesis). Proposal-specific
+  wording was removed from it and its outputs on 8 December 2026, before release 0.5.0.
 
 Use separate copies when auditing these scripts. Default checks never execute
 collectors or this targeted assembler. Private holdings, mixed private/public

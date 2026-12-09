@@ -179,4 +179,5 @@ first archive.
 > https://github.com/gaia-hazlab/geoscience-ai-readiness. DOI added after archiving.
 
 Cite OpenAlex separately for DAS inputs. A software citation does not establish execution of
-the broader study. See `LICENSE` and `THIRD_PARTY_NOTICES.md` for licensing.
+the broader study. See `LICENSE` and `THIRD_PARTY_NOTICES.md` for licensing. The Commentary figures and figure data in
+`paper/jgrmlc_commentary/figures/` are CC BY 4.0 (that folder's `LICENSE`); the code is MIT.

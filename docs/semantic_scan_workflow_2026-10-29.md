@@ -1,9 +1,9 @@
-# Semantic-scan workflow for proposal Comment 4
+# Semantic-scan workflow for DAS adoption
 
 Dated 29 October 2026, updated the same evening after Marine chose the DAS
 corpus first. Written after the v0.3.0 toolkit was installed and run end to end
 on Marine's laptop (macOS, pixi 0.76.2, Python 3.12.14). It records what runs,
-what the proposal comment asks for, what was built for the DAS path, and what
+what the scan is meant to measure, what was built for the DAS path, and what
 remains. It contains no new scientific result.
 
 ## Built on 29 October 2026 (uncommitted)
@@ -41,10 +41,9 @@ own analysis uses DAS.
 
 ## Target
 
-Comment 4 in the proposal's "Documented community need" paragraph asks for
-results of the literature semantic-scanning workflow on three quantities:
-AI-as-tool use, multimodal-data papers and DAS adoption. The comment says they
-could replace the keyword counts in Fig. 2B. Today Fig. 2B is the
+The literature semantic-scanning workflow targets three quantities: AI-as-tool
+use, multimodal-data papers and DAS adoption, as a replacement for keyword
+counts. The keyword baseline is the
 worldwide-normalized DAS keyword series from the frozen 21 October 2026 OpenAlex
 snapshot (`data/openalex/2026-10-21/`): 118 to 424 articles and reviews, 2020 to
 2025, 3.59x.
@@ -298,7 +297,7 @@ across missing years; unknown stays unknown.
 
 These are keyword co-occurrences from the frozen 21 October 2026 snapshot
 (`legacy/community_demand/annual_title_abstract_article_review_counts.csv`),
-not a semantic scan. They can stand in Fig. 2B only if labeled as such.
+not a semantic scan. They can stand in for the keyword baseline only if labeled as such.
 
 | Year | DAS articles/reviews | with "machine learning" or "deep learning" | Share |
 |---|---|---|---|

@@ -6,6 +6,7 @@
 /paper/jgrmlc_commentary/references.bib export-ignore
 /paper/jgrmlc_commentary/agu-template.tex export-ignore
 /paper/jgrmlc_commentary/build.sh export-ignore
+/paper/jgrmlc_commentary/README.md export-ignore
 /paper/jgrmlc_commentary/*.cls export-ignore
 /paper/jgrmlc_commentary/*.sty export-ignore
 /paper/jgrmlc_commentary/*.bst export-ignore
