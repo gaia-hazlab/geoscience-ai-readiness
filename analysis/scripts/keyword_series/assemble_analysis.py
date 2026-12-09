@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,csv,hashlib
-R=Path(__file__).resolve().parents[2]/'data'/'openalex_keyword_series'/'2026-10-21'
+R=Path(__file__).resolve().parents[3]/'data'/'openalex_keyword_series'/'2026-10-21'
 primary=json.loads((R/'queries_primary.json').read_text()); secondary=json.loads((R/'queries_secondary.json').read_text()); sample=json.loads((R/'need_sample_20.json').read_text())
 allcounts={int(x['key']):x['count'] for q in primary if q['id']=='all_article_review' for x in q['groups']}
 rows=[]; metrics=[]

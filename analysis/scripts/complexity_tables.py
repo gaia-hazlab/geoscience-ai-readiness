@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate the sourced complexity tables of 30 October 2026. Offline, standard library only.
 
-Usage: python scripts/complexity_tables.py [--dir docs/complexity_2026-10-30]
+Usage: python analysis/scripts/complexity_tables.py [--dir docs/complexity_2026-10-30]
 
 Each table is a JSON object {"retrieved", "method", "rows": [...]}. The checks enforce the
 sourcing rules of docs/complexity_2026-10-30/README.md: every row carries units, a source, a
@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs" / "complexity_2026-10-30"
 TABLES = {  # file name: (id prefix, direction-specific required fields)
     "power_laws.json": ("pl-", ("domain", "relation", "symbol", "convention", "tested_vs_alternatives")),
@@ -137,7 +137,7 @@ def load(directory=DOCS):
 def validate_profile(profile, tables, pair_labels=None):
     """Check readiness_profile.json: known statuses and columns, and every cited row id exists.
 
-    pair_labels: row labels of the archive-pair table (scripts/archive_readiness_figures.py PAIRS);
+    pair_labels: row labels of the archive-pair table (analysis/scripts/archive_readiness_figures.py PAIRS);
     when None, pair:<row> references are not checked.
     """
     errs = []

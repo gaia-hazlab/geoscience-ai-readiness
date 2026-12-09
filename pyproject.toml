@@ -22,7 +22,7 @@ ai-readiness = "ai_readiness.__main__:main"
 
 [tool.setuptools]
 packages = ["ai_readiness"]
-package-dir = {ai_readiness = "tools/ai_readiness"}
+package-dir = {ai_readiness = "analysis/ai_readiness"}
 
 [tool.setuptools.package-data]
 ai_readiness = ["*.json", "*.md"]

@@ -11,8 +11,6 @@ from unittest.mock import patch
 
 from ai_readiness import core, semantic_screen as ss
 
-ROOT = Path(__file__).resolve().parents[3]
-
 
 def work(n, title, abstract_words, year=2020):
     index = {w: [i] for i, w in enumerate(abstract_words)} if abstract_words else None
@@ -82,9 +80,9 @@ class SemanticScreenTests(unittest.TestCase):
         self.assertNotIn("anthropic", sys.modules)
 
     def test_schema_families_match_protocol_codebook(self):
-        protocol = ROOT / "protocols" / "modality_codebook_v0.1.json"
+        protocol = Path(ss.__file__).resolve().parent / "modality_codebook_v0.1.json"
         if not protocol.exists():
-            self.skipTest("protocol codebook not beside the package")
+            self.skipTest("modality codebook not in the package")
         families = set(json.loads(protocol.read_text())["families"])
         self.assertEqual(families, set(ss.MEASUREMENT_FAMILIES))
         codebook = ss.codebook_text()

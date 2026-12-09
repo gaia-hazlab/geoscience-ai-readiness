@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count AI/ML-ready datasets and ML papers across geoscience disciplines and platforms.
 
-Usage: python scripts/platform_readiness_counts.py --out runs/platform_counts_<date> [--skip openalex]
+Usage: python analysis/scripts/platform_readiness_counts.py --out runs/platform_counts_<date> [--skip openalex]
 
 Read-only public API queries. OpenAlex uses OPENALEX_API_KEY when it is set, because the keyless
 budget is small; the key is sent only to api.openalex.org and never written to receipts, file names or

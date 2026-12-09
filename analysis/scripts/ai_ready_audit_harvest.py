@@ -3,13 +3,13 @@
 
 Two sources, both read-only and free:
   DataCite datasets whose metadata match the AI_READY phrases and one of the six geoscience
-  discipline clauses used in scripts/platform_readiness_counts.py (same query strings, so the
+  discipline clauses used in analysis/scripts/platform_readiness_counts.py (same query strings, so the
   population matches the counts already reported).
   OpenAlex works whose title or abstract match the AI_READY phrases and the union of the same
   geoscience clauses.
 
 Usage:
-  python scripts/ai_ready_audit_harvest.py --out runs/ai_ready_audit_<date>
+  python analysis/scripts/ai_ready_audit_harvest.py --out runs/ai_ready_audit_<date>
 
 Writes OUT/datacite_records.jsonl, OUT/openalex_works.jsonl, OUT/receipts.json, OUT/summary.json
 and every raw response under OUT/raw/. Reads OPENALEX_API_KEY from the environment when set;
@@ -24,12 +24,12 @@ import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 GEO = ("seismology", "geodesy_sar", "optical_remote_sensing", "weather_climate", "hydrology", "ocean")
 
 
 def load_counts_module():
-    spec = importlib.util.spec_from_file_location("platform_readiness_counts", ROOT / "scripts/platform_readiness_counts.py")
+    spec = importlib.util.spec_from_file_location("platform_readiness_counts", ROOT / "analysis/scripts/platform_readiness_counts.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

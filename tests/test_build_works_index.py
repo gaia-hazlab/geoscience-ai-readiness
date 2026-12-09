@@ -1,4 +1,4 @@
-"""Offline test of scripts/build_works_index.py on a synthetic OpenAlex record."""
+"""Offline test of analysis/scripts/build_works_index.py on a synthetic OpenAlex record."""
 import importlib.util
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("build_works_index", ROOT / "scripts" / "build_works_index.py")
+SPEC = importlib.util.spec_from_file_location("build_works_index", ROOT / "analysis" / "scripts" / "build_works_index.py")
 bwi = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(bwi)
 

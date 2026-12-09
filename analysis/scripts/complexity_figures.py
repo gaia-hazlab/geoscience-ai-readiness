@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Figures for the geoscience complexity scoping of 30 October 2026. Offline.
 
-Usage: python scripts/complexity_figures.py [--out build/complexity]
+Usage: python analysis/scripts/complexity_figures.py [--out build/complexity]
 
-Inputs (tracked under docs/complexity_2026-10-30/, validated by scripts/complexity_tables.py):
+Inputs (tracked under docs/complexity_2026-10-30/, validated by analysis/scripts/complexity_tables.py):
   power_laws.json    sourced exponents with convention and test-against-alternatives verdict
   coupled_pdes.json  balance-equation and state-variable counts per coupled system
   readiness_profile.json  per-discipline readiness profile (statuses and cited row ids)
-  ../archive_readiness_2026-10-30/  archive and benchmark volumes (via scripts/archive_readiness_figures.py)
+  ../archive_readiness_2026-10-30/  archive and benchmark volumes (via analysis/scripts/archive_readiness_figures.py)
 
 Outputs: three PNG/SVG figures, power_law_pdf_exponents.csv (the rows behind figure 1) and
 readiness_profile.csv (the cells behind figure 3).
@@ -25,14 +25,14 @@ import sys
 import textwrap
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-_spec = importlib.util.spec_from_file_location("complexity_tables", ROOT / "scripts" / "complexity_tables.py")
+ROOT = Path(__file__).resolve().parents[2]
+_spec = importlib.util.spec_from_file_location("complexity_tables", ROOT / "analysis" / "scripts" / "complexity_tables.py")
 ct = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ct)
-_spec = importlib.util.spec_from_file_location("archive_readiness_figures", ROOT / "scripts" / "archive_readiness_figures.py")
+_spec = importlib.util.spec_from_file_location("archive_readiness_figures", ROOT / "analysis" / "scripts" / "archive_readiness_figures.py")
 arf = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(arf)
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "analysis" / "scripts"))
 import figure_style as fs   # noqa: E402  shared look of every report figure
 plt = fs.plt
 

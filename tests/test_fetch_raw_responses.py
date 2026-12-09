@@ -1,4 +1,4 @@
-"""Offline tests for scripts/keyword_series/fetch_raw_responses.py: URL extraction and the data/ guard (no network)."""
+"""Offline tests for analysis/scripts/keyword_series/fetch_raw_responses.py: URL extraction and the data/ guard (no network)."""
 import importlib.util
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("fetch_raw_responses", ROOT / "scripts" / "keyword_series" / "fetch_raw_responses.py")
+SPEC = importlib.util.spec_from_file_location("fetch_raw_responses", ROOT / "analysis" / "scripts" / "keyword_series" / "fetch_raw_responses.py")
 fr = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(fr)
 

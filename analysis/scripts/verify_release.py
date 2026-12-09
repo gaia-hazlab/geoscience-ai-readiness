@@ -1,7 +1,7 @@
 """Verify release checksums without network or third-party libraries."""
 from pathlib import Path
 import hashlib
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 def main():
     count, failures = 0, []
     for line in (ROOT / 'SHA256SUMS.txt').read_text().splitlines():

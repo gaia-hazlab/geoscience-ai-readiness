@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Figures for the domain-level AI-readiness assessment of 30 October 2026. Offline.
 
-Usage: python scripts/archive_readiness_figures.py [--out build/archive_readiness]
+Usage: python analysis/scripts/archive_readiness_figures.py [--out build/archive_readiness]
 
 Inputs (all tracked under docs/archive_readiness_2026-10-30/):
   archives.json         sourced raw-archive volumes
   benchmarks.json       sourced ML-ready benchmark volumes
-  platform_counts.json  DataCite, Hugging Face and OpenAlex counts (scripts/platform_readiness_counts.py)
+  platform_counts.json  DataCite, Hugging Face and OpenAlex counts (analysis/scripts/platform_readiness_counts.py)
 
 Outputs: seven PNG/SVG/PDF figures and archive_pairs.csv (the paired volumes behind figure 1).
 A benchmark is paired only with the archive it was drawn from; rows without a sourced archive
@@ -24,9 +24,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs" / "archive_readiness_2026-10-30"
-# Also support the notebook's importlib-based loading from outside scripts/.
+# Also support the notebook's importlib-based loading from outside analysis/scripts/.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figure_style import (OCEAN as S1, OCHRE as S2, MOSS as S3,
                           INK, MUTED as INK2, GRID, STONE as NEUTRAL,

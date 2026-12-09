@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ML mention rate with a matching denominator: only OpenAlex articles that have an abstract.
 
-Usage: python scripts/ml_share_abstract_counts.py --out runs/ml_share_abstract_<date> [--publish]
+Usage: python analysis/scripts/ml_share_abstract_counts.py --out runs/ml_share_abstract_<date> [--publish]
 
 The original rate (platform_counts.json) divides title-or-abstract ML matches by all articles, including
 articles with no abstract to search. The share of articles with an abstract differs between fields, so that
@@ -17,8 +17,8 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("platform_readiness_counts", ROOT / "scripts/platform_readiness_counts.py")
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("platform_readiness_counts", ROOT / "analysis/scripts/platform_readiness_counts.py")
 pc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pc)
 

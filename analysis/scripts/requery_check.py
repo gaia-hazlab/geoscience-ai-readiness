@@ -2,12 +2,12 @@
 """Reproducibility check: re-query the live sources and compare with the frozen snapshots.
 
 Usage:
-  python scripts/requery_check.py --offline                      # verify frozen-file hashes only, no network
-  python scripts/requery_check.py --out runs/requery_<date>      # live: DAS series + OpenAlex + simulation + DataCite
-  python scripts/requery_check.py --out runs/requery_<date> --with-hf   # also Hugging Face (about 80 requests)
-  python scripts/requery_check.py --out runs/requery_<date> --with-hf --publish  # also write the dated summary to docs/
+  python analysis/scripts/requery_check.py --offline                      # verify frozen-file hashes only, no network
+  python analysis/scripts/requery_check.py --out runs/requery_<date>      # live: DAS series + OpenAlex + simulation + DataCite
+  python analysis/scripts/requery_check.py --out runs/requery_<date> --with-hf   # also Hugging Face (about 80 requests)
+  python analysis/scripts/requery_check.py --out runs/requery_<date> --with-hf --publish  # also write the dated summary to docs/
 
-Live mode reads OPENALEX_API_KEY from the environment when it is set and never records it. It re-runs the same query builders as scripts/platform_readiness_counts.py,
+Live mode reads OPENALEX_API_KEY from the environment when it is set and never records it. It re-runs the same query builders as analysis/scripts/platform_readiness_counts.py,
 re-queries the DAS title/abstract counts per year frozen in data/openalex/2026-10-21, and writes:
   OUT/counts.json, OUT/receipts.json   the new live responses (same format as the frozen snapshot)
   OUT/comparison.json, OUT/comparison.md   every frozen number beside its new value and the relative change
@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FROZEN_COUNTS = ROOT / "docs/archive_readiness_2026-10-30/platform_counts.json"
 FROZEN_SIM = ROOT / "docs/archive_readiness_2026-10-30/simulation_counts.json"
 DAS_SNAPSHOT = ROOT / "data/openalex/2026-10-21/das_article_review.json"
@@ -38,7 +38,7 @@ DAS_FILTER = ('from_publication_date:2020-01-01,to_publication_date:2025-12-31,t
 
 
 def load_script(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / f"scripts/{name}.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / f"analysis/scripts/{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -60,7 +60,7 @@ def publishable(report):
 
 
 def load_collector():
-    spec = importlib.util.spec_from_file_location("platform_readiness_counts", ROOT / "scripts/platform_readiness_counts.py")
+    spec = importlib.util.spec_from_file_location("platform_readiness_counts", ROOT / "analysis/scripts/platform_readiness_counts.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the audit frame from a harvest made by scripts/ai_ready_audit_harvest.py.
+"""Build the audit frame from a harvest made by analysis/scripts/ai_ready_audit_harvest.py.
 
 Keeps DataCite records whose title or description carries an AI-ready phrase, collapsing
 versions and sibling records (same normalized title prefix) into one family. Keeps OpenAlex
@@ -8,7 +8,7 @@ search also matches full text, so this local filter is what restricts it to titl
 dropping OpenAlex datasets already present as a DataCite family.
 
 Usage:
-  python scripts/ai_ready_audit_frame.py runs/ai_ready_audit_<date>
+  python analysis/scripts/ai_ready_audit_frame.py runs/ai_ready_audit_<date>
 Writes RUN/frame.jsonl and prints counts. The frame is not yet screened for geoscience scope.
 """
 import collections

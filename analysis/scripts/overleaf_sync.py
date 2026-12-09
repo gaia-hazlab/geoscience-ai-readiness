@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Keep paper/jgrmlc_commentary/ and an Overleaf project in step through Overleaf's git remote.
 
-    python3 scripts/overleaf_sync.py check   # read only: remote, credentials, branch, sync point
-    python3 scripts/overleaf_sync.py sync    # merge both sides, push to Overleaf, commit here
+    python3 analysis/scripts/overleaf_sync.py check   # read only: remote, credentials, branch, sync point
+    python3 analysis/scripts/overleaf_sync.py sync    # merge both sides, push to Overleaf, commit here
 
 Setup, once:
     git remote add overleaf https://git.overleaf.com/<project id>

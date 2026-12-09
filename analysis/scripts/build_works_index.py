@@ -1,6 +1,6 @@
 """Write the abstract-free works index of a harvested OpenAlex corpus.
 
-Reads the `works.jsonl` that `standalone/literature_study.py harvest` writes (full OpenAlex work
+Reads the `works.jsonl` that `analysis/literature_study/literature_study.py harvest` writes (full OpenAlex work
 records, abstracts included) and writes one JSON line per work with ten fields: `paper_id`, `doi`,
 `year`, `type`, `title`, `venue`, `venue_id`, `field`, `subfield` (venue from the primary location,
 field and subfield from the primary topic) and `has_abstract` (whether the record carries an inverted
@@ -13,7 +13,7 @@ This is the projection that produced
 `works_jsonl_sha256`). Offline. `--out` is required and an existing file is not overwritten unless
 `--force` is given, so the frozen copy is not replaced by accident.
 
-    python scripts/build_works_index.py --works runs/das_topic_2026-10-29/works.jsonl --out build/works_index.jsonl \
+    python analysis/scripts/build_works_index.py --works runs/das_topic_2026-10-29/works.jsonl --out build/works_index.jsonl \
         --compare data/semantic_screen/das_topic_2026-10-29/works_index.jsonl
 """
 from pathlib import Path

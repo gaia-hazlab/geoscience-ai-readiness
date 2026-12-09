@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Execute the analysis notebooks in place, in order, from the repository root.
 
-Usage: pixi run -e report notebooks        (or: python scripts/run_notebooks.py [names...])
+Usage: pixi run -e report notebooks        (or: python analysis/scripts/run_notebooks.py [names...])
 
 Offline by default: notebooks read frozen, hash-checked snapshots. Set READINESS_LIVE=1 to let
 notebook 02 re-query OpenAlex and DataCite (no keys) into runs/requery_<date>/.
@@ -14,8 +14,8 @@ from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
 
-ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOKS = sorted((ROOT / "notebooks").glob("[0-9][0-9]_*.ipynb"))
+ROOT = Path(__file__).resolve().parents[2]
+NOTEBOOKS = sorted((ROOT / "analysis" / "notebooks").glob("[0-9][0-9]_*.ipynb"))
 
 
 def main(argv=None):

@@ -3,18 +3,18 @@ from pathlib import Path
 import os
 import subprocess
 import sys
-ROOT = Path(__file__).resolve().parents[1]
-META = ROOT / 'integration' / 'metascience_support'
+ROOT = Path(__file__).resolve().parents[2]
+META = ROOT / 'analysis' / 'metascience'
 # (label, working directory, start directory, file pattern, PYTHONPATH entries, extra environment).
-# The metascience_support suites run from their own folder, as its README prescribes, with
+# The analysis/metascience suites run from their own folder, as its README prescribes, with
 # METASCIENCE_KEYS pointing at a file that does not exist so no local credential file is read.
 NO_KEYS = {'METASCIENCE_KEYS': '/nonexistent/metascience-keys.env'}
 SUITES = (
-    ('tests', ROOT, 'tests', 'test*.py', (ROOT / 'tools',), {}),
-    ('tools/ai_readiness/tests', ROOT, 'tools/ai_readiness/tests', 'test*.py', (ROOT / 'tools',), {}),
-    ('standalone/tests', ROOT, 'standalone/tests', 'test*.py', (ROOT / 'tools',), {}),
-    ('integration/metascience_support/tools (test_*.py)', META, 'tools', 'test_*.py', (), NO_KEYS),
-    ('integration/metascience_support/tools/ai_readiness/tests', META, 'tools/ai_readiness/tests',
+    ('tests', ROOT, 'tests', 'test*.py', (ROOT / 'analysis',), {}),
+    ('analysis/ai_readiness/tests', ROOT, 'analysis/ai_readiness/tests', 'test*.py', (ROOT / 'analysis',), {}),
+    ('analysis/literature_study/tests', ROOT, 'analysis/literature_study/tests', 'test*.py', (ROOT / 'analysis',), {}),
+    ('analysis/metascience/tools (test_*.py)', META, 'tools', 'test_*.py', (), NO_KEYS),
+    ('analysis/metascience/tools/ai_readiness/tests', META, 'tools/ai_readiness/tests',
      'test*.py', (META / 'tools',), NO_KEYS),
 )
 def main():

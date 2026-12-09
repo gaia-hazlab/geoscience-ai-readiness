@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the HTML technical report "Measuring the AI readiness of the geosciences: a solid-earth perspective".
 
-Usage: pixi run -e report report      (or: python scripts/build_report.py [--out docs/report/ai_readiness_solid_earth.html])
+Usage: pixi run -e report report      (or: python analysis/scripts/build_report.py [--out docs/report/ai_readiness_solid_earth.html])
 
 Offline. Rebuilds every figure from tracked, hash-checked inputs, computes every number in the text from
 those inputs, and writes one self-contained HTML file (figures embedded as base64 PNG). figure() refuses to
@@ -21,7 +21,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs/archive_readiness_2026-10-30"
 SCREEN = ROOT / "data/semantic_screen/das_topic_2026-10-29"
 FIG = ROOT / "build/archive_readiness"
@@ -186,7 +186,7 @@ def compute():
     counts, sim = jload(DOCS / "platform_counts.json"), jload(DOCS / "simulation_counts.json")["simulation"]
     o, d = counts["openalex"], counts["datacite"]
     share = lambda k, y: 100 * o[f"ml_works_{k}_by_year"][y]["count"] / o[f"works_{k}_by_year"][y]["count"]
-    arf = load("arf", ROOT / "scripts/archive_readiness_figures.py")
+    arf = load("arf", ROOT / "analysis/scripts/archive_readiness_figures.py")
     abstract_counts, abstract_path = arf.latest_ml_counts()
     oa = abstract_counts["openalex"]
     share_abs = lambda k, y: 100 * oa[f"ml_works_{k}_by_year"][y]["count"] / oa[f"works_{k}_by_year"][y]["count"]
@@ -254,7 +254,7 @@ def compute():
     n["requery"], n["requery_date"] = latest_requery()
     sim_queries = jload(DOCS / "simulation_counts.json")["queries"]
     n["queries"] = {**counts["queries"], "simulation": sim_queries["simulation"], "surrogate_ml": sim_queries["surrogate_ml"]}
-    rq = load("rq", ROOT / "scripts/requery_check.py")
+    rq = load("rq", ROOT / "analysis/scripts/requery_check.py")
     n["hashes"] = rq.check_hashes()
     n["cx"] = compute_complexity()
     return n
@@ -262,7 +262,7 @@ def compute():
 
 def compute_complexity():
     """Numbers for the complexity section, from the validated tables in docs/complexity_2026-10-30."""
-    ct = load("ct", ROOT / "scripts/complexity_tables.py")
+    ct = load("ct", ROOT / "analysis/scripts/complexity_tables.py")
     tables = ct.load(CXDOCS)
     rows = {r["id"]: r for t in tables.values() for r in t["rows"]}
     valued = lambda r: any(r[k] is not None for k in ("value", "value_min", "value_max"))
@@ -290,8 +290,8 @@ def compute_complexity():
                     sum(r["axis"] == ax and r["evidence_type"] == "limitation" for r in ai))
                for ax in ("dimensionality", "closures", "tails", "unobserved")}
     profile = json.loads((CXDOCS / "readiness_profile.json").read_text())
-    cf = load("cf", ROOT / "scripts/complexity_figures.py")
-    arf = load("arf2", ROOT / "scripts/archive_readiness_figures.py")
+    cf = load("cf", ROOT / "analysis/scripts/complexity_figures.py")
+    arf = load("arf2", ROOT / "analysis/scripts/archive_readiness_figures.py")
     return {"rows": rows, "summaries": ct.summary(tables).splitlines(), "pl_geo": len(geo), "pl_tested": len(tested),
             "pl_favored": sum(r["tested_vs_alternatives"] == "tested, power law favored" for r in tested),
             "pl_nontest": nontest, "pl_tested_rows": tested, "pl_classes": classes,
@@ -357,8 +357,8 @@ def complexity_section(cx):
                         "inputs": ["docs/complexity_2026-10-30/power_laws.json"],
                         "selection": "Rows whose source states a density exponent, listed by id in PDF_ROWS. Other conventions (b-values, survivor exponents, Hack's law, fractal dimensions) are left out because they are not comparable.",
                         "calculation": "None on the exponents: values and ranges are drawn as stated. Exponents that a source writes with a minus sign are drawn by magnitude. Color comes from the verdict recorded for that source.",
-                        "code": "scripts/complexity_figures.py, fig_power_laws; build/complexity/fig1_power_law_exponents and power_law_pdf_exponents.csv.",
-                        "checked": "scripts/complexity_tables.py validated the table on each build. Values were read from the sources on 2026-10-30, mostly by subagents, and were not re-read on 2026-11-06.",
+                        "code": "analysis/scripts/complexity_figures.py, fig_power_laws; build/complexity/fig1_power_law_exponents and power_law_pdf_exponents.csv.",
+                        "checked": "analysis/scripts/complexity_tables.py validated the table on each build. Values were read from the sources on 2026-10-30, mostly by subagents, and were not re-read on 2026-11-06.",
                         "limits": "A purposive sample of the literature, not a census. No exponent was refit, and the verdicts come from different tests.",
                     }))
     p.append(figure(CXFIG / "fig2_coupled_pde_counts.png", 11, "Scalar balance equations and per-point ODE state variables in "
@@ -367,8 +367,8 @@ def complexity_section(cx):
                         "inputs": ["docs/complexity_2026-10-30/coupled_pdes.json"],
                         "selection": "One minimal model per system from one cited source; three physics systems for comparison.",
                         "calculation": "Each balance law counted once, vectors expanded to scalars in the stated dimensionality, per-point ODE states counted separately, closures listed but not counted.",
-                        "code": "scripts/complexity_figures.py; build/complexity/fig2_coupled_pde_counts.",
-                        "checked": "scripts/complexity_tables.py checks that vector and scalar counts agree. Sources were read on 2026-10-30 and not re-read on 2026-11-06.",
+                        "code": "analysis/scripts/complexity_figures.py; build/complexity/fig2_coupled_pde_counts.",
+                        "checked": "analysis/scripts/complexity_tables.py checks that vector and scalar counts agree. Sources were read on 2026-10-30 and not re-read on 2026-11-06.",
                         "limits": "Model size, not difficulty. Another source or dimensionality changes the count.",
                     }))
     p.append("<h3>AI evidence along the four axes</h3>")
@@ -384,8 +384,8 @@ def complexity_section(cx):
                         "inputs": ["docs/complexity_2026-10-30/readiness_profile.json", "docs/archive_readiness_2026-10-30/archives.json", "docs/archive_readiness_2026-10-30/benchmarks.json"],
                         "selection": "Eight disciplines and five measures, chosen by the authors of this report.",
                         "calculation": "Status rule: measured means a cited value read in the source text for this discipline; partial means proxy, secondary, small-sample or qualitative evidence; not found means searched and absent; not assessed means not searched. Share labels come from the archive pairs in section 3.",
-                        "code": "scripts/complexity_figures.py, profile_cells and fig_profile; build/complexity/fig3_readiness_profile and readiness_profile.csv.",
-                        "checked": "scripts/complexity_tables.py rejects unknown row ids, statuses without evidence and numbers typed into notes.",
+                        "code": "analysis/scripts/complexity_figures.py, profile_cells and fig_profile; build/complexity/fig3_readiness_profile and readiness_profile.csv.",
+                        "checked": "analysis/scripts/complexity_tables.py rejects unknown row ids, statuses without evidence and numbers typed into notes.",
                         "limits": "Status describes evidence, not readiness: measured does not mean ready. Cells are not summed, and not-assessed cells say nothing about the discipline.",
                     }))
     cols = [c["label"] for c in cx["profile"]["columns"]]
@@ -498,11 +498,11 @@ def build(n):
                     "sciences against all fields, 2016 to 2025. Keyword co-occurrence, not actual use.",
                     ml_method("Do Earth and environmental articles mention ML less often than articles in general?",
                               "Type article, 2016 to 2025, has_abstract:true. Earth and environmental sciences are OpenAlex fields 19 and 23 by primary topic.",
-                              "scripts/ml_share_abstract_counts.py collects; scripts/archive_readiness_figures.py, fig_ml_share_years, draws build/archive_readiness/fig2_ml_share_by_year.")))
+                              "analysis/scripts/ml_share_abstract_counts.py collects; analysis/scripts/archive_readiness_figures.py, fig_ml_share_years, draws build/archive_readiness/fig2_ml_share_by_year.")))
     p.append(figure(FIG / "fig3_ml_share_by_subfield.png", 2, "ML mention rate by Earth and environmental subfield, articles with an abstract, 2023 to 2025.",
                     ml_method("Which subfields mention ML most and least?",
                               "Type article, 2023 to 2025, has_abstract:true, fields 19 and 23, subfields with at least 5,000 such articles. The dashed line is all fields over the same years.",
-                              "scripts/archive_readiness_figures.py, fig_ml_share_subfield; build/archive_readiness/fig3_ml_share_by_subfield.")))
+                              "analysis/scripts/archive_readiness_figures.py, fig_ml_share_subfield; build/archive_readiness/fig3_ml_share_by_subfield.")))
     p.append("<p>Mentions alone do not show whether the data and simulations of solid-earth science can feed these methods. The following sections take that up.</p>")
 
     # Section 2
@@ -531,7 +531,7 @@ def build(n):
         "inputs": screen_inputs + ["docs/das_screen_checks_2026-11-06/checks.json"],
         "selection": "Abstracts with a label and a non-unclear AI role, including the few the model says do not analyze DAS.",
         "calculation": "Keyword: regular expression for the three ML phrases in title plus abstract, rebuilt from the OpenAlex inverted index. Screen: share labeled ai_as_method. One denominator per year. Band: Wilson 95% on the screen share.",
-        "code": "scripts/das_screen_checks.py writes the counts; scripts/explore_das_semantic.py draws build/das_semantic/explore_1_keyword_vs_semantic.",
+        "code": "analysis/scripts/das_screen_checks.py writes the counts; analysis/scripts/explore_das_semantic.py draws build/das_semantic/explore_1_keyword_vs_semantic.",
         "checked": f"Test-retest kappa {retest['ai_role']['cohen_kappa']:.2f} between two batches. {das_status}",
         "limits": "Not actual use, and not classifier accuracy. Abstracts can omit methods used in the paper.",
     }))
@@ -543,7 +543,7 @@ def build(n):
                         "inputs": screen_inputs,
                         "selection": "Abstracts labeled das_used yes. Families seen once are left out.",
                         "calculation": "Count of papers per measurement family other than seismic_elastic. The model's 'other' family is split by a word rule on its free-text note.",
-                        "code": "scripts/explore_das_semantic.py; build/das_semantic/explore_4_co_measured_families.",
+                        "code": "analysis/scripts/explore_das_semantic.py; build/das_semantic/explore_4_co_measured_families.",
                         "checked": das_status,
                         "limits": "Not a multimodality rate. Whether fiber temperature counts as a separate family is undecided in the protocol, and co-use in a paper is not joint model input.",
                     }))
@@ -559,7 +559,7 @@ def build(n):
         "inputs": ["docs/archive_readiness_2026-10-30/archives.json", "docs/archive_readiness_2026-10-30/benchmarks.json"],
         "selection": "Pairs listed in PAIRS. Benchmarks without a stated size are named but not summed. Whole-record copies are excluded and appear in the next table.",
         "calculation": "Sum of stated benchmark bytes divided by stated archive bytes. Where the archive volume is stated as a minimum, the share is marked at most.",
-        "code": "scripts/archive_readiness_figures.py, pairs_table and fig_archive_vs_packaged; build/archive_readiness/fig1_archive_vs_ml_ready and archive_pairs.csv.",
+        "code": "analysis/scripts/archive_readiness_figures.py, pairs_table and fig_archive_vs_packaged; build/archive_readiness/fig1_archive_vs_ml_ready and archive_pairs.csv.",
         "checked": "Volumes cannot be re-queried by script. Rows added on 2026-11-06 were read through page summaries and carry checked_in_text false, so they need reading in the source before citation.",
         "limits": "Bytes are not samples, because formats differ. Benchmarks can overlap (CEED and SCEDC), so totals are not distinct data. Archive dates run from 2020 to 2026. Absence of a benchmark means none was found in one search on 2026-10-30.",
     }))
@@ -590,10 +590,10 @@ def build(n):
              "Two measures apply: how often simulation communities publish ML surrogates, and how much simulation output exists in ML-ready form.</p>")
     p.append(figure(FIG / "fig5_surrogate_index_by_field.png", 6, "ML-surrogate articles per 100 simulation articles, by field, 2023 to 2025.",
                     surr("Which fields mention ML surrogates most, relative to their simulation literature?", "Articles 2023 to 2025; fields with at least 2,000 simulation articles.",
-                         "scripts/platform_readiness_counts.py collects; scripts/archive_readiness_figures.py, fig_surrogate_fields; build/archive_readiness/fig5_surrogate_index_by_field.")))
+                         "analysis/scripts/platform_readiness_counts.py collects; analysis/scripts/archive_readiness_figures.py, fig_surrogate_fields; build/archive_readiness/fig5_surrogate_index_by_field.")))
     p.append(figure(FIG / "fig6_surrogate_earth_subfields.png", 7, "The same index by Earth and environmental subfield, and by year.",
                     surr("Within the Earth sciences, where do surrogate mentions concentrate, and how have they changed?", "Panel a: subfields of fields 19 and 23 with at least 500 simulation articles, 2023 to 2025. Panel b: all years 2016 to 2025.",
-                         "scripts/archive_readiness_figures.py, fig_surrogate_earth; build/archive_readiness/fig6_surrogate_earth_subfields.")))
+                         "analysis/scripts/archive_readiness_figures.py, fig_surrogate_earth; build/archive_readiness/fig6_surrogate_earth_subfields.")))
     p.append(f"<p>Across Earth and environmental sciences the index rose from {n['surr_earth_2016']:.2f} in 2016 to {n['surr_earth_2025']:.1f} in 2025, "
              f"above all fields ({n['surr_all_2025']:.1f}). Climate and atmospheric science carry the rise; geophysics and earth-surface processes are lower.</p>")
     p.append(figure(FIG / "fig7_simulation_corpora.png", 8, "Solid-earth simulation output kept and handled, against ML-ready simulation "
@@ -602,7 +602,7 @@ def build(n):
                         "inputs": ["docs/archive_readiness_2026-10-30/simulation_corpora.json"],
                         "selection": "Sixteen items found by web search on 2026-10-30: solid-earth archives and runs, and ML-ready corpora in any field. ClimSim alone is 41.2 TB and DrivAerNet++ 39 TB of the non-solid-earth total.",
                         "calculation": "Bytes as stated by the source. Items marked computed are sums of repository file sizes that no source states.",
-                        "code": "scripts/archive_readiness_figures.py, fig_simulation_corpora; build/archive_readiness/fig7_simulation_corpora.",
+                        "code": "analysis/scripts/archive_readiness_figures.py, fig_simulation_corpora; build/archive_readiness/fig7_simulation_corpora.",
                         "checked": "Not machine re-queryable and not re-read on 2026-11-06.",
                         "limits": "A purposive list, not a census. Handled during a run is not data kept. No cumulative CyberShake, Syngine or EQSIM volume was found.",
                     }))
@@ -615,7 +615,7 @@ def build(n):
                         "inputs": ["docs/archive_readiness_2026-10-30/platform_counts.json"],
                         "selection": "Panel a: DataCite dataset DOIs matching one keyword clause per discipline. Panel b: Hugging Face dataset repositories whose id contains a discipline term. Geodesy keeps only 'insar' and 'gnss', because 'sar-' and 'geodes' matched unrelated repositories.",
                         "calculation": "Panel a: share of datasets also matching the ML query; n counts datasets saying AI-ready or ML-ready and is not the denominator. Panel b: unique repository ids per discipline, summed over its terms.",
-                        "code": "scripts/platform_readiness_counts.py collects; scripts/archive_readiness_figures.py, fig_platforms; build/archive_readiness/fig4_platform_datasets.",
+                        "code": "analysis/scripts/platform_readiness_counts.py collects; analysis/scripts/archive_readiness_figures.py, fig_platforms; build/archive_readiness/fig4_platform_datasets.",
                         "checked": live_check + "DataCite " + within("datacite") + "; Hugging Face " + within("hf") + ".",
                         "limits": "Metadata and repository names, not contents. Term lists differ in length between disciplines, so panel b cannot show which domain leads. Hydrology is mostly the term 'flood'.",
                     }))
@@ -636,16 +636,16 @@ def build(n):
         ["Earth and environmental sciences", "OpenAlex primary topic", "fields/19 (Earth and Planetary Sciences), fields/23 (Environmental Science)"],
         ["Discipline datasets", "DataCite /dois, resource type dataset", "keyword clauses in platform_counts.json"],
         ["Hub repositories", "Hugging Face /api/datasets?search=", "repository-name terms in platform_counts.json"],
-        ["DAS frame", "OpenAlex, standalone/config.das_topic.json", 'title_and_abstract.search:"distributed acoustic sensing", article or review, 2020-2025'],
+        ["DAS frame", "OpenAlex, analysis/literature_study/config.das_topic.json", 'title_and_abstract.search:"distributed acoustic sensing", article or review, 2020-2025'],
         ["DAS semantic labels", f"Claude Opus 5.5 ({n['prep']['model']}), effort {n['prep']['effort']}, Message Batches",
          f"codebook {n['prep']['codebook_version']}, prompt hash {n['prep']['prompt_sha256'][:12]}..., structured JSON output"],
-        ["DAS share bounds", "scripts/das_screen_checks.py", "unknown = in frame, not labeled das_used no, and not das_used yes with a known AI role; lower counts unknowns as not AI, upper as AI"],
-        ["DAS test-retest", "scripts/das_screen_checks.py", "same requests, model and prompt hash in two batches; percent agreement and Cohen's kappa"],
+        ["DAS share bounds", "analysis/scripts/das_screen_checks.py", "unknown = in frame, not labeled das_used no, and not das_used yes with a known AI role; lower counts unknowns as not AI, upper as AI"],
+        ["DAS test-retest", "analysis/scripts/das_screen_checks.py", "same requests, model and prompt hash in two batches; percent agreement and Cohen's kappa"],
         ["Archive and benchmark volumes", "agency pages, reports, papers, repository APIs",
          "values as stated, with source URL, date, quote and a checked-in-text flag; projections flagged"],
         ["Whole-record copies", "analysis_ready_copies.json", "project pages read 2026-11-06; byte ratio is shown, not a coverage fraction"],
         ["Complexity and AI-evidence tables", "papers, textbooks, benchmark specifications, agency pages",
-         "values as stated with units, DOI or URL, as-of date, quote and read-in-text flag; checked by scripts/complexity_tables.py"],
+         "values as stated with units, DOI or URL, as-of date, quote and read-in-text flag; checked by analysis/scripts/complexity_tables.py"],
         ["Coupled-equation counts", "one cited source per system", "balance laws, vectors expanded to scalars in the stated dimensionality; closures listed, not counted"],
         ["Readiness profile", "readiness_profile.json", "status per discipline and measure, citing row ids; never summed"],
     ]))
@@ -660,7 +660,7 @@ def build(n):
     same = sum(das["live"].get(y) == v for y, v in das["frozen_2026_10_21"].items())
     changes = "; ".join(f"{y}: {v} to {das['live'].get(y)}" for y, v in sorted(das["frozen_2026_10_21"].items()) if das["live"].get(y) != v)
     p.append(table(["Component", "Frozen input", "How to re-run", f"Status, re-query of {rq_date}"], [
-        ["Frozen snapshots", f"{len(n['hashes'])} files under data/ with manifests", "scripts/requery_check.py --offline",
+        ["Frozen snapshots", f"{len(n['hashes'])} files under data/ with manifests", "analysis/scripts/requery_check.py --offline",
          f"{hashes_ok} of {len(n['hashes'])} hashes match (rerun while building this report)"],
         ["OpenAlex ML and AI-ready counts", "platform_counts.json", "pixi run -e report requery-live", within("openalex") + " (live, no key)"],
         ["OpenAlex ML counts with abstracts", n["ml_abs_path"], "same", within("ml_share_abstract")],
@@ -673,10 +673,10 @@ def build(n):
          f"rerun on the same abstracts on 2026-11-06, ${checks['second_batch']['usd_total']:.2f}; kappa {retest['ai_role']['cohen_kappa']:.2f} for AI role; the frozen labels are unchanged"],
         ["Archive and benchmark volumes", "archives.json, benchmarks.json, analysis_ready_copies.json, simulation_corpora.json", "manual: follow source_url",
          "not machine re-queryable; rows not checked in the source text are flagged"],
-        ["Complexity tables and profile", "docs/complexity_2026-10-30", "python scripts/complexity_tables.py",
+        ["Complexity tables and profile", "docs/complexity_2026-10-30", "python analysis/scripts/complexity_tables.py",
          "; ".join(n["cx"]["summaries"][:1]) + " (and four more tables; all pass)"],
         ["Figures and this report", "all of the above", "pixi run -e report report", "offline; rebuilt on each run"],
-        ["Notebooks", "all of the above", "pixi run -e report notebooks (READINESS_LIVE=1 to re-query)", "see the release validation receipt in provenance/"],
+        ["Notebooks", "all of the above", "pixi run -e report notebooks (READINESS_LIVE=1 to re-query)", "see the release validation receipt in data/provenance/"],
     ]))
     moved = "; ".join(f"{name}: {comp[name]['within_5_percent']} of {comp[name]['metrics_compared']} within 5%" for name in comp)
     errors = "; ".join(rq.get("errors", [])) or "none"
@@ -686,9 +686,9 @@ def build(n):
     p.append("<pre>pixi run all                         # release hashes and offline tests\n"
              "pixi run -e report requery-offline   # frozen-snapshot hashes\n"
              "pixi run -e report requery-live      # re-query all sources, compare, write the dated summary\n"
-             "pixi run -e report notebooks         # execute notebooks/01-04\n"
+             "pixi run -e report notebooks         # execute analysis/notebooks/01-04\n"
              "pixi run -e report report            # rebuild figures and this HTML</pre>")
-    p.append("<p>Notebooks: <code>notebooks/01_das_semantic_screen.ipynb</code>, <code>02_papers_and_platforms.ipynb</code>, "
+    p.append("<p>Notebooks: <code>analysis/notebooks/01_das_semantic_screen.ipynb</code>, <code>02_papers_and_platforms.ipynb</code>, "
              "<code>03_archives_simulations_surrogates.ipynb</code>, <code>04_complexity_and_readiness.ipynb</code>.</p>")
 
     # Section 9
@@ -702,7 +702,7 @@ def build(n):
              "<li>The complexity and AI-evidence tables are purposive samples of the literature, not a census; successes and limitations "
              "were both sought, but their counts do not measure how often AI succeeds.</li>"
              "<li>Power-law verdicts come from different tests. A uniform refit of open catalogs has not been done.</li>"
-             "<li>The task-conditioned readiness instrument in <code>instrument/</code> has not been applied to any holding here, so this report gives no task-level readiness judgment.</li>"
+             "<li>The task-conditioned readiness instrument in <code>analysis/instrument/</code> has not been applied to any holding here, so this report gives no task-level readiness judgment.</li>"
              "<li>Equation counts depend on the source and dimensionality chosen; they measure model size, not difficulty.</li></ul>")
 
     # Section 10
@@ -727,7 +727,7 @@ def main(argv=None):
     parser.add_argument("--out", default=str(ROOT / "docs/report/ai_readiness_solid_earth.html"))
     args = parser.parse_args(argv)
     for script in ("archive_readiness_figures.py", "explore_das_semantic.py", "complexity_figures.py"):
-        subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, cwd=ROOT, capture_output=True)
+        subprocess.run([sys.executable, str(ROOT / "analysis" / "scripts" / script)], check=True, cwd=ROOT, capture_output=True)
     n = compute()
     if not all(h["ok"] for h in n["hashes"]):
         raise SystemExit("A frozen snapshot no longer matches its manifest; refusing to build the report.")

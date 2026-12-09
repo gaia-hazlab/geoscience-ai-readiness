@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarize the model screen of self-described AI-ready records (unvalidated until human coding).
 
-Usage: python scripts/ai_ready_audit_summary.py RUN/screen
+Usage: python analysis/scripts/ai_ready_audit_summary.py RUN/screen
 Writes RUN/screen/summary.json and prints it.
 """
 import collections

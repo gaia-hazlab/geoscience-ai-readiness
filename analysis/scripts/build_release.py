@@ -8,13 +8,13 @@ import tempfile
 import tomllib
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
     version = tomllib.loads((ROOT / 'pyproject.toml').read_text())['project']['version']
     out = ROOT / 'dist' / version
-    subprocess.run([sys.executable, str(ROOT / 'scripts/verify_release.py')], check=True)
+    subprocess.run([sys.executable, str(ROOT / 'analysis/scripts/verify_release.py')], check=True)
     tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
     tracked = [p for p in tracked if p]
     # Honor .gitattributes export-ignore (the paper/ folder), as GitHub's release archive does.

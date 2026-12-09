@@ -1,5 +1,5 @@
 import urllib.request, urllib.error, urllib.parse, pathlib, json, csv, time
-ROOT=pathlib.Path(__file__).resolve().parents[2]/'data'/'openalex_keyword_series'/'2026-10-21'
+ROOT=pathlib.Path(__file__).resolve().parents[3]/'data'/'openalex_keyword_series'/'2026-10-21'
 BASE='from_publication_date:2020-01-01,to_publication_date:2025-12-31,type:article|review'
 TOPICS={
 'das':'"distributed acoustic sensing"',

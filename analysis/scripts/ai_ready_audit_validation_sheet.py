@@ -7,7 +7,7 @@ The sheet holds the record text only, never the model labels. The design file re
 stratum's population N and sample n so the validation can be design weighted.
 
 Usage:
-  python scripts/ai_ready_audit_validation_sheet.py RUN/screen --n 40 --n-out-of-scope 6 --seed SEED
+  python analysis/scripts/ai_ready_audit_validation_sheet.py RUN/screen --n 40 --n-out-of-scope 6 --seed SEED
 Writes RUN/screen/validation_sheet.csv and RUN/screen/validation_design.json.
 """
 import argparse

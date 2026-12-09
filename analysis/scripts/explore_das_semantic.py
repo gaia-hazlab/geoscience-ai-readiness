@@ -1,6 +1,6 @@
 """Exploratory draft plots from the DAS semantic screen. Offline; no API calls.
 
-Usage: python scripts/explore_das_semantic.py [REPO_ROOT]
+Usage: python analysis/scripts/explore_das_semantic.py [REPO_ROOT]
 
 Reads the frozen screen data/semantic_screen/das_topic_2026-10-29/screen_semantic.jsonl (copied from
 the gitignored run by ai_readiness.semantic_screen collect) and the frozen keyword series in
@@ -14,7 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 SCREEN = ROOT / "data/semantic_screen/das_topic_2026-10-29/screen_semantic.jsonl"
 OUT = ROOT / "build/das_semantic"
 OUT.mkdir(parents=True, exist_ok=True)

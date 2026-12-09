@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks on the DAS semantic screen that need no human coder. None of them validates the labels.
 
-Usage: python scripts/das_screen_checks.py [--first runs/das_topic_2026-10-29] [--retest runs/das_retest_2026-11-06/semantic]
+Usage: python analysis/scripts/das_screen_checks.py [--first runs/das_topic_2026-10-29] [--retest runs/das_retest_2026-11-06/semantic]
                                            [--reharvest runs/das_topic_2026-11-06] [--out docs/das_screen_checks_2026-11-06]
 
 Reads the gitignored run folders (abstracts stay there) and writes counts only, with no abstract text:
@@ -18,7 +18,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 YEARS = list(range(2020, 2026))
 KEYWORD = re.compile(r"machine[- ]learning|deep[- ]learning|neural[- ]network", re.I)
 

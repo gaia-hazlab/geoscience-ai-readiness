@@ -20,8 +20,8 @@ lie outside the repository's `data/` folder: the frozen responses are never over
 Live counts change: OpenAlex re-indexes daily, so a fresh response will not match the frozen
 21 October 2026 bytes or counts. Compare counts, not hashes. No API key is read or sent.
 
-    python scripts/keyword_series/fetch_raw_responses.py --out runs/keyword_series_refetch_YYYY-MM-DD
-    python scripts/keyword_series/fetch_raw_responses.py --out runs/... --dry-run   # list URLs, no network
+    python analysis/scripts/keyword_series/fetch_raw_responses.py --out runs/keyword_series_refetch_YYYY-MM-DD
+    python analysis/scripts/keyword_series/fetch_raw_responses.py --out runs/... --dry-run   # list URLs, no network
 """
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,7 +33,7 @@ import hashlib
 import json
 import time
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data"
 SERIES = DATA / "openalex_keyword_series" / "2026-10-21"
 QUERY_FILES = (SERIES / "queries_primary.json", SERIES / "queries_secondary.json",
