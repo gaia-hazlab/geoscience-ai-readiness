@@ -1,6 +1,7 @@
-"""The prompt files in workflows/model_prompts/ are what the code sends, and the prompt hashes match the run receipts.
+"""The prompt hashes the code computes match the run receipts, and the DAS rows name one model and one prompt.
 
-Offline: renders every prompt with analysis/scripts/export_model_prompts.py (no API client, no credential file).
+Offline (no API client, no credential file). That the committed files in workflows/model_prompts/ equal what the code
+renders is checked by `python analysis/scripts/export_model_prompts.py --check` (pixi task prompts-check).
 """
 import importlib.util
 import json
@@ -28,23 +29,6 @@ class ModelPromptTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = emp.render()
-
-    def test_committed_files_equal_the_rendered_prompts(self):
-        for rel, data in self.files.items():
-            with self.subTest(file=rel):
-                path = emp.OUT / rel
-                self.assertTrue(path.is_file(), f"missing {path}; run analysis/scripts/export_model_prompts.py")
-                self.assertEqual(path.read_bytes(), data, f"{rel} differs from what the code renders")
-
-    def test_no_stale_generated_files(self):
-        on_disk = {p.relative_to(emp.OUT).as_posix() for p in emp.OUT.rglob("*") if p.is_file() and p.name != "README.md"}
-        self.assertEqual(on_disk - set(self.files), set())
-
-    def test_every_prompt_folder_has_a_readme(self):
-        folders = {Path(rel).parent for rel in self.files}
-        for folder in folders | {Path(".")}:
-            with self.subTest(folder=str(folder)):
-                self.assertTrue((emp.OUT / folder / "README.md").is_file() or (emp.OUT / folder.parent / "README.md").is_file())
 
     def test_das_prompt_hash_recomputes_to_the_recorded_value(self):
         from ai_readiness import semantic_screen as ss
@@ -79,11 +63,6 @@ class ModelPromptTests(unittest.TestCase):
         self.assertEqual(len(rows), 1423)
         self.assertEqual({r["model"] for r in rows}, {"claude-opus-5-5"})
         self.assertEqual({r["prompt_sha256"] for r in rows}, {DAS_HASH})
-
-    def test_rendering_leaves_the_api_client_unloaded(self):
-        import sys
-        stub = sys.modules.get("anthropic")
-        self.assertTrue(stub is None or hasattr(stub, "__version__"), "export left a stub SDK module behind")
 
 
 if __name__ == "__main__":

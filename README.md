@@ -77,11 +77,13 @@ pixi run -e report report
 ```
 
 ```sh
-# Offline checks: release hashes against SHA256SUMS.txt, five test suites, ai-readiness --help
+# Offline checks: release hashes against SHA256SUMS.txt, three test suites, prompt files, ai-readiness --help
 pixi run all
 ```
 
-CI (`.github/workflows/checks.yml`) runs these three on Linux and macOS. The latest validation receipt is
+CI (`.github/workflows/checks.yml`) runs `pixi run all` on Linux and rebuilds the figures and the report on macOS, where the
+report must match the committed HTML byte for byte. `pixi run check-snapshot` adds the two suites of the unrun
+full-text coder in `analysis/metascience/`. The latest validation receipt is
 `data/provenance/release_validation_2026-11-06.json`.
 
 ## Models used

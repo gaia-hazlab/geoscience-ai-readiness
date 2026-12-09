@@ -71,6 +71,16 @@ used" table was added to `README.md` and `docs/provenance.md`. The usage lines o
 `readiness_audit.py` now say `PYTHONPATH=analysis` (module docstrings, not part of any prompt; both hashes recomputed
 unchanged). `.gitignore` also ignores `.pixi` as a symlink.
 
+Review of PR #8 (9 December 2026):
+- `analysis/scripts/keyword_series/collect_openalex.py` and `assemble_analysis.py` require `--out` and refuse any folder
+  under `data/`; `assemble_analysis.py` reads `--inputs` (default the frozen 2026-10-21 folder). With the default inputs it
+  rebuilds the five derived files of that folder byte for byte.
+- `workflows/archive_offerings_2026-12-07/sciencebase_sweep.py`: `curl` follows redirects and stops after 60 s.
+- Checks trimmed: `pixi run check` runs three suites; the two `analysis/metascience/` suites (full-text coder, never run
+  here) moved to `pixi run check-snapshot`. `prompts-check` (`export_model_prompts.py --check`) joined `pixi run all`, and
+  `tests/test_model_prompts.py` keeps only the hash and model assertions (3 tests). CI runs `pixi run all` on Linux and the
+  figure and report rebuild on macOS, instead of everything on both.
+
 Also on 9 December 2026:
 
 - `scripts/build_works_index.py` writes the abstract-free `works_index.jsonl` of the DAS harvest. Run on the private

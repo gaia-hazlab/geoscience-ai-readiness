@@ -28,7 +28,7 @@ for ml in ML:
         url = "https://www.sciencebase.gov/catalog/items?" + urlencode(
             {"q": q, "format": "json", "max": 100, "fields": FIELDS})
         fn = RAW / f"{len(log):03d}.json"
-        res = subprocess.run(["curl", "-s", "-o", str(fn), "-w", "%{http_code}", url], capture_output=True, text=True)
+        res = subprocess.run(["curl", "-sL", "--max-time", "60", "-o", str(fn), "-w", "%{http_code}", url], capture_output=True, text=True)
         status = res.stdout.strip()
         total, n = None, 0
         try:

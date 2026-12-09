@@ -1,7 +1,25 @@
+"""Build the keyword-series counts, growth metrics, coded need sample and provenance manifest (offline).
+
+The 2026-10-21 run read and wrote data/openalex_keyword_series/2026-10-21 in place. Since 2026-12-09 it
+reads --inputs (default: that frozen folder) and writes to --out, which is required and must lie outside
+data/. With the default inputs the outputs equal the frozen files byte for byte:
+    python analysis/scripts/keyword_series/assemble_analysis.py --out runs/keyword_series_assemble_check
+"""
 from pathlib import Path
-import json,csv,hashlib
-R=Path(__file__).resolve().parents[3]/'data'/'openalex_keyword_series'/'2026-10-21'
-primary=json.loads((R/'queries_primary.json').read_text()); secondary=json.loads((R/'queries_secondary.json').read_text()); sample=json.loads((R/'need_sample_20.json').read_text())
+import json,csv,hashlib,argparse,sys
+REPO=Path(__file__).resolve().parents[3]
+FROZEN=REPO/'data'/'openalex_keyword_series'/'2026-10-21'
+def out_dir(path):
+ """Refuse the repository's data/ folder (or anything inside it) and non-empty folders: frozen snapshots are never rewritten."""
+ out=Path(path).resolve();data=REPO/'data'
+ if out==data or data in out.parents:sys.exit(f'refusing --out {out}: inside data/, which holds frozen snapshots')
+ if out.exists() and any(out.iterdir()):sys.exit(f'refusing --out {out}: folder is not empty')
+ out.mkdir(parents=True,exist_ok=True);return out
+ap=argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument('--inputs',default=str(FROZEN),help='folder with queries_primary.json, queries_secondary.json, need_sample_20.json and the raw API responses (read only)')
+ap.add_argument('--out',required=True,help='new or empty folder outside data/')
+args=ap.parse_args();INP=Path(args.inputs).resolve();R=out_dir(args.out)
+primary=json.loads((INP/'queries_primary.json').read_text()); secondary=json.loads((INP/'queries_secondary.json').read_text()); sample=json.loads((INP/'need_sample_20.json').read_text())
 allcounts={int(x['key']):x['count'] for q in primary if q['id']=='all_article_review' for x in q['groups']}
 rows=[]; metrics=[]
 for q in primary+secondary:
@@ -40,6 +58,6 @@ summary={}
 for x in sample:summary[x['screen_code']]=summary.get(x['screen_code'],0)+1
 (R/'manual_screening_summary.json').write_text(json.dumps({'n':len(sample),'sampling':'Six most-cited matches per topic, except earthquake_simulation has onlytwo matches; not a random or prevalence sample. Ties sorted by API default. Citation counts are at query snapshot.','counts':summary,'interpretation':'Do not divide category counts by20 to estimate prevalence in the literature. Three abstracts are missing. No papers are manually confirmed to request this exact consortium’s holdings.','limitations':['Single reviewer preliminary coding','Search limited to indexed title/abstract','No systematic discussion-section/full-text search','No citation/reuse disambiguation','Topic and article-type classification/coverage may change']},indent=2))
 # Hash the API responses used as provenance; failure diagnostics remain separately saved.
-files=sorted(p for p in R.glob('*.json') if p.name not in ['growth_metrics.json','need_sample_20_coded.json','manual_screening_summary.json','provenance_manifest.json'])
+files=sorted(p for p in INP.glob('*.json') if p.name not in ['growth_metrics.json','need_sample_20_coded.json','manual_screening_summary.json','provenance_manifest.json'])
 (R/'provenance_manifest.json').write_text(json.dumps({'client_snapshot_date':'2026-10-21','provider':'OpenAlex publicRESTAPI, unauthenticated shared free budget; no key requested or created','files':[{'name':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]},indent=2))
 print('CountsCSVrows',len(rows),'screenedworks',len(sample),'screening',summary)

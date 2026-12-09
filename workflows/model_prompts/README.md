@@ -3,7 +3,7 @@
 The prompts this repository's code sends to Claude through the API to extract information from publications and dataset
 records, written out as sent, with the model and request parameters of each run. Every file except the README files is
 written by `analysis/scripts/export_model_prompts.py`, which imports the repository's own prompt builders and writes their
-output (nothing is retyped). `tests/test_model_prompts.py` fails if a committed file differs from what the code renders
+output (nothing is retyped). `export_model_prompts.py --check` (pixi task `prompts-check`, part of `pixi run all` and CI) fails if a committed file differs from what the code renders
 or if a prompt hash no longer recomputes to the value recorded by the run.
 
 ```sh

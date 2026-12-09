@@ -77,7 +77,7 @@ Every model step behind the report and the Commentary used Claude Opus 5.5 (`cla
 model is the one the API returned on each result row; for the agent steps it is the model in the subagent or Workflow
 records quoted in each `workflows/` README. The prompts of the API steps, as sent, are in
 [`workflows/model_prompts/`](../workflows/model_prompts/README.md), regenerated from the code by
-`analysis/scripts/export_model_prompts.py` and checked by `tests/test_model_prompts.py`.
+`analysis/scripts/export_model_prompts.py` and checked by its `--check` mode (pixi task `prompts-check`); `tests/test_model_prompts.py` checks the prompt hashes against the run receipts.
 
 | Analysis | Model id | How run | Prompt record | Receipts with model and batch id |
 |---|---|---|---|---|

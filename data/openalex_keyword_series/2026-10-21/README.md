@@ -64,14 +64,16 @@ scratch copy of this folder (default pixi environment, Python 3.12) and rewrote 
 
 | Script | Does | Network |
 |---|---|---|
-| `analysis/scripts/keyword_series/collect_openalex.py` | Runs the four need queries (per-year counts and six most-cited works each) and writes the `*_need_*` files, `queries_need_and_sample.json` and `need_sample_20.*` here | Yes: OpenAlex, on execution **or import**. Do not import it. Its 2026 API syntax may be obsolete |
-| `analysis/scripts/keyword_series/assemble_analysis.py` | Writes the CSV, `growth_metrics.json`, the coded sample, the screening summary, and `provenance_manifest.json` (SHA-256 of the JSON files) | No |
+| `analysis/scripts/keyword_series/collect_openalex.py` | Runs the four need queries (per-year counts and six most-cited works each) and writes the `*_need_*` files, `queries_need_and_sample.json` and `need_sample_20.*` into `--out` | Yes: OpenAlex, no key. Refuses any folder under `data/`. Its 2026 API syntax may be obsolete |
+| `analysis/scripts/keyword_series/assemble_analysis.py` | Reads this folder (or `--inputs`) and writes the CSV, `growth_metrics.json`, the coded sample, the screening summary, and `provenance_manifest.json` (SHA-256 of the input JSON files) into `--out` | No. Refuses any folder under `data/` |
 | `analysis/scripts/keyword_series/fetch_raw_responses.py` | Downloads again the responses of the 11 `group_by=publication_year` queries whose URLs are recorded in `queries_primary.json`, `queries_secondary.json`, `queries_need_and_sample.json` and `data/openalex/2026-10-21/manifest.json` (`--include-samples` adds the four need samples), into a folder given with `--out`, with a receipt per request | Yes: OpenAlex, no key. Refuses any folder under `data/` |
 
-`collect_openalex.py` and `assemble_analysis.py` read and write this folder (path constant edited when they moved from
-`legacy/community_demand/`; logic unchanged). Rerun them on a copy: they overwrite the frozen files, and the
-`provenance_manifest.json` that `assemble_analysis.py` writes would also hash `MANIFEST.json`. That file is not part of the
-snapshot and is gitignored since 9 December 2026.
+On 21 October 2026 `collect_openalex.py` and `assemble_analysis.py` wrote into this folder. Since 9 December 2026 both
+require `--out` and refuse any folder under `data/`, so a rerun cannot overwrite the frozen files.
+`assemble_analysis.py --out <new folder>` with the default inputs rebuilds the CSV, `growth_metrics.json`,
+`need_sample_20_coded.*` and `manual_screening_summary.json` byte for byte (checked 9 December 2026). The run-together
+words in `manual_screening_summary.json` ("onlytwo", "by20") come from the script's strings and are kept as recorded.
+The `provenance_manifest.json` it writes also hashes the input JSON files; it is not part of the snapshot.
 
 No script in the repository wrote the seven `*_article_review.json` responses; their URLs are in the query files.
 `fetch_raw_responses.py` downloads them (and the four need series) again, but live counts change: OpenAlex

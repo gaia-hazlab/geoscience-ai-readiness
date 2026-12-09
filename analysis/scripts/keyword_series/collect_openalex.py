@@ -1,5 +1,20 @@
-import urllib.request, urllib.error, urllib.parse, pathlib, json, csv, time
-ROOT=pathlib.Path(__file__).resolve().parents[3]/'data'/'openalex_keyword_series'/'2026-10-21'
+"""Query OpenAlex live for the four need series and the 20-paper need sample (network).
+
+The 2026-10-21 run wrote into what is now data/openalex_keyword_series/2026-10-21. Since 2026-12-09
+--out is required and must lie outside data/, so a rerun cannot overwrite the frozen snapshot:
+    python analysis/scripts/keyword_series/collect_openalex.py --out runs/keyword_series_YYYY-MM-DD
+"""
+import urllib.request, urllib.error, urllib.parse, json, csv, time, argparse, sys
+from pathlib import Path
+REPO=Path(__file__).resolve().parents[3]
+def out_dir(path):
+ """Refuse the repository's data/ folder (or anything inside it) and non-empty folders: frozen snapshots are never rewritten."""
+ out=Path(path).resolve();data=REPO/'data'
+ if out==data or data in out.parents:sys.exit(f'refusing --out {out}: inside data/, which holds frozen snapshots')
+ if out.exists() and any(out.iterdir()):sys.exit(f'refusing --out {out}: folder is not empty')
+ out.mkdir(parents=True,exist_ok=True);return out
+ap=argparse.ArgumentParser(description=__doc__.splitlines()[0]);ap.add_argument('--out',required=True,help='new or empty folder outside data/')
+ROOT=out_dir(ap.parse_args().out)
 BASE='from_publication_date:2020-01-01,to_publication_date:2025-12-31,type:article|review'
 TOPICS={
 'das':'"distributed acoustic sensing"',

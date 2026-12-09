@@ -58,10 +58,12 @@ semantic = { features = ["study", "instrument", "semantic"] }
 report = { features = ["study", "instrument", "report"], solve-group = "default" }
 
 [tasks]
-check = { cmd = "python analysis/scripts/check_offline.py", description = "Run the repository, ai_readiness, literature_study and metascience test suites offline" }
+check = { cmd = "python analysis/scripts/check_offline.py", description = "Run the repository, ai_readiness and literature_study test suites offline" }
+check-snapshot = { cmd = "python analysis/scripts/check_offline.py --with-snapshot", description = "Also run the two analysis/metascience suites (full-text coder snapshot, never run here)" }
+prompts-check = { cmd = "python analysis/scripts/export_model_prompts.py --check", description = "Check that workflows/model_prompts/ equals what the code sends" }
 verify = { cmd = "python analysis/scripts/verify_release.py", description = "Check release-file SHA-256 hashes" }
 readiness-help = "ai-readiness --help"
 instrument = { cmd = "python analysis/instrument/build_readiness_instrument.py", description = "Rebuild the task-conditioned readiness forms (overwrites dated examples)" }
 dry-run = { cmd = "python analysis/literature_study/literature_study.py harvest --config analysis/literature_study/config.example.json --dry-run", description = "Standalone harvester dry run (no network)" }
 # CI also runs the report-environment tasks commentary-figures-check and report (.github/workflows/checks.yml).
-all = { depends-on = ["verify", "check", "readiness-help"] }
+all = { depends-on = ["verify", "check", "prompts-check", "readiness-help"] }
