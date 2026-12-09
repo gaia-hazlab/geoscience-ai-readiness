@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     env = dict(os.environ)
     env['PYTHONDONTWRITEBYTECODE'] = '1'
-    env['PYTHONPATH'] = os.pathsep.join(str(ROOT / p) for p in ('src', 'tools'))
+    env['PYTHONPATH'] = os.pathsep.join(str(ROOT / p) for p in ('tools',))
     for suite in ('tests', 'tools/ai_readiness/tests', 'standalone/tests'):
         print('Checking ' + suite, flush=True)
         result = subprocess.run([sys.executable, '-m', 'unittest', 'discover',
