@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("complexity_tables", ROOT / "scripts" / "complexity_tables.py")
+spec = importlib.util.spec_from_file_location("complexity_tables", ROOT / "analysis" / "scripts" / "complexity_tables.py")
 ct = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ct)
 
@@ -60,7 +60,7 @@ class ComplexityTableTests(unittest.TestCase):
         import json
         tables = ct.load()
         profile = json.loads((ct.DOCS / "readiness_profile.json").read_text())
-        spec = importlib.util.spec_from_file_location("arf", ROOT / "scripts" / "archive_readiness_figures.py")
+        spec = importlib.util.spec_from_file_location("arf", ROOT / "analysis" / "scripts" / "archive_readiness_figures.py")
         arf = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(arf)
         self.assertEqual(ct.validate_profile(profile, tables, [p[0] for p in arf.PAIRS]), [])

@@ -1,0 +1,69 @@
+{
+ "request_body": {
+  "model": "claude-opus-5-5",
+  "max_tokens": 8000,
+  "system": [
+   {
+    "type": "text",
+    "text": "<contents of system_prompt.txt>",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": "<contents of output_schema.json>"
+   }
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "<user_prompt_template.txt with {title} and {abstract} filled>"
+     }
+    ]
+   }
+  ]
+ },
+ "api": {
+  "full_run": "Message Batches: client.messages.batches.create, one request per work with an abstract, custom_id = OpenAlex W-number",
+  "pilot": "Messages: client.messages.create with the same request body, 5 abstracts",
+  "token_count": "optional messages.count_tokens on a sample at prepare (--count-tokens); no output"
+ },
+ "not_set_in_request": [
+  "temperature",
+  "top_p",
+  "top_k",
+  "stop_sequences",
+  "tools",
+  "tool_choice",
+  "thinking",
+  "metadata"
+ ],
+ "notes": [
+  "temperature is not set, so the API default applies",
+  "thinking is not set; output_config.effort sets the reasoning effort",
+  "server-side refusal fallback is off: every label comes from the model named in 'model'",
+  "works without an abstract are never sent; they are recorded as 'unclear'"
+ ],
+ "prompt_sha256": "fea5a7ace5f4c907777f65c098a1504b003934299ef8efb8fa13199f29ba16cf",
+ "prompt_sha256_method": "sha256 of json.dumps({'system': system text, 'schema': output schema, 'model', 'effort'}, sort_keys=True)",
+ "system_text_sha256": "5664caa321413b0410834b61cdee1f36298625100979de52daf9c95bd352c047",
+ "codebook": "analysis/ai_readiness/semantic_screen_codebook_v0.1.md",
+ "codebook_version": "0.1.0",
+ "source": {
+  "system_blocks": "analysis/ai_readiness/semantic_screen.py:97-101",
+  "label_schema": "analysis/ai_readiness/semantic_screen.py:80-94",
+  "user_text": "analysis/ai_readiness/semantic_screen.py:128-130",
+  "message_params": "analysis/ai_readiness/semantic_screen.py:133-136",
+  "build_requests": "analysis/ai_readiness/semantic_screen.py:139-153",
+  "prompt_sha256": "analysis/ai_readiness/semantic_screen.py:104-108",
+  "pilot": "analysis/ai_readiness/semantic_screen.py:315-334",
+  "submit": "analysis/ai_readiness/semantic_screen.py:337-355"
+ }
+}

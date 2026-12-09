@@ -1,0 +1,6 @@
+Record type from the index: publication (openalex)
+Title: Machine learning with seismic and GNSS observations
+
+Abstract: We discuss machine learning but do not use it.
+
+Code this record under the codebook, from the text above only.

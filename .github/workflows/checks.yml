@@ -3,14 +3,26 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  offline-checks:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+  # Release hashes, the offline test suites and the prompt files.
+  tests:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: prefix-dev/setup-pixi@v0.8.1
         with:
           locked: true
+          environments: default
       - run: pixi run all
+  # Rebuild the Commentary figures and the technical report. The committed report was built on macOS:
+  # figure_style.py asks for Helvetica Neue first, which Linux runners lack, so the byte comparison runs on macOS.
+  reproduce:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          locked: true
+          environments: report
+      - run: pixi run -e report commentary-figures-check
+      - run: pixi run -e report report
+      - run: git diff --exit-code docs/report

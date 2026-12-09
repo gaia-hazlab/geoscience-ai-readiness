@@ -5,9 +5,9 @@ re-queried OpenAlex, DataCite and Hugging Face live and compared each count with
 frozen snapshots under `data/` and `docs/archive_readiness_2026-10-30/`. Run time
 2026-12-07T21:00:53+00:00 (`summary.json`, `run_utc`).
 
-Command (from the usage block of `scripts/requery_check.py`):
+Command (from the usage block of `analysis/scripts/requery_check.py`):
 
-    python scripts/requery_check.py --out runs/requery_2026-12-07 --with-hf
+    python analysis/scripts/requery_check.py --out runs/requery_2026-12-07 --with-hf
 
 Inferred, not recorded: this is the `requery-live` pixi task in `pixi.toml` without
 `--publish`, because no
@@ -19,7 +19,7 @@ recorded.
 | File | Content | Source in the run folder |
 |---|---|---|
 | `comparison.md` | frozen versus live tables, as printed by the script | `comparison.md`, copied unchanged |
-| `summary.json` | hash check, DAS series, ML share by year, per-source agreement counts | `comparison.json`, reduced the way `publishable()` in `scripts/requery_check.py` reduces it, plus `missing_in_live` and `missing_in_frozen` |
+| `summary.json` | hash check, DAS series, ML share by year, per-source agreement counts | `comparison.json`, reduced the way `publishable()` in `analysis/scripts/requery_check.py` reduces it, plus `missing_in_live` and `missing_in_frozen` |
 | `counts.json` | every live count, by source | `counts.json`, without the Hugging Face `top_by_downloads` lists |
 | `receipts.json` | name, URL, HTTP status, SHA256 and retrieval time of each of the 109 requests | `receipts.json`, without the `file` field; no URL carried a key, token or e-mail parameter |
 

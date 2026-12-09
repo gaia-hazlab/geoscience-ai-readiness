@@ -1,0 +1,6 @@
+Record type from the index: dataset ({source})
+Title: {title}
+
+Dataset description: {text}
+
+Code this record under the codebook, from the text above only.

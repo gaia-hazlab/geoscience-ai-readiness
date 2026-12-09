@@ -1,5 +1,5 @@
 # The draft Commentary text is a separate publication: keep it out of the GitHub source archive that
-# Zenodo deposits and out of scripts/build_release.py packages. Its figure code, data and grade tables
+# Zenodo deposits and out of analysis/scripts/build_release.py packages. Its figure code, data and grade tables
 # (paper/jgrmlc_commentary/figures/) stay in the release, because the Commentary cites them.
 /paper/jgrmlc_commentary/manuscript.tex export-ignore
 /paper/jgrmlc_commentary/references.bib export-ignore
@@ -7,3 +7,10 @@
 /paper/jgrmlc_commentary/*.cls export-ignore
 /paper/jgrmlc_commentary/*.sty export-ignore
 /paper/jgrmlc_commentary/*.bst export-ignore
+# Local agent tooling (Claude Code settings): tracked for collaborators, not part of the release archive.
+# The first line drops the folder from git archive; the second marks each file for analysis/scripts/build_release.py.
+/.claude export-ignore
+/.claude/** export-ignore
+# The frozen keyword-series CSVs (counts, need sample, coded sample) were written with CRLF line ends by
+# analysis/scripts/keyword_series/ and are hash-pinned in their MANIFEST.json: store them byte for byte, never normalized.
+/data/openalex_keyword_series/2026-10-21/*.csv -text

@@ -1,0 +1,61 @@
+{
+ "request_body": {
+  "model": "claude-opus-5-5",
+  "max_tokens": 8000,
+  "system": [
+   {
+    "type": "text",
+    "text": "<contents of system_prompt.txt>",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": "<contents of output_schema.json>"
+   }
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "<user_prompt_template_dataset.txt or user_prompt_template_publication.txt, filled; sent as a plain string, not a list of content blocks>"
+   }
+  ]
+ },
+ "api": {
+  "full_run": "Message Batches: client.messages.batches.create, one request per frame record, custom_id rec0000 ...",
+  "pilot": "Messages: client.messages.create with the same request body, 5 records (3 datasets, 2 publications)"
+ },
+ "not_set_in_request": [
+  "temperature",
+  "top_p",
+  "top_k",
+  "stop_sequences",
+  "tools",
+  "tool_choice",
+  "thinking",
+  "metadata"
+ ],
+ "notes": [
+  "temperature is not set, so the API default applies",
+  "thinking is not set; output_config.effort sets the reasoning effort",
+  "max_tokens is fixed in prepare(); it has no command-line flag",
+  "an empty record text is sent as '[none]'; the text was cut at 4,000 characters by analysis/scripts/ai_ready_audit_frame.py"
+ ],
+ "prompt_sha256": "21894a4438ab2c8372df9b1bb44e12f146fffbe417bcc72482103b7b34174698",
+ "prompt_sha256_method": "sha256 of json.dumps({'system': system text, 'model', 'effort'}, sort_keys=True); the schema is inside the system text",
+ "system_text_sha256": "9cf495160aaf68d9c1237217f50ae14b4ddc34c4ec1058d77f543348afc810aa",
+ "codebook": "analysis/ai_readiness/readiness_audit_codebook_v0.1.md",
+ "source": {
+  "system_blocks": "analysis/ai_readiness/readiness_audit.py:60-64",
+  "label_schema": "analysis/ai_readiness/readiness_audit.py:43-57",
+  "user_text": "analysis/ai_readiness/readiness_audit.py:76-79",
+  "prepare": "analysis/ai_readiness/readiness_audit.py:167-183",
+  "prompt_sha256": "analysis/ai_readiness/readiness_audit.py:67-69",
+  "pilot": "analysis/ai_readiness/readiness_audit.py:186-215",
+  "submit": "analysis/ai_readiness/readiness_audit.py:114-127"
+ }
+}

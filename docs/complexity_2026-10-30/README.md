@@ -9,7 +9,7 @@ Four directions can be measured from published sources today, though with very d
 
 No number in this folder was estimated. A value that could not be found in a source is recorded as "not found". The four directions are never added into one complexity score.
 
-Section 5 sets each axis against sourced AI successes and limitations, and summarizes readiness per discipline as a profile of separate measures. The same material is section 6 of the HTML report `docs/report/ai_readiness_solid_earth.html` and notebook `notebooks/04_complexity_and_readiness.ipynb`.
+Section 5 sets each axis against sourced AI successes and limitations, and summarizes readiness per discipline as a profile of separate measures. The same material is section 6 of the HTML report `docs/report/ai_readiness_solid_earth.html` and notebook `analysis/notebooks/04_complexity_and_readiness.ipynb`.
 
 ## Files
 
@@ -21,30 +21,26 @@ Section 5 sets each axis against sourced AI successes and limitations, and summa
 | `unobserved_drivers.json` | sourced gaps in what drives hazard outcomes | 29 | 21 (+3 qualitative) | 20 |
 | `ai_evidence.json` | AI successes and limitations along the four axes | 30 | 28 | 28 |
 | `readiness_profile.json` | status per discipline and measure, citing row ids; no numbers of its own | 8 disciplines × 5 measures | | |
-| `eos_guidelines.json` | Eos Opinion rules, read 2026-10-30 | 16 items | | 13 |
-| `eos_evidence_brief.md` | sourced fact sheet for an Eos Opinion; not a draft (Eos bars AI-written text) | | | |
-| `SUMMARY.md` | one-page summary: what is measurable, what needs data, headline | | | |
 
-How the tables were made: five web-research subagents ran on 2026-10-30 under one sourcing protocol, and their output was reviewed in this session.
+How the tables were made: on 2026-10-30, five AI agents (Claude) collected the rows from web pages and papers under one sourcing protocol. A coordinating agent then reviewed their output.
 - Every Digital Object Identifier (DOI) was checked against the Crossref API.
-- I re-read the following numbers in the downloaded text myself:
+- The coordinating agent re-read the following numbers in the downloaded text:
   - Pope et al. 2021, Table 1
   - Bretherton et al. 1999: 18.5 and 23.8
   - Gruszczynski et al. 2016: "nearly 40 %"
   - Faranda et al. 2017: D = 13
   - Issah & Martin: the singular-value remark
-  - the Eos rule on AI tools, in the eos.org/submit page text
   - Dascher-Cousineau et al. 2023 and Stockman et al. 2023 abstracts (rows `ai-30`, `ai-31`)
-- Everything else was read by a subagent and not re-read here.
+- Every other value was read by one agent only. The record does not show that a person re-read any row.
 
 Figures rebuild offline. Both scripts run with the standard library plus matplotlib, and the checks below run under `pixi run all`:
 
 ```bash
-python scripts/complexity_tables.py
+python analysis/scripts/complexity_tables.py
 ```
 
 ```bash
-pixi run python scripts/complexity_figures.py
+pixi run python analysis/scripts/complexity_figures.py
 ```
 
 The first validates the five tables and the readiness profile against the sourcing rules. The second writes `build/complexity/fig1_power_law_exponents.{png,svg}`, `fig2_coupled_pde_counts.{png,svg}`, `fig3_readiness_profile.{png,svg}`, `power_law_pdf_exponents.csv` and `readiness_profile.csv`. The report and notebook rebuild with `pixi run -e report report` and `pixi run -e report notebooks`. `tests/test_complexity_tables.py` runs the validator inside `pixi run all`.

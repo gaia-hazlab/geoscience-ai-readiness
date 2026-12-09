@@ -1,0 +1,101 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "ai_role",
+  "ai_method_families",
+  "measurement_families",
+  "other_family_note",
+  "das_used",
+  "simulated_only",
+  "confidence",
+  "rationale"
+ ],
+ "properties": {
+  "ai_role": {
+   "type": "string",
+   "enum": [
+    "ai_as_method",
+    "ai_as_subject",
+    "none",
+    "unclear"
+   ]
+  },
+  "ai_method_families": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "classical_ml",
+     "deep_learning",
+     "foundation_model",
+     "generative_model",
+     "agent_or_llm",
+     "other",
+     "uncertain"
+    ]
+   }
+  },
+  "measurement_families": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "seismic_elastic",
+     "geodetic_position_displacement",
+     "radar_backscatter_interferometry",
+     "optical_reflectance",
+     "passive_microwave",
+     "thermal_radiance",
+     "atmospheric_in_situ",
+     "hydrologic_in_situ",
+     "oceanographic_in_situ",
+     "gravity_potential",
+     "electromagnetic_electrical",
+     "geochemical_biological",
+     "human_system_records",
+     "other"
+    ]
+   }
+  },
+  "other_family_note": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "das_used": {
+   "type": "string",
+   "enum": [
+    "yes",
+    "no",
+    "unclear"
+   ]
+  },
+  "simulated_only": {
+   "anyOf": [
+    {
+     "type": "boolean"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "rationale": {
+   "type": "string"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "type": "document",
+  "source": {
+   "type": "file",
+   "file_id": "file_RENDER_PLACEHOLDER"
+  }
+ },
+ {
+  "type": "document",
+  "title": "Publisher full text from XML, with section and paragraph locators",
+  "source": {
+   "type": "text",
+   "media_type": "text/plain",
+   "data": "{publisher_xml_text}"
+  }
+ },
+ {
+  "type": "text",
+  "text": "Code this paper. key = {key}; doi = {doi}; coder = \"claude-opus-5-5\"; codebook_version = \"1.5.0\". The first document is the published paper. The publisher XML text is also attached: quote from it and cite its §-locators (codebook section 1); use PDF pages only for steps read off a figure."
+ }
+]

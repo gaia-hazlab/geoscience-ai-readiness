@@ -11,10 +11,6 @@ conda-pypi-map = { "conda-forge" = "https://raw.githubusercontent.com/prefix-dev
 [dependencies]
 python = "3.12.*"
 numpy = ">=1.26,<3"
-reportlab = ">=4.4,<5"
-pillow = "*"
-# Poppler supplies pdftoppm, used for PNG export of the figures.
-poppler = "*"
 pip = "*"
 setuptools = ">=68"
 
@@ -33,7 +29,7 @@ python-docx = ">=1.1,<2"
 anthropic = ">=1,<2"
 
 [feature.semantic.tasks]
-das-harvest = { cmd = "python standalone/literature_study.py harvest --config standalone/config.das_topic.json --out runs/das_topic_2026-10-29 --execute --max-pages 20", description = "Harvest the DAS topic frame (network; needs OPENALEX_API_KEY beyond page 1 of each year)" }
+das-harvest = { cmd = "python analysis/literature_study/literature_study.py harvest --config analysis/literature_study/config.das_topic.json --out runs/das_topic_2026-10-29 --execute --max-pages 20", description = "Harvest the DAS topic frame (network; needs OPENALEX_API_KEY beyond page 1 of each year)" }
 das-screen-prepare = { cmd = "python -m ai_readiness.semantic_screen prepare --works runs/das_topic_2026-10-29/works.jsonl --out runs/das_topic_2026-10-29/semantic", description = "Build the semantic-screen requests for the DAS corpus (offline)" }
 das-screen-pilot = { cmd = "python -m ai_readiness.semantic_screen pilot --out runs/das_topic_2026-10-29/semantic --limit 5 --execute", description = "Screen five DAS abstracts synchronously (spends money)" }
 das-screen-submit = { cmd = "python -m ai_readiness.semantic_screen submit --out runs/das_topic_2026-10-29/semantic --execute --max-usd 40", description = "Submit the DAS semantic-screen batch (spends money)" }
@@ -47,13 +43,13 @@ nbclient = ">=0.10"
 ipykernel = ">=6.29"
 
 [feature.report.tasks]
-notebooks = { cmd = "python scripts/run_notebooks.py", description = "Execute notebooks/ in place (offline; set READINESS_LIVE=1 to re-query OpenAlex/DataCite)" }
-figures-readiness = { cmd = "python scripts/archive_readiness_figures.py", description = "Domain-readiness figures into build/archive_readiness" }
-report = { cmd = "python scripts/build_report.py", description = "Build docs/report/ai_readiness_solid_earth.html", depends-on = ["figures-readiness"] }
+notebooks = { cmd = "python analysis/scripts/run_notebooks.py", description = "Execute analysis/notebooks/ in place (offline; set READINESS_LIVE=1 to re-query OpenAlex/DataCite)" }
+figures-readiness = { cmd = "python analysis/scripts/archive_readiness_figures.py", description = "Domain-readiness figures into build/archive_readiness" }
+report = { cmd = "python analysis/scripts/build_report.py", description = "Build docs/report/ai_readiness_solid_earth.html", depends-on = ["figures-readiness"] }
 commentary-figures = { cmd = "python paper/jgrmlc_commentary/figures/make_figures.py", description = "Rebuild the Commentary figures and teaser into paper/jgrmlc_commentary/figures/out (add --final to drop the DRAFT stamp)" }
 commentary-figures-check = { cmd = "python paper/jgrmlc_commentary/figures/check_figures.py", description = "Validate the Commentary figure inputs and rebuild every figure into a temporary folder" }
-requery-offline = { cmd = "python scripts/requery_check.py --offline", description = "Verify frozen-snapshot hashes" }
-requery-live = { cmd = "python scripts/requery_check.py --out runs/requery_$(date +%Y-%m-%d) --with-hf --publish", description = "Re-query OpenAlex, DataCite, Hugging Face and the DAS series live, compare with frozen counts, write the dated summary to docs/" }
+requery-offline = { cmd = "python analysis/scripts/requery_check.py --offline", description = "Verify frozen-snapshot hashes" }
+requery-live = { cmd = "python analysis/scripts/requery_check.py --out runs/requery_$(date +%Y-%m-%d) --with-hf --publish", description = "Re-query OpenAlex, DataCite, Hugging Face and the DAS series live, compare with frozen counts, write the dated summary to docs/" }
 
 [environments]
 default = { features = ["study", "instrument"], solve-group = "default" }
@@ -62,10 +58,12 @@ semantic = { features = ["study", "instrument", "semantic"] }
 report = { features = ["study", "instrument", "report"], solve-group = "default" }
 
 [tasks]
-check = { cmd = "python scripts/check_offline.py", description = "Run the figure, preferred-analysis and standalone test suites offline" }
-verify = { cmd = "python scripts/verify_release.py", description = "Check release-file SHA-256 hashes" }
-figures = { cmd = "python -m aidatasets_figures --out build/figures", description = "Rebuild the DAS activity figure and conceptual schematics" }
+check = { cmd = "python analysis/scripts/check_offline.py", description = "Run the repository, ai_readiness and literature_study test suites offline" }
+check-snapshot = { cmd = "python analysis/scripts/check_offline.py --with-snapshot", description = "Also run the two analysis/metascience suites (full-text coder snapshot, never run here)" }
+prompts-check = { cmd = "python analysis/scripts/export_model_prompts.py --check", description = "Check that workflows/model_prompts/ equals what the code sends" }
+verify = { cmd = "python analysis/scripts/verify_release.py", description = "Check release-file SHA-256 hashes" }
 readiness-help = "ai-readiness --help"
-instrument = { cmd = "python instrument/build_readiness_instrument.py", description = "Rebuild the task-conditioned readiness forms (overwrites dated examples)" }
-dry-run = { cmd = "python standalone/literature_study.py harvest --config standalone/config.example.json --dry-run", description = "Standalone harvester dry run (no network)" }
-all = { depends-on = ["verify", "check", "figures", "readiness-help"] }
+instrument = { cmd = "python analysis/instrument/build_readiness_instrument.py", description = "Rebuild the task-conditioned readiness forms (overwrites dated examples)" }
+dry-run = { cmd = "python analysis/literature_study/literature_study.py harvest --config analysis/literature_study/config.example.json --dry-run", description = "Standalone harvester dry run (no network)" }
+# CI also runs the report-environment tasks commentary-figures-check and report (.github/workflows/checks.yml).
+all = { depends-on = ["verify", "check", "prompts-check", "readiness-help"] }

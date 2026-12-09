@@ -9,18 +9,22 @@ Files in this folder:
 
 | File | Content | How it was produced |
 |---|---|---|
-| `archives.json` | 20 raw-archive volumes with source, date and quote | subagent web research, 2026-10-30; 4 rows added 2026-11-06 from page summaries |
-| `benchmarks.json` | 30 curated ML benchmarks | subagent web research, 2026-10-30; ARCO-ERA5 moved out and Major TOM L1C added 2026-11-06 |
+| `archives.json` | 20 raw-archive volumes with source, date and quote | web research by AI agents, 2026-10-30; 4 rows added 2026-11-06 from page summaries |
+| `benchmarks.json` | 30 curated ML benchmarks | web research by AI agents, 2026-10-30; ARCO-ERA5 moved out and Major TOM L1C added 2026-11-06 |
 | `analysis_ready_copies.json` | whole-record copies, separate from benchmarks | page summaries, 2026-11-06 |
-| `ml_share_abstract_2026-11-06.json`, `_receipts.json` | ML rate with articles with an abstract as denominator | `scripts/ml_share_abstract_counts.py`, 6 keyless requests |
-| `platform_counts.json` | DataCite, Hugging Face and OpenAlex counts | `scripts/platform_readiness_counts.py`, 93 keyless requests, 2026-10-30 |
-| `platform_receipts.json` | URL, status and SHA256 of every response | same run; raw responses in gitignored `runs/platform_counts_2026-10-30/raw/` |
-| `simulation_counts.json`, `simulation_receipts.json` | simulation and ML-surrogate article counts by field, subfield, year | same script, simulation block, 9 requests |
-| `simulation_corpora.json` | 16 simulation archives and ML-ready simulation corpora | subagent web research, 2026-10-30 |
-| `requery_2026-10-30.md`, `requery_2026-10-30_summary.json` | live re-query against the frozen counts | `scripts/requery_check.py` |
+| `ml_share_abstract_2026-11-06.json`, `_receipts.json` | ML rate with articles with an abstract as denominator | `analysis/scripts/ml_share_abstract_counts.py`, 6 keyless requests |
+| `platform_counts.json` | DataCite, Hugging Face and OpenAlex counts | `analysis/scripts/platform_readiness_counts.py --out runs/platform_counts_2026-10-30`, 93 keyless requests, 2026-10-30 11:48 UTC; `counts.json` copied here |
+| `platform_receipts.json` | URL, status and SHA256 of every response | same run, `receipts.json` copied here; raw responses in gitignored `runs/platform_counts_2026-10-30/raw/` |
+| `simulation_counts.json`, `simulation_receipts.json` | simulation and ML-surrogate article counts by field, subfield, year | second run of the same script, 12:18 UTC, simulation block only (`--out runs/platform_counts_2026-10-30_simulation --skip datacite --skip hf --skip openalex`), 9 requests; `counts.json` and `receipts.json` copied here |
+| `simulation_corpora.json` | 16 simulation archives and ML-ready simulation corpora | web research by AI agents, 2026-10-30 |
+| `requery_2026-11-06.md`, `requery_2026-11-06_summary.json` | live re-query against the frozen counts; the report reads the newest summary here | `analysis/scripts/requery_check.py --publish` |
+
+The four count and receipt files are the run outputs copied under new names with `cp`, nothing else; on 9 December 2026
+their SHA-256 still equalled those of the run outputs. The exact commands are in
+`workflows/platform_counts_2026-10-30/README.md`.
 
 Figures and `archive_pairs.csv` rebuild offline with
-`python scripts/archive_readiness_figures.py` into `build/archive_readiness/`.
+`python analysis/scripts/archive_readiness_figures.py` into `build/archive_readiness/`.
 
 ## Corrected on 6 November 2026
 
@@ -57,7 +61,7 @@ DataCite dataset DOIs on 2026-10-30:
 
 The subject tag undercounts Earth datasets, because PANGAEA and most agency archives do not use it. DataCite datasets using the label number 5 in 2020, 27 in 2023 and 156 in 2025.
 
-Hugging Face name counts cannot settle whether geoscience lags on hubs. The geoscience total uses far more terms than the 3 biomedical terms, matches names only, and has no hub total as a denominator. The proposal sentence that geoscience datasets on AI-native hubs lag general repositories has no local source; these counts neither support nor refute it, so it should be sourced or reworded.
+Hugging Face name counts cannot settle whether geoscience lags on hubs. The geoscience total uses far more terms than the 3 biomedical terms, matches names only, and has no hub total as a denominator. The claim that geoscience datasets on AI-native hubs lag general repositories has no source here; these counts neither support nor refute it.
 
 ## Finding 3: two different measures of packaging
 
@@ -123,9 +127,9 @@ This is a ratio of two keyword groups at one period, not a rate of adoption. ML-
 
 Results are in the newest `requery_<date>.md` and `requery_<date>_summary.json`, and in section 8 of the report. Web-researched volumes cannot be re-queried by a script; each row carries its source URL, date and a checked-in-text flag. The DAS labels are frozen in `data/semantic_screen/das_topic_2026-10-29/`, and checks on them are in `docs/das_screen_checks_2026-11-06/`.
 
-## The archive figures in the request, checked
+## Archive figures quoted before this note, checked
 
-| Stated in the request | What the sources say |
+| Figure as first quoted | What the sources say |
 |---|---|
 | NASA about 200 PB of SAR | NASA Earth science holds 225.7 PB in all, cloud copies included (127.7 PB deduplicated, FY2024). The SAR part at ASF was more than 20 PB in 2023; NISAR is projected at about 40 PB per year. |
 | EarthScope about 4 PB | Seismic archive more than 1 PB (2025); geodetic archive more than 300 TB (2020, no newer figure). No 4 PB figure found. |

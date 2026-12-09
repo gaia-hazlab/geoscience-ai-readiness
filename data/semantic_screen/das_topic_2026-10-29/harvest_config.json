@@ -6,7 +6,7 @@
   },
   "frame": {
     "kind": "topic",
-    "definition": "Topic frame for the DAS adoption quantity of proposal Comment 4: every OpenAlex work typed article or review whose title or abstract matches the quoted phrase, 2020-2025. Same filter as the frozen 2026-10-21 group_by snapshot in data/openalex/2026-10-21/manifest.json, retrieved as records instead of counts.",
+    "definition": "Topic frame for the DAS adoption measurement: every OpenAlex work typed article or review whose title or abstract matches the quoted phrase, 2020-2025. Same filter as the frozen 2026-10-21 group_by snapshot in data/openalex/2026-10-21/manifest.json, retrieved as records instead of counts.",
     "topic_search": "\"distributed acoustic sensing\"",
     "types": [
       "article",

@@ -1,0 +1,152 @@
+[
+ {
+  "key": "ni2025seismica",
+  "id": "doi:10.26443/seismica.v4i2.1738",
+  "what": "Ni et al. 2025, Seismica: global database of seismic phases from cloud-based picking at petabyte scale (1.3 PB, 47,354 stations)"
+ },
+ {
+  "key": "hersbach2020era5",
+  "id": "doi:10.1002/qj.3803",
+  "what": "Hersbach et al. 2020, The ERA5 global reanalysis, QJRMS"
+ },
+ {
+  "key": "weigel2026framework",
+  "id": "arXiv:2611.27313",
+  "what": "Weigel et al. 2026, A Framework for AI-Ready Data in Earth and Environmental Science (submitted to ESSD; check for an ESSD discussion DOI)"
+ },
+ {
+  "key": "kuznetsov2026aware",
+  "id": "arXiv:2611.25209",
+  "what": "Kuznetsov et al. 2026, From FAIR to AWARE: Data Readiness for Agentic AI in the Earth Sciences"
+ },
+ {
+  "key": "mousavi2019stead",
+  "id": "doi:10.1109/ACCESS.2019.2947848",
+  "what": "Mousavi et al. 2019, STanford EArthquake Dataset (STEAD), IEEE Access"
+ },
+ {
+  "key": "zhu2023phasenetdas",
+  "id": "search: Zhu et al. 2023 Nature Communications, Seismic arrival-time picking on distributed acoustic sensing data using semi-supervised learning (PhaseNet-DAS); describes the QuakeFlow DAS data",
+  "what": "the QuakeFlow DAS training data (Ridgecrest, Arcata, Monterey) and its picking method"
+ },
+ {
+  "key": "rasp2024weatherbench2",
+  "id": "doi:10.1029/2023MS004019",
+  "what": "Rasp et al. 2024, WeatherBench 2, JAMES"
+ },
+ {
+  "key": "betancourt2021aqbench",
+  "id": "doi:10.5194/essd-13-3013-2021",
+  "what": "Betancourt et al. 2021, AQ-Bench, ESSD"
+ },
+ {
+  "key": "bonafilia2020sen1floods11",
+  "id": "search: Bonafilia et al. 2020, Sen1Floods11: a georeferenced dataset to train and test deep learning flood algorithms for Sentinel-1, CVPR Workshops (find the IEEE DOI)",
+  "what": "Sen1Floods11 flood mapping dataset"
+ },
+ {
+  "key": "kratzert2023caravan",
+  "id": "doi:10.1038/s41597-023-01975-w",
+  "what": "Kratzert et al. 2023, Caravan large-sample hydrology dataset, Scientific Data"
+ },
+ {
+  "key": "johnson2023oceanbench",
+  "id": "arXiv:2309.15599",
+  "what": "Johnson et al. 2023, OceanBench: The Sea Surface Height Edition, NeurIPS Datasets and Benchmarks (prefer the proceedings record)"
+ },
+ {
+  "key": "picek2024geoplant",
+  "id": "arXiv:2408.13928",
+  "what": "GeoPlant, NeurIPS 2024 Datasets and Benchmarks: spatial plant species prediction dataset (prefer the proceedings record)"
+ },
+ {
+  "key": "ohana2024thewell",
+  "id": "arXiv:2412.00568",
+  "what": "Ohana et al. 2024, The Well: a large-scale collection of diverse physics simulations for machine learning, NeurIPS 2024 Datasets and Benchmarks"
+ },
+ {
+  "key": "takamoto2022pdebench",
+  "id": "arXiv:2210.07182",
+  "what": "Takamoto et al. 2022, PDEBench, NeurIPS 2022 Datasets and Benchmarks"
+ },
+ {
+  "key": "yu2023climsim",
+  "id": "arXiv:2306.08754",
+  "what": "Yu et al. 2023, ClimSim, NeurIPS 2023 Datasets and Benchmarks"
+ },
+ {
+  "key": "deng2022openfwi",
+  "id": "arXiv:2111.02926",
+  "what": "Deng et al. 2022, OpenFWI, NeurIPS 2022 Datasets and Benchmarks"
+ },
+ {
+  "key": "lehmann2024hemew",
+  "id": "search: HEMEW^S-3D database of synthetic ground motions, Lehmann et al. 2024, Earth System Science Data (find DOI)",
+  "what": "HEMEW-3D simulated seismic wavefield database"
+ },
+ {
+  "key": "callaghan2024cybershake",
+  "id": "doi:10.3389/fhpcp.2024.1360720",
+  "what": "CyberShake Study 22.12 paper in Frontiers in High Performance Computing (74 TB archived of 2.5 PB managed)"
+ },
+ {
+  "key": "madden2026sdl",
+  "id": "doi:10.82554/sdl-266.264",
+  "what": "Madden, Ulrich, Christadler, Gabriel 2026, TA_CapCosSC-HPC dynamic rupture simulation dataset in the Simulation Data Lake (DataCite)"
+ },
+ {
+  "key": "eyring2016cmip6",
+  "id": "doi:10.5194/gmd-9-1937-2016",
+  "what": "Eyring et al. 2016, Overview of CMIP6, GMD"
+ },
+ {
+  "key": "schultz2017toar",
+  "id": "search: Schultz et al. 2017, Tropospheric Ozone Assessment Report: Database and metrics data of global surface ozone observations, Elementa (find DOI)",
+  "what": "the TOAR surface ozone database"
+ },
+ {
+  "key": "priem2022openalex",
+  "id": "arXiv:2205.01833",
+  "what": "Priem et al. 2022, OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts"
+ },
+ {
+  "key": "earthscope2026aws",
+  "id": "https://ngf.earthscope.org/news/nsf-ngf-data-are-now-part-of-the-aws-open-data-sponsorship-program",
+  "what": "EarthScope news item, 17 September 2026: 250+ TB of seismic data in the AWS Open Data Sponsorship program"
+ },
+ {
+  "key": "ncedc2024aws",
+  "id": "https://ncedc.org/blog/2024/02/09/ncedc-on-aws.html",
+  "what": "NCEDC blog, 9 February 2024: archive of more than 184 TB mirrored to AWS"
+ },
+ {
+  "key": "ecmwf2025anemoi",
+  "id": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2025/introducing-anemoi-training-ready-version-era5",
+  "what": "ECMWF AIFS blog, 28 October 2025: training-ready version of ERA5 for Anemoi"
+ },
+ {
+  "key": "nasa2024swot",
+  "id": "https://www.earthdata.nasa.gov/news/swot-data-products-fully-validated",
+  "what": "NASA Earthdata news, 14 August 2024: more than 6 PB of SWOT data products"
+ },
+ {
+  "key": "usda2024naip",
+  "id": "https://www.fgdc.gov/ngac/meetings/april-2024/the-national-agriculture-imagery-program-naip-ngac.pdf",
+  "what": "USDA NAIP presentation to the National Geospatial Advisory Committee, April 2024: 16 PB total"
+ },
+ {
+  "key": "esa2025sentinel2",
+  "id": "https://lps25.esa.int/lps25-presentations/presentations/2505/_2505.pdf",
+  "what": "ESA Living Planet Symposium 2025 presentation: 50.89 PB of Sentinel-2 data online in the Copernicus Data Space Ecosystem"
+ },
+ {
+  "key": "eumetsat2024altimetry",
+  "id": "search the EUMETSAT page or report stating Sentinel-3 (4.3 PB) and Sentinel-6 (802 TB) holdings in 2024",
+  "what": "EUMETSAT 2024 sea-level altimetry holdings"
+ },
+ {
+  "key": "spica2023pubdas",
+  "id": "search: Spica et al. 2023, PubDAS: a PUBlic Distributed Acoustic Sensing datasets repository for geosciences, Seismological Research Letters (find DOI)",
+  "what": "PubDAS repository of open DAS data"
+ }
+]
