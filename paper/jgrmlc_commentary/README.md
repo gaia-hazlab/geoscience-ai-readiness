@@ -1,7 +1,7 @@
 # JGR: Machine Learning and Computation Commentary
 
 Title on Overleaf: "Assessing AI-readiness in Geosciences".
-Two publications: this Commentary, and the full technical report (`docs/report/`), archived on Zenodo with the repository release (version 0.5.0; DOI added after archiving) and cited by the Commentary as `denolle2026report`.
+Two publications: this Commentary, and the full technical report (`docs/report/`), archived on Zenodo with the repository release (version 0.5.0, https://doi.org/10.5281/zenodo.24990507) and cited by the Commentary as `denolle2026report`.
 
 ## Files
 
@@ -63,7 +63,7 @@ State on 2026-12-08.
 - [x] Figures 1 and 2 drawn to the shared A/B color system, white background, Figure 2 legend below the plot; exported as SVG, PDF and PNG without the DRAFT stamp, captions without DRAFT (commits bc85ca2, ccda73d). Figures and figure data under CC BY 4.0 (`figures/LICENSE`); the code is MIT.
 - [x] Figure 1 grades adopted 2026-12-07 from the adversarial review and accepted by the authors (`figures/data/figure1_grades.csv`, `figures/data/review/GRADING_METHODS.md`).
 - [x] No `TODO verify` entries left in `references.bib`; Weigel et al. is cited as arXiv preprint 2611.27313.
-- [ ] Zenodo DOI for release 0.5.0 (report, data, audit): pending the release. Then fill the Open Research section ("DOI TODO" now) and `denolle2026report`.
+- [x] Zenodo DOI for release 0.5.0: 10.5281/zenodo.24990507 (concept DOI 10.5281/zenodo.24990506), in the Open Research section and `denolle2026report`.
 - [ ] Human validation of the 40-record audit sample: pending. Then replace the Section 3.4 numbers with design-weighted values, report coder agreement in Section 3.4, and update the Open Research and AI-use sentences that call the validation planned.
 - [ ] AI-use statement in the acknowledgments: needs agreement from all authors.
 - [ ] Funding: acknowledgments still read "TODO funding".

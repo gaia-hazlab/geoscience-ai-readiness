@@ -1,6 +1,7 @@
 # Version 0.5.0 release
 
-Prepared 8 December 2026. DOI added after archiving.
+Prepared 8 December 2026. Archived on Zenodo on 9 December 2026 (UTC): https://doi.org/10.5281/zenodo.24990507
+(concept DOI https://doi.org/10.5281/zenodo.24990506).
 
 Adds the audit of records labeled AI-ready (frame of 253 records, coded against criteria A1 to B7,
 blind validation sheet of 40 records), the readiness-audit coding module and its codebook v0.1, and
