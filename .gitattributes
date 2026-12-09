@@ -8,7 +8,9 @@
 /paper/jgrmlc_commentary/*.sty export-ignore
 /paper/jgrmlc_commentary/*.bst export-ignore
 # Local agent tooling (Claude Code settings): tracked for collaborators, not part of the release archive.
+# The first line drops the folder from git archive; the second marks each file for scripts/build_release.py.
 /.claude export-ignore
+/.claude/** export-ignore
 # The frozen keyword-series CSV was written with CRLF line ends and is hash-pinned in its MANIFEST.json:
 # store it byte for byte, never normalized.
 /data/openalex_keyword_series/2026-10-21/*.csv -text

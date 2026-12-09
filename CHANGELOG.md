@@ -46,7 +46,7 @@ Build and configuration:
 - CI (`.github/workflows/checks.yml`) also runs `commentary-figures-check` and rebuilds the report in the
   `report` environment, and on macOS fails if the rebuilt `docs/report/` differs from the committed one.
 - `scripts/check_offline.py` no longer puts `src/` on `PYTHONPATH`.
-- `.gitattributes`: `/.claude export-ignore`, and `-text` for the moved CSV so its CRLF bytes, pinned in
+- `.gitattributes`: `.claude/` is `export-ignore` (kept tracked), and `-text` for the moved CSV so its CRLF bytes, pinned in
   `MANIFEST.json`, are never normalized.
 - Report wording: the re-query table row "DAS yearly counts (Fig. 2B input)" is now "DAS title/abstract counts
   per year", and the `pixi run all` comment no longer mentions the original figures. `scripts/requery_check.py`
