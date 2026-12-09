@@ -1,10 +1,17 @@
 # Sources and license boundaries
 
-- The software in this repository is MIT (`LICENSE`). In `tools/ai_readiness/`, `__init__.py`, `core.py`,
-  four of the test modules and the test fixture were copied from Denolle-Lab/metascience-and-AI at commit
-  `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f` under the same MIT notice. These seven files still match
-  the hashes in `provenance/ai_readiness_source_hashes.json` (checked 8 December 2026); the README copied
-  with them has since been rewritten.
+- The software in this repository is MIT (`LICENSE`). Sixteen files in `tools/ai_readiness/` were copied
+  from Denolle-Lab/metascience-and-AI at commit `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f` under the same
+  MIT notice. Fifteen still match the hashes in `provenance/ai_readiness_source_hashes.json` (checked
+  9 December 2026); the README copied with them has since been rewritten.
+- The integration snapshot in `integration/metascience_support/` keeps its original `LICENSE` and file
+  manifest (`SOURCE_MANIFEST.json`). That license separates MIT software in `tools/` from CC BY 4.0
+  seminar content, with exclusions for third-party papers. Keep those attributions and boundaries for the
+  prose and codebooks that come with it.
+- The scripts in `scripts/keyword_series/` and the October 2026 need sample in
+  `data/openalex_keyword_series/2026-10-21/` were prepared for this project under the MIT notice. The
+  sample's titles and abstracts were retrieved from OpenAlex, which distributes its metadata under CC0
+  (below); the abstract text may remain under its publishers' terms.
 - The Commentary figures, their exports and the tables in `paper/jgrmlc_commentary/figures/` are
   CC BY 4.0 (`paper/jgrmlc_commentary/figures/LICENSE`).
 - The readiness instrument in `instrument/` adapts Marine Denolle's MLGeo lecture on AI-ready data,

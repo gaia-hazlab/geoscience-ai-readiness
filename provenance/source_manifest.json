@@ -272,13 +272,285 @@
       "source_sha256": "1ed403d552637426b1404e8cbf89cef379e018e5302d9d94ef5192a5ae73126c",
       "release_sha256": "1ed403d552637426b1404e8cbf89cef379e018e5302d9d94ef5192a5ae73126c",
       "treatment": "unchanged synthetic fixture"
+    },
+    {
+      "path": "tools/ai_readiness/__main__.py",
+      "source": "analysis/2026-10-23/das_plot_remake/aidatasets-proposal-figures/tools/ai_readiness/__main__.py",
+      "source_sha256": "d979d345002b2bf66652d5a2a4c15d71107cbd2ee38b2281de81405f40be14fb",
+      "treatment": "unchanged copy",
+      "release_sha256": "d979d345002b2bf66652d5a2a4c15d71107cbd2ee38b2281de81405f40be14fb"
+    },
+    {
+      "path": "tools/ai_readiness/adapter.py",
+      "source": "analysis/2026-10-23/das_plot_remake/aidatasets-proposal-figures/tools/ai_readiness/adapter.py",
+      "source_sha256": "0dcb5cf8655dab05552a03ea3d7a7ee5f7fe96acf4bdbc92bca0e80e67b111e6",
+      "treatment": "unchanged copy",
+      "release_sha256": "0dcb5cf8655dab05552a03ea3d7a7ee5f7fe96acf4bdbc92bca0e80e67b111e6"
+    },
+    {
+      "path": "tools/ai_readiness/annotation.schema.json",
+      "source": "analysis/2026-10-23/das_plot_remake/aidatasets-proposal-figures/tools/ai_readiness/annotation.schema.json",
+      "source_sha256": "5639b0bce71dcfd2ff074f89668a02e39c0791b84a47660c07a654147fb786eb",
+      "treatment": "unchanged copy",
+      "release_sha256": "5639b0bce71dcfd2ff074f89668a02e39c0791b84a47660c07a654147fb786eb"
+    },
+    {
+      "path": "tools/ai_readiness/cohort_protocol.example.json",
+      "source": "analysis/2026-10-23/das_plot_remake/aidatasets-proposal-figures/tools/ai_readiness/cohort_protocol.example.json",
+      "source_sha256": "de4fec5744d24c7a8c541455eeb9c12bde51e633c17da8c46478656fa522ef10",
+      "treatment": "unchanged copy",
+      "release_sha256": "de4fec5744d24c7a8c541455eeb9c12bde51e633c17da8c46478656fa522ef10"
+    },
+    {
+      "path": "tools/ai_readiness/endpoint_protocol.example.json",
+      "source": "analysis/2026-10-23/das_plot_remake/aidatasets-proposal-figures/tools/ai_readiness/endpoint_protocol.example.json",
+      "source_sha256": "1afc67a9629c91673da1bbb148fc5ae0860e7800691733b936360f681d4e0cdf",
+      "treatment": "unchanged copy",
+      "release_sha256": "1afc67a9629c91673da1bbb148fc5ae0860e7800691733b936360f681d4e0cdf"
+    },
+    {
+      "path": "tools/ai_readiness/plot_report.py",
+      "source": "analysis/2026-10-23/das_plot_remake/aidatasets-proposal-figures/tools/ai_readiness/plot_report.py",
+      "source_sha256": "1e1c8a87a8b99f02dfcb70611d28b7ecd23abf8cc4085fb691f397036633ad44",
+      "treatment": "unchanged copy",
+      "release_sha256": "1e1c8a87a8b99f02dfcb70611d28b7ecd23abf8cc4085fb691f397036633ad44"
+    },
+    {
+      "path": "tools/ai_readiness/tests/test_adapter.py",
+      "source": "analysis/2026-10-23/das_plot_remake/aidatasets-proposal-figures/tools/ai_readiness/tests/test_adapter.py",
+      "source_sha256": "7b9c608508ff166bed1512476feb61d6393a3b96529cd5de202872b291e78045",
+      "treatment": "unchanged copy",
+      "release_sha256": "7b9c608508ff166bed1512476feb61d6393a3b96529cd5de202872b291e78045"
+    },
+    {
+      "path": "tools/ai_readiness/tests/test_plot_report.py",
+      "source": "analysis/2026-10-23/das_plot_remake/aidatasets-proposal-figures/tools/ai_readiness/tests/test_plot_report.py",
+      "source_sha256": "4f06db3a2d44c8058cb6ebc3a9a9c70c89e3bc8af023b6208f2b389e1229ed04",
+      "treatment": "unchanged copy",
+      "release_sha256": "4f06db3a2d44c8058cb6ebc3a9a9c70c89e3bc8af023b6208f2b389e1229ed04"
+    },
+    {
+      "path": "scripts/keyword_series/collect_openalex.py",
+      "source": "analysis/2026-10-21/community_demand/collect_openalex.py",
+      "source_sha256": "3478da2cffbcfb88c05116510b96d21a160d73f57808a0b1ffa2b2468c460648",
+      "treatment": "unchanged copy; path constant changed on 2026-12-09 to read and write data/openalex_keyword_series/2026-10-21/",
+      "release_sha256": "3478da2cffbcfb88c05116510b96d21a160d73f57808a0b1ffa2b2468c460648",
+      "moved_from": "legacy/community_demand/collect_openalex.py"
+    },
+    {
+      "path": "scripts/keyword_series/assemble_analysis.py",
+      "source": "analysis/2026-10-21/community_demand/assemble_analysis.py",
+      "source_sha256": "bc0c7ee619b7eb399677d12f426db78a7753745208e644fdb749984ffd31fbae",
+      "treatment": "unchanged copy; path constant changed on 2026-12-09 to read and write data/openalex_keyword_series/2026-10-21/",
+      "release_sha256": "bc0c7ee619b7eb399677d12f426db78a7753745208e644fdb749984ffd31fbae",
+      "moved_from": "legacy/community_demand/assemble_analysis.py"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/queries_need_and_sample.json",
+      "source": "analysis/2026-10-21/community_demand/queries_need_and_sample.json",
+      "source_sha256": "c691c84520047650f072c381d4194177bcf4d377d2b704c566a7a12d15aa48c4",
+      "treatment": "unchanged copy",
+      "release_sha256": "c691c84520047650f072c381d4194177bcf4d377d2b704c566a7a12d15aa48c4",
+      "moved_from": "legacy/community_demand/queries_need_and_sample.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/all_article_review.json",
+      "source": "analysis/2026-10-21/community_demand/all_article_review.json",
+      "source_sha256": "3f9ead2022efb5465a5f755f76a1b2e082135bf9f03be5a2564ffd5aef87fafd",
+      "treatment": "unchanged copy",
+      "release_sha256": "3f9ead2022efb5465a5f755f76a1b2e082135bf9f03be5a2564ffd5aef87fafd",
+      "moved_from": "legacy/community_demand/all_article_review.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/das_article_review.json",
+      "source": "analysis/2026-10-21/community_demand/das_article_review.json",
+      "source_sha256": "af337906d852c4054ea2cb554614f4d3438d96cadedea82555a7cbeda8f7d72e",
+      "treatment": "unchanged copy",
+      "release_sha256": "af337906d852c4054ea2cb554614f4d3438d96cadedea82555a7cbeda8f7d72e",
+      "moved_from": "legacy/community_demand/das_article_review.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/earthquake_simulation_article_review.json",
+      "source": "analysis/2026-10-21/community_demand/earthquake_simulation_article_review.json",
+      "source_sha256": "49bd1853ec4380a0a4a6597453acfcf459f1d29ad71966e6d536c0e1193ac38e",
+      "treatment": "unchanged copy",
+      "release_sha256": "49bd1853ec4380a0a4a6597453acfcf459f1d29ad71966e6d536c0e1193ac38e",
+      "moved_from": "legacy/community_demand/earthquake_simulation_article_review.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/geodesy_ml_article_review.json",
+      "source": "analysis/2026-10-21/community_demand/geodesy_ml_article_review.json",
+      "source_sha256": "b062367ee8bd943e5fdfaeacf0b293f1e8bae397d6b339b95868261b787e8f40",
+      "treatment": "unchanged copy",
+      "release_sha256": "b062367ee8bd943e5fdfaeacf0b293f1e8bae397d6b339b95868261b787e8f40",
+      "moved_from": "legacy/community_demand/geodesy_ml_article_review.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/hydrology_ml_article_review.json",
+      "source": "analysis/2026-10-21/community_demand/hydrology_ml_article_review.json",
+      "source_sha256": "5bc02f1d03a7e88c09d7e9b89691011d91ec58b077d6499fde295b2eda699888",
+      "treatment": "unchanged copy",
+      "release_sha256": "5bc02f1d03a7e88c09d7e9b89691011d91ec58b077d6499fde295b2eda699888",
+      "moved_from": "legacy/community_demand/hydrology_ml_article_review.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/geodetic_deformation_ml_article_review.json",
+      "source": "analysis/2026-10-21/community_demand/geodetic_deformation_ml_article_review.json",
+      "source_sha256": "aa66ea7dcc05b7505c30992d04893f68f0814a8996b3f537ae1340914b8bcfdc",
+      "treatment": "unchanged copy",
+      "release_sha256": "aa66ea7dcc05b7505c30992d04893f68f0814a8996b3f537ae1340914b8bcfdc",
+      "moved_from": "legacy/community_demand/geodetic_deformation_ml_article_review.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/title_das.json",
+      "source": "analysis/2026-10-21/community_demand/title_das.json",
+      "source_sha256": "6d9c0592ee4f17d3bd2d6299229fde08b51131670e69fff6ea8f581b4566c730",
+      "treatment": "unchanged copy",
+      "release_sha256": "6d9c0592ee4f17d3bd2d6299229fde08b51131670e69fff6ea8f581b4566c730",
+      "moved_from": "legacy/community_demand/title_das.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/abstract_das.json",
+      "source": "analysis/2026-10-21/community_demand/abstract_das.json",
+      "source_sha256": "160d2c5df6ad78cf763b94f969049bc213dc429fedf5278ff98a89a58248ecbd",
+      "treatment": "unchanged copy",
+      "release_sha256": "160d2c5df6ad78cf763b94f969049bc213dc429fedf5278ff98a89a58248ecbd",
+      "moved_from": "legacy/community_demand/abstract_das.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/title_abstract_das.json",
+      "source": "analysis/2026-10-21/community_demand/title_abstract_das.json",
+      "source_sha256": "f4648ada7c354f80da1e7d289c6269082c25863d47f23352219dabd04d04b19d",
+      "treatment": "unchanged copy",
+      "release_sha256": "f4648ada7c354f80da1e7d289c6269082c25863d47f23352219dabd04d04b19d",
+      "moved_from": "legacy/community_demand/title_abstract_das.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/openalex_das_pilot.json",
+      "source": "analysis/2026-10-21/community_demand/openalex_das_pilot.json",
+      "source_sha256": "7e5aa29b7c0bc836fa076c8de7b681860dcbc617458ee1e06bed8566ae739b4d",
+      "treatment": "unchanged copy",
+      "release_sha256": "7e5aa29b7c0bc836fa076c8de7b681860dcbc617458ee1e06bed8566ae739b4d",
+      "moved_from": "legacy/community_demand/openalex_das_pilot.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/das_need_annual.json",
+      "source": "analysis/2026-10-21/community_demand/das_need_annual.json",
+      "source_sha256": "12763b6cd11fc77f03892173cc7496d30818b2bccdee6e6ef4a3d94f5867a112",
+      "treatment": "unchanged copy",
+      "release_sha256": "12763b6cd11fc77f03892173cc7496d30818b2bccdee6e6ef4a3d94f5867a112",
+      "moved_from": "legacy/community_demand/das_need_annual.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/earthquake_simulation_need_annual.json",
+      "source": "analysis/2026-10-21/community_demand/earthquake_simulation_need_annual.json",
+      "source_sha256": "38aa1ee16f36b4c5551170857e4cc5d4c67edf8f117ec567f2a16fa7a9c75f3d",
+      "treatment": "unchanged copy",
+      "release_sha256": "38aa1ee16f36b4c5551170857e4cc5d4c67edf8f117ec567f2a16fa7a9c75f3d",
+      "moved_from": "legacy/community_demand/earthquake_simulation_need_annual.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/geodesy_ml_need_annual.json",
+      "source": "analysis/2026-10-21/community_demand/geodesy_ml_need_annual.json",
+      "source_sha256": "3ba68c974955661beca6e13a457bf9e1b6a7bac7304da7ab93e2d61a473efb72",
+      "treatment": "unchanged copy",
+      "release_sha256": "3ba68c974955661beca6e13a457bf9e1b6a7bac7304da7ab93e2d61a473efb72",
+      "moved_from": "legacy/community_demand/geodesy_ml_need_annual.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/hydrology_ml_need_annual.json",
+      "source": "analysis/2026-10-21/community_demand/hydrology_ml_need_annual.json",
+      "source_sha256": "b2d9bbda5ea427408d716b42c41c0c645eea3e24b183d2cd213c5d307e57cc57",
+      "treatment": "unchanged copy",
+      "release_sha256": "b2d9bbda5ea427408d716b42c41c0c645eea3e24b183d2cd213c5d307e57cc57",
+      "moved_from": "legacy/community_demand/hydrology_ml_need_annual.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/das_need_sample.json",
+      "source": "analysis/2026-10-21/community_demand/das_need_sample.json",
+      "source_sha256": "c4b6c7df47cccf0401eb8b60e6dbccc975e485c8457ec3459ea205902cfcf6b0",
+      "treatment": "unchanged copy",
+      "release_sha256": "c4b6c7df47cccf0401eb8b60e6dbccc975e485c8457ec3459ea205902cfcf6b0",
+      "moved_from": "legacy/community_demand/das_need_sample.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/earthquake_simulation_need_sample.json",
+      "source": "analysis/2026-10-21/community_demand/earthquake_simulation_need_sample.json",
+      "source_sha256": "04f56cf08bca28d8b929685da2e03bebe0e0ee75f49a5a559c764ddac06b03de",
+      "treatment": "unchanged copy",
+      "release_sha256": "04f56cf08bca28d8b929685da2e03bebe0e0ee75f49a5a559c764ddac06b03de",
+      "moved_from": "legacy/community_demand/earthquake_simulation_need_sample.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/geodesy_ml_need_sample.json",
+      "source": "analysis/2026-10-21/community_demand/geodesy_ml_need_sample.json",
+      "source_sha256": "e4edb8de4011690e4b226d3d09e447b6b3fcb7d9fad2b46371ad72edb9fc5088",
+      "treatment": "unchanged copy",
+      "release_sha256": "e4edb8de4011690e4b226d3d09e447b6b3fcb7d9fad2b46371ad72edb9fc5088",
+      "moved_from": "legacy/community_demand/geodesy_ml_need_sample.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/hydrology_ml_need_sample.json",
+      "source": "analysis/2026-10-21/community_demand/hydrology_ml_need_sample.json",
+      "source_sha256": "5f1923ab175c6c57107ee2c9d560edbce2d5b483f0655799fed08bc453a6955b",
+      "treatment": "unchanged copy",
+      "release_sha256": "5f1923ab175c6c57107ee2c9d560edbce2d5b483f0655799fed08bc453a6955b",
+      "moved_from": "legacy/community_demand/hydrology_ml_need_sample.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/need_sample_20.json",
+      "source": "analysis/2026-10-21/community_demand/need_sample_20.json",
+      "source_sha256": "a5ae13aa7e018b246ff1ec15ae5ad19fa3a2b27f1024b16a44926860c749e201",
+      "treatment": "unchanged copy",
+      "release_sha256": "a5ae13aa7e018b246ff1ec15ae5ad19fa3a2b27f1024b16a44926860c749e201",
+      "moved_from": "legacy/community_demand/need_sample_20.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/need_sample_20.csv",
+      "source": "analysis/2026-10-21/community_demand/need_sample_20.csv",
+      "source_sha256": "d2382904110f96e3030bc5f8e503ea65d1fc15139740872e7131068ff446be76",
+      "treatment": "unchanged copy",
+      "release_sha256": "d2382904110f96e3030bc5f8e503ea65d1fc15139740872e7131068ff446be76",
+      "moved_from": "legacy/community_demand/need_sample_20.csv"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/need_sample_20_coded.json",
+      "source": "analysis/2026-10-21/community_demand/need_sample_20_coded.json",
+      "source_sha256": "2b1fafe809d211941fd7c24a2067260f3841886e5b92694855a1cf9271e35060",
+      "treatment": "unchanged copy",
+      "release_sha256": "2b1fafe809d211941fd7c24a2067260f3841886e5b92694855a1cf9271e35060",
+      "moved_from": "legacy/community_demand/need_sample_20_coded.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/need_sample_20_coded.csv",
+      "source": "analysis/2026-10-21/community_demand/need_sample_20_coded.csv",
+      "source_sha256": "e7834f1ad25aab33cdc6ec711a90506b99976a11eeb6538a40191186dc47fe3d",
+      "treatment": "unchanged copy",
+      "release_sha256": "e7834f1ad25aab33cdc6ec711a90506b99976a11eeb6538a40191186dc47fe3d",
+      "moved_from": "legacy/community_demand/need_sample_20_coded.csv"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/manual_screening_summary.json",
+      "source": "analysis/2026-10-21/community_demand/manual_screening_summary.json",
+      "source_sha256": "3fb17de74ee10561f95d287108ae144a95783a86c9a92931075a7b1fc1f54453",
+      "treatment": "unchanged copy",
+      "release_sha256": "3fb17de74ee10561f95d287108ae144a95783a86c9a92931075a7b1fc1f54453",
+      "moved_from": "legacy/community_demand/manual_screening_summary.json"
+    },
+    {
+      "path": "data/openalex_keyword_series/2026-10-21/growth_metrics.json",
+      "source": "analysis/2026-10-21/community_demand/growth_metrics.json",
+      "source_sha256": "80961d3fbb45be6d598418feecb7f4c20378e2bb8f9c808e24c0d7a63255ef9c",
+      "treatment": "unchanged copy",
+      "release_sha256": "80961d3fbb45be6d598418feecb7f4c20378e2bb8f9c808e24c0d7a63255ef9c",
+      "moved_from": "legacy/community_demand/growth_metrics.json"
     }
   ],
-  "metascience_support": "integration/metascience_support/ and its separate source manifest were removed on 2026-12-08; see release 0.5.0 on Zenodo (doi:10.5281/zenodo.24990507).",
+  "metascience_support": "Separate source manifest inside integration/metascience_support/",
   "notes": [
     "Author proposal text, partner inventories, personnel and email records excluded.",
     "No broad literature study is claimed; legacy ranked screening is not a prevalence sample.",
     "Metadata, docs and packaging changes are recorded in CHANGELOG.md; source hashes refer to original files.",
-    "Pruned 2026-12-08: 80 entries for removed paths (legacy/, reference/, src/aidatasets_figures/, the tools/ai_readiness study toolkit, unrun-study protocols, proposal-figure receipts and scripts) were dropped. Those files are in release 0.5.0 on Zenodo (doi:10.5281/zenodo.24990507). Four legacy/community_demand/ files moved unchanged to data/openalex_keyword_series/2026-10-21/; their entries keep the original hashes and record moved_from. Hashes of kept entries are historical (0.3.0) and are not updated when a file changes; SHA256SUMS.txt holds current hashes."
+    "Pruned 2026-12-08: 80 entries for removed paths (legacy/, reference/, src/aidatasets_figures/, the tools/ai_readiness study toolkit, unrun-study protocols, proposal-figure receipts and scripts) were dropped. Those files are in release 0.5.0 on Zenodo (doi:10.5281/zenodo.24990507). Four legacy/community_demand/ files moved unchanged to data/openalex_keyword_series/2026-10-21/; their entries keep the original hashes and record moved_from. Hashes of kept entries are historical (0.3.0) and are not updated when a file changes; SHA256SUMS.txt holds current hashes. Restored 2026-12-09 on the owner's instruction that the code that downloads, ingests and codes papers stays in the repository: the 8 tools/ai_readiness study-toolkit entries (unchanged files), and 27 legacy/community_demand/ entries now under scripts/keyword_series/ (two scripts, path constant edited) and data/openalex_keyword_series/2026-10-21/ (unchanged data), each recording moved_from. integration/metascience_support/ is restored with its own SOURCE_MANIFEST.json."
   ]
 }

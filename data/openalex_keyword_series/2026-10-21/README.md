@@ -2,8 +2,10 @@
 
 Per-year counts of OpenAlex works (type article or review, published 2020 to 2025) whose title or
 abstract matches a keyword query, retrieved from the public OpenAlex Works API on 21 October 2026
-without an API key. Until December 2026 these files sat in `legacy/community_demand/`; they moved
-here unchanged (same bytes, see `MANIFEST.json`) when `legacy/` was removed.
+without an API key, together with a need-keyword query per topic, the twenty most-cited matched works
+and a preliminary single-reviewer coding of their abstracts. Until December 2026 these files sat in
+`legacy/community_demand/`; they moved here unchanged (same bytes, see `MANIFEST.json`) on 8 and
+9 December 2026. The two scripts that wrote them are in `scripts/keyword_series/`.
 
 ## What reads it
 
@@ -20,6 +22,15 @@ here unchanged (same bytes, see `MANIFEST.json`) when `legacy/` was removed.
 | `queries_primary.json` | Raw `group_by=publication_year` responses with URL and filter for 5 queries, including the denominator `all_article_review` |
 | `queries_secondary.json` | Raw responses for 2 queries, including `das_ml_article_review` |
 | `das_ml_article_review.json` | Standalone raw response for `das_ml_article_review`; its per-year counts equal the entry in `queries_secondary.json` |
+| `all_article_review.json`, `das_article_review.json`, `earthquake_simulation_article_review.json`, `geodesy_ml_article_review.json`, `hydrology_ml_article_review.json`, `geodetic_deformation_ml_article_review.json` | Standalone raw responses of the queries assembled in `queries_primary.json` and `queries_secondary.json` (named there under `raw_file`). No script in the repository wrote them; the URL and filter of each are in the query files |
+| `title_das.json`, `abstract_das.json`, `title_abstract_das.json`, `openalex_das_pilot.json` | Pilot DAS responses, 2020 to 2025, without the article/review filter: title only (1,598 works), abstract only (3,080), title or abstract (3,414), full text (6,260). Not read by any script |
+| `das_need_annual.json`, `earthquake_simulation_need_annual.json`, `geodesy_ml_need_annual.json`, `hydrology_ml_need_annual.json` | Per-year responses of each topic query combined with the need keywords (data scarcity, data sharing, benchmark dataset, interoperability, standardization, training data and others), written by `collect_openalex.py` |
+| `*_need_sample.json` (four files) | The six most-cited works matching each topic and need query, with abstracts, written by `collect_openalex.py` |
+| `queries_need_and_sample.json` | URL, filter, count and per-year groups of the eight need queries above (41 DAS, 2 earthquake-simulation, 59 geodesy-ML and 387 hydrology-ML works) |
+| `need_sample_20.json`, `need_sample_20.csv` | The 20 sampled works (six per topic; earthquake simulation has two): OpenAlex ID, DOI, title, year, citations at snapshot, abstract, landing page |
+| `need_sample_20_coded.json`, `need_sample_20_coded.csv` | The same 20 works with a screen code and note, written by `assemble_analysis.py` |
+| `manual_screening_summary.json` | Counts per screen code with the sampling rule and limitations |
+| `growth_metrics.json` | 2020 and 2025 counts, 2025/2020 ratio, five-interval growth rate and the ratio normalized by all articles and reviews, for six queries |
 | `MANIFEST.json` | SHA-256 of each file above |
 
 ## Queries
@@ -45,10 +56,31 @@ For each query in `queries_primary.json` followed by `queries_secondary.json`, a
 - `all_article_review_count` is the `all_article_review` count for the same year;
 - `per_100000_all_article_reviews` is `count / all_article_review_count * 100000`, rounded to 6 decimals.
 
-The script that wrote the CSV, `legacy/community_demand/assemble_analysis.py`, was removed with `legacy/`: it also
-read a twenty-paper need sample that is no longer in the repository, so it could not run here. It is in release
-0.5.0 on Zenodo (doi:10.5281/zenodo.24990507). On 8 December 2026 the CSV was recomputed from the two query
-files with the three rules above, in Python 3, and matched the committed file byte for byte.
+`scripts/keyword_series/assemble_analysis.py` applies these rules. On 9 December 2026 it was rerun on a
+scratch copy of this folder (default pixi environment, Python 3.12) and rewrote the CSV, `growth_metrics.json`,
+`need_sample_20_coded.json`, `need_sample_20_coded.csv` and `manual_screening_summary.json` byte for byte.
+
+## Scripts
+
+| Script | Does | Network |
+|---|---|---|
+| `scripts/keyword_series/collect_openalex.py` | Runs the four need queries (per-year counts and six most-cited works each) and writes the `*_need_*` files, `queries_need_and_sample.json` and `need_sample_20.*` here | Yes: OpenAlex, on execution **or import**. Do not import it. Its 2026 API syntax may be obsolete |
+| `scripts/keyword_series/assemble_analysis.py` | Writes the CSV, `growth_metrics.json`, the coded sample, the screening summary, and `provenance_manifest.json` (SHA-256 of the JSON files) | No |
+
+Both scripts read and write this folder (path constant edited when they moved from `legacy/community_demand/`;
+logic unchanged). Rerun them on a copy: they overwrite the frozen files, and the uncommitted
+`provenance_manifest.json` that `assemble_analysis.py` writes would also hash `MANIFEST.json`.
+
+The screen codes in `assemble_analysis.py` are hard-coded by topic and rank. They belong to this snapshot
+only: a refreshed search changes the ranking, and applying them to it would be invalid. New coding must
+bind stable paper IDs, for example with `tools/ai_readiness/`. Some codes and notes carry labels from the
+October 2026 framing, which asked whether papers requested a specific set of shared Earth-science data
+holdings (`outside_target_earth_science_scope`, and notes that mention "targeted" or "proposed" holdings).
+They are kept as written, with the data.
+
+The twenty-work sample is most-cited, not random, and coded by one reviewer from title and abstract;
+three abstracts are missing. It gives no prevalence, demand or adoption estimate. Do not turn its code
+counts into percentages of a field.
 
 ## Caveat
 

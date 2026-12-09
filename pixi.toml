@@ -60,7 +60,8 @@ report = { features = ["study", "instrument", "report"], solve-group = "default"
 [tasks]
 check = { cmd = "python scripts/check_offline.py", description = "Run the report, ai_readiness and standalone test suites offline" }
 verify = { cmd = "python scripts/verify_release.py", description = "Check release-file SHA-256 hashes" }
+readiness-help = "ai-readiness --help"
 instrument = { cmd = "python instrument/build_readiness_instrument.py", description = "Rebuild the task-conditioned readiness forms (overwrites dated examples)" }
 dry-run = { cmd = "python standalone/literature_study.py harvest --config standalone/config.example.json --dry-run", description = "Standalone harvester dry run (no network)" }
 # CI also runs the report-environment tasks commentary-figures-check and report (.github/workflows/checks.yml).
-all = { depends-on = ["verify", "check"] }
+all = { depends-on = ["verify", "check", "readiness-help"] }

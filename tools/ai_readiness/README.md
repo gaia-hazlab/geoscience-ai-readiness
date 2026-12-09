@@ -1,7 +1,8 @@
 # ai_readiness
 
 Python package installed by this repository (`pyproject.toml`, `pixi.toml`). It holds the two model-coded
-steps behind the deliverables and the offline functions they share.
+steps behind the deliverables, the offline functions they share, and the `ai-readiness` command for
+importing, sampling, annotating and reporting on existing literature records.
 
 | File | Role |
 |---|---|
@@ -10,6 +11,10 @@ steps behind the deliverables and the offline functions they share.
 | `readiness_audit.py` | Codes what a record labeled AI-ready states against criteria A1 to A4 and B1 to B7. Produced the model coding summarized in `docs/ai_ready_audit_2026-12-07/` |
 | `readiness_audit_codebook_v0.1.md` | Codebook of the audit |
 | `core.py` | Offline functions: DOI normalization, deduplication, abstract reconstruction, keyword screen, stratified sampling, reviewed-evidence reports with design weights |
+| `__main__.py`, `adapter.py` | The `ai-readiness` command: import existing OpenAlex/DOI/corpus metadata, bind an existing DOI selection or Nature random draw to exact IDs, attach a design, sample a verified frame, write blank annotation templates, report reviewed counts, queue local PDF and coding evidence (`bridge`), compare two cohorts only behind recorded gates |
+| `plot_report.py` | Plots a reviewed report; refuses empty or unreviewed templates |
+| `annotation.schema.json` | JSON Schema of one human annotation record |
+| `cohort_protocol.example.json`, `endpoint_protocol.example.json` | Example comparability and endpoint protocols for `compare` and `report --endpoint-protocol` |
 | `tests/` | Offline tests with synthetic fixtures |
 
 Both model-coded steps are screening evidence. Every row records model, prompt hash, usage and cost. A
@@ -73,6 +78,24 @@ The codebook codes one record's own text: scope, what the AI-ready phrase is att
 is named, how far each criterion is stated (0, 1 or 2), and whether the claim reduces to analysis
 readiness. The validation sheet holds record text only, never the model labels.
 
+## Study toolkit (`ai-readiness` command)
+
+```sh
+ai-readiness --help                    # or: PYTHONPATH=tools python -m ai_readiness --help
+ai-readiness import --input works.jsonl --out runs/x/records.jsonl --cohort earth --ontology earth_measurement_families
+ai-readiness screen --input runs/x/records.jsonl --out runs/x/screened.jsonl
+ai-readiness template --input runs/x/screened.jsonl --out runs/x/annotations.jsonl
+ai-readiness report --input runs/x/annotations.jsonl --out runs/x/report.json
+python -m ai_readiness.plot_report runs/x/report.json --outprefix build/study/readiness
+```
+
+Every subcommand is offline: it reads records already on disk and never retrieves anything. Each refuses
+to overwrite an existing output. `screen` flags candidate mentions only, `template` leaves every
+actual-use label unknown, and `report` counts reviewed annotations. With a bound sampling design it also
+gives weighted estimates. `sample` refuses anything but a verified complete frame. The retrieval and
+model-coding clients that feed it are in `integration/metascience_support/`. No reviewed real-data
+result is included.
+
 ## Offline checks
 
 ```sh
@@ -84,8 +107,8 @@ API clients.
 
 ## Origin
 
-`core.py` and its tests were imported from Denolle-Lab/metascience-and-AI at commit
-`dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f` (hashes in `provenance/ai_readiness_source_hashes.json`). The
-command-line study toolkit that came with them (adapter, `ai-readiness` command, plot script, example
-protocols, annotation schema) was removed on 8 December 2026 and is in release 0.5.0 on Zenodo
-(https://doi.org/10.5281/zenodo.24990507).
+`core.py`, `__init__.py`, the command-line study toolkit (`__main__.py`, `adapter.py`, `plot_report.py`,
+the example protocols and the annotation schema) and the tests with their fixture were imported from
+Denolle-Lab/metascience-and-AI at commit `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f` (hashes in
+`provenance/ai_readiness_source_hashes.json`). The toolkit files were removed on 8 December 2026 and
+restored unchanged on 9 December 2026.

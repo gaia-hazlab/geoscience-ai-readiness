@@ -11,6 +11,6 @@
 # The first line drops the folder from git archive; the second marks each file for scripts/build_release.py.
 /.claude export-ignore
 /.claude/** export-ignore
-# The frozen keyword-series CSV was written with CRLF line ends and is hash-pinned in its MANIFEST.json:
-# store it byte for byte, never normalized.
+# The frozen keyword-series CSVs (counts, need sample, coded sample) were written with CRLF line ends by
+# scripts/keyword_series/ and are hash-pinned in their MANIFEST.json: store them byte for byte, never normalized.
 /data/openalex_keyword_series/2026-10-21/*.csv -text

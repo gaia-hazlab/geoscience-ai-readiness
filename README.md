@@ -38,11 +38,13 @@ No field-wide AI-readiness score is supplied. Test fixtures are synthetic.
 | `paper/jgrmlc_commentary/` | The Commentary: manuscript (export-ignored), figure code, figure data and grade tables (`figures/`) |
 | `docs/<topic>_<date>/` | Frozen evidence and public summaries of private runs; index and naming rule in [docs/README.md](docs/README.md) |
 | `docs/` (top level) | Data-availability map of the Commentary, provenance, DAS screen method record, figure style, release notes |
-| `data/` | Hash-pinned raw snapshots: OpenAlex DAS counts (`openalex/2026-10-21/`), OpenAlex keyword series (`openalex_keyword_series/2026-10-21/`), DAS semantic screen (`semantic_screen/das_topic_2026-10-29/`) |
+| `data/` | Hash-pinned raw snapshots: OpenAlex DAS counts (`openalex/2026-10-21/`), OpenAlex keyword series with the October need queries, twenty-work need sample and its coding (`openalex_keyword_series/2026-10-21/`), DAS semantic screen (`semantic_screen/das_topic_2026-10-29/`) |
 | `scripts/` | Report and figure builds, live re-query, ML-rate and platform counts, DAS screen checks, AI-ready audit (harvest, frame, summary, validation sheet), release packaging, checksums, Overleaf sync |
+| `scripts/keyword_series/` | OpenAlex collector and assembler of the October 2026 keyword series and need sample (`collect_openalex.py`, `assemble_analysis.py`) |
 | `notebooks/` | The four analysis notebooks the report draws on |
-| `tools/ai_readiness/` | Python package: the DAS semantic screen, the AI-ready audit coder, their codebooks, and the offline evidence functions they share |
-| `standalone/` | OpenAlex topic-frame harvester that produced the DAS corpus |
+| `tools/ai_readiness/` | Python package: the DAS semantic screen, the AI-ready audit coder, their codebooks, the offline evidence functions they share, and the `ai-readiness` command (import, sample, annotate, report, plot) |
+| `standalone/` | OpenAlex topic-frame harvester that produced the DAS corpus, with its offline screen, sample, annotation and report steps |
+| `integration/metascience_support/` | Snapshot of Denolle-Lab/metascience-and-AI: DOI selection, publisher full-text download, PDF queue, JATS conversion, the Claude paper coder and its codebooks and checks. Opt-in; nothing runs by default |
 | `instrument/` | Task-conditioned readiness instrument (criteria A1 to A4 and B1 to B7) and its builder |
 | `protocols/` | Measurement-family codebook named in the semantic-screen prompt |
 | `tests/` | Report transparency, complexity-table and re-query tests |
@@ -57,7 +59,7 @@ nbclient and ipykernel.
 
 ```sh
 pixi install          # default environment, from pixi.lock
-pixi run all          # verify release hashes and run the three offline test suites
+pixi run all          # verify release hashes, run the three offline test suites, print `ai-readiness --help`
 pixi task list        # all tasks
 ```
 
@@ -97,6 +99,12 @@ The default environment never imports the API client. Commands and validation st
 [tools/ai_readiness/README.md](tools/ai_readiness/README.md) and
 [docs/semantic_scan_workflow_2026-10-29.md](docs/semantic_scan_workflow_2026-10-29.md).
 
+Paper download and full-text coding live in `integration/metascience_support/` (DOI selection, Nature and
+Wiley downloads, `code_papers.py`). They need publisher entitlements or API keys that the user already holds,
+read from the environment or a key file outside the repository; read
+[integration/metascience_support/README.md](integration/metascience_support/README.md) before running any of them.
+Its own offline tests: from that folder, `METASCIENCE_KEYS=/nonexistent python -m unittest discover -s tools -p 'test_*.py'`.
+
 To rebuild the instrument forms, run `pixi run instrument`. It overwrites the dated example forms in
 `instrument/`, so work on a copy when filling one in. Do not sum the instrument into one score.
 
@@ -113,10 +121,10 @@ and macOS. The latest validation receipt is `provenance/release_validation_2026-
 
 ## Removed material
 
-Proposal-era figures and their package, the October 2026 community-demand analysis, the metascience
-support snapshot, the unrun full-text adoption study and older receipts were removed after release
-0.5.0. They remain in release 0.5.0 on Zenodo (https://doi.org/10.5281/zenodo.24990507) and in the git
-history. `CHANGELOG.md` lists every removed path.
+Proposal-era figures and their package, the targeted evidence table, the protocol of the unrun full-text
+adoption study, superseded notes and older receipts were removed after release 0.5.0. They remain in
+release 0.5.0 on Zenodo (https://doi.org/10.5281/zenodo.24990507) and in the git history.
+`CHANGELOG.md` lists every removed path, and the code and data restored on 9 December 2026.
 
 ## Citation
 

@@ -17,6 +17,9 @@ study = ["matplotlib>=3.8,<4"]
 instrument = ["python-docx>=1.1,<2"]
 semantic = ["anthropic>=1,<2"]
 
+[project.scripts]
+ai-readiness = "ai_readiness.__main__:main"
+
 [tool.setuptools]
 packages = ["ai_readiness"]
 package-dir = {ai_readiness = "tools/ai_readiness"}

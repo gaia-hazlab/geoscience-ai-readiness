@@ -9,6 +9,7 @@ paths.
 | `literature_study.py` | `harvest` (dry run by default; `--execute` sends OpenAlex metadata requests), plus offline `screen`, `sample`, `template` and `report` steps |
 | `config.das_topic.json` | The DAS topic frame: articles and reviews with "distributed acoustic sensing" in title or abstract, 2020 to 2025 |
 | `config.example.json` | A journal frame with unresolved source IDs; used by the `dry-run` pixi task |
+| `annotation.schema.json` | JSON Schema of one human annotation record written by `template` and read by `report`: eligibility, measurement families, actual AI use, fusion labels, each positive label with a source locator and a short evidence excerpt. The CLI enforces the key evidence and label rules; full schema validation needs an external validator |
 | `tests/` | Offline tests with synthetic fixtures |
 
 ## Topic frame
@@ -42,7 +43,7 @@ A resumed run is not a point-in-time snapshot: finish it promptly and record the
 
 `screen` is a keyword screen and does not count actual use. `sample` draws a stratified random sample,
 negatives included, and refuses incomplete frames. `template` writes blank records for human review, and
-`report` summarizes reviewed records only. Neither deliverable used these four steps; the tests cover them.
+`report` summarizes reviewed records only. Fill the annotation records against `annotation.schema.json`. Neither deliverable used these four steps; the tests cover them.
 
 ```sh
 python -m unittest discover -s standalone/tests -v

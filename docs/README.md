@@ -36,7 +36,8 @@ The report, the tests, the notebooks and the Commentary name these paths, so the
 | `ai_ready_audit_2026-12-07/` | 2026-12-07 | Harvest totals, model-coding summary and validation design of the audit of records labeled AI-ready | `scripts/ai_ready_audit_harvest.py`, `ai_ready_audit_frame.py`, `ai_ready_audit_summary.py`, `ai_ready_audit_validation_sheet.py` | Commentary 1 and 3.4 |
 
 Raw responses and per-record text stay in the gitignored `runs/` folder; each folder README names
-what is published and what is not. The frozen raw snapshots read by the scripts are under `data/`.
+what is published and what is not. The frozen raw snapshots read by the scripts are under `data/`. The code that
+downloads, ingests and codes papers, and what it produced, is listed in [provenance.md](provenance.md).
 
 ## Not yet validated by a person
 

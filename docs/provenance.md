@@ -8,7 +8,7 @@ removed from the repository can be found.
 | Path | Retrieved | Pinned by | Read by |
 |---|---|---|---|
 | `data/openalex/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key | `manifest.json` (query URLs, SHA-256) | `scripts/build_report.py`, `scripts/requery_check.py` |
-| `data/openalex_keyword_series/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key | `MANIFEST.json` | `scripts/build_report.py`, `scripts/explore_das_semantic.py`, notebook 01 |
+| `data/openalex_keyword_series/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key; written by `scripts/keyword_series/collect_openalex.py` and `assemble_analysis.py` | `MANIFEST.json` (29 files) | `scripts/build_report.py`, `scripts/explore_das_semantic.py`, notebook 01 (the CSV only) |
 | `data/semantic_screen/das_topic_2026-10-29/` | harvest 29 October 2026; model screen the same day | `MANIFEST.json` | `scripts/build_report.py`, `scripts/requery_check.py` (manifest hashes), `scripts/explore_das_semantic.py`, notebook 01 |
 | `docs/<topic>_<date>/` | see [docs/README.md](README.md) | receipts in each folder; `SHA256SUMS.txt` | report, notebooks, Commentary |
 
@@ -35,6 +35,23 @@ re-query of 7 December 2026 gave 100 to 420 over the same years (`docs/requery_2
 `das_series`). These counts are the topic frame of the DAS semantic screen, which
 `standalone/config.das_topic.json` harvests as records.
 
+## Code that downloads, ingests and codes papers
+
+| Step | Code | Produced |
+|---|---|---|
+| OpenAlex keyword series, need queries, twenty-work sample and its coding | `scripts/keyword_series/collect_openalex.py`, `assemble_analysis.py` | `data/openalex_keyword_series/2026-10-21/` |
+| DAS topic-frame harvest | `standalone/literature_study.py harvest` with `standalone/config.das_topic.json` | the corpus behind `data/semantic_screen/das_topic_2026-10-29/` |
+| DAS abstract screen (Claude) | `tools/ai_readiness/semantic_screen.py` | `data/semantic_screen/das_topic_2026-10-29/` |
+| AI-ready audit harvest and coding (Claude) | `scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py` | `docs/ai_ready_audit_2026-12-07/` |
+| ML-rate, platform and simulation counts | `scripts/ml_share_abstract_counts.py`, `scripts/platform_readiness_counts.py`, `scripts/requery_check.py` | `docs/archive_readiness_2026-10-30/`, `docs/requery_2026-12-07/` |
+| Offline import, sampling, human annotation and reports of existing records | `tools/ai_readiness` (`ai-readiness` command), `standalone/literature_study.py` `screen`, `sample`, `template`, `report` | no committed output: no reviewed real-data annotation exists |
+| DOI selection, publisher full-text download, PDF queue, JATS conversion, full-text coding with Claude | `integration/metascience_support/tools/` (`select_dois.py`, `download_nature.py`, `download_wiley.py`, `fetch_pdfs.py`, `jats_text.py`, `code_papers.py`) | no committed output; neither deliverable reports full-text coding |
+
+`integration/metascience_support/` is an unchanged snapshot of Denolle-Lab/metascience-and-AI at commit
+`dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`, with its own `SOURCE_MANIFEST.json`, `LICENSE` and
+`OFFLINE_CHECK_RECEIPT.json`. Credentials are read from the environment or from a key file outside the
+repository (`tools/keys.py`); none is included.
+
 ## Public summaries of private runs
 
 Runs that hold raw responses, per-record third-party text or draft codings stay in the gitignored
@@ -54,17 +71,17 @@ names the command, the date and the source file of every number.
 | File | Content |
 |---|---|
 | `release_validation_2026-11-06.json` | Checks recorded on 6 November 2026 for 0.4.0 plus the corrections that became the report of that date (tests, notebooks, report build, re-query) |
-| `source_manifest.json` | Original paths and hashes of the files copied in at version 0.3.0 (29 October 2026). Hashes are historical; files changed since are verified by `SHA256SUMS.txt`. Entries for removed paths were dropped on 8 December 2026; moved files carry `moved_from` |
-| `ai_readiness_source_hashes.json` | Hashes of the `tools/ai_readiness` files imported from metascience commit `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`; files removed on 8 December 2026 are listed under `removed_2026-12-08` |
+| `source_manifest.json` | Original paths and hashes of the files copied in at version 0.3.0 (29 October 2026). Hashes are historical; files changed since are verified by `SHA256SUMS.txt`. Entries for removed paths were dropped on 8 December 2026 and those for restored paths put back on 9 December 2026; moved files carry `moved_from` |
+| `ai_readiness_source_hashes.json` | Hashes of the 16 `tools/ai_readiness` files imported from metascience commit `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`; 15 match, the README was rewritten |
 
 ## Removed material
 
 After release 0.5.0 the repository was narrowed to the two deliverables. Removed: the proposal-era
-figure package and its reference exports and receipts, the October 2026 community-demand and targeted
-evidence analysis, the snapshot of Denolle-Lab/metascience-and-AI, the protocol and toolkit of the
+figure package and its reference exports and receipts, the targeted evidence table, the protocol of the
 full-text adoption study (never run), superseded re-query files and notes written for an Eos Opinion.
 All of it is in release 0.5.0 on Zenodo (https://doi.org/10.5281/zenodo.24990507) and in the git
-history. `CHANGELOG.md` lists every path.
+history. The code that downloads, ingests or codes papers, removed on 8 December 2026, was restored on
+9 December 2026 (table above). `CHANGELOG.md` lists every path.
 
 ## Excluded from the repository
 
