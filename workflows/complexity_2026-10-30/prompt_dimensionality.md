@@ -1,0 +1,19 @@
+# Prompt: Data dimensionality research
+
+Sent to one Claude Code subagent (general-purpose, background). Started 2026-10-30T13:12:20.301Z, finished 2026-10-30T13:28:44.731Z (UTC). Model: claude-opus-5-5. Text below is the prompt as sent, quoted from the session record; only local paths were replaced by `<scratch>`.
+
+````text
+Read the sourcing protocol first: <scratch>/research/PROTOCOL.md . Follow it exactly. Write output to <scratch>/research/dimensionality.json . Do not edit any repository files.
+
+Task: native (nominal) dimensionality and size of representative geoscience data sets, and, separately and only where a published estimate exists, their intrinsic or effective dimension. Do not invent intrinsic-dimension numbers. A missing effective-dimension estimate is a valid and informative "not found" row.
+
+Use the id prefix "dim-". Direction-specific fields per row:
+- "dataset": e.g. "ERA5 reanalysis", "Sentinel-1 InSAR time series", "DAS array", "global seismic waveforms (FDSN)", "GNSS network daily positions", "CyberShake", "CMIP6 model output"
+- "kind": "nominal" or "effective"
+- For "nominal" rows: "axes" (list of axis names, e.g. ["longitude","latitude","pressure level","time","variable"]), and "value" = the stated size along ONE named quantity per row (e.g. ERA5 horizontal grid 0.25 degrees, 137 model levels, number of variables, hourly cadence; a DAS array's channel count and sampling rate; InSAR stack: pixels per frame and number of acquisitions). It is fine to have several nominal rows per data set, one per stated number. Put the axis the number refers to in "quantity".
+- For "effective" rows: "method" (PCA/EOF variance captured, effective spatial degrees of freedom (Bretherton et al. 1999 J. Climate), local attractor dimension (e.g. Faranda et al.), maximum-likelihood intrinsic dimension (Levina & Bickel), SVD rank/compression ratio, ICA components), "variance_captured_percent" if the estimate is a number of components for a stated variance fraction, and "value" = number of components or dimension as stated.
+
+Candidate items (verify, do not assume): ERA5 grid, levels, variables, temporal resolution (Hersbach et al. 2020 QJRMS doi 10.1002/qj.3803); CMIP6 output volume or variables; DAS: typical channel counts and sampling rates in a published array (e.g. Lindsey et al. 2017, Ajo-Franklin et al. 2019 Sci Rep, OOI RAPID DAS Wilcock et al. 2023), and any published low-rank / SVD / compression result giving how few components represent DAS records; seismic waveforms: number of stations in FDSN/EarthScope, sampling rate, any published intrinsic dimension or PCA of seismograms; InSAR: Sentinel-1 frame size or number of pixels, acquisitions, and PCA/ICA of InSAR time series (e.g. Ebmeier 2016 JGR, Gaddes et al. 2018/2019 JGR) giving number of significant components; GNSS: network size (e.g. NGL processes about 20,000 stations; Blewitt et al. 2018 Eos) and common-mode error PCA (Dong et al. 2006 JGR) with variance explained by the first component(s); effective spatial degrees of freedom of climate fields (Bretherton et al. 1999; Wang & Shen 1999; Jones et al. 1997 for global temperature); atmospheric attractor or local dimension (Faranda, Messori & Yiou 2017 Sci Rep; Lorenz 1969/1991 attractor dimension discussion); simulation outputs (CyberShake study sizes, SPECFEM global simulation grid points, a global ocean model grid). Comparison rows (mark "dataset" with "(comparison)"): intrinsic dimension of MNIST/CIFAR/ImageNet from Pope et al. 2021 ICLR "The intrinsic dimension of images and its impact on learning" (arXiv 2104.08894), and Levina & Bickel 2005 if it gives numbers.
+
+Aim for about 25-30 rows. Effective-dimension rows are the scarce, valuable ones; report the region, variable, time window and variance threshold exactly as the source states them, because those numbers depend strongly on all four.
+````

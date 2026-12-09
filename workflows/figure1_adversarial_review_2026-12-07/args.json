@@ -1,0 +1,537 @@
+[
+ {
+  "task_id": "T1",
+  "application": "Earthquakes",
+  "dataset": "STEAD",
+  "task": "Phase picking",
+  "sources": [
+   "Mousavi et al. 2019, IEEE Access, doi:10.1109/ACCESS.2019.2947848",
+   "https://github.com/smousavi05/STEAD"
+  ],
+  "grades": [
+   {
+    "criterion": "A1",
+    "percent": "75",
+    "basis": "PROPOSED. Sources and license documented; versioning partial"
+   },
+   {
+    "criterion": "A2",
+    "percent": "50",
+    "basis": "PROPOSED. Resampled and detrended; instrument response not removed"
+   },
+   {
+    "criterion": "A3",
+    "percent": "50",
+    "basis": "PROPOSED. SNR per trace; noise class provided"
+   },
+   {
+    "criterion": "A4",
+    "percent": "100",
+    "basis": "PROPOSED. HDF5 and CSV metadata; SeisBench loader"
+   },
+   {
+    "criterion": "B1",
+    "percent": "50",
+    "basis": "PROPOSED. Event and station counts given; regions uneven"
+   },
+   {
+    "criterion": "B2",
+    "percent": "50",
+    "basis": "PROPOSED. Magnitude and distance distributions shown"
+   },
+   {
+    "criterion": "B3",
+    "percent": "50",
+    "basis": "PROPOSED. SNR given; pick uncertainty partial"
+   },
+   {
+    "criterion": "B4",
+    "percent": "0",
+    "basis": "PROPOSED. No guidance on physically valid augmentation (0: not addressed)"
+   },
+   {
+    "criterion": "B5",
+    "percent": "75",
+    "basis": "PROPOSED. Catalog picks; manual versus automatic partly flagged"
+   },
+   {
+    "criterion": "B6",
+    "percent": "75",
+    "basis": "PROPOSED. Fixed 60 s three-component windows; sample count stated"
+   },
+   {
+    "criterion": "B7",
+    "percent": "25",
+    "basis": "PROPOSED. No split by region or event; random splits leak"
+   }
+  ]
+ },
+ {
+  "task_id": "T6",
+  "application": "Fiber sensing",
+  "dataset": "QuakeFlow DAS",
+  "task": "Earthquake detection on fiber-optic cables",
+  "sources": [
+   "https://huggingface.co/datasets/AI4EPS/quakeflow_das",
+   "search for the QuakeFlow DAS / PhaseNet-DAS paper by Zhu et al. that describes this dataset"
+  ],
+  "grades": [
+   {
+    "criterion": "A1",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Sources named (Ridgecrest, Arcata, Monterey); MIT license on the card"
+   },
+   {
+    "criterion": "A2",
+    "percent": "50",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Units, sampling interval and channel spacing given; gauge length and interrogator settings partial"
+   },
+   {
+    "criterion": "A3",
+    "percent": "25",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Card notes missing event attributes; no gap or quality documentation"
+   },
+   {
+    "criterion": "A4",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. HDF5 in the DAS Seismic Event Format"
+   },
+   {
+    "criterion": "B1",
+    "percent": "50",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Three arrays; event counts per array for two of three"
+   },
+   {
+    "criterion": "B2",
+    "percent": "25",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. No magnitude or distance distribution on the card"
+   },
+   {
+    "criterion": "B3",
+    "percent": "0",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. No noise examples or noise description"
+   },
+   {
+    "criterion": "B4",
+    "percent": "0",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Not addressed"
+   },
+   {
+    "criterion": "B5",
+    "percent": "25",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Card does not say how picks were made"
+   },
+   {
+    "criterion": "B6",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Array shape, sampling and channel spacing stated"
+   },
+   {
+    "criterion": "B7",
+    "percent": "0",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. No train, validation or test split"
+   }
+  ]
+ },
+ {
+  "task_id": "T2",
+  "application": "Weather",
+  "dataset": "WeatherBench 2 (ERA5)",
+  "task": "Medium-range forecasting",
+  "sources": [
+   "Rasp et al. 2024, JAMES, doi:10.1029/2023MS004019",
+   "https://sites.research.google/weatherbench/"
+  ],
+  "grades": [
+   {
+    "criterion": "A1",
+    "percent": "100",
+    "basis": "PROPOSED. ERA5 version and DOI"
+   },
+   {
+    "criterion": "A2",
+    "percent": "100",
+    "basis": "PROPOSED. Regridding documented"
+   },
+   {
+    "criterion": "A3",
+    "percent": "75",
+    "basis": "PROPOSED. Reanalysis known gaps documented upstream"
+   },
+   {
+    "criterion": "A4",
+    "percent": "100",
+    "basis": "PROPOSED. Analysis-ready Zarr in the cloud"
+   },
+   {
+    "criterion": "B1",
+    "percent": "50",
+    "basis": "PROPOSED. Years as units; temporal dependence not quantified"
+   },
+   {
+    "criterion": "B2",
+    "percent": "75",
+    "basis": "PROPOSED. Climatology baselines"
+   },
+   {
+    "criterion": "B3",
+    "percent": "50",
+    "basis": "PROPOSED. Reanalysis uncertainty not carried into the benchmark"
+   },
+   {
+    "criterion": "B4",
+    "percent": "NA",
+    "basis": "Not applicable"
+   },
+   {
+    "criterion": "B5",
+    "percent": "100",
+    "basis": "PROPOSED. Targets are future states, defined"
+   },
+   {
+    "criterion": "B6",
+    "percent": "75",
+    "basis": "PROPOSED. Resolutions and sizes stated"
+   },
+   {
+    "criterion": "B7",
+    "percent": "100",
+    "basis": "PROPOSED. Train, validation and test by year"
+   }
+  ]
+ },
+ {
+  "task_id": "T7",
+  "application": "Air quality",
+  "dataset": "AQ-Bench",
+  "task": "Ozone metrics at stations from site conditions",
+  "sources": [
+   "Betancourt et al. 2021, ESSD, doi:10.5194/essd-13-3013-2021",
+   "https://essd.copernicus.org/articles/13/3013/2021/essd-13-3013-2021.html"
+  ],
+  "grades": [
+   {
+    "criterion": "A1",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Dataset DOI on B2SHARE; TOAR sources; dataset license not stated separately"
+   },
+   {
+    "criterion": "A2",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Aggregated 2010-2014 metrics with defined processing"
+   },
+   {
+    "criterion": "A3",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Data-capture criteria for valid means; trend bias noted"
+   },
+   {
+    "criterion": "A4",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Tables with baseline code"
+   },
+   {
+    "criterion": "B1",
+    "percent": "100",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. 5,577 stations, grouped in 50 km clusters"
+   },
+   {
+    "criterion": "B2",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Zero-inflated exceedance counts and sparse extremes described"
+   },
+   {
+    "criterion": "B3",
+    "percent": "50",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Measurement error and drift acknowledged, not quantified"
+   },
+   {
+    "criterion": "B4",
+    "percent": "NA",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Not applicable"
+   },
+   {
+    "criterion": "B5",
+    "percent": "100",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Ozone metric targets defined"
+   },
+   {
+    "criterion": "B6",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Samples against features discussed"
+   },
+   {
+    "criterion": "B7",
+    "percent": "100",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. 60/20/20 split by spatial cluster"
+   }
+  ]
+ },
+ {
+  "task_id": "T3",
+  "application": "Floods",
+  "dataset": "Sen1Floods11",
+  "task": "Flood mapping",
+  "sources": [
+   "Bonafilia et al. 2020, CVPR Workshops (Sen1Floods11)",
+   "https://github.com/cloudtostreet/Sen1Floods11"
+  ],
+  "grades": [
+   {
+    "criterion": "A1",
+    "percent": "75",
+    "basis": "PROPOSED. Sentinel-1 sources and license"
+   },
+   {
+    "criterion": "A2",
+    "percent": "75",
+    "basis": "PROPOSED. GRD processing documented"
+   },
+   {
+    "criterion": "A3",
+    "percent": "50",
+    "basis": "PROPOSED. Cloud and no-data masks partial"
+   },
+   {
+    "criterion": "A4",
+    "percent": "75",
+    "basis": "PROPOSED. GeoTIFF chips with catalog"
+   },
+   {
+    "criterion": "B1",
+    "percent": "75",
+    "basis": "PROPOSED. Flood events and countries counted"
+   },
+   {
+    "criterion": "B2",
+    "percent": "50",
+    "basis": "PROPOSED. Class balance reported in part"
+   },
+   {
+    "criterion": "B3",
+    "percent": "50",
+    "basis": "PROPOSED. Weak labels distinguished from hand labels"
+   },
+   {
+    "criterion": "B4",
+    "percent": "0",
+    "basis": "PROPOSED. Not addressed (0: not addressed)"
+   },
+   {
+    "criterion": "B5",
+    "percent": "100",
+    "basis": "PROPOSED. Hand-labeled chips with provenance"
+   },
+   {
+    "criterion": "B6",
+    "percent": "50",
+    "basis": "PROPOSED. Chip size stated; independence of chips not"
+   },
+   {
+    "criterion": "B7",
+    "percent": "100",
+    "basis": "PROPOSED. One country held out as a transfer test"
+   }
+  ]
+ },
+ {
+  "task_id": "T4",
+  "application": "Rivers",
+  "dataset": "Caravan",
+  "task": "Streamflow in ungauged basins",
+  "sources": [
+   "Kratzert et al. 2023, Scientific Data, doi:10.1038/s41597-023-01975-w",
+   "https://github.com/kratzert/Caravan"
+  ],
+  "grades": [
+   {
+    "criterion": "A1",
+    "percent": "100",
+    "basis": "PROPOSED. Sources, licenses and versions per basin"
+   },
+   {
+    "criterion": "A2",
+    "percent": "75",
+    "basis": "PROPOSED. Forcing harmonized from one reanalysis"
+   },
+   {
+    "criterion": "A3",
+    "percent": "50",
+    "basis": "PROPOSED. Gauge gaps flagged; quality varies by source"
+   },
+   {
+    "criterion": "A4",
+    "percent": "100",
+    "basis": "PROPOSED. netCDF and CSV with attributes"
+   },
+   {
+    "criterion": "B1",
+    "percent": "75",
+    "basis": "PROPOSED. Basins counted across continents"
+   },
+   {
+    "criterion": "B2",
+    "percent": "50",
+    "basis": "PROPOSED. Catchment attributes; flow regime balance partial"
+   },
+   {
+    "criterion": "B3",
+    "percent": "25",
+    "basis": "PROPOSED. Streamflow measurement uncertainty absent"
+   },
+   {
+    "criterion": "B4",
+    "percent": "NA",
+    "basis": "Not applicable"
+   },
+   {
+    "criterion": "B5",
+    "percent": "75",
+    "basis": "PROPOSED. Observed streamflow targets"
+   },
+   {
+    "criterion": "B6",
+    "percent": "75",
+    "basis": "PROPOSED. Daily series and attribute counts stated"
+   },
+   {
+    "criterion": "B7",
+    "percent": "25",
+    "basis": "PROPOSED. No prescribed spatial split for ungauged tests"
+   }
+  ]
+ },
+ {
+  "task_id": "T5",
+  "application": "Sea level",
+  "dataset": "OceanBench",
+  "task": "Sea-surface height from sparse altimetry",
+  "sources": [
+   "Johnson et al. 2023, OceanBench, NeurIPS Datasets and Benchmarks, arXiv:2309.15599"
+  ],
+  "grades": [
+   {
+    "criterion": "A1",
+    "percent": "75",
+    "basis": "PROPOSED. Model and altimetry sources documented"
+   },
+   {
+    "criterion": "A2",
+    "percent": "75",
+    "basis": "PROPOSED. Processing steps standardized"
+   },
+   {
+    "criterion": "A3",
+    "percent": "50",
+    "basis": "PROPOSED. Sparsity documented; gaps by design"
+   },
+   {
+    "criterion": "A4",
+    "percent": "100",
+    "basis": "PROPOSED. xarray pipelines"
+   },
+   {
+    "criterion": "B1",
+    "percent": "50",
+    "basis": "PROPOSED. Regions and periods limited"
+   },
+   {
+    "criterion": "B2",
+    "percent": "25",
+    "basis": "PROPOSED. Distribution of conditions not characterized"
+   },
+   {
+    "criterion": "B3",
+    "percent": "50",
+    "basis": "PROPOSED. Simulated versus real noise discussed"
+   },
+   {
+    "criterion": "B4",
+    "percent": "NA",
+    "basis": "Not applicable"
+   },
+   {
+    "criterion": "B5",
+    "percent": "75",
+    "basis": "PROPOSED. Simulated truth for the simulation task"
+   },
+   {
+    "criterion": "B6",
+    "percent": "50",
+    "basis": "PROPOSED. Grid sizes stated"
+   },
+   {
+    "criterion": "B7",
+    "percent": "75",
+    "basis": "PROPOSED. Simulation-to-observation transfer defined"
+   }
+  ]
+ },
+ {
+  "task_id": "T8",
+  "application": "Ecology",
+  "dataset": "GeoPlant (GeoLifeCLEF 2024)",
+  "task": "Plant species distribution in Europe",
+  "sources": [
+   "GeoPlant, NeurIPS 2024 Datasets and Benchmarks, arXiv:2408.13928",
+   "GeoLifeCLEF 2024 overview, https://ceur-ws.org/Vol-3740/paper-186.pdf"
+  ],
+  "grades": [
+   {
+    "criterion": "A1",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Occurrence sources and rasters documented"
+   },
+   {
+    "criterion": "A2",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Satellite, climate and soil rasters harmonized"
+   },
+   {
+    "criterion": "A3",
+    "percent": "50",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Presence-only sampling bias acknowledged"
+   },
+   {
+    "criterion": "A4",
+    "percent": "100",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Structured patches and time series with loaders"
+   },
+   {
+    "criterion": "B1",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. About 89,000 presence-absence surveys across Europe"
+   },
+   {
+    "criterion": "B2",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Strong species imbalance reported, 5,016 species"
+   },
+   {
+    "criterion": "B3",
+    "percent": "50",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Observer and detection bias discussed qualitatively"
+   },
+   {
+    "criterion": "B4",
+    "percent": "0",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Not addressed"
+   },
+   {
+    "criterion": "B5",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Presence-absence surveys separate from presence-only records"
+   },
+   {
+    "criterion": "B6",
+    "percent": "75",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Image size, resolution and sample counts stated"
+   },
+   {
+    "criterion": "B7",
+    "percent": "100",
+    "basis": "PROPOSED, read in the dataset documentation 2026-12-07. Spatial block hold-out on a 10 km grid"
+   }
+  ]
+ }
+]

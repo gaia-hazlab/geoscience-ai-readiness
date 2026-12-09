@@ -26,7 +26,7 @@ This repository holds two deliverables and the code and frozen data behind them.
 | DAS semantic screen (`data/semantic_screen/das_topic_2026-10-29/`) | Claude, codebook `tools/ai_readiness/semantic_screen_codebook_v0.1.md` | model coding, **not validated by a person**; 130-abstract validation pending |
 | Audit of records labeled AI-ready (`docs/ai_ready_audit_2026-12-07/`) | Claude, codebook `tools/ai_readiness/readiness_audit_codebook_v0.1.md` | model coding, **not validated by a person**; 40-record validation pending |
 | Commentary Figure 1 grades (`paper/jgrmlc_commentary/figures/data/figure1_grades.csv`) | adversarial review by AI agents | adopted by the authors on 7 December 2026; not checked cell by cell |
-| Archive volumes, benchmark sizes, simulation corpora, archive offerings, complexity tables | AI agents reading web pages and papers | each row has a source and quote; not checked row by row by a person |
+| Archive volumes, benchmark sizes, simulation corpora, archive offerings, complexity tables, Figure 2 volumes and simulation grades | AI agents reading web pages and papers; prompts and workflow scripts in [workflows/](workflows/README.md) | each row has a source and quote; not checked row by row by a person |
 
 No field-wide AI-readiness score is supplied. Test fixtures are synthetic.
 
@@ -40,6 +40,7 @@ No field-wide AI-readiness score is supplied. Test fixtures are synthetic.
 | `docs/` (top level) | Data-availability map of the Commentary, provenance, DAS screen method record, figure style, release notes |
 | `data/` | Hash-pinned raw snapshots: OpenAlex DAS counts (`openalex/2026-10-21/`), OpenAlex keyword series with the October need queries, twenty-work need sample and its coding (`openalex_keyword_series/2026-10-21/`), DAS semantic screen (`semantic_screen/das_topic_2026-10-29/`) |
 | `scripts/` | Report and figure builds, live re-query, ML-rate and platform counts, DAS screen checks, AI-ready audit (harvest, frame, summary, validation sheet), release packaging, checksums, Overleaf sync |
+| `workflows/` | Records of the analyses run by AI agents: Claude Code Workflow scripts, subagent prompts and main-session commands behind the agent-compiled tables and the Commentary figure tables, with date, model, inputs and human-check status ([index](workflows/README.md)) |
 | `scripts/keyword_series/` | OpenAlex collector and assembler of the October 2026 keyword series and need sample (`collect_openalex.py`, `assemble_analysis.py`) |
 | `notebooks/` | The four analysis notebooks the report draws on |
 | `tools/ai_readiness/` | Python package: the DAS semantic screen, the AI-ready audit coder, their codebooks, the offline evidence functions they share, and the `ai-readiness` command (import, sample, annotate, report, plot) |
@@ -75,7 +76,8 @@ new date stamp and new SVG clip-path ids, so `pixi run verify` fails until you r
 `python scripts/update_checksums.py`. Use the check task alone to confirm the figures reproduce.
 
 Inputs are the tables in `paper/jgrmlc_commentary/figures/data/`; the sourcing record of each grade and
-volume is described in `paper/jgrmlc_commentary/figures/README.md`. No network access is needed.
+volume is described in `paper/jgrmlc_commentary/figures/README.md`, and the agent runs that produced them
+are in [workflows/](workflows/README.md). No network access is needed.
 
 ## Rebuild the report
 

@@ -1,0 +1,71 @@
+# workflows/
+
+Records of the analyses behind the technical report and the Commentary figures that AI agents ran, rather than a script in
+`scripts/`. Each folder holds what was sent to the agents (a Claude Code Workflow script, or the prompts sent to subagents),
+the commands the main Claude Code session ran around them, and a README with the date, model, inputs, outputs, human check
+and how to rerun.
+
+Everything here was taken from the Claude Code session records on 9 December 2026. Workflow scripts and prompts are verbatim
+except that local paths were replaced by `<repo>` (the repository root) or `<scratch>` (a session scratch folder), run ids were
+replaced by the workflow name, and one person's name was removed from one script. Whole transcripts are not included. All agents
+ran Claude Opus 5.5 (`claude-opus-5-5`), as recorded in the session and workflow records.
+
+Code in this folder is a record. Rerunning an agent step reads live web pages and will not reproduce the committed values
+exactly; every README says what a rerun overwrites.
+
+## Index
+
+Producer types: **script** (code in this repository, no model); **script + model** (code in this repository that sends text to
+Claude through the API); **agent workflow** (Claude Code Workflow tool; the script is here); **agent prompts** (Claude Code
+subagents; the prompts are here); **main session** (commands or files written by the main Claude Code session; quoted here
+where they hold logic).
+
+### Report (`docs/report/ai_readiness_solid_earth.html`)
+
+| Dataset | Producer | Type | Human check |
+|---|---|---|---|
+| `docs/archive_readiness_2026-10-30/archives.json`, `benchmarks.json`, `simulation_corpora.json` | [`archive_readiness_2026-10-30/`](archive_readiness_2026-10-30/): 3 subagents (30 Oct), main-session edits (6 and 10 Nov) | agent prompts + main session | none recorded |
+| `docs/archive_readiness_2026-10-30/analysis_ready_copies.json` | [`archive_readiness_2026-10-30/edits_2026-11-06.py`](archive_readiness_2026-10-30/edits_2026-11-06.py) | main session (web reading, no subagent) | none recorded |
+| `docs/complexity_2026-10-30/` five row tables | [`complexity_2026-10-30/`](complexity_2026-10-30/): 5 subagents under `PROTOCOL.md`, then main-session edits | agent prompts + main session | none recorded; schema checked by `scripts/complexity_tables.py` |
+| `docs/complexity_2026-10-30/readiness_profile.json` | main session, 30 Oct, written as JSON then edited ([`complexity_2026-10-30/main_session_edits.md`](complexity_2026-10-30/main_session_edits.md)); 6 Nov edits in `edits_2026-11-06.py` | main session | none recorded |
+| `docs/archive_readiness_2026-10-30/platform_counts.json`, `simulation_counts.json` and receipts | `scripts/platform_readiness_counts.py` | script | not applicable |
+| `docs/archive_readiness_2026-10-30/ml_share_abstract_2026-11-06*.json` | `scripts/ml_share_abstract_counts.py` | script | not applicable |
+| `docs/archive_readiness_2026-10-30/requery_2026-11-06*` | `scripts/requery_check.py` | script | not applicable |
+| `data/openalex_keyword_series/2026-10-21/` | `scripts/keyword_series/collect_openalex.py`, `assemble_analysis.py`; the seven `*_article_review.json` responses were not written by any script in the repository (URLs in `queries_primary.json`, `queries_secondary.json`) | script | 20-work need sample coded by one unreplicated reviewer, not recorded whether person or agent |
+| `data/openalex/2026-10-21/` | no script; byte-identical to `all_article_review.json` and `das_article_review.json` above; query URLs in its `manifest.json` | none | not applicable |
+| `data/semantic_screen/das_topic_2026-10-29/` | `standalone/literature_study.py harvest`, then `tools/ai_readiness/semantic_screen.py` (Message Batches API) | script + model | pending: 130-abstract validation sample, no human code entered |
+| `docs/das_screen_checks_2026-11-06/checks.json` | `scripts/das_screen_checks.py` (reads gitignored `runs/`) | script | not applicable (model against model) |
+
+### Commentary figures (`paper/jgrmlc_commentary/figures/`)
+
+| Dataset | Producer | Type | Human check |
+|---|---|---|---|
+| `data/figure1_tasks.csv` | [`commentary_figure_tables_2026-12-07/`](commentary_figure_tables_2026-12-07/) | main session | chosen in the session at M. Denolle's direction |
+| `data/review/figure1_grades_v1_firstpass.csv` | [`commentary_figure_tables_2026-12-07/main_session_steps.md`](commentary_figure_tables_2026-12-07/main_session_steps.md) | main session (five datasets graded from recall) | none |
+| `data/review/figure1_review_raw.json`, `figure1_grades_reviewed.csv`, `figure1_adversarial_review.md` | [`figure1_adversarial_review_2026-12-07/`](figure1_adversarial_review_2026-12-07/) | agent workflow | see next row |
+| `data/figure1_grades.csv` | adoption step in [`commentary_figure_tables_2026-12-07/main_session_steps.md`](commentary_figure_tables_2026-12-07/main_session_steps.md) | main session | adopted as a whole by M. Denolle, 7 Dec 2026; no per-cell check |
+| `data/review/coder_agreement.json` | same file, agreement step | main session | not applicable |
+| `data/figure2_volume_sourcing.json` | [`figure2_archive_volumes_2026-12-07/`](figure2_archive_volumes_2026-12-07/) | agent workflow | none recorded |
+| `data/figure2_sourcing_round2.json` | [`figure2_volumes_and_simulations_2026-12-07/`](figure2_volumes_and_simulations_2026-12-07/) | agent workflow | none recorded |
+| `data/figure2_simulation_sources.json` | [`physics_benchmark_alternatives_2026-12-07/`](physics_benchmark_alternatives_2026-12-07/) | agent workflow | none recorded |
+| `data/figure2_volumes.csv`, `data/figure2_simulations.csv` | [`commentary_figure_tables_2026-12-07/`](commentary_figure_tables_2026-12-07/), from the three Figure 2 workflows | main session | none recorded; DAS upper end and first river range are M. Denolle's estimates |
+| `data/figure2_audit_summary_unvalidated.json` | `scripts/ai_ready_audit_summary.py` on the coding of `tools/ai_readiness/readiness_audit.py`; copied by the main session | script + model | pending: 40-record validation sample, no human code entered |
+
+### Other Commentary numbers (`docs/commentary_data_availability.md`)
+
+| Dataset | Producer | Type | Human check |
+|---|---|---|---|
+| `docs/archive_offerings_2026-12-07/` | [`archive_offerings_2026-12-07/`](archive_offerings_2026-12-07/): 3 subagents, merge, ScienceBase sweep, slimmed by a release-preparation agent | agent prompts + main session + script | none |
+| `docs/ai_ready_audit_2026-12-07/` | `scripts/ai_ready_audit_harvest.py`, `ai_ready_audit_frame.py`, `ai_ready_audit_summary.py`, `ai_ready_audit_validation_sheet.py`; coding by `tools/ai_readiness/readiness_audit.py` | script + model | pending |
+| `docs/requery_2026-12-07/` | `scripts/requery_check.py --with-hf --publish` | script | not applicable |
+| `paper/jgrmlc_commentary/references.bib` | [`commentary_bibliography_2026-12-08/`](commentary_bibliography_2026-12-08/) | agent workflow | none recorded |
+
+## No record survives
+
+| Item | What is missing |
+|---|---|
+| The main-session commands that wrote `archives.json`, `benchmarks.json` and `simulation_corpora.json` on 30 October 2026 | They survive, but they are the JSON data itself; the selection the session made from the subagents' replies is not written down anywhere else |
+| The web pages the main session read on 6 November 2026 for `analysis_ready_copies.json` and the new archive rows | Only the URLs and quotes in the rows; the session read them through page summaries |
+| Which `docs/archive_offerings_2026-12-07/` rows came from the ScienceBase sweep | Not traced |
+| The four numbers listed under "Values with no source in the repository" in `docs/commentary_data_availability.md` | No dataset, script or agent record |
+| The reviewer of the 20-work need sample in `data/openalex_keyword_series/2026-10-21/` | The files do not say whether the reviewer was a person or an agent |

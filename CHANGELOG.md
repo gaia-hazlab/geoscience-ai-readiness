@@ -17,6 +17,17 @@ repository:
 | `legacy/community_demand/collect_openalex.py`, `assemble_analysis.py` | 2 | Now `scripts/keyword_series/`. Only the path constant changed, to read and write `data/openalex_keyword_series/2026-10-21/` |
 | the other 25 `legacy/community_demand/` files | 25 | Now in `data/openalex_keyword_series/2026-10-21/`, bytes unchanged: raw keyword and need-query responses, the twenty-work need sample, its coding, the screening summary and growth metrics |
 
+Added on 9 December 2026: `workflows/`, the producers of every analysis behind the report and the Commentary figures that AI
+agents ran rather than a script. It holds five Claude Code Workflow scripts with their inputs (Figure 1 adversarial review,
+two rounds of Figure 2 archive volumes, the simulation benchmark screen, the Commentary bibliography), the prompts sent to 11
+subagents (archive, benchmark and simulation-corpus sizes on 30 October; five complexity tables and their sourcing protocol on
+30 October; archive offerings on 7 December), the main-session commands that wrote or corrected the agent tables and the
+Commentary figure tables, the 6 and 10 November edits of the archive tables, and the ScienceBase sweep script. Each folder
+README gives date, model, inputs, outputs, human check and rerun steps; `workflows/README.md` indexes every report and figure
+input by producer and lists what has no surviving record. Prompts and scripts are verbatim from the session records except for
+local paths, run ids and one person's name. `README.md`, `docs/README.md`, `docs/provenance.md` and
+`docs/commentary_data_availability.md` (new Producer column) link to it.
+
 Still removed (56 tracked files):
 
 | Path | Files | What it was |

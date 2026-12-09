@@ -52,6 +52,23 @@ re-query of 7 December 2026 gave 100 to 420 over the same years (`docs/requery_2
 `OFFLINE_CHECK_RECEIPT.json`. Credentials are read from the environment or from a key file outside the
 repository (`tools/keys.py`); none is included.
 
+## Analyses run by AI agents
+
+Tables compiled by AI agents, rather than computed by a script, have their producers in
+[`workflows/`](../workflows/README.md): the Claude Code Workflow scripts, the prompts sent to subagents (quoted from the session
+records), and the commands the main Claude Code session ran to write or correct the files. The index there maps each dataset to
+its producer and human-check status.
+
+| Output | Producer in `workflows/` | Type |
+|---|---|---|
+| `docs/archive_readiness_2026-10-30/archives.json`, `benchmarks.json`, `simulation_corpora.json`, `analysis_ready_copies.json` | `archive_readiness_2026-10-30/` | 3 subagent prompts (30 October 2026), main-session edits (6 and 10 November) |
+| `docs/complexity_2026-10-30/` | `complexity_2026-10-30/` | sourcing protocol, 5 subagent prompts, main-session edits (30 October 2026) |
+| `docs/archive_offerings_2026-12-07/` | `archive_offerings_2026-12-07/` | 3 subagent prompts, merge, ScienceBase sweep (7 December 2026) |
+| Commentary Figure 1 review files and adopted grades | `figure1_adversarial_review_2026-12-07/` | Workflow script and its input |
+| `figure2_volume_sourcing.json`, `figure2_sourcing_round2.json`, `figure2_simulation_sources.json` | `figure2_archive_volumes_2026-12-07/`, `figure2_volumes_and_simulations_2026-12-07/`, `physics_benchmark_alternatives_2026-12-07/` | Workflow scripts |
+| `figure1_tasks.csv`, `figure1_grades.csv`, `figure2_volumes.csv`, `figure2_simulations.csv`, `review/coder_agreement.json` | `commentary_figure_tables_2026-12-07/` | main-session commands (7 December 2026) |
+| `paper/jgrmlc_commentary/references.bib` | `commentary_bibliography_2026-12-08/` | Workflow script and its input |
+
 ## Public summaries of private runs
 
 Runs that hold raw responses, per-record third-party text or draft codings stay in the gitignored
@@ -60,7 +77,7 @@ Runs that hold raw responses, per-record third-party text or draft codings stay 
 | Folder | Run | Published | Kept private |
 |---|---|---|---|
 | `docs/requery_2026-12-07/` | `scripts/requery_check.py --with-hf` | comparison table, live counts, summary, 109 request receipts | raw responses, per-metric comparison rows, Hugging Face top-download lists |
-| `docs/archive_offerings_2026-12-07/` | web-reading AI agents, no script | 126 rows with stated volume and source URL | page quotes and notes |
+| `docs/archive_offerings_2026-12-07/` | web-reading AI agents (`workflows/archive_offerings_2026-12-07/`) | 126 rows with stated volume and source URL | page quotes and notes |
 | `docs/ai_ready_audit_2026-12-07/` | `scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py` | harvest totals, 21 receipts, model-coding summary, validation design | harvested records, frame, model screen, validation sheet |
 
 Receipt URLs were checked for key, token and e-mail parameters; none carried one. Each folder README
