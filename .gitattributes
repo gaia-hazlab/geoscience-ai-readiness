@@ -7,3 +7,6 @@
 /paper/jgrmlc_commentary/*.cls export-ignore
 /paper/jgrmlc_commentary/*.sty export-ignore
 /paper/jgrmlc_commentary/*.bst export-ignore
+# The frozen keyword-series CSV was written with CRLF line ends and is hash-pinned in its MANIFEST.json:
+# store it byte for byte, never normalized.
+/data/openalex_keyword_series/2026-10-21/*.csv -text

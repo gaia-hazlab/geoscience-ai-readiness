@@ -226,7 +226,7 @@ def compute():
     summ = jload(SCREEN / "summary.json")["years"]
     n["das_years"] = summ
     kw = defaultdict(dict)
-    with open(ROOT / "legacy/community_demand/annual_title_abstract_article_review_counts.csv") as f:
+    with open(ROOT / "data/openalex_keyword_series/2026-10-21/annual_title_abstract_article_review_counts.csv") as f:
         for r in csv.DictReader(f):
             kw[r["query_id"]][int(r["year"])] = int(r["count"])
     rows = [json.loads(l) for l in open(SCREEN / "screen_semantic.jsonl")]

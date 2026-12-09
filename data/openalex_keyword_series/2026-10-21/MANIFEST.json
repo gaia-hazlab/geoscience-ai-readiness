@@ -1,0 +1,14 @@
+{
+  "snapshot_date": "2026-10-21",
+  "moved_from": "legacy/community_demand/",
+  "moved_utc": "2026-12-08",
+  "source": "OpenAlex Works API, unauthenticated",
+  "license": "CC0-1.0",
+  "description": "Per-year keyword counts of OpenAlex article and review works, 2020 to 2025, with the raw group_by responses. See README.md for the derivation and caveat.",
+  "files": {
+    "annual_title_abstract_article_review_counts.csv": "494e5f3a16e256299efebc527976d2995d8978300eea1c06fb6e428d15b589a7",
+    "das_ml_article_review.json": "ff6a8a973f41fbb088a0a043b88498fb065e9c4eb643469fa108b91b23bde84f",
+    "queries_primary.json": "3dd67eb4d26b0d452e21d84068b30dd45c32183385b497107bd65eda4e356862",
+    "queries_secondary.json": "ac5998a9621aaadb229a5707de78ce8cbfd0c4abfb18e6193d8bd49950621055"
+  }
+}

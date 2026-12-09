@@ -4,7 +4,7 @@ Usage: python scripts/explore_das_semantic.py [REPO_ROOT]
 
 Reads the frozen screen data/semantic_screen/das_topic_2026-10-29/screen_semantic.jsonl (copied from
 the gitignored run by ai_readiness.semantic_screen collect) and the frozen keyword series in
-legacy/community_demand/, and writes explore_1..4 PNG/SVG into build/das_semantic/.
+data/openalex_keyword_series/2026-10-21/, and writes explore_1..4 PNG/SVG into build/das_semantic/.
 Every figure is labeled as an unvalidated draft until the human validation set is coded.
 """
 import csv, json, math, sys
