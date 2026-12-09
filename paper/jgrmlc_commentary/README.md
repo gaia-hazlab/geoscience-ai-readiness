@@ -7,20 +7,16 @@ Two publications: this Commentary, and the full technical report (`docs/report/`
 
 | File | Role |
 |---|---|
-| `manuscript.md` | Source of the first draft: front matter (title, key points, abstract, Open Research, acknowledgments with the AI-use disclosure) and body |
-| `agu-template.tex` | Pandoc template that wraps the body in AGU's `agujournal2019` structure |
 | `references.bib` | Bibliography; 32 entries checked field by field on 8 December 2026 |
-| `build.sh` | `manuscript.md` to `manuscript.tex` with pandoc (`--natbib`, so `[@key]` becomes `\citep{key}`) |
 | `manuscript.tex` | Master copy since the move to Overleaf; synced both ways with `scripts/overleaf_sync.py` |
 | `OVERLEAF_SYNC.md` | How to sync between Overleaf and this repository |
 | `figures/` | Figure scripts, input tables and exports (`figures/README.md`) |
 
-## Workflow: md, then tex, then Overleaf
+## Workflow: Overleaf and this folder
 
-1. Edit `manuscript.md`, run `./build.sh` (until Overleaf takes over).
-2. Sync with Overleaf with `python3 scripts/overleaf_sync.py sync` (Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
-3. From then on `manuscript.tex` on Overleaf is the master copy: pull before editing here, and do not rebuild it from markdown.
-4. The manuscript text and this README are excluded from the Zenodo release archive (`.gitattributes`, `export-ignore`); `figures/` and `OVERLEAF_SYNC.md` are in it.
+1. Sync with Overleaf with `python3 scripts/overleaf_sync.py sync` (Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
+2. `manuscript.tex` is the master copy. The first draft was generated from markdown with pandoc; that pipeline (`manuscript.md`, `build.sh`, `agu-template.tex`) was retired on 9 December 2026 and is in git history.
+3. The manuscript text and this README are excluded from the Zenodo release archive (`.gitattributes`, `export-ignore`); `figures/` and `OVERLEAF_SYNC.md` are in it.
 
 ## AGU limits (read on agu.org, 7 December 2026)
 

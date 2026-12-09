@@ -38,13 +38,13 @@ your committed files and Overleaf's edits since the last sync (three-way), copie
 here, and pushes it to Overleaf as an ordinary push. Overleaf refuses force pushes, and
 `git subtree` cannot merge Overleaf's history safely, which is why the earlier script was dropped.
 
-Once colleagues edit on Overleaf, `manuscript.tex` is the master copy. Do not run `build.sh`
-again: it regenerates `manuscript.tex` from `manuscript.md` and would overwrite their edits.
+`manuscript.tex` is the master copy. The markdown-to-LaTeX pipeline that wrote the first draft was
+retired on 9 December 2026 (it is in git history).
 Figures stay under GitHub's control: `pixi run -e report commentary-figures`, commit, sync.
 
 ## What stays out of Zenodo
 
-`.gitattributes` marks the manuscript text (`manuscript.md`, `manuscript.tex`, `references.bib`,
-`agu-template.tex`, `build.sh`, AGU class and style files) as `export-ignore`: they are not in the
+`.gitattributes` marks the manuscript text (`manuscript.tex`, `references.bib`, the
+folder README, AGU class and style files) as `export-ignore`: they are not in the
 GitHub source archive Zenodo deposits, nor in `scripts/build_release.py` packages or
 `SHA256SUMS.txt`. Figure code, figure data and grading records in `figures/` are in the release.
