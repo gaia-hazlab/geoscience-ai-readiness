@@ -8,7 +8,7 @@ the data were simulated only, a confidence and a rationale of at most 40 words. 
 | Item | Value |
 |---|---|
 | Model | `claude-opus-5-5` (Claude Opus 5.5) |
-| How the model is known | the request body sets it (`DEFAULT_MODEL`, `analysis/ai_readiness/semantic_screen.py:43`); every one of the 1,423 rows of `screen_semantic.jsonl` stores `model: claude-opus-5-5`, written from the `model` field the API returned (`message_to_row`), so it is the model that answered |
+| How the model is known | the request body sets it (`DEFAULT_MODEL`, `analysis/ai_readiness/semantic_screen.py:43`); the 1,264 sent rows of `screen_semantic.jsonl` store `model: claude-opus-5-5` from the `model` field the API returned (`message_to_row`), so it is the model that answered; the 159 rows never sent (no abstract) store the requested model (`collect()`, `semantic_screen.py:391-392`) |
 | API | Message Batches for the full run; Messages (synchronous) for the 5-abstract pilot; same request body |
 | Request parameters | `request_parameters.json`: `max_tokens` 8000, `output_config.effort` medium, `output_config.format` JSON schema (`output_schema.json`), system block with `cache_control` ephemeral; no temperature, thinking, tools or tool_choice; no server-side fallback |
 | Records | 1,423 OpenAlex works (article or review, 2020 to 2025, title or abstract matches "distributed acoustic sensing"), harvested 29 October 2026; 1,264 sent (works with an abstract), 159 never sent and kept `unclear` |

@@ -86,6 +86,7 @@ records quoted in each `workflows/` README. The prompts of the API steps, as sen
 | AI-ready audit coding | `claude-opus-5-5` | Message Batches API, effort medium, 7 December 2026 | `workflows/model_prompts/ai_ready_audit_2026-12-07/` (hash `21894a44…`) | `docs/ai_ready_audit_2026-12-07/screen/` |
 | Archive tables, complexity tables, archive offerings | `claude-opus-5-5` | Claude Code subagents | `workflows/archive_readiness_2026-10-30/`, `complexity_2026-10-30/`, `archive_offerings_2026-12-07/` | subagent records, not committed |
 | Figure 1 grading, Figure 2 sourcing, bibliography | `claude-opus-5-5` | Claude Code Workflow scripts | `workflows/figure1_*`, `figure2_*`, `physics_benchmark_alternatives_2026-12-07/`, `commentary_bibliography_2026-12-08/` | workflow records, not committed |
+| Commentary figure tables, Figure 1 first-pass grades, readiness profile | `claude-opus-5-5` | Claude Code main session | `workflows/commentary_figure_tables_2026-12-07/` | session transcript, not committed |
 | Full-text paper coder | `claude-opus-5-5` (code constant) | never run from this repository | `workflows/model_prompts/metascience_paper_coding/` | none |
 
 ## Public summaries of private runs

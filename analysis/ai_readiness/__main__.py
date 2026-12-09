@@ -1,4 +1,4 @@
-"""Offline integration: python3 -m ai_readiness --help (PYTHONPATH=tools)."""
+"""Offline integration: python3 -m ai_readiness --help (PYTHONPATH=analysis)."""
 from __future__ import annotations
 import argparse
 import json

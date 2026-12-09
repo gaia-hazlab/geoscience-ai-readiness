@@ -19,7 +19,7 @@ Both run offline in the default environment; neither needs the API client or cre
 | [`ai_ready_audit_2026-12-07/`](ai_ready_audit_2026-12-07/) | scope and criteria A1 to B7 stated by records labeled AI-ready, from title and description or abstract | `claude-opus-5-5` | Message Batches, 7 Dec 2026 | 253 | Commentary section 3.4 | pending (40-record sample) |
 | [`metascience_paper_coding/`](metascience_paper_coding/) | inquiry, readiness and advance coding of full papers | `claude-opus-5-5` (code constant) | never sent from this repository | 0 | nothing | not applicable |
 
-The model of the two runs is the `model` field the API returned on every result row, not only the requested one. The
+The model of the two runs is the `model` field the API returned on every row that was sent (all 1,264 DAS rows with an abstract, all 253 audit rows), not only the requested one; the 159 DAS rows never sent store the requested model. The
 request bodies stored in the gitignored run folders were compared on 9 December 2026 with what the current code builds
 from the private inputs: all 1,264 + 1,264 + 253 bodies are equal, user text included.
 

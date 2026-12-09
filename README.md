@@ -96,6 +96,7 @@ CI (`.github/workflows/checks.yml`) runs these three on Linux and macOS. The lat
 | Complexity tables (report) | `claude-opus-5-5` | 5 Claude Code subagents | five row tables | none |
 | Archive offerings | `claude-opus-5-5` | 3 Claude Code subagents | 126 rows | none |
 | Commentary bibliography | `claude-opus-5-5` | Claude Code Workflow, 60 agents | 32 entries | none recorded |
+| Commentary figure tables, Figure 1 first pass, readiness profile | `claude-opus-5-5` | Claude Code main session | `paper/jgrmlc_commentary/figures/data/*.csv`, `docs/complexity_2026-10-30/readiness_profile.json` | none recorded |
 | Full-text paper coder (`analysis/metascience/`) | `claude-opus-5-5` in code | never run here | 0 | not applicable |
 
 API prompts as sent: [workflows/model_prompts/](workflows/model_prompts/README.md); agent prompts: the other `workflows/`
