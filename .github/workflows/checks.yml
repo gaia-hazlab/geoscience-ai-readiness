@@ -13,4 +13,14 @@ jobs:
       - uses: prefix-dev/setup-pixi@v0.8.1
         with:
           locked: true
+          environments: default report
+      # Release hashes and the offline test suites.
       - run: pixi run all
+      # Deliverable 1: rebuild every Commentary figure into a temporary folder and validate its inputs.
+      - run: pixi run -e report commentary-figures-check
+      # Deliverable 2: rebuild the technical report from frozen inputs.
+      - run: pixi run -e report report
+      # The committed report was built on macOS. figure_style.py asks for Helvetica Neue first, which
+      # Linux runners lack, so their embedded PNGs differ; compare the rebuilt HTML on macOS only.
+      - if: runner.os == 'macOS'
+        run: git diff --exit-code docs/report
