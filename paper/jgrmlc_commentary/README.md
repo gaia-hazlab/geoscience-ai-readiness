@@ -1,26 +1,22 @@
 # JGR: Machine Learning and Computation Commentary
 
 Title on Overleaf: "Assessing AI-readiness in Geosciences".
-Two publications: this Commentary, and the full technical report (`docs/report/`), archived on Zenodo with the repository release (version 0.5.0; DOI added after archiving) and cited by the Commentary as `denolle2026report`.
+Two publications: this Commentary, and the full technical report (`docs/report/`), archived on Zenodo with the repository release (version 0.5.0, https://doi.org/10.5281/zenodo.24990507) and cited by the Commentary as `denolle2026report`.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `manuscript.md` | Source of the first draft: front matter (title, key points, abstract, Open Research, acknowledgments with the AI-use disclosure) and body |
-| `agu-template.tex` | Pandoc template that wraps the body in AGU's `agujournal2019` structure |
 | `references.bib` | Bibliography; 32 entries checked field by field on 8 December 2026 |
-| `build.sh` | `manuscript.md` to `manuscript.tex` with pandoc (`--natbib`, so `[@key]` becomes `\citep{key}`) |
 | `manuscript.tex` | Master copy since the move to Overleaf; synced both ways with `scripts/overleaf_sync.py` |
 | `OVERLEAF_SYNC.md` | How to sync between Overleaf and this repository |
 | `figures/` | Figure scripts, input tables and exports (`figures/README.md`) |
 
-## Workflow: md, then tex, then Overleaf
+## Workflow: Overleaf and this folder
 
-1. Edit `manuscript.md`, run `./build.sh` (until Overleaf takes over).
-2. Sync with Overleaf with `python3 scripts/overleaf_sync.py sync` (Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
-3. From then on `manuscript.tex` on Overleaf is the master copy: pull before editing here, and do not rebuild it from markdown.
-4. The manuscript text and this README are excluded from the Zenodo release archive (`.gitattributes`, `export-ignore`); `figures/` and `OVERLEAF_SYNC.md` are in it.
+1. Sync with Overleaf with `python3 scripts/overleaf_sync.py sync` (Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
+2. `manuscript.tex` is the master copy. The first draft was generated from markdown with pandoc; that pipeline (`manuscript.md`, `build.sh`, `agu-template.tex`) was retired on 9 December 2026 and is in git history.
+3. The manuscript text and this README are excluded from the Zenodo release archive (`.gitattributes`, `export-ignore`); `figures/` and `OVERLEAF_SYNC.md` are in it.
 
 ## AGU limits (read on agu.org, 7 December 2026)
 
@@ -63,7 +59,7 @@ State on 2026-12-08.
 - [x] Figures 1 and 2 drawn to the shared A/B color system, white background, Figure 2 legend below the plot; exported as SVG, PDF and PNG without the DRAFT stamp, captions without DRAFT (commits bc85ca2, ccda73d). Figures and figure data under CC BY 4.0 (`figures/LICENSE`); the code is MIT.
 - [x] Figure 1 grades adopted 2026-12-07 from the adversarial review and accepted by the authors (`figures/data/figure1_grades.csv`, `figures/data/review/GRADING_METHODS.md`).
 - [x] No `TODO verify` entries left in `references.bib`; Weigel et al. is cited as arXiv preprint 2611.27313.
-- [ ] Zenodo DOI for release 0.5.0 (report, data, audit): pending the release. Then fill the Open Research section ("DOI TODO" now) and `denolle2026report`.
+- [x] Zenodo DOI for release 0.5.0: 10.5281/zenodo.24990507 (concept DOI 10.5281/zenodo.24990506), in the Open Research section and `denolle2026report`.
 - [ ] Human validation of the 40-record audit sample: pending. Then replace the Section 3.4 numbers with design-weighted values, report coder agreement in Section 3.4, and update the Open Research and AI-use sentences that call the validation planned.
 - [ ] AI-use statement in the acknowledgments: needs agreement from all authors.
 - [ ] Funding: acknowledgments still read "TODO funding".

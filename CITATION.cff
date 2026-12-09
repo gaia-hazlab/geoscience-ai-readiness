@@ -1,5 +1,5 @@
 cff-version: "1.2.0"
-message: "Cite this release; the DOI is added after archiving."
+message: "Cite this release with its DOI."
 type: software
 title: "Measuring the AI readiness of the geosciences: technical report, data and toolkit"
 authors:
@@ -7,6 +7,11 @@ authors:
     given-names: "Marine"
     affiliation: "University of Washington"
 version: "0.5.0"
+doi: "10.5281/zenodo.24990507"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24990506"
+    description: "Concept DOI: all versions, resolves to the latest"
 date-released: "2026-12-08"
 license: "MIT"
 repository-code: "https://github.com/gaia-hazlab/geoscience-ai-readiness"

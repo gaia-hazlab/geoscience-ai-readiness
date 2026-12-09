@@ -1,6 +1,6 @@
-%% Pandoc template for an AGU JGR: Machine Learning and Computation Commentary.
-%% Built by build.sh from manuscript.md. agujournal2019.cls comes from AGU's template (uploaded on Overleaf).
-% agujournal2019.cls loads apacite; natbibapa makes it accept natbib's \citep and \citet, which pandoc writes.
+%% AGU JGR: Machine Learning and Computation Commentary. Master copy, synced with Overleaf.
+%% agujournal2019.cls comes from AGU's template.
+% agujournal2019.cls loads apacite; natbibapa makes it accept natbib's \citep and \citet.
 \PassOptionsToPackage{natbibapa}{apacite}
 \documentclass[draft]{agujournal2019}
 \usepackage{url}
@@ -20,9 +20,7 @@
 
 \title{Assessing AI-readiness in Geosciences}
 
-%% Authors: Denolle first, then alphabetical. ORCID iDs and e-mails are entered in GEMS at submission;
-%% they are kept here so the list has one source. Sources: NSF biosketches (ORCID), pub.orcid.org (Iyer, Mehrabi),
-%% team e-mail of 2026 (addresses).
+%% Authors' ORCID iDs and e-mails, entered in GEMS at submission.
 %%   Marine A. Denolle    mdenolle@uw.edu              0000-0002-1610-2250
 %%   Nicoleta C. Cristea  cristn@uw.edu                0000-0002-9091-0280
 %%   Alice-Agnes Gabriel  algabriel@ucsd.edu           0000-0003-0112-8412
@@ -31,11 +29,7 @@
 %%   Bradley P. Lipovsky  bpl7@uw.edu                  0000-0003-4940-0745
 %%   Zia Mehrabi          ziamehrabi@colorado.edu      0000-0001-9574-0420
 %%   David J. Mencin      davidmencin@earthscope.org   0000-0001-9984-6724
-%% Also senior personnel on the AI Datasets proposal, not yet listed (uncomment and renumber to add):
-%%   Erkan Istanbulluoglu erkani@uw.edu   0000-0001-9453-4676  Civil and Environmental Engineering, UW
-%%   Brandon W. J. Kerns  bkerns@uw.edu   0000-0001-5691-7895  Atmospheric and Climate Science, UW
-%%   Vani Mandava         vani1@uw.edu    0000-0003-3592-9453  eScience Institute, UW
-\authors{Marine A. Denolle\affil{1}, Nicoleta C. Cristea\affil{2}, Alice-Agnes Gabriel\affil{3}, Scott Henderson\affil{1}, Vikram Iyer\affil{4}, Bradley P. Lipovsky\affil{1}, Zia Mehrabi\affil{5}, David J. Mencin\affil{6}}
+\authors{Marine A. Denolle\affil{1}, Alice-Agnes Gabriel\affil{3}, Nicoleta C. Cristea\affil{2}, Scott Henderson\affil{1}, Vikram Iyer\affil{4}, Bradley P. Lipovsky\affil{1}, Zia Mehrabi\affil{5}, David J. Mencin\affil{6}}
 
 \affiliation{1}{Department of Earth and Space Sciences, University of Washington, Seattle, WA 98195, USA}
 \affiliation{2}{Department of Civil and Environmental Engineering, University of Washington, Seattle, WA 98195, USA}
@@ -112,7 +106,7 @@ DRAFT. Archives should keep doing what they do well, serving open data that any 
 \end{figure}
 
 \section*{Open Research Section}
-DRAFT. The companion technical report, all frozen snapshots, query receipts and the scripts that compute every number in this Commentary are archived at Zenodo (DOI TODO) and developed at https://github.com/gaia-hazlab/geoscience-ai-readiness. The audit of AI-ready records uses DataCite and OpenAlex metadata retrieved on 7 December 2026; its frame and model coding are in the same archive, and the human validation of a stratified sample will be added when complete.
+The companion technical report, all frozen snapshots, query receipts and the scripts that compute every number in this Commentary are archived at Zenodo as version 0.5.0 \citep{denolle2026report}, \url{https://doi.org/10.5281/zenodo.24990507}, and developed at \url{https://github.com/gaia-hazlab/geoscience-ai-readiness}. The audit of AI-ready records uses DataCite and OpenAlex metadata retrieved on 7 December 2026; its frame and model coding are in the same archive, and the human validation of a stratified sample will be added when complete.
 
 \acknowledgments
 DRAFT. TODO funding. Use of AI tools: Claude (Anthropic, model Opus 5.5) was used to retrieve and tabulate public metadata, to code the audit records under the published codebook (human validation of a stratified sample is planned), to grade the curated datasets in Figure 1 through an adversarial multi-agent review of their public documentation, and to draft parts of the text. The authors checked every number against its source and take responsibility for the content.

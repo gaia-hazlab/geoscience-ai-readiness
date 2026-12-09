@@ -171,12 +171,12 @@ this is the only personal data in the release archive.
 
 `CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.5.0. Each GitHub
 release is archived on Zenodo through the GitHub integration and filed in the
-gaia-hazlab community. The DOI is added here and in the citation files after the
-first archive.
+gaia-hazlab community. Version 0.5.0 is https://doi.org/10.5281/zenodo.24990507; the concept DOI
+https://doi.org/10.5281/zenodo.24990506 always resolves to the latest version.
 
 > Denolle, M. (2026). *Measuring the AI readiness of the geosciences: technical
 > report, data and toolkit* (Version 0.5.0) [Computer software].
-> https://github.com/gaia-hazlab/geoscience-ai-readiness. DOI added after archiving.
+> Zenodo. https://doi.org/10.5281/zenodo.24990507
 
 Cite OpenAlex separately for DAS inputs. A software citation does not establish execution of
 the broader study. See `LICENSE` and `THIRD_PARTY_NOTICES.md` for licensing. The Commentary figures and figure data in

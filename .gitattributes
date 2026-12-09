@@ -1,11 +1,8 @@
 # The draft Commentary text is a separate publication: keep it out of the GitHub source archive that
 # Zenodo deposits and out of scripts/build_release.py packages. Its figure code, data and grade tables
 # (paper/jgrmlc_commentary/figures/) stay in the release, because the Commentary cites them.
-/paper/jgrmlc_commentary/manuscript.md export-ignore
 /paper/jgrmlc_commentary/manuscript.tex export-ignore
 /paper/jgrmlc_commentary/references.bib export-ignore
-/paper/jgrmlc_commentary/agu-template.tex export-ignore
-/paper/jgrmlc_commentary/build.sh export-ignore
 /paper/jgrmlc_commentary/README.md export-ignore
 /paper/jgrmlc_commentary/*.cls export-ignore
 /paper/jgrmlc_commentary/*.sty export-ignore

@@ -1,5 +1,5 @@
 {
- "description": "Simulation datasets screened for Figure 2: size (read in source), public access, curation for machine learning, and grades on criteria B1 to B7 with evidence. Produced by an AI-agent screen on 2026-12-07 (internal review run) and checked against each source URL. Free-text reasoning is as the screening agents wrote it, with two sentences about unpublished planning documents removed.",
+ "description": "Simulation datasets screened for Figure 2: size (read in source), public access, curation for machine learning, and grades on criteria B1 to B7 with evidence. Produced by the AI-agent screen of the physics-benchmark-alternatives workflow on 2026-12-07 (script and README in workflows/physics_benchmark_alternatives_2026-12-07/) and checked against each source URL. Free-text reasoning is as the screening agents wrote it, with two sentences about unpublished planning documents removed.",
  "retrieved": "2026-12-07",
  "records": [
   {
