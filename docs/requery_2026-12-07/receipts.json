@@ -1,0 +1,765 @@
+[
+ {
+  "name": "openalex_das_by_year",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2020-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%7Creview%2Ctitle_and_abstract.search%3A%22distributed+acoustic+sensing%22&group_by=publication_year",
+  "status": 200,
+  "sha256": "c3e4edee5e0718deff1d78904adc3f676831561bac4166e9863f8615291b87fd",
+  "retrieved_utc": "2026-12-07T21:00:54+00:00"
+ },
+ {
+  "name": "openalex_aiready_all",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Ctitle_and_abstract.search%3A%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "faaba3c6c2c126a9479b02c3cab0bc7e2c8c03ac4694480d35d358f7b7551ea2",
+  "retrieved_utc": "2026-12-07T21:00:56+00:00"
+ },
+ {
+  "name": "openalex_aiready_earth",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "a74fb2f513753f7fbe1b6a4079c509714e1f185ae9fd036a013e9ee198af43e2",
+  "retrieved_utc": "2026-12-07T21:00:57+00:00"
+ },
+ {
+  "name": "openalex_all_by_year",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "28457714c8928772c398f19a4e2c0d16c59beaa5f87cdcb1ddb40cd0360a6a10",
+  "retrieved_utc": "2026-12-07T21:00:58+00:00"
+ },
+ {
+  "name": "openalex_earth_by_year",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "85ebb90e4132657869517a5ac0f5312d0c34245a8c18d01934349a5fc4a78796",
+  "retrieved_utc": "2026-12-07T21:01:00+00:00"
+ },
+ {
+  "name": "openalex_ml_all",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Ctitle_and_abstract.search%3A%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "bb251d0890967296a83305e6550695c18895829f9d50afba97e4a76aa772e099",
+  "retrieved_utc": "2026-12-07T21:01:01+00:00"
+ },
+ {
+  "name": "openalex_ml_earth",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "5ec9af9c1e5ef8e81392eed7559e2d3d7b1b52e034184bdabf73684c3f72b2b2",
+  "retrieved_utc": "2026-12-07T21:01:02+00:00"
+ },
+ {
+  "name": "openalex_subfield_all",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23&group_by=primary_topic.subfield.id&per_page=200",
+  "status": 200,
+  "sha256": "e81418ed1c3237f550b8af5e6081651b76dfbebbe5b50488074efc1c344d0b7b",
+  "retrieved_utc": "2026-12-07T21:01:04+00:00"
+ },
+ {
+  "name": "openalex_subfield_ml",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29&group_by=primary_topic.subfield.id&per_page=200",
+  "status": 200,
+  "sha256": "357273b1ba59191832b98a2e9a24c0ccef03400b08de0581f272b97f08883489",
+  "retrieved_utc": "2026-12-07T21:01:05+00:00"
+ },
+ {
+  "name": "openalex_field_all",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle&group_by=primary_topic.field.id&per_page=200",
+  "status": 200,
+  "sha256": "2eeaaf13a968521bf2246e6d3cd8a13be1358c30a3e3398b5273e88f0ecaa366",
+  "retrieved_utc": "2026-12-07T21:01:06+00:00"
+ },
+ {
+  "name": "openalex_field_sim",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Ctitle_and_abstract.search%3A%28%22numerical+simulation%22+OR+%22finite+element%22+OR+%22finite+difference%22+OR+%22spectral+element%22+OR+%22finite+volume%22%29&group_by=primary_topic.field.id&per_page=200",
+  "status": 200,
+  "sha256": "802dc44639c0466635e505b0149ee7746259d04cc9930530dfd084897da87311",
+  "retrieved_utc": "2026-12-07T21:01:08+00:00"
+ },
+ {
+  "name": "openalex_field_surr",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Ctitle_and_abstract.search%3A%28%22physics-informed+neural+network%22+OR+%22neural+operator%22+OR+DeepONet+OR+%28%28%22surrogate+model%22+OR+emulator%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29%29%29&group_by=primary_topic.field.id&per_page=200",
+  "status": 200,
+  "sha256": "7f8bf5c8b582e2a4558e343697129b4bde76e87ee488ef2d44b92f4c50a02ee2",
+  "retrieved_utc": "2026-12-07T21:01:09+00:00"
+ },
+ {
+  "name": "openalex_subfield_sim",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22numerical+simulation%22+OR+%22finite+element%22+OR+%22finite+difference%22+OR+%22spectral+element%22+OR+%22finite+volume%22%29&group_by=primary_topic.subfield.id&per_page=200",
+  "status": 200,
+  "sha256": "605f48c118e6a121a93c3da8c3a7237d29145703883d9816ff12856e68a47253",
+  "retrieved_utc": "2026-12-07T21:01:11+00:00"
+ },
+ {
+  "name": "openalex_subfield_surr",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22physics-informed+neural+network%22+OR+%22neural+operator%22+OR+DeepONet+OR+%28%28%22surrogate+model%22+OR+emulator%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29%29%29&group_by=primary_topic.subfield.id&per_page=200",
+  "status": 200,
+  "sha256": "dcb06be73fdd29025b6768dfa2ef2350562756db2225bc8ec71e69ade14c77eb",
+  "retrieved_utc": "2026-12-07T21:01:12+00:00"
+ },
+ {
+  "name": "openalex_surr_all_year",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Ctitle_and_abstract.search%3A%28%22physics-informed+neural+network%22+OR+%22neural+operator%22+OR+DeepONet+OR+%28%28%22surrogate+model%22+OR+emulator%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29%29%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "3627986f07bd412246977a783895848e97b2d17ca7abd7e16b2e8db8db1542ca",
+  "retrieved_utc": "2026-12-07T21:01:14+00:00"
+ },
+ {
+  "name": "openalex_surr_earth_year",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22physics-informed+neural+network%22+OR+%22neural+operator%22+OR+DeepONet+OR+%28%28%22surrogate+model%22+OR+emulator%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29%29%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "4b7784f3f3facc0ca687b47af3d3c9e284b8dd19f05379fa60a7556bdb43395d",
+  "retrieved_utc": "2026-12-07T21:01:15+00:00"
+ },
+ {
+  "name": "openalex_sim_all_year",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Ctitle_and_abstract.search%3A%28%22numerical+simulation%22+OR+%22finite+element%22+OR+%22finite+difference%22+OR+%22spectral+element%22+OR+%22finite+volume%22%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "7ce97b536d85490a823ffa4f54a7cd27c97f78caaf4c5f29e147392477134c7a",
+  "retrieved_utc": "2026-12-07T21:01:17+00:00"
+ },
+ {
+  "name": "openalex_sim_earth_year",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22numerical+simulation%22+OR+%22finite+element%22+OR+%22finite+difference%22+OR+%22spectral+element%22+OR+%22finite+volume%22%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "448daf69babcf4d3e5176b7751306a73b7fe8fac5cf31a9093a90a9b2e412f41",
+  "retrieved_utc": "2026-12-07T21:01:18+00:00"
+ },
+ {
+  "name": "datacite_all",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0",
+  "status": 200,
+  "sha256": "d618f5b6825747788ba2f0786fd33d71762b8901e515fb1106a269de0d7c0b4b",
+  "retrieved_utc": "2026-12-07T21:01:19+00:00"
+ },
+ {
+  "name": "datacite_earth_fos",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22",
+  "status": 200,
+  "sha256": "32a794049a20428d7874dbf7941923e24c0cc1a6fa068b5e23f09061b4e34bcb",
+  "retrieved_utc": "2026-12-07T21:01:20+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "badb140ef553fa2197c56e05bd179dfb454305149227e93d14d816fa4c86861b",
+  "retrieved_utc": "2026-12-07T21:01:22+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_fos",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22",
+  "status": 200,
+  "sha256": "d8d08479dd8f7bbeaecb01053f190d93249d9fd6485d632631397f6d45589350",
+  "retrieved_utc": "2026-12-07T21:01:23+00:00"
+ },
+ {
+  "name": "datacite_ml_all",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "2f9cb29187199dd3e6a5ad5e4e250388032a0820691865d644962bd5b6b60a24",
+  "retrieved_utc": "2026-12-07T21:01:25+00:00"
+ },
+ {
+  "name": "datacite_ml_earth_fos",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22",
+  "status": 200,
+  "sha256": "22dbb41759e01ad840f19a10bff8c247b101df33f5c1b55ee979a37992ab7e28",
+  "retrieved_utc": "2026-12-07T21:01:27+00:00"
+ },
+ {
+  "name": "datacite_disc_seismology",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22%29",
+  "status": 200,
+  "sha256": "5707cb3a2b163e3ae3bc378041ee1e0e8197d8061988611eaeafe1957b4cc34e",
+  "retrieved_utc": "2026-12-07T21:01:28+00:00"
+ },
+ {
+  "name": "datacite_disc_seismology_ml",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "bd42c04096c5f01f7650de54bd6635490ca0be1306ff49c6e83627458ec4bc00",
+  "retrieved_utc": "2026-12-07T21:01:30+00:00"
+ },
+ {
+  "name": "datacite_disc_seismology_aiready",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "ff3429d64039301bf540e53e2fc145f72c7b31554a643e2e2a734355e16a8550",
+  "retrieved_utc": "2026-12-07T21:01:31+00:00"
+ },
+ {
+  "name": "datacite_disc_geodesy_sar",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22%29",
+  "status": 200,
+  "sha256": "d37cc0f6edd88cf4a56b1febd87a6ae017e784d3781989fdace5bb86e06d879e",
+  "retrieved_utc": "2026-12-07T21:01:33+00:00"
+ },
+ {
+  "name": "datacite_disc_geodesy_sar_ml",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "a014187d25304224ff3e5e03c43e1dc6813352b962bef4b7d645f3d3380c5e82",
+  "retrieved_utc": "2026-12-07T21:01:34+00:00"
+ },
+ {
+  "name": "datacite_disc_geodesy_sar_aiready",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "452b68398d46adf902f45263a4d3bf320b3caf266b44fa77881535590dc0ed7b",
+  "retrieved_utc": "2026-12-07T21:01:36+00:00"
+ },
+ {
+  "name": "datacite_disc_optical_remote_sensing",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral%29",
+  "status": 200,
+  "sha256": "9a866c2259b63a97bdc703ab19501e573513537cf6706a440f5705aaa3b51ee8",
+  "retrieved_utc": "2026-12-07T21:01:37+00:00"
+ },
+ {
+  "name": "datacite_disc_optical_remote_sensing_ml",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "11989a0aa556c0daf27f34d84b682073ab580ebe603407fe64b11773684f17c4",
+  "retrieved_utc": "2026-12-07T21:01:39+00:00"
+ },
+ {
+  "name": "datacite_disc_optical_remote_sensing_aiready",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "d18498588d26b7bdb513d352d99616ad03fa6fb747fc0a88f4564ac0a6275fa3",
+  "retrieved_utc": "2026-12-07T21:01:40+00:00"
+ },
+ {
+  "name": "datacite_disc_weather_climate",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6%29",
+  "status": 200,
+  "sha256": "cdcc13da24f1b01cbd1bee1bbcfc5a85874c5a3d6be4111d0ebda551cf77be05",
+  "retrieved_utc": "2026-12-07T21:01:42+00:00"
+ },
+ {
+  "name": "datacite_disc_weather_climate_ml",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "13096e218452355a5a4013bdd66585aae3787adc3304c0bc3bd3a637d370ce39",
+  "retrieved_utc": "2026-12-07T21:01:43+00:00"
+ },
+ {
+  "name": "datacite_disc_weather_climate_aiready",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "7b2368bc96f200dadaac0d19e19e3372a83b363ee349e821ec670b4dbd1b357d",
+  "retrieved_utc": "2026-12-07T21:01:44+00:00"
+ },
+ {
+  "name": "datacite_disc_hydrology",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22%29",
+  "status": 200,
+  "sha256": "df6da01688ea427febdc29f5a2fd0f40417c48a1dc1f5d0b098ec86ed56c0905",
+  "retrieved_utc": "2026-12-07T21:01:45+00:00"
+ },
+ {
+  "name": "datacite_disc_hydrology_ml",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "b13b6d8a780c29e88bc97c83a0042603585b09bef5e5ca11f42dfa23d7835e5d",
+  "retrieved_utc": "2026-12-07T21:01:47+00:00"
+ },
+ {
+  "name": "datacite_disc_hydrology_aiready",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "a22ac72867c29f6874930da133646e7d30a1b63d1405a29bf6367652e6e670ec",
+  "retrieved_utc": "2026-12-07T21:01:48+00:00"
+ },
+ {
+  "name": "datacite_disc_ocean",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29",
+  "status": 200,
+  "sha256": "cafca58d5f2031debd0200c4a52466219304ca506e12c1941c3f080ce18b6b2a",
+  "retrieved_utc": "2026-12-07T21:01:51+00:00"
+ },
+ {
+  "name": "datacite_disc_ocean_ml",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "d39287eed0cef8f34039ec029ed132068cd25724775934a5d9c127b6c204c7e8",
+  "retrieved_utc": "2026-12-07T21:01:52+00:00"
+ },
+ {
+  "name": "datacite_disc_ocean_aiready",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "e33219e5753157ee082a3b7f1d181a5d214528bd60625d92804bf6f2200cd465",
+  "retrieved_utc": "2026-12-07T21:01:53+00:00"
+ },
+ {
+  "name": "datacite_disc_biomedicine",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28clinical+OR+medical+OR+patient+OR+genomics%29",
+  "status": 200,
+  "sha256": "279adf027bfb539e5c36e63c23431f2a3184bd1a68ce17bc4a9c2aecb497d667",
+  "retrieved_utc": "2026-12-07T21:01:54+00:00"
+ },
+ {
+  "name": "datacite_disc_biomedicine_ml",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28clinical+OR+medical+OR+patient+OR+genomics%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "9f8701e850b7dee3dd28ded5712f4fc087029f155b64dd23430e3e9c8ca58e8f",
+  "retrieved_utc": "2026-12-07T21:01:56+00:00"
+ },
+ {
+  "name": "datacite_disc_biomedicine_aiready",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28clinical+OR+medical+OR+patient+OR+genomics%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "d197116627b8b346556b8605f7d4725fda9dd7942e0787124eff6d0d8c6b5ac7",
+  "retrieved_utc": "2026-12-07T21:01:57+00:00"
+ },
+ {
+  "name": "datacite_disc_materials_chemistry",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28materials+OR+molecule+OR+%22crystal+structure%22%29",
+  "status": 200,
+  "sha256": "0b1e60a4032f8120f771974e490dd9dd693d98fcb6a8abab2556338f239caa6d",
+  "retrieved_utc": "2026-12-07T21:01:58+00:00"
+ },
+ {
+  "name": "datacite_disc_materials_chemistry_ml",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28materials+OR+molecule+OR+%22crystal+structure%22%29+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29",
+  "status": 200,
+  "sha256": "52a0d795409188a377c29e0b78ec16eb42190f38701bbc2fea29a285cd25a24c",
+  "retrieved_utc": "2026-12-07T21:01:59+00:00"
+ },
+ {
+  "name": "datacite_disc_materials_chemistry_aiready",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28materials+OR+molecule+OR+%22crystal+structure%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29",
+  "status": 200,
+  "sha256": "fe171b5a467dea5cd30932b7bdc6cab0f97c888489f0c45b9b7afbe7b429dfa8",
+  "retrieved_utc": "2026-12-07T21:02:01+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2016",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2016",
+  "status": 200,
+  "sha256": "a39050ff4423ff7c1aa4de1ce3d138e4230a1321c263f321e5e8cb2e8e43db50",
+  "retrieved_utc": "2026-12-07T21:02:02+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2017",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2017",
+  "status": 200,
+  "sha256": "afcfdb5be9860b40749f87534fb3b9e3475a0ade9f09b392073fc59f68c0bf51",
+  "retrieved_utc": "2026-12-07T21:02:03+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2018",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2018",
+  "status": 200,
+  "sha256": "ad4d7520af9079ab78cb4e91b7172b0f8ca30a3a63a632530f4974550e01357c",
+  "retrieved_utc": "2026-12-07T21:02:04+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2019",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2019",
+  "status": 200,
+  "sha256": "d418744051f3616e10d042b1e6f3e2462c224a59a2122f0684f116d353a3b5ab",
+  "retrieved_utc": "2026-12-07T21:02:07+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2020",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2020",
+  "status": 200,
+  "sha256": "cfbc242161cd0ff2bf73c4a173b2acb4f460215e759f442661d8d261f8948b8a",
+  "retrieved_utc": "2026-12-07T21:02:11+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2021",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2021",
+  "status": 200,
+  "sha256": "73435a713740663cf7d2820e3e65a32423d98f7c491fee040d50fb118f952e3e",
+  "retrieved_utc": "2026-12-07T21:02:12+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2022",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2022",
+  "status": 200,
+  "sha256": "2c54f3ff5b6bd774b0ff4fe1f2f5a7d22b3a7dbca623d959932754e27b72978e",
+  "retrieved_utc": "2026-12-07T21:02:14+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2023",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2023",
+  "status": 200,
+  "sha256": "f6e4eba1ff9ba6933a05bd4415112f5a79fbefcb7b57f28cd3ac46028295a9c4",
+  "retrieved_utc": "2026-12-07T21:02:15+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2024",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2024",
+  "status": 200,
+  "sha256": "51781b02dc1009d612bcc160245c66210bf1eaf83b86adf636e885e1b1309c21",
+  "retrieved_utc": "2026-12-07T21:02:16+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_all_2025",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29%29+AND+publicationYear%3A2025",
+  "status": 200,
+  "sha256": "b08da3880f7cab5e8be15077117d5f7692a27f52ba53bb3a55f1f305cea539f0",
+  "retrieved_utc": "2026-12-07T21:02:18+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2016",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2016",
+  "status": 200,
+  "sha256": "0872b84d84498d6c072e0844609228d053e227debb03a41c17c466664b096bf6",
+  "retrieved_utc": "2026-12-07T21:02:19+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2017",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2017",
+  "status": 200,
+  "sha256": "6c461ddbac3149b5793b18c3b537d497a7854b072ec9b8647c91d25249c065ce",
+  "retrieved_utc": "2026-12-07T21:02:20+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2018",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2018",
+  "status": 200,
+  "sha256": "9f8957ebe137935b96a8bc58d6dce201fa096bc9d2f3213eef2a385f1676d291",
+  "retrieved_utc": "2026-12-07T21:02:21+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2019",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2019",
+  "status": 200,
+  "sha256": "170acc81f789fe9e60c48c705fd890c5f35df5b0b8a72fd55be95cfdad392858",
+  "retrieved_utc": "2026-12-07T21:02:22+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2020",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2020",
+  "status": 200,
+  "sha256": "544bc22fefda49c494d4c579bf5bbbf3aa99eec9e410c729c20f09e23cab8a56",
+  "retrieved_utc": "2026-12-07T21:02:23+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2021",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2021",
+  "status": 200,
+  "sha256": "70989078f2de432393ed16661c74626214db17975b2e21f28f57974eeb46b277",
+  "retrieved_utc": "2026-12-07T21:02:24+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2022",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2022",
+  "status": 200,
+  "sha256": "66ba9fdee3ad174aa2344fb25f45fde6a5a0e0008abec6eb0f31baf21a488fa4",
+  "retrieved_utc": "2026-12-07T21:02:25+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2023",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2023",
+  "status": 200,
+  "sha256": "dfe9ad13747735cd6b8eba5e51a087b230473c17655553f58a9048d35c730aef",
+  "retrieved_utc": "2026-12-07T21:02:27+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2024",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2024",
+  "status": 200,
+  "sha256": "329d86353d0ddcc38bbac878959951a812df2b9f394518730bfe61385f7ea869",
+  "retrieved_utc": "2026-12-07T21:02:28+00:00"
+ },
+ {
+  "name": "datacite_ai_ready_earth_2025",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=0&query=%28%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+subjects.subject%3A%22FOS%3A+Earth+and+related+environmental+sciences%22%29+AND+publicationYear%3A2025",
+  "status": 200,
+  "sha256": "a3b4c2691a7d856a56f739d9fc9b3e2a0daee7e7b24207c775a485fd2304b75d",
+  "retrieved_utc": "2026-12-07T21:02:29+00:00"
+ },
+ {
+  "name": "hf_seismic_p1",
+  "url": "https://huggingface.co/api/datasets?search=seismic&limit=1000",
+  "status": 200,
+  "sha256": "7aed9f24999b6fa9871c3879347ca4e65bd6d2c26304967e3285f2993baae4a2",
+  "retrieved_utc": "2026-12-07T21:02:30+00:00"
+ },
+ {
+  "name": "hf_seismo_p1",
+  "url": "https://huggingface.co/api/datasets?search=seismo&limit=1000",
+  "status": 200,
+  "sha256": "a5a12ab8892f67e51708b6b6a4755dd928ce4864a49125c662b4156516e42fbc",
+  "retrieved_utc": "2026-12-07T21:02:30+00:00"
+ },
+ {
+  "name": "hf_earthquake_p1",
+  "url": "https://huggingface.co/api/datasets?search=earthquake&limit=1000",
+  "status": 200,
+  "sha256": "1e71c7ddd377353c1950d41796b683a69776624361d7eb9e928f370b6c8ebece",
+  "retrieved_utc": "2026-12-07T21:02:31+00:00"
+ },
+ {
+  "name": "hf_quake_p1",
+  "url": "https://huggingface.co/api/datasets?search=quake&limit=1000",
+  "status": 200,
+  "sha256": "d073768757daaa81869403ca8389dbbb91229da3815444c17d23841c1159d069",
+  "retrieved_utc": "2026-12-07T21:02:32+00:00"
+ },
+ {
+  "name": "hf_insar_p1",
+  "url": "https://huggingface.co/api/datasets?search=insar&limit=1000",
+  "status": 200,
+  "sha256": "c3dfec19ea0610c1a2de429f615b29049689382680da8147225f22212a74b621",
+  "retrieved_utc": "2026-12-07T21:02:33+00:00"
+ },
+ {
+  "name": "hf_gnss_p1",
+  "url": "https://huggingface.co/api/datasets?search=gnss&limit=1000",
+  "status": 200,
+  "sha256": "9d1559540ec10e146e3845f34fd99dc913bef044afcb53e4dc407e37e72e71d4",
+  "retrieved_utc": "2026-12-07T21:02:33+00:00"
+ },
+ {
+  "name": "hf_sar-_p1",
+  "url": "https://huggingface.co/api/datasets?search=sar-&limit=1000",
+  "status": 200,
+  "sha256": "6261e6f348af4b5235cfb5afa884fe762392306bb656f9fbc549514c21f66e8d",
+  "retrieved_utc": "2026-12-07T21:02:34+00:00"
+ },
+ {
+  "name": "hf_sar-_p2",
+  "url": "https://huggingface.co/api/datasets?search=sar-&limit=1000&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OTQxYWVjMDM4NGIwODVjOTU2ZjcxNzMifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D",
+  "status": 200,
+  "sha256": "f7636c74b344a6c0b68c4abfbce13581f71249ec81c368e6375fcaf0bd6cbdf6",
+  "retrieved_utc": "2026-12-07T21:02:35+00:00"
+ },
+ {
+  "name": "hf_sar-_p3",
+  "url": "https://huggingface.co/api/datasets?search=sar-&limit=1000&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2YThkZWI4MzA1ZDhhN2Q1ZWZiZTY2NjkifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D",
+  "status": 200,
+  "sha256": "2979ecd835b1c0c20d9db2a9bff7de7deeb3f1227b73d99abe1c826103bc6e42",
+  "retrieved_utc": "2026-12-07T21:02:36+00:00"
+ },
+ {
+  "name": "hf_geodes_p1",
+  "url": "https://huggingface.co/api/datasets?search=geodes&limit=1000",
+  "status": 200,
+  "sha256": "ce701eefcb1481e0ca6790a6761ef6dc21b474a658b685e832fb106889cd49cc",
+  "retrieved_utc": "2026-12-07T21:02:37+00:00"
+ },
+ {
+  "name": "hf_satellite_p1",
+  "url": "https://huggingface.co/api/datasets?search=satellite&limit=1000",
+  "status": 200,
+  "sha256": "82741daacdd89f3c30ace88af296a3a3a8e123650c792a8ea346e4edf6d1cb88",
+  "retrieved_utc": "2026-12-07T21:02:37+00:00"
+ },
+ {
+  "name": "hf_sentinel_p1",
+  "url": "https://huggingface.co/api/datasets?search=sentinel&limit=1000",
+  "status": 200,
+  "sha256": "478a3b98becff630bd5169218f15a25e38df581158d058e647527b8ce053311c",
+  "retrieved_utc": "2026-12-07T21:02:38+00:00"
+ },
+ {
+  "name": "hf_landsat_p1",
+  "url": "https://huggingface.co/api/datasets?search=landsat&limit=1000",
+  "status": 200,
+  "sha256": "61bfb58b50a860d631ea2770b292c5966adacbc1b5d59e8eac58b5658041078f",
+  "retrieved_utc": "2026-12-07T21:02:39+00:00"
+ },
+ {
+  "name": "hf_remote-sensing_p1",
+  "url": "https://huggingface.co/api/datasets?search=remote-sensing&limit=1000",
+  "status": 200,
+  "sha256": "6472b256e23ffd99ed5835c927f16d45abff737d26cd52e8f246a24fbbf1b9d4",
+  "retrieved_utc": "2026-12-07T21:02:40+00:00"
+ },
+ {
+  "name": "hf_remote_sensing_p1",
+  "url": "https://huggingface.co/api/datasets?search=remote_sensing&limit=1000",
+  "status": 200,
+  "sha256": "6472b256e23ffd99ed5835c927f16d45abff737d26cd52e8f246a24fbbf1b9d4",
+  "retrieved_utc": "2026-12-07T21:02:40+00:00"
+ },
+ {
+  "name": "hf_remotesensing_p1",
+  "url": "https://huggingface.co/api/datasets?search=remotesensing&limit=1000",
+  "status": 200,
+  "sha256": "f4c89ffe364469a0e1db6c715e272567d1d65f6dc6d9bb20e9b14368fcf6a4a0",
+  "retrieved_utc": "2026-12-07T21:02:41+00:00"
+ },
+ {
+  "name": "hf_weather_p1",
+  "url": "https://huggingface.co/api/datasets?search=weather&limit=1000",
+  "status": 200,
+  "sha256": "fa0bc82c23492336308d60564efe3bdd17fd3d1d6184b6bb2a99f2d28a7827ce",
+  "retrieved_utc": "2026-12-07T21:02:42+00:00"
+ },
+ {
+  "name": "hf_climate_p1",
+  "url": "https://huggingface.co/api/datasets?search=climate&limit=1000",
+  "status": 200,
+  "sha256": "74bae99fc7e447775e05bad04c3c0743f2f4fdc4e8c80feb137b5b399282575a",
+  "retrieved_utc": "2026-12-07T21:02:43+00:00"
+ },
+ {
+  "name": "hf_era5_p1",
+  "url": "https://huggingface.co/api/datasets?search=era5&limit=1000",
+  "status": 200,
+  "sha256": "d70e4fbb2d879afe0446d70c6fa621d948f7ce69d2dd97459c74cc6436cf5a90",
+  "retrieved_utc": "2026-12-07T21:02:43+00:00"
+ },
+ {
+  "name": "hf_cmip_p1",
+  "url": "https://huggingface.co/api/datasets?search=cmip&limit=1000",
+  "status": 200,
+  "sha256": "fe585faa491ce788974635a43e46a8885d108e121f4377242960a293be9f7f5d",
+  "retrieved_utc": "2026-12-07T21:02:44+00:00"
+ },
+ {
+  "name": "hf_hydro_p1",
+  "url": "https://huggingface.co/api/datasets?search=hydro&limit=1000",
+  "status": 200,
+  "sha256": "2518fb3c7bbb5a916e3570323932c1ba4edad2c80fd7d0ee7fe5ca543a577e0a",
+  "retrieved_utc": "2026-12-07T21:02:45+00:00"
+ },
+ {
+  "name": "hf_streamflow_p1",
+  "url": "https://huggingface.co/api/datasets?search=streamflow&limit=1000",
+  "status": 200,
+  "sha256": "c8a0904e16f6e09e72faee5d3644ca2204164e291e40be2cddfef6e91d371b08",
+  "retrieved_utc": "2026-12-07T21:02:46+00:00"
+ },
+ {
+  "name": "hf_flood_p1",
+  "url": "https://huggingface.co/api/datasets?search=flood&limit=1000",
+  "status": 200,
+  "sha256": "9a2aa0afc9663985213573d1fd0ead02dcd9a79acb724eeb7d1123e6171d25a6",
+  "retrieved_utc": "2026-12-07T21:02:47+00:00"
+ },
+ {
+  "name": "hf_ocean_p1",
+  "url": "https://huggingface.co/api/datasets?search=ocean&limit=1000",
+  "status": 200,
+  "sha256": "a991989bd6c888fbff476c7779d6e7431bea80779b1e9a1a61702de45c42abbc",
+  "retrieved_utc": "2026-12-07T21:02:47+00:00"
+ },
+ {
+  "name": "hf_marine_p1",
+  "url": "https://huggingface.co/api/datasets?search=marine&limit=1000",
+  "status": 200,
+  "sha256": "a678a125604da315d15f0596b37c252fa82db8eb3198ad45514b0bfcbc235be7",
+  "retrieved_utc": "2026-12-07T21:02:48+00:00"
+ },
+ {
+  "name": "hf_medical_p1",
+  "url": "https://huggingface.co/api/datasets?search=medical&limit=1000",
+  "status": 200,
+  "sha256": "8bfd9d20ca99b9f93bc7127e3ed8c14cbc7742defd53a2c6bfe639caee073572",
+  "retrieved_utc": "2026-12-07T21:02:49+00:00"
+ },
+ {
+  "name": "hf_medical_p2",
+  "url": "https://huggingface.co/api/datasets?search=medical&limit=1000&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2N2JhMzdkMjk4MWQxMzVjYzNlNzZlNmEifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D",
+  "status": 200,
+  "sha256": "39ee110fba3ddf9862a98505244f8fb4687f44261961b189848c5943c5781718",
+  "retrieved_utc": "2026-12-07T21:02:50+00:00"
+ },
+ {
+  "name": "hf_medical_p3",
+  "url": "https://huggingface.co/api/datasets?search=medical&limit=1000&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OTQ0YmUyNzNlMjNiMGY3NzhjMzYyMWMifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D",
+  "status": 200,
+  "sha256": "d15b54a2ae1b07542a1d79d515a62931bd295b0d0e812c20d3229e57f886a859",
+  "retrieved_utc": "2026-12-07T21:02:51+00:00"
+ },
+ {
+  "name": "hf_medical_p4",
+  "url": "https://huggingface.co/api/datasets?search=medical&limit=1000&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2YThiMDc3ZTlkNTRiMDNkMmEzMTk1NDcifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D",
+  "status": 200,
+  "sha256": "b64cfbd859dca0a1e58dd874501a90f8629385c8b7f0881e4637019a347bd97d",
+  "retrieved_utc": "2026-12-07T21:02:51+00:00"
+ },
+ {
+  "name": "hf_clinical_p1",
+  "url": "https://huggingface.co/api/datasets?search=clinical&limit=1000",
+  "status": 200,
+  "sha256": "ce2ded0bf25e2b6ff2ed307cb5e1501bd467af109636f6b42bc90d249ec4c526",
+  "retrieved_utc": "2026-12-07T21:02:52+00:00"
+ },
+ {
+  "name": "hf_clinical_p2",
+  "url": "https://huggingface.co/api/datasets?search=clinical&limit=1000&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OWMzNWU2MjJkMzdkZmRiNzc1NDRiMjUifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D",
+  "status": 200,
+  "sha256": "ddb8895e3a19fbd0bfa071d97fb8fe2c9c74dd10b4b77fd6b1bd063847232b16",
+  "retrieved_utc": "2026-12-07T21:02:53+00:00"
+ },
+ {
+  "name": "hf_radiology_p1",
+  "url": "https://huggingface.co/api/datasets?search=radiology&limit=1000",
+  "status": 200,
+  "sha256": "a374ffdf4ac1d0a252a0e145b3c9ee271ee266656dfef7d6f273f318f9694dde",
+  "retrieved_utc": "2026-12-07T21:02:54+00:00"
+ },
+ {
+  "name": "hf_molecul_p1",
+  "url": "https://huggingface.co/api/datasets?search=molecul&limit=1000",
+  "status": 200,
+  "sha256": "ee32d601bcade3ad171edbd83cf527360be86811dc68aa4f4ada70d513b9426e",
+  "retrieved_utc": "2026-12-07T21:02:55+00:00"
+ },
+ {
+  "name": "hf_chemistry_p1",
+  "url": "https://huggingface.co/api/datasets?search=chemistry&limit=1000",
+  "status": 200,
+  "sha256": "07db5dda489a1be2ffd44aef5e9028b3a71b4485791835a34fc014ea9dd7966f",
+  "retrieved_utc": "2026-12-07T21:02:56+00:00"
+ },
+ {
+  "name": "hf_materials_p1",
+  "url": "https://huggingface.co/api/datasets?search=materials&limit=1000",
+  "status": 200,
+  "sha256": "d3f7384db611f5b661551796c4906082e9fc37e29e206bd4d1116be0ca2ed40c",
+  "retrieved_utc": "2026-12-07T21:02:57+00:00"
+ },
+ {
+  "name": "openalex_abs_all",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Chas_abstract%3Atrue&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "c5146231e101720382694fe804bd4f75114b86ee01d7b5c364e902cc78ce2e38",
+  "retrieved_utc": "2026-12-07T21:02:58+00:00"
+ },
+ {
+  "name": "openalex_abs_earth",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Chas_abstract%3Atrue%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "86fc5b219cc1e85c6b1f2fca3922c05e8185becf4dd20a6855688c512fbb2718",
+  "retrieved_utc": "2026-12-07T21:02:59+00:00"
+ },
+ {
+  "name": "openalex_abs_ml_all",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Chas_abstract%3Atrue%2Ctitle_and_abstract.search%3A%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "c411d3cfeadec8f8785784b9e537b524b01c9e60ef5050ea24098beba82a6b74",
+  "retrieved_utc": "2026-12-07T21:03:00+00:00"
+ },
+ {
+  "name": "openalex_abs_ml_earth",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Chas_abstract%3Atrue%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29&group_by=publication_year&per_page=200",
+  "status": 200,
+  "sha256": "043afaf4616676f9f65fd4909559c169d977f71590425916dda8eb03472a63a0",
+  "retrieved_utc": "2026-12-07T21:03:02+00:00"
+ },
+ {
+  "name": "openalex_abs_sub",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Chas_abstract%3Atrue%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23&group_by=primary_topic.subfield.id&per_page=200",
+  "status": 200,
+  "sha256": "fa47e2c5ad140ff634c30587617d1c3795b731b193249da4e271fb6a920f8d2e",
+  "retrieved_utc": "2026-12-07T21:03:03+00:00"
+ },
+ {
+  "name": "openalex_abs_sub_ml",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle%2Chas_abstract%3Atrue%2Cprimary_topic.field.id%3Afields%2F19%7Cfields%2F23%2Ctitle_and_abstract.search%3A%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22neural+network%22%29&group_by=primary_topic.subfield.id&per_page=200",
+  "status": 200,
+  "sha256": "47f9028147d976b8fad2ed94adba19f89c1ecd7c4004238a9a6f463c21c0253f",
+  "retrieved_utc": "2026-12-07T21:03:05+00:00"
+ }
+]

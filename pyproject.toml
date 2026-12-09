@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "geoscience-ai-readiness"
-version = "0.4.0"
-description = "Evidence-first geoscience AI-readiness literature tools, rubric and reproducible figures"
+version = "0.5.0"
+description = "Measuring the AI readiness of the geosciences: technical report, frozen data, readiness instrument and audit scripts"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}

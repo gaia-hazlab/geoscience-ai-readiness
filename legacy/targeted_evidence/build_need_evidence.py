@@ -28,7 +28,7 @@ add('D02', 'Distributed Acoustic Sensing Research Coordination Network (DAS RCN)
  'Depositor description; report §2.3 Community Surveys, printed page 8, indexed PDF passage',
  'Respondents also indicated that training and support of experimental design and data processing and storage continue to be needed.',
  'Community coordination report / capstone workshop synthesis; repeats the D01 survey',
- 'Records multi-community needs and continuity of access, storage and processing priorities through the RCN; useful Flagship stewardship and support rationale.',
+ 'Records multi-community needs and continuity of access, storage and processing priorities through the RCN.',
  'Not an independent second survey. Report rounds 95 responses to ~100. Do not add D01/D02 respondent counts. Published record describes June 2023 capstone process, but a capstone participant/institution count was not verified. No AI-ready-data preference percentage was measured.',
  'Approximately a dozen working groups, community forums, training activities and a DAS instrument collaborative; these are infrastructure/community foundations, not commitments to this proposal.',
  'Report says mailing list eventually exceeded 500; ~100 survey responses, 60% early-career, 90% considering DAS within five years. Prefer original D01 N=95 when quoting the survey. Verified participation breadth includes geomorphology, cryosphere, hydrology and volcanology.',
@@ -50,7 +50,7 @@ add('D04', 'SeisBench: A Toolbox for Machine Learning in Seismology', 2022,
  'quality controlled benchmark datasets that contain representative class distributions are vital.',
  'Peer-reviewed software/framework paper; primary author preprint abstract used for passage',
  'Direct need for representative benchmarks and common model/data access. Supports measuring class coverage, distributions and loading burden as readiness dimensions.',
- 'Passage verified in author preprint abstract, not re-read in publisher version. Existing SeisBench already standardizes model/data access: proposal must complement it, not erase it.',
+ 'Passage verified in author preprint abstract, not re-read in publisher version. Existing SeisBench already standardizes model/data access.',
  'SeisBench common API, models, datasets, preprocessing and augmentation. Published journal record DOI verified separately.',
  'No quantitative user-demand estimate extracted. Repository citation counts intentionally not used as adoption evidence.',
  'KIT primary institutional records: preprint https://publikationen.bibliothek.kit.edu/1000146910 and published article https://publikationen.bibliothek.kit.edu/1000146886.')
@@ -129,7 +129,7 @@ add('D11', 'EarthVerse: Benchmarking Scientific Agents Across Dynamic Earth Syst
  'Primary arXiv versioned abstract read. Version and DOI verified; do not treat current GitHub mutable state as versioned paper evidence.')
 
 doc = {
- 'date': date, 'purpose': 'Targeted auditable evidence sample for Section 1.2; not a systematic review or representative prevalence estimate',
+ 'date': date, 'purpose': 'Targeted auditable evidence sample of documented community need; not a systematic review or representative prevalence estimate',
  'method': 'Targeted primary-source searches across DAS metadata/data management, ML seismology benchmarks, hydrology, geodetic event/noise records, food-system expert priorities and Earth-science agent evaluation. Need statements screened and surrounding scope checked. Discussion quoted only where open full text was directly read. RCN report passage transparently labeled indexed primary-PDF retrieval.',
  'independence': 'D01 and D02 are the same 2022 DAS survey process; do not count as two independent samples.',
  'sources': rows
@@ -154,15 +154,11 @@ refs = [
 ]
 (OUT/'Community_Need_Recommended_New_References_2026-10-21.json').write_text(json.dumps(refs,ensure_ascii=False,indent=2)+'\n')
 
-summary = '''Community need: verified evidence and proposed short insert — October 21, 2026
+summary = '''Community need: verified evidence — October 21, 2026
 
 The strongest quantitative evidence is an existing DAS community survey, not keyword-publication growth. Aderhold, Tyler and Roth (May 2022) report 95 responses to a ten-question anonymous survey; 90% anticipated DAS use for research or teaching within five years. This is prospective adoption of a sensing technology, not a percentage asking for AI-ready datasets. The useful direct need evidence is the discussion: some open comments requested common data/metadata and handling/distribution support. No count of such comments is reported. Seismology is overrepresented, data-resource questions may have confused some participants, and this self-selected sample cannot estimate global demand. The 2025 RCN final report recaps the same survey; never add the two response counts.
 
-A second independent community process is already in our bibliography: Mehrabi et al. (2022), 69 food-system experts, 179 submitted questions prioritized to 50. Discussion explicitly calls for granular data, improved maps/predictions, stronger ground validation and governance. This supports the impact-data rationale, not an endorsement of this proposal or of a particular AI standard.
-
-Suggested ~120-word Section 1.2 insert (all claims traceable; adjust length to available space):
-
-Community need extends beyond archive growth. A 2022 DAS RCN survey received 95 responses; 90% anticipated using DAS for research or teaching within five years, while open comments requested common data/metadata and data-handling support (Aderhold et al., 2022). This self-selected survey measures prospective DAS use, not demand for our release. Cross-experiment integration and reuse motivate the existing DAS metadata standard (Lai et al., 2024). Hydrology offers a successful precedent: Caravan standardized seven regional collections spanning 6,830 catchments (Kratzert et al., 2023). In impact science, a 69-expert exercise identified needs for granular data, better maps and prediction (Mehrabi et al., 2022). Our contribution tests which enhancements make linked holdings useful for these communities and transferable to new scientific settings.
+A second independent community process is already in our bibliography: Mehrabi et al. (2022), 69 food-system experts, 179 submitted questions prioritized to 50. Discussion explicitly calls for granular data, improved maps/predictions, stronger ground validation and governance. This supports the impact-data rationale, not an endorsement of a particular AI standard.
 
 Dimensions warranted by the evidence:
 1. Independent physical units and effective sample counts, not bytes or overlapping-window totals alone.
@@ -176,9 +172,9 @@ Dimensions warranted by the evidence:
 9. Reproducible access/loader performance and cost; data actually read versus source archive size.
 10. Outcome metrics: independent user task completion, qualified use/reuse, contributions and scientific generalization, not downloads alone.
 
-Existing resources that must stay visible: SeisBench; FDSN/DAS-RCN metadata; the campus DAS event dataset; Caravan/CAMELS; OpenFWI; GNSS archives/COMCAT; EarthSE and EarthVerse. These sources delimit what is genuinely missing. OpenFWI’s controlled-source acoustic simulations are complementary evidence, not proof of need for every proposed rupture/wavefield release. EarthVerse already has executable heterogeneous Earth-event agent tasks; our distinction must be linked project holdings, fresh protected simulations, controlled physical workflow tests and independently reproducible scoring.
+Existing resources that must stay visible: SeisBench; FDSN/DAS-RCN metadata; the campus DAS event dataset; Caravan/CAMELS; OpenFWI; GNSS archives/COMCAT; EarthSE and EarthVerse. These sources delimit what is genuinely missing. OpenFWI’s controlled-source acoustic simulations are complementary evidence, not proof of need for every rupture/wavefield release. EarthVerse already has executable heterogeneous Earth-event agent tasks.
 
 Not established in this audit: a population percentage demanding AI-ready Earth datasets; a growth rate for use of a named holding; unique users; committed adopters; a verified current volume/sample count for proposed holdings. A separate bibliometric analysis must distinguish subject growth, citations, and independently validated dataset usage, exclude incomplete 2026 from full-year growth estimates, and document denominators, query versions, abstract coverage and full-text eligibility. No endorsement inferred from a paper or citation.
 '''
-(OUT/'Community_Need_Synthesis_and_PD_Insert_2026-10-21.txt').write_text(summary)
+(OUT/'Community_Need_Synthesis_2026-10-21.txt').write_text(summary)
 print(json.dumps({'sources':len(rows),'max_quote_words':max(r['quote_word_count'] for r in rows),'new_references':len(refs),'files':[p.name for p in OUT.glob('*') if p.is_file()]},indent=2))

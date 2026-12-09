@@ -1,18 +1,21 @@
-# Geoscience AI-readiness research toolkit
+# Measuring the AI readiness of the geosciences: technical report, data and toolkit
 
-**Version 0.4.0 · October 30, 2026** · Marine Denolle, University of Washington.
+**Version 0.5.0 · December 8, 2026** · Marine Denolle, University of Washington.
 
-Collected code used or prepared for the proposal's investigation of data
-readiness, multimodal research and AI adoption. Includes the metascience analysis
-extension, an earlier retrieval prototype, task-conditioned readiness instrument,
-historical analyses, plotting code, frozen public inputs and reference figures.
-This is a repository-ready package; it does not publish a repository or launch
-a literature study.
+A technical report on the AI readiness of the geosciences
+([docs/report/ai_readiness_solid_earth.html](docs/report/ai_readiness_solid_earth.html)),
+the frozen hash-checked snapshots and query receipts behind it, and the scripts that
+compute its numbers. The repository also holds a task-conditioned readiness
+instrument, an audit of records labeled AI-ready, a semantic screen of distributed
+acoustic sensing (DAS) abstracts, and the figure code and data of a Commentary in
+preparation for JGR: Machine Learning and Computation.
 
-**Evidence status:** the completed quantitative result is a frozen OpenAlex DAS
-publication-activity series. The broader multimodality/AI/deep-learning/foundation-
-model review **has not been run on a reviewed corpus**. No measured field-wide
-AI-readiness score or adoption trend is supplied. Test fixtures are synthetic.
+**Evidence status:** the report's literature numbers are OpenAlex keyword counts
+(ML mentions in titles and abstracts, DAS publication activity), not measured
+adoption. The model coding of the DAS screen and of the AI-ready audit is
+**unvalidated** until the human coding sheets are returned. The human-reviewed,
+full-text adoption study designed in `protocols/` **has not been run**. No
+field-wide AI-readiness score is supplied. Test fixtures are synthetic.
 
 ## Contents
 
@@ -26,6 +29,10 @@ AI-readiness score or adoption trend is supplied. Test fixtures are synthetic.
 | `protocols/` | Proposed study design/codebook; some planned analyses remain unimplemented. |
 | `integration/metascience_support/` | Optional retrieval/semantic-coding snapshot with its own provenance. Not installed/run by default. |
 | `legacy/` | Original exploratory analysis and targeted evidence assembler, preserved for audit, not new inference. |
+| `docs/report/`, `docs/archive_readiness_2026-10-30/`, `notebooks/` | Technical report, its sourced tables and receipts, and the notebooks that run its analyses. |
+| `scripts/` | Report and figure builds, live re-query, ML-rate counts, DAS screen checks, AI-ready audit (harvest, frame, summary, validation sheet), release packaging and Overleaf sync. |
+| `paper/jgrmlc_commentary/` | Commentary in preparation. Its figure code, data and grade tables (`figures/`) are in the release; the manuscript text is kept out of the release archive. |
+| `docs/requery_2026-12-07/`, `docs/archive_offerings_2026-12-07/`, `docs/ai_ready_audit_2026-12-07/` | Dated summaries: live re-query against the frozen counts, what archives offer under an AI-ready or analysis-ready label, and the AI-ready audit (harvest totals, model-coding summary not yet validated by a person, validation design). |
 | `provenance/`, `docs/` | Source hashes, interpretation, status and validation receipts. |
 
 ## Install and reproduce the completed figure
@@ -117,8 +124,9 @@ python standalone/literature_study.py harvest \
 ```
 
 The dry run makes no network call and reports unresolved source IDs. Historical
-API syntax/limits must be checked before new retrieval. No acquisition or model
-job was launched for this release. Optional metascience clients can retrieve
+API syntax/limits must be checked before new retrieval. This release includes one
+harvest, one live re-query and the model coding of the AI-ready audit (7 December 2026,
+summaries in `docs/`); the default package runs no acquisition or model job. Optional metascience clients can retrieve
 content or spend model credits when explicitly run; the default package never
 imports them or loads credentials. See their separate README.
 
@@ -146,8 +154,8 @@ python -m aidatasets_figures --out build/figures
 
 The first runs the figure, preferred-analysis and standalone suites, without
 retrieval or model execution. The second checks release-file hashes; use it before
-editing. Current checks are recorded in
-`provenance/release_validation_2026-10-30.json`; earlier receipts are historical.
+editing. The latest recorded checks are in
+`provenance/release_validation_2026-11-06.json`; earlier receipts are historical.
 Optional Matplotlib rendering status is recorded separately.
 
 ## GitHub and citation
@@ -155,15 +163,21 @@ Optional Matplotlib rendering status is recorded separately.
 The repository is hosted at <https://github.com/gaia-hazlab/geoscience-ai-readiness>.
 Python sources, tests, frozen inputs, the pixi manifest and lock file, and citation
 metadata are under version control. The ignore file excludes environments,
-credentials, working corpora and generated outputs. No emails, budgets, personnel disclosures, author proposal text,
-private partner inventories or article PDFs are included.
+credentials, working corpora and generated outputs. No budgets, personnel disclosures, author proposal text,
+private partner inventories or article PDFs are included. The author e-mail addresses in the Commentary
+manuscript under `paper/` stay out of the release archives (`.gitattributes`, `export-ignore`).
+`pixi.toml` carries the maintainer e-mail as package metadata (`pyproject.toml` carries the name only);
+this is the only personal data in the release archive.
 
-`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.4.0. Tag a
-release and archive it on Zenodo if a DOI is wanted; no DOI has been registered.
+`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.5.0. Each GitHub
+release is archived on Zenodo through the GitHub integration and filed in the
+gaia-hazlab community. The DOI is added here and in the citation files after the
+first archive.
 
-> Denolle, M. (2026). *Geoscience AI-readiness research toolkit* (Version 0.4.0)
-> [Computer software].
+> Denolle, M. (2026). *Measuring the AI readiness of the geosciences: technical
+> report, data and toolkit* (Version 0.5.0) [Computer software].
+> https://github.com/gaia-hazlab/geoscience-ai-readiness. DOI added after archiving.
 
-Append the real repository URL or release DOI once available. Cite OpenAlex
-separately for DAS inputs. A software citation does not establish execution of
-the broader study. See `LICENSE` and `THIRD_PARTY_NOTICES.md` for licensing.
+Cite OpenAlex separately for DAS inputs. A software citation does not establish execution of
+the broader study. See `LICENSE` and `THIRD_PARTY_NOTICES.md` for licensing. The Commentary figures and figure data in
+`paper/jgrmlc_commentary/figures/` are CC BY 4.0 (that folder's `LICENSE`); the code is MIT.

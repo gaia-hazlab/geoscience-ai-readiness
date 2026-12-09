@@ -14,6 +14,9 @@ The report uses a shared editorial style in `scripts/figure_style.py`, applied b
   Missing volumes remain written statements, never zero-valued points.
 - Titles describe the available evidence. Keyword mentions are not measured
   adoption; the DAS semantic screen remains an explicitly unvalidated draft.
+- Text sizes are set for the report column (868 px at most): labels and annotations at least
+  11 pt, source notes 10 pt. Two-panel figures stack vertically rather than side by side, so a
+  figure is not shrunk until its text is unreadable.
 - Sources sit in a separate band beneath each plot. Tight export bounds retain
   long labels. PNGs are 300 dpi; SVG and PDF retain vector marks and text.
 

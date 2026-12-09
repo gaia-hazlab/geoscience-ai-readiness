@@ -2,7 +2,7 @@
 
 `frame.kind: "topic"` harvests every work whose title or abstract matches a
 quoted phrase, one query per year, with the listed `types`. It exists for the
-DAS adoption quantity of the proposal's Comment 4; `config.das_topic.json` is
+DAS adoption measurement; `config.das_topic.json` is
 that frame (2020-2025, articles and reviews, the same filter as the frozen
 2026-10-21 counts in `data/openalex/2026-10-21/`). A topic frame is a
 query-conditioned corpus: the manifest and the sample design are labeled
@@ -126,4 +126,4 @@ A next independent agent can resolve journal identities and propose a balanced f
 - [Works attributes](https://help.openalex.org/data/works/attributes/): inverted-index abstracts and metadata fields.
 - [Full-text access](https://help.openalex.org/access/fulltext/): separate content endpoints and terms, not invoked here.
 
-Documentation was reviewed for this proposal task on 2026-10-21; verify again before live acquisition. Search syntax and limits can change. The prior proposal's dated OpenAlex pilot is a separate frozen historical receipt and is not a live test of this new scaffold.
+Documentation was reviewed for this task on 2026-10-21; verify again before live acquisition. Search syntax and limits can change. The earlier dated OpenAlex pilot is a separate frozen historical receipt and is not a live test of this new scaffold.

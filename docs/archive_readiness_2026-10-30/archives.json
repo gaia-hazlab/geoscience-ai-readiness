@@ -1,6 +1,6 @@
 {
  "retrieved": "2026-10-30",
- "method": "Subagent web research of agency pages, annual reports and papers. Values as stated; projections flagged. Quotes in 'quote' were read from the source text where 'checked_in_text' is true, otherwise taken from a page summary and need checking before citation. Rows with 'retrieved': '2026-11-06' were added that day from page summaries (checked_in_text false). The 91 PB Copernicus figure covers all Sentinel missions; no per-mission volume was found in readable sources (the CDSE 2024 and 2025 and Sentinel Data Access 2023 report PDFs exceeded the fetch limit and were not read).",
+ "method": "Subagent web research of agency pages, annual reports and papers. Values as stated; projections flagged. Quotes in 'quote' were read from the source text where 'checked_in_text' is true, otherwise taken from a page summary and need checking before citation. Rows with 'retrieved': '2026-11-06' were added that day from page summaries (checked_in_text false). The 91 PB Copernicus figure covers all Sentinel missions; no per-mission volume was found in readable sources (the CDSE 2024 and 2025 and Sentinel Data Access 2023 report PDFs exceeded the fetch limit and were not read). The two ERA5 volume rows were re-read in their source text on 2026-11-10 (checked_on).",
  "archives": [
   {
    "archive": "NASA EOSDIS (Earthdata), incl. cloud copies",
@@ -136,7 +136,9 @@
    "projection": false,
    "source_url": "https://confluence.ecmwf.int/spaces/CKB/pages/129135000/How+to+download+ERA5",
    "quote": "Due to the vast volume of these datasets (currently about 10petabyte)",
-   "checked_in_text": false
+   "checked_in_text": true,
+   "checked_on": "2026-11-10",
+   "note": "Read in the page text on 2026-11-10. 'These datasets' are ERA5-complete and ERA5.1-complete: raw output on the native grid with model levels and full wave spectra, held on the MARS tape archive. The same paragraph also mentions ERA5-Land, so the figure may include it."
   },
   {
    "archive": "CMIP6 on ESGF, distinct",
@@ -229,9 +231,10 @@
    "projection": false,
    "source_url": "https://github.com/google-research/arco-era5",
    "quote": "The total ERA5 dataset is about 5 petabytes in size.",
-   "checked_in_text": false,
+   "checked_in_text": true,
    "retrieved": "2026-11-06",
-   "weak": "disagrees with the ECMWF figure of about 10 PB; both kept"
+   "weak": "read in the README text on 2026-11-10; likely stale: the same paragraph dates ERA5 from 1979 (the record now starts in 1940) and the ARCO model-level copy alone is 5.88 PB; disagrees with the ECMWF figure of about 10 PB",
+   "checked_on": "2026-11-10"
   }
  ]
 }

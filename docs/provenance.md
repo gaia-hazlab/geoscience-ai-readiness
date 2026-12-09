@@ -86,5 +86,34 @@ review into results. The wider public exploratory inputs are quarantined in
 
 `provenance/source_manifest.json` maps copied files to original relative paths
 and hashes, with intentional derivative changes recorded. The integration
-snapshot records source commit and hashes separately. `SHA256SUMS.txt` verifies
+snapshot records source commit and hashes separately. Its `release_sha256` values are
+those of the 0.3.0 import (29 October 2026). Files changed since then are
+verified by `SHA256SUMS.txt`, not by this manifest. On 8 December 2026, before
+release 0.5.0, proposal-specific wording (a drafted proposal paragraph, section
+references and review-comment labels) was removed from
+`legacy/targeted_evidence/` (the builder script and its CSV and JSON outputs),
+`legacy/README.md`, `standalone/README.md`, `standalone/config.das_topic.json` and
+`docs/semantic_scan_workflow_2026-10-29.md`. The evidence rows, sources and quotes
+are unchanged. `SHA256SUMS.txt` verifies
 the full prepared release except the checksum file itself.
+
+## December 7 public summaries of private runs
+
+Three run folders of 7 December 2026 stay under the gitignored `runs/`. Their public
+summaries, which the 0.5.0 CHANGELOG and the Commentary's README cite, are in `docs/`:
+
+- `docs/requery_2026-12-07/`: live re-query of OpenAlex, DataCite and Hugging Face
+  against the frozen counts, from `scripts/requery_check.py --with-hf`. Comparison
+  table, live counts, summary and the 109 request receipts.
+- `docs/archive_offerings_2026-12-07/`: what 126 archive rows offer for AI and ML use,
+  with stated volume and source URL. Compiled by web-reading agents, not by a script
+  in `scripts/`; the kind per row is not checked by a person.
+- `docs/ai_ready_audit_2026-12-07/`: harvest totals and the 21 request receipts of
+  `scripts/ai_ready_audit_harvest.py`, the summary of the model coding of 253 records
+  (`coding_summary.json`, not yet validated by a person) and the stratified 40-record
+  validation design. Per-record text and codes stay private.
+
+Excluded from all three: raw responses, harvested records, per-record text, the audit
+frame and screen, Hugging Face top-download lists, page quotes, and any key or e-mail.
+Receipt URLs were checked for key, token and e-mail parameters; none carried one.
+Each folder README names the command, the date and the source file of every number.

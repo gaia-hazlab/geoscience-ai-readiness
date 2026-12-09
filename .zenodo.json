@@ -1,19 +1,35 @@
 {
-  "title": "Geoscience AI-readiness research toolkit",
+  "title": "Measuring the AI readiness of the geosciences: technical report, data and toolkit",
   "upload_type": "software",
-  "description": "Evidence-first literature-study tools, task-conditioned instrument, frozen DAS publication-activity analysis and reproducible figures. The broad reviewed-corpus study is not yet run.",
+  "description": "Technical report (docs/report/ai_readiness_solid_earth.html, also served at the repository's GitHub Pages site), frozen hash-checked snapshots and query receipts, and the scripts that compute every number in it: ML adoption in the literature, archive volumes against curated benchmarks and whole-record cloud copies, simulation corpora, dataset platforms, a task-conditioned readiness instrument, a semantic screen of distributed acoustic sensing literature, and an audit of records labeled AI-ready. Also holds the figure code, input data and grade tables of a Commentary in preparation for JGR: Machine Learning and Computation (paper/jgrmlc_commentary/figures/). The Commentary manuscript text is not part of this archive. The Commentary figures and their data (paper/jgrmlc_commentary/figures/) are licensed CC BY 4.0 (see the LICENSE file in that folder); everything else is MIT.",
   "creators": [
     {
       "name": "Denolle, Marine",
       "affiliation": "University of Washington"
     }
   ],
-  "version": "0.4.0",
+  "communities": [
+    {
+      "identifier": "gaia-hazlab"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gaia-hazlab/geoscience-ai-readiness",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "version": "0.5.0",
   "license": "mit",
   "keywords": [
     "geoscience",
     "AI readiness",
-    "multimodal research",
-    "literature analysis"
+    "analysis-ready data",
+    "cloud archives",
+    "machine learning",
+    "distributed acoustic sensing",
+    "research data audit",
+    "reproducible figures"
   ]
 }

@@ -1,0 +1,89 @@
+task_id,criterion,readiness_percent,basis
+T1,A1,75,PROPOSED. Sources and license documented; versioning partial
+T1,A2,50,PROPOSED. Resampled and detrended; instrument response not removed
+T1,A3,50,PROPOSED. SNR per trace; noise class provided
+T1,A4,100,PROPOSED. HDF5 and CSV metadata; SeisBench loader
+T1,B1,50,PROPOSED. Event and station counts given; regions uneven
+T1,B2,50,PROPOSED. Magnitude and distance distributions shown
+T1,B3,50,PROPOSED. SNR given; pick uncertainty partial
+T1,B4,0,PROPOSED. No guidance on physically valid augmentation (0: not addressed)
+T1,B5,75,PROPOSED. Catalog picks; manual versus automatic partly flagged
+T1,B6,75,PROPOSED. Fixed 60 s three-component windows; sample count stated
+T1,B7,25,PROPOSED. No split by region or event; random splits leak
+T2,A1,100,PROPOSED. ERA5 version and DOI
+T2,A2,100,PROPOSED. Regridding documented
+T2,A3,75,PROPOSED. Reanalysis known gaps documented upstream
+T2,A4,100,PROPOSED. Analysis-ready Zarr in the cloud
+T2,B1,50,PROPOSED. Years as units; temporal dependence not quantified
+T2,B2,75,PROPOSED. Climatology baselines
+T2,B3,50,PROPOSED. Reanalysis uncertainty not carried into the benchmark
+T2,B4,,Not applicable
+T2,B5,100,"PROPOSED. Targets are future states, defined"
+T2,B6,75,PROPOSED. Resolutions and sizes stated
+T2,B7,100,"PROPOSED. Train, validation and test by year"
+T3,A1,75,PROPOSED. Sentinel-1 sources and license
+T3,A2,75,PROPOSED. GRD processing documented
+T3,A3,50,PROPOSED. Cloud and no-data masks partial
+T3,A4,75,PROPOSED. GeoTIFF chips with catalog
+T3,B1,75,PROPOSED. Flood events and countries counted
+T3,B2,50,PROPOSED. Class balance reported in part
+T3,B3,50,PROPOSED. Weak labels distinguished from hand labels
+T3,B4,0,PROPOSED. Not addressed (0: not addressed)
+T3,B5,100,PROPOSED. Hand-labeled chips with provenance
+T3,B6,50,PROPOSED. Chip size stated; independence of chips not
+T3,B7,100,PROPOSED. One country held out as a transfer test
+T4,A1,100,"PROPOSED. Sources, licenses and versions per basin"
+T4,A2,75,PROPOSED. Forcing harmonized from one reanalysis
+T4,A3,50,PROPOSED. Gauge gaps flagged; quality varies by source
+T4,A4,100,PROPOSED. netCDF and CSV with attributes
+T4,B1,75,PROPOSED. Basins counted across continents
+T4,B2,50,PROPOSED. Catchment attributes; flow regime balance partial
+T4,B3,25,PROPOSED. Streamflow measurement uncertainty absent
+T4,B4,,Not applicable
+T4,B5,75,PROPOSED. Observed streamflow targets
+T4,B6,75,PROPOSED. Daily series and attribute counts stated
+T4,B7,25,PROPOSED. No prescribed spatial split for ungauged tests
+T5,A1,75,PROPOSED. Model and altimetry sources documented
+T5,A2,75,PROPOSED. Processing steps standardized
+T5,A3,50,PROPOSED. Sparsity documented; gaps by design
+T5,A4,100,PROPOSED. xarray pipelines
+T5,B1,50,PROPOSED. Regions and periods limited
+T5,B2,25,PROPOSED. Distribution of conditions not characterized
+T5,B3,50,PROPOSED. Simulated versus real noise discussed
+T5,B4,,Not applicable
+T5,B5,75,PROPOSED. Simulated truth for the simulation task
+T5,B6,50,PROPOSED. Grid sizes stated
+T5,B7,75,PROPOSED. Simulation-to-observation transfer defined
+T6,A1,75,"PROPOSED, read in the dataset documentation 2026-12-07. Sources named (Ridgecrest, Arcata, Monterey); MIT license on the card"
+T6,A2,50,"PROPOSED, read in the dataset documentation 2026-12-07. Units, sampling interval and channel spacing given; gauge length and interrogator settings partial"
+T6,A3,25,"PROPOSED, read in the dataset documentation 2026-12-07. Card notes missing event attributes; no gap or quality documentation"
+T6,A4,75,"PROPOSED, read in the dataset documentation 2026-12-07. HDF5 in the DAS Seismic Event Format"
+T6,B1,50,"PROPOSED, read in the dataset documentation 2026-12-07. Three arrays; event counts per array for two of three"
+T6,B2,25,"PROPOSED, read in the dataset documentation 2026-12-07. No magnitude or distance distribution on the card"
+T6,B3,0,"PROPOSED, read in the dataset documentation 2026-12-07. No noise examples or noise description"
+T6,B4,0,"PROPOSED, read in the dataset documentation 2026-12-07. Not addressed"
+T6,B5,25,"PROPOSED, read in the dataset documentation 2026-12-07. Card does not say how picks were made"
+T6,B6,75,"PROPOSED, read in the dataset documentation 2026-12-07. Array shape, sampling and channel spacing stated"
+T6,B7,0,"PROPOSED, read in the dataset documentation 2026-12-07. No train, validation or test split"
+T7,A1,75,"PROPOSED, read in the dataset documentation 2026-12-07. Dataset DOI on B2SHARE; TOAR sources; dataset license not stated separately"
+T7,A2,75,"PROPOSED, read in the dataset documentation 2026-12-07. Aggregated 2010-2014 metrics with defined processing"
+T7,A3,75,"PROPOSED, read in the dataset documentation 2026-12-07. Data-capture criteria for valid means; trend bias noted"
+T7,A4,75,"PROPOSED, read in the dataset documentation 2026-12-07. Tables with baseline code"
+T7,B1,100,"PROPOSED, read in the dataset documentation 2026-12-07. 5,577 stations, grouped in 50 km clusters"
+T7,B2,75,"PROPOSED, read in the dataset documentation 2026-12-07. Zero-inflated exceedance counts and sparse extremes described"
+T7,B3,50,"PROPOSED, read in the dataset documentation 2026-12-07. Measurement error and drift acknowledged, not quantified"
+T7,B4,,"PROPOSED, read in the dataset documentation 2026-12-07. Not applicable"
+T7,B5,100,"PROPOSED, read in the dataset documentation 2026-12-07. Ozone metric targets defined"
+T7,B6,75,"PROPOSED, read in the dataset documentation 2026-12-07. Samples against features discussed"
+T7,B7,100,"PROPOSED, read in the dataset documentation 2026-12-07. 60/20/20 split by spatial cluster"
+T8,A1,75,"PROPOSED, read in the dataset documentation 2026-12-07. Occurrence sources and rasters documented"
+T8,A2,75,"PROPOSED, read in the dataset documentation 2026-12-07. Satellite, climate and soil rasters harmonized"
+T8,A3,50,"PROPOSED, read in the dataset documentation 2026-12-07. Presence-only sampling bias acknowledged"
+T8,A4,100,"PROPOSED, read in the dataset documentation 2026-12-07. Structured patches and time series with loaders"
+T8,B1,75,"PROPOSED, read in the dataset documentation 2026-12-07. About 89,000 presence-absence surveys across Europe"
+T8,B2,75,"PROPOSED, read in the dataset documentation 2026-12-07. Strong species imbalance reported, 5,016 species"
+T8,B3,50,"PROPOSED, read in the dataset documentation 2026-12-07. Observer and detection bias discussed qualitatively"
+T8,B4,0,"PROPOSED, read in the dataset documentation 2026-12-07. Not addressed"
+T8,B5,75,"PROPOSED, read in the dataset documentation 2026-12-07. Presence-absence surveys separate from presence-only records"
+T8,B6,75,"PROPOSED, read in the dataset documentation 2026-12-07. Image size, resolution and sample counts stated"
+T8,B7,100,"PROPOSED, read in the dataset documentation 2026-12-07. Spatial block hold-out on a 10 km grid"

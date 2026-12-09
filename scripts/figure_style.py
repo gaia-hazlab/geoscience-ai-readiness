@@ -196,6 +196,8 @@ INK, MUTED, GRID, STONE, PAPER = '#243C40', '#586663', '#DCE2DB', '#ABB3A8', '#F
 def apply_style():
     plt.rcParams.update({
         'font.family': 'DejaVu Sans', 'font.size': 11,
+        # Report figures are shrunk to the text column (868 px at most), so labels start at 11 pt.
+        'xtick.labelsize': 11, 'ytick.labelsize': 11, 'axes.labelsize': 11, 'legend.fontsize': 11,
         'figure.facecolor': PAPER, 'axes.facecolor': PAPER,
         'text.color': INK, 'axes.edgecolor': STONE,
         'axes.labelcolor': MUTED, 'xtick.color': MUTED, 'ytick.color': INK,
@@ -240,11 +242,11 @@ def finish_figure(fig, out, name, note):
                 line.set_markeredgecolor(PAPER)
                 line.set_markeredgewidth(.8)
         for label in ax.texts:
-            label.set_fontsize(max(10, label.get_fontsize()))
+            label.set_fontsize(max(11, label.get_fontsize()))
         legend = ax.get_legend()
         if legend:
             for label in legend.get_texts():
-                label.set_fontsize(10)
+                label.set_fontsize(max(11, label.get_fontsize()))
     title = fig._suptitle
     if title:
         title.set_text(textwrap.fill(title.get_text(), width=int(fig.get_figwidth() * 9)))
@@ -263,8 +265,8 @@ def finish_figure(fig, out, name, note):
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     lower = min(ax.get_tightbbox(renderer).transformed(fig.transFigure.inverted()).y0 for ax in fig.axes)
-    source = '\n'.join(textwrap.fill(p, int(fig.get_figwidth() * 16)) for p in note.split('\n'))
-    fig.text(.01, lower - .07, source, fontsize=9, color=MUTED, va='top', linespacing=1.45)
+    source = '\n'.join(textwrap.fill(p, int(fig.get_figwidth() * 14)) for p in note.split('\n'))
+    fig.text(.01, lower - .07, source, fontsize=10, color=MUTED, va='top', linespacing=1.45)
     fig.add_artist(plt.Line2D([.01, .99], [lower - .045] * 2, transform=fig.transFigure, color=STONE, lw=.65))
     out.mkdir(parents=True, exist_ok=True)
     for ext in ('png', 'svg', 'pdf'):

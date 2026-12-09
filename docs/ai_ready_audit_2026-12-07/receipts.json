@@ -1,0 +1,149 @@
+[
+ {
+  "name": "datacite_seismology_p1",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&query=%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+  "status": 200,
+  "sha256": "9db46962abecfa9c9cb06f9eac1a62482d05adcf132dbd6023e25ac37485f413",
+  "retrieved_utc": "2026-12-07T22:31:05+00:00"
+ },
+ {
+  "name": "datacite_geodesy_sar_p1",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&query=%28InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+  "status": 200,
+  "sha256": "275a79e978d6ee7242b2f202e2b163c17f6326b5186c3a407717704e6ff584fa",
+  "retrieved_utc": "2026-12-07T22:31:07+00:00"
+ },
+ {
+  "name": "datacite_optical_remote_sensing_p1",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&query=%28%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+  "status": 200,
+  "sha256": "702e4cfe626a0ebf3218453db0ff2068375b0c36a2d6ab176c748605676882ba",
+  "retrieved_utc": "2026-12-07T22:31:10+00:00"
+ },
+ {
+  "name": "datacite_weather_climate_p1",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&query=%28weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+  "status": 200,
+  "sha256": "576965efd28f7757a5d3ad66dfd2942f3463705029195ad1c00b271fd30c62c8",
+  "retrieved_utc": "2026-12-07T22:31:12+00:00"
+ },
+ {
+  "name": "datacite_hydrology_p1",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&query=%28hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+  "status": 200,
+  "sha256": "ce3190321e6550e12c64b100eabe47053142bf4d047984ed177b8bf93686e672",
+  "retrieved_utc": "2026-12-07T22:31:14+00:00"
+ },
+ {
+  "name": "datacite_ocean_p1",
+  "url": "https://api.datacite.org/dois?resource-type-id=dataset&query=%28oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29+AND+%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+  "status": 200,
+  "sha256": "483a70f29a115812d58e929ac11bb000ad404dc308e50f12711cf320c47a04ae",
+  "retrieved_utc": "2026-12-07T22:31:17+00:00"
+ },
+ {
+  "name": "openalex_p1",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "09044849c9b2faf6a533449877de333168ee4a9fe2fa377eb84436f4afb91e27",
+  "retrieved_utc": "2026-12-07T22:31:19+00:00"
+ },
+ {
+  "name": "openalex_p2",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlsyNS43MTMzOTIsIDE3OTA4MTI4MDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNzIxNTA2OTgyOCddIg%3D%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "2a46059bcb049ce8a1c43c1479a63bb3179ce9ed9c4d9d7e7326ec8c695d097d",
+  "retrieved_utc": "2026-12-07T22:31:21+00:00"
+ },
+ {
+  "name": "openalex_p3",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlsxMy45NjU4MTEsIDE3NjcyMjU2MDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNzIxNDEzNTEzMiddIg%3D%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "b631266d112136cde39474b5f921dbde3d127ac42f77bf08e8f55312b627b6d6",
+  "retrieved_utc": "2026-12-07T22:31:23+00:00"
+ },
+ {
+  "name": "openalex_p4",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=Ils5LjcxNDUwNCwgMTczMjQwNjQwMDAwMCwgJ2h0dHBzOi8vb3BlbmFsZXgub3JnL1c0NDA0Njk1MjY0J10i&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "3ef2a52776a1e6e43f37bf10e68887efff8a0b7861b5e7acfb332424bdbf42eb",
+  "retrieved_utc": "2026-12-07T22:31:25+00:00"
+ },
+ {
+  "name": "openalex_p5",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=Ils1LjEzNzU3NSwgMTc4NTU0MjQwMDAwMCwgJ2h0dHBzOi8vb3BlbmFsZXgub3JnL1c3MjAyMTExNDk3J10i&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "d8b3cbd2b62c856d1553b36416a3bbf857eb50dc9b3919c95cb3dbb39fcee06b",
+  "retrieved_utc": "2026-12-07T22:31:26+00:00"
+ },
+ {
+  "name": "openalex_p6",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlsyLjg4OTQ1NCwgMTcwMzgwODAwMDAwMCwgJ2h0dHBzOi8vb3BlbmFsZXgub3JnL1c3MjA0NDkwMDMxJ10i&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "7f7ed95b85efa98b99180e2e9a4d99c6c087ad0efe8e3aef6a12f761ecb5ddc7",
+  "retrieved_utc": "2026-12-07T22:31:28+00:00"
+ },
+ {
+  "name": "openalex_p7",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlsxLjc2MjE5NzMsIDE3MTU2NDQ4MDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNDM5Njg4OTE3NSddIg%3D%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "f0354cd0d3561ebf58015d328cf8b0a3c2f4786eb4cd4f35af8766035c3fd7e1",
+  "retrieved_utc": "2026-12-07T22:31:30+00:00"
+ },
+ {
+  "name": "openalex_p8",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlsxLjI4NTUzNDYsIDE3OTU1NjQ4MDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNzIzOTg5MzcxNiddIg%3D%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "0dc19a61c9c80f288ccb66b808723ae85ba4665fd8627f741d56fa75333c7e84",
+  "retrieved_utc": "2026-12-07T22:31:32+00:00"
+ },
+ {
+  "name": "openalex_p9",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlsxLjA3OTE5NDMsIDE3MTk3OTIwMDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNDQwMDE2NTEyMCddIg%3D%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "42d4f48b8a29c1f5ae45b7a45135791e4b5198a63df6a251bf6feba8512128ee",
+  "retrieved_utc": "2026-12-07T22:31:34+00:00"
+ },
+ {
+  "name": "openalex_p10",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlswLjk0NjMxNjEsIDE3ODk1MTY4MDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNzIxNDg4NjY0OCddIg%3D%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "d29021d5ae4709efe42e99663382f4dca83e6419e0793568fe0ec0ecf9d3aae2",
+  "retrieved_utc": "2026-12-07T22:31:35+00:00"
+ },
+ {
+  "name": "openalex_p11",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlswLjg1NTQ0MjksIDE3OTMwNTkyMDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNzIyMzkzMDY3MCddIg%3D%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "233af351785faae63931618ca695d924cfed46929f2d74f1c6581f5561e50554",
+  "retrieved_utc": "2026-12-07T22:31:37+00:00"
+ },
+ {
+  "name": "openalex_p12",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlswLjc2ODcwNDgzLCAxNzcyMjM2ODAwMDAwLCAnaHR0cHM6Ly9vcGVuYWxleC5vcmcvVzcyMDQ4NTY5MDMnXSI%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "dcc3e2a537f4eec98d5dcb0e94fabdd52ec52a195e19b6092714e7084038d1bc",
+  "retrieved_utc": "2026-12-07T22:31:39+00:00"
+ },
+ {
+  "name": "openalex_p13",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlswLjY4MTEyMDkzLCAxNzY2NDQ4MDAwMDAwLCAnaHR0cHM6Ly9vcGVuYWxleC5vcmcvVzcxMTY4OTYzOTMnXSI%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "9c5a98cf20e4a3f6a92e306b344fe41a9f1a1fdf49e0c4a3949ab3d4d4ca1ab5",
+  "retrieved_utc": "2026-12-07T22:31:41+00:00"
+ },
+ {
+  "name": "openalex_p14",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlswLjU3NzI1NCwgMTc2NzY1NzYwMDAwMCwgJ2h0dHBzOi8vb3BlbmFsZXgub3JnL1c3MTE4MjQ5Mjk5J10i&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "b613a9e790e0054c4d3de1555ce6574965077201fc7e7469e921ae0178c4611e",
+  "retrieved_utc": "2026-12-07T22:31:42+00:00"
+ },
+ {
+  "name": "openalex_p15",
+  "url": "https://api.openalex.org/works?filter=from_publication_date%3A2016-01-01&search=%28%22AI-ready%22+OR+%22AI+ready%22+OR+%22ML-ready%22+OR+%22ML+ready%22+OR+%22machine+learning+ready%22+OR+%22machine-learning-ready%22%29+AND+%28seismic+OR+seismology+OR+earthquake+OR+%22distributed+acoustic+sensing%22+OR+InSAR+OR+GNSS+OR+geodetic+OR+%22synthetic+aperture+radar%22+OR+%22remote+sensing%22+OR+Landsat+OR+%22Sentinel-2%22+OR+multispectral+OR+hyperspectral+OR+weather+OR+climate+OR+reanalysis+OR+ERA5+OR+CMIP6+OR+hydrology+OR+streamflow+OR+groundwater+OR+%22soil+moisture%22+OR+oceanography+OR+%22sea+surface%22+OR+Argo+OR+%22ocean+model%22%29&per-page=200&cursor=IlswLjM3OTUwNTI1LCAxNzQ3MjY3MjAwMDAwLCAnaHR0cHM6Ly9vcGVuYWxleC5vcmcvVzcyMzY5MjYyMTknXSI%3D&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_topic%2Cabstract_inverted_index%2Cprimary_location",
+  "status": 200,
+  "sha256": "3ea8dcb66305cb8aeebb90161e6ae43712dc51655a2cf04417a3465891ba0d05",
+  "retrieved_utc": "2026-12-07T22:31:44+00:00"
+ }
+]

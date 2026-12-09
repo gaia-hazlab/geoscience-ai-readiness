@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "gaia-skills": {
+      "source": {
+        "source": "github",
+        "repo": "gaia-hazlab/gaia-skills",
+        "ref": "add-gaia-overleaf-bridge"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gaia-overleaf-bridge@gaia-skills": true
+  }
+}

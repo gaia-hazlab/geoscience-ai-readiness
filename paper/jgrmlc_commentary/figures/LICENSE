@@ -1,0 +1,14 @@
+Figures and figure data of the Commentary "Assessing AI-readiness in Geosciences"
+
+Copyright 2026 Marine A. Denolle and co-authors.
+
+The figures in out/ (PDF, SVG, PNG) and the tables in data/ are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt them for any purpose, including in talks and proposals, if you
+give credit to the Commentary and to the archived release of
+https://github.com/gaia-hazlab/geoscience-ai-readiness, and indicate changes.
+
+The code in this folder (make_figures.py, check_figures.py, icons.py) is MIT licensed,
+like the rest of the repository (see LICENSE at the repository root).
