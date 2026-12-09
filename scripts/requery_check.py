@@ -8,7 +8,7 @@ Usage:
   python scripts/requery_check.py --out runs/requery_<date> --with-hf --publish  # also write the dated summary to docs/
 
 Live mode reads OPENALEX_API_KEY from the environment when it is set and never records it. It re-runs the same query builders as scripts/platform_readiness_counts.py,
-re-queries the DAS title/abstract counts per year that feed Fig. 2B, and writes:
+re-queries the DAS title/abstract counts per year frozen in data/openalex/2026-10-21, and writes:
   OUT/counts.json, OUT/receipts.json   the new live responses (same format as the frozen snapshot)
   OUT/comparison.json, OUT/comparison.md   every frozen number beside its new value and the relative change
 With --publish, a summary and the markdown go to docs/archive_readiness_2026-10-30/requery_<date>_summary.json and requery_<date>.md.
@@ -119,7 +119,7 @@ def markdown(report):
     lines = [f"# Re-query check, {report['run_utc']}", "", "## Frozen-file hashes", "",
              f"{sum(h['ok'] for h in report['hashes'])} of {len(report['hashes'])} frozen files match their manifests.", ""]
     if "das_series" in report:
-        lines += ["## DAS title/abstract counts per year (Fig. 2B input)", "", "| Year | Frozen 2026-10-21 | Live |", "|---|---|---|"]
+        lines += ["## DAS title/abstract counts per year", "", "| Year | Frozen 2026-10-21 | Live |", "|---|---|---|"]
         d = report["das_series"]
         for year in sorted(set(d["frozen_2026_10_21"]) | set(d["live"])):
             lines.append(f"| {year} | {d['frozen_2026_10_21'].get(year, '')} | {d['live'].get(year, '')} |")

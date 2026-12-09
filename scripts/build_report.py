@@ -667,7 +667,7 @@ def build(n):
         ["OpenAlex simulation and surrogate counts", "simulation_counts.json", "same", within("simulation")],
         ["DataCite counts", "platform_counts.json", "same", within("datacite")],
         ["Hugging Face counts", "platform_counts.json", "same", within("hf")],
-        ["DAS yearly counts (Fig. 2B input)", "data/openalex/2026-10-21", "same", f"{same} of {len(das['frozen_2026_10_21'])} years identical; changed: {changes or 'none'}"],
+        ["DAS title/abstract counts per year", "data/openalex/2026-10-21", "same", f"{same} of {len(das['frozen_2026_10_21'])} years identical; changed: {changes or 'none'}"],
         ["DAS frame", "harvest of 2026-10-29", "literature_study.py harvest, new folder", f"{drift['second_works']:,} works on {drift['second_harvest']} against {drift['first_works']:,}; {drift['removed']} removed, {drift['added']} added"],
         ["DAS semantic labels", "data/semantic_screen/das_topic_2026-10-29", "pixi run -e semantic das-* tasks",
          f"rerun on the same abstracts on 2026-11-06, ${checks['second_batch']['usd_total']:.2f}; kappa {retest['ai_role']['cohen_kappa']:.2f} for AI role; the frozen labels are unchanged"],
@@ -683,7 +683,7 @@ def build(n):
     p.append(f"<p>Indexes change daily, and OpenAlex counts moved noticeably between runs. Against the frozen files, {moved}. Errors in that run: {errors}. "
              "Absolute article counts for several years fell by a few percent as OpenAlex removed records, and one small subfield, Space and Planetary Science, nearly doubled within a day. It falls below the plotting threshold. "
              f"The ML rates, which are ratios, held. {rate_check}. Treat absolute OpenAlex counts as dated snapshots.</p>")
-    p.append("<pre>pixi run all                         # release hashes, offline tests, original figures\n"
+    p.append("<pre>pixi run all                         # release hashes and offline tests\n"
              "pixi run -e report requery-offline   # frozen-snapshot hashes\n"
              "pixi run -e report requery-live      # re-query all sources, compare, write the dated summary\n"
              "pixi run -e report notebooks         # execute notebooks/01-04\n"
