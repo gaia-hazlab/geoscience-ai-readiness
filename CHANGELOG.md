@@ -1,3 +1,60 @@
+# Unreleased
+
+The repository now holds the two deliverables (the JGR: Machine Learning and Computation Commentary and the
+technical report) and the code and frozen data behind them. Material removed below is in release 0.5.0 on
+Zenodo (https://doi.org/10.5281/zenodo.24990507) and in the git history.
+
+Removed (151 tracked files):
+
+| Path | Files | What it was |
+|---|---|---|
+| `integration/metascience_support/` | 59 | Snapshot of Denolle-Lab/metascience-and-AI (paper downloaders and coders); neither deliverable used it |
+| `legacy/` (all but the 4 moved files below) | 32 | October 2026 community-demand series, need samples, targeted evidence, `assemble_analysis.py`, `collect_openalex.py` |
+| `reference/` | 19 | Proposal draft figure exports of 20, 21 and 23 October 2026 |
+| `src/aidatasets_figures/` | 9 | Proposal Fig. 2B DAS-activity figure and schematics (package, CLI `aidatasets-figures`, snapshot) |
+| `scripts/build_das_activity_figure.py`, `scripts/build_figure_examples.py` | 2 | Wrappers over `aidatasets_figures` |
+| `tests/test_das_activity.py`, `tests/test_portability.py` | 2 | Tests of `aidatasets_figures` |
+| `requirements-tested.txt` | 1 | Pins of the October proposal-figure environment; `pixi.lock` supersedes it |
+| `protocols/Literature_Modality_Study_Protocol_2026-10-21.txt`, `protocols/study_design_config_v0.1.json`, `protocols/Readiness_Claims_Verified_References_2026-10-21.json` | 3 | Protocol, allocation config and reference list of the full-text adoption study, which was never run |
+| `standalone/annotation.schema.json` | 1 | Schema of the unrun annotation step |
+| `tools/ai_readiness/`: `adapter.py`, `__main__.py` (CLI `ai-readiness`), `plot_report.py`, `cohort_protocol.example.json`, `endpoint_protocol.example.json`, `annotation.schema.json`, `tests/test_adapter.py`, `tests/test_plot_report.py` | 8 | Metascience literature-study toolkit; `core.py`, `semantic_screen.py`, `readiness_audit.py`, their codebooks and tests stay |
+| `provenance/original_source_hashes.json`, `installed_figure_comparison_2026-10-29.json`, `v0.1.0_release_validation.json`, `v0.1.0_reproduction_comparison.json`, `v0.2.0_release_validation.json`, `release_validation_2026-10-29.json`, `release_validation_2026-10-30.json` | 7 | Receipts for the proposal figures and releases 0.1.0 to 0.4.0 |
+| `docs/archive_readiness_2026-10-30/requery_2026-10-30.md`, `requery_2026-10-30_summary.json` | 2 | Re-query superseded by 2026-11-06 (the report reads the newest) and 2026-12-07 |
+| `docs/complexity_2026-10-30/eos_guidelines.json`, `eos_evidence_brief.md`, `SUMMARY.md` | 3 | Notes for the abandoned Eos Opinion |
+| `docs/frame_resolution_2026-10-29/` | 2 | Journal-source lookups for a frame that was never frozen |
+| `docs/release_0.4.0.md` | 1 | Preparation note for the unpublished 0.4.0 |
+
+Moved, bytes unchanged:
+
+| From | To |
+|---|---|
+| `legacy/community_demand/annual_title_abstract_article_review_counts.csv` | `data/openalex_keyword_series/2026-10-21/` |
+| `legacy/community_demand/queries_primary.json` | `data/openalex_keyword_series/2026-10-21/` |
+| `legacy/community_demand/queries_secondary.json` | `data/openalex_keyword_series/2026-10-21/` |
+| `legacy/community_demand/das_ml_article_review.json` | `data/openalex_keyword_series/2026-10-21/` |
+
+The new folder has a README (queries, derivation of the CSV, caveat) and a `MANIFEST.json` of SHA-256 hashes.
+`scripts/build_report.py`, `notebooks/01_das_semantic_screen.ipynb` and the `scripts/explore_das_semantic.py`
+docstring read the new path.
+
+Build and configuration:
+
+- `pixi.toml`: tasks `figures` and `readiness-help` removed; `all` is `verify` and `check`; `reportlab`, `pillow`
+  and `poppler` dropped from the default dependencies (`pillow` still arrives through matplotlib).
+- `pyproject.toml`: one package, `ai_readiness`; console scripts `aidatasets-figures` and `ai-readiness` and the
+  `reportlab` dependency removed.
+- CI (`.github/workflows/checks.yml`) also runs `commentary-figures-check` and rebuilds the report in the
+  `report` environment, and on macOS fails if the rebuilt `docs/report/` differs from the committed one.
+- `scripts/check_offline.py` no longer puts `src/` on `PYTHONPATH`.
+- `.gitattributes`: `/.claude export-ignore`, and `-text` for the moved CSV so its CRLF bytes, pinned in
+  `MANIFEST.json`, are never normalized.
+- Report wording: the re-query table row "DAS yearly counts (Fig. 2B input)" is now "DAS title/abstract counts
+  per year", and the `pixi run all` comment no longer mentions the original figures. `scripts/requery_check.py`
+  drops "Fig. 2B" from its docstring and markdown heading. Frozen re-query records in `docs/` keep their wording.
+- `provenance/source_manifest.json` drops the 80 entries for removed paths and records `moved_from` for the 4
+  moved files; `provenance/ai_readiness_source_hashes.json` lists the 8 removed toolkit files under
+  `removed_2026-12-08`. Hashes of kept entries are unchanged (historical).
+
 # 0.5.0 — 2026-12-08
 
 - Audit of records labeled AI-ready (`scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py`
