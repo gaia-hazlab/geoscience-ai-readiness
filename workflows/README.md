@@ -10,6 +10,9 @@ except that local paths were replaced by `<repo>` (the repository root) or `<scr
 replaced by the workflow name, and one person's name was removed from one script. Whole transcripts are not included. All agents
 ran Claude Opus 5.5 (`claude-opus-5-5`), as recorded in the session and workflow records.
 
+The prompts that analysis code sends to Claude through the API (DAS abstract screen, AI-ready audit, and the unrun
+full-text paper coder) are in [`model_prompts/`](model_prompts/README.md), generated from the code.
+
 Code in this folder is a record. Rerunning an agent step reads live web pages and will not reproduce the committed values
 exactly; every README says what a rerun overwrites.
 

@@ -1,0 +1,15 @@
+[
+ {
+  "type": "document",
+  "title": "Paper text, blinded: venue, authors, affiliations, dates, funding and DOI removed",
+  "source": {
+   "type": "text",
+   "media_type": "text/plain",
+   "data": "{blinded_paper_text}"
+  }
+ },
+ {
+  "type": "text",
+  "text": "Assess this paper under the rubric. key = {opaque_key}; rubric_version = \"1.1.0\"; coder = \"claude-opus-5-5\". Quote only from the document above and cite its locators."
+ }
+]

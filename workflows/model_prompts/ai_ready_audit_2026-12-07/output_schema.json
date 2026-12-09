@@ -1,0 +1,181 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "in_scope",
+  "unit_kind",
+  "ai_ready_refers_to",
+  "names_use",
+  "criteria",
+  "reduces_to_analysis_ready",
+  "confidence",
+  "rationale"
+ ],
+ "properties": {
+  "in_scope": {
+   "type": "string",
+   "enum": [
+    "yes",
+    "no",
+    "unclear"
+   ]
+  },
+  "unit_kind": {
+   "type": "string",
+   "enum": [
+    "dataset",
+    "data_paper",
+    "method_paper",
+    "other"
+   ]
+  },
+  "ai_ready_refers_to": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "format_or_storage",
+     "metadata_or_standards",
+     "preprocessing_or_harmonization",
+     "labels_or_targets",
+     "splits_or_benchmark",
+     "access_or_tools",
+     "unstated"
+    ]
+   }
+  },
+  "names_use": {
+   "type": "string",
+   "enum": [
+    "yes",
+    "no"
+   ]
+  },
+  "criteria": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+   ],
+   "properties": {
+    "A1": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "A2": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "A3": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "A4": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "B1": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "B2": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "B3": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "B4": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "B5": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "B6": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "B7": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  },
+  "reduces_to_analysis_ready": {
+   "type": "string",
+   "enum": [
+    "yes",
+    "no",
+    "unclear"
+   ]
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "rationale": {
+   "type": "string"
+  }
+ }
+}

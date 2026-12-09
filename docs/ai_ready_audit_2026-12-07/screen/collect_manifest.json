@@ -1,0 +1,11 @@
+{
+ "collected_at": "2026-12-07T22:59:27.482108+00:00",
+ "batch_id": "msgbatch_01NWVyvw6Aag4nG6csnzppCV",
+ "rows": 253,
+ "statuses": {
+  "labeled": 253
+ },
+ "usd_total": 2.307,
+ "screen_sha256": "5a43af241f72087ee09ac99adf98f37ed549adc2d90d21d9ea89d0939c8370c3",
+ "prompt_sha256": "21894a4438ab2c8372df9b1bb44e12f146fffbe417bcc72482103b7b34174698"
+}

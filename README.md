@@ -28,7 +28,7 @@ geosciences and its companion technical report. Every number in both traces to a
 | `data/` | Hash-pinned raw snapshots (OpenAlex, DAS semantic screen) and provenance manifests; see [data/README.md](data/README.md) |
 | `analysis/` | All code that produces the numbers (subfolders below) |
 | `workflows/` | Prompts, scripts and commands of every analysis run by AI agents, with human-check status; see [workflows/README.md](workflows/README.md) |
-| `tests/` | Repository-level offline tests: report transparency, complexity tables, re-query, works index, raw-response fetcher |
+| `tests/` | Repository-level offline tests: report transparency, complexity tables, re-query, works index, raw-response fetcher, model prompts |
 
 | `analysis/` subfolder | Content |
 |---|---|
@@ -84,13 +84,23 @@ pixi run all
 CI (`.github/workflows/checks.yml`) runs these three on Linux and macOS. The latest validation receipt is
 `data/provenance/release_validation_2026-11-06.json`.
 
-## Model-coded steps
+## Models used
 
-The DAS semantic screen and the AI-ready audit call the Claude API only when run with `--execute` in the
-`semantic` environment, spend money, and need credentials the user already holds; the default
-environment never imports the API client. Commands, costs and validation steps are in
-[analysis/ai_readiness/README.md](analysis/ai_readiness/README.md). Paper download and full-text coding
-(`analysis/metascience/`) need publisher entitlements; read its README before running anything there.
+| Analysis | Model id | How run | Records | Human check |
+|---|---|---|---|---|
+| DAS abstract screen (report) | `claude-opus-5-5` | API, Message Batches, 29 Oct 2026; retest 6 Nov | 1,264 abstracts | pending |
+| AI-ready audit (Commentary 3.4) | `claude-opus-5-5` | API, Message Batches, 7 Dec 2026 | 253 records | pending |
+| Figure 1 grading | `claude-opus-5-5` | Claude Code Workflow, 34 agents | 8 datasets | adopted as a whole |
+| Figure 2 sourcing | `claude-opus-5-5` | 3 Claude Code Workflows, 16 + 32 + 44 agents | volumes, simulations | none |
+| Archive tables (report) | `claude-opus-5-5` | 3 Claude Code subagents | archives, benchmarks, corpora | none |
+| Complexity tables (report) | `claude-opus-5-5` | 5 Claude Code subagents | five row tables | none |
+| Archive offerings | `claude-opus-5-5` | 3 Claude Code subagents | 126 rows | none |
+| Commentary bibliography | `claude-opus-5-5` | Claude Code Workflow, 60 agents | 32 entries | none recorded |
+| Full-text paper coder (`analysis/metascience/`) | `claude-opus-5-5` in code | never run here | 0 | not applicable |
+
+API prompts as sent: [workflows/model_prompts/](workflows/model_prompts/README.md); agent prompts: the other `workflows/`
+folders. The API steps run only with `--execute` in the `semantic` environment and spend money
+([analysis/ai_readiness/README.md](analysis/ai_readiness/README.md)); full-text coding needs publisher entitlements.
 
 ## Citation
 

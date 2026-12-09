@@ -61,6 +61,16 @@ input by producer and lists what has no surviving record. Prompts and scripts ar
 local paths, run ids and one person's name. `README.md`, `docs/README.md`, `docs/provenance.md` and
 `docs/commentary_data_availability.md` (new Producer column) link to it.
 
+Added on 9 December 2026: `workflows/model_prompts/`, the prompts the analysis code sends to Claude through the API, written
+by `analysis/scripts/export_model_prompts.py` from the code's own prompt builders (DAS abstract screen, AI-ready audit, and the
+full-text paper coder of `analysis/metascience/`, never run here), with request parameters, model and receipts per run;
+`tests/test_model_prompts.py` checks the files against the code and the prompt hashes `fea5a7ace5f4…` and `21894a44…`
+against the receipts. The batch receipts of the DAS retest (`docs/das_screen_checks_2026-11-06/second_batch/`) and of the
+audit coding (`docs/ai_ready_audit_2026-12-07/screen/`) were copied unchanged from the gitignored run folders. A "Models
+used" table was added to `README.md` and `docs/provenance.md`. The usage lines of `semantic_screen.py` and
+`readiness_audit.py` now say `PYTHONPATH=analysis` (module docstrings, not part of any prompt; both hashes recomputed
+unchanged). `.gitignore` also ignores `.pixi` as a symlink.
+
 Also on 9 December 2026:
 
 - `scripts/build_works_index.py` writes the abstract-free `works_index.jsonl` of the DAS harvest. Run on the private

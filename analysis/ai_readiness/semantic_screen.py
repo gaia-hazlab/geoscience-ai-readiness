@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Abstract-level semantic screen of a harvested corpus with the Claude API.
 
-Usage (PYTHONPATH=tools, or the installed package):
+Usage (PYTHONPATH=analysis, or the installed package):
 
   python -m ai_readiness.semantic_screen prepare  --works RUN/works.jsonl --out RUN/semantic
   python -m ai_readiness.semantic_screen pilot    --out RUN/semantic --limit 5 --execute

@@ -1,0 +1,40 @@
+[
+ {
+  "type": "document",
+  "source": {
+   "type": "file",
+   "file_id": "file_RENDER_PLACEHOLDER"
+  }
+ },
+ {
+  "type": "document",
+  "title": "Publisher full text from XML, with section and paragraph locators",
+  "source": {
+   "type": "text",
+   "media_type": "text/plain",
+   "data": "{publisher_xml_text}"
+  }
+ },
+ {
+  "type": "document",
+  "title": "Open review record: referee, author, community and editor comments, with [ID ¶n] or [ID p.n] locators",
+  "source": {
+   "type": "text",
+   "media_type": "text/plain",
+   "data": "{open_review_record}"
+  }
+ },
+ {
+  "type": "document",
+  "title": "Author responses filed with the revisions (AR files), pages not already in the open review record, with [ARn p.k] locators",
+  "source": {
+   "type": "text",
+   "media_type": "text/plain",
+   "data": "{author_responses}"
+  }
+ },
+ {
+  "type": "text",
+  "text": "Code this paper. key = {key}; doi = {doi}; coder = \"claude-opus-5-5\"; codebook_version = \"1.5.0\". The first document is the published paper; a later document is its review file or earlier version: code a review sequence too. For the review sequence, cite the review record's own locators (for example \"RC1 ¶4\" or \"AC2 p.3\"). The publisher XML text is also attached: quote from it and cite its §-locators (codebook section 1); use PDF pages only for steps read off a figure. Code the disclosures in the authors' own replies under the review addendum (review_addendum_version = \"1.0.0\"), citing AC or AR locators, and check each against the published paper."
+ }
+]

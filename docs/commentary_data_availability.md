@@ -14,9 +14,9 @@ folder stays a mirror of Overleaf.
 | Code | Meaning |
 |---|---|
 | script | Computed by a script in `analysis/scripts/` from frozen API responses. The receipts carry the URL and SHA-256 of each response. |
-| agent | Read from web pages or papers by AI agents (Claude). Each row carries a source URL or quote. No person has checked the rows one by one unless the row says so. |
-| model | Coded by Claude under a published codebook. Not validated by a person; human validation of a stratified sample is pending. |
-| agent, adopted | Coded by AI agents, then adopted as a whole by M. Denolle on 7 December 2026. No one has rechecked the cells one by one. |
+| agent | Read from web pages or papers by AI agents (Claude Opus 5.5, `claude-opus-5-5`, Claude Code subagents or Workflow scripts). Each row carries a source URL or quote. No person has checked the rows one by one unless the row says so. |
+| model | Coded by Claude Opus 5.5 (`claude-opus-5-5`, Message Batches API, batch `msgbatch_01NWVyvw6Aag4nG6csnzppCV`) under a published codebook; the prompt as sent is in [`workflows/model_prompts/ai_ready_audit_2026-12-07/`](../workflows/model_prompts/ai_ready_audit_2026-12-07/README.md). Not validated by a person; human validation of a stratified sample is pending. |
+| agent, adopted | Coded by AI agents (Claude Opus 5.5, `claude-opus-5-5`), then adopted as a whole by M. Denolle on 7 December 2026. No one has rechecked the cells one by one. |
 | none | No file in the repository holds this value. |
 
 The Producer column names the script, or the folder in [`workflows/`](../workflows/README.md) that holds the agent

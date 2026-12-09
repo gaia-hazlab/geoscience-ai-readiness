@@ -1,0 +1,1 @@
+Draft the AI-readiness annotation for this paper. paper_id = {key}; doi = {doi}. Use "unknown" or empty lists where the paper gives no evidence; do not infer use from a model name.

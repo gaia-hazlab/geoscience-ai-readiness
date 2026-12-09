@@ -1,0 +1,55 @@
+{
+ "request_body": {
+  "model": "claude-opus-5-5",
+  "max_tokens": 64000,
+  "system": [
+   {
+    "type": "text",
+    "text": "<contents of system_prompt.txt>",
+    "cache_control": {
+     "type": "ephemeral",
+     "ttl": "1h"
+    }
+   }
+  ],
+  "output_config": {
+   "effort": "high"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "<user_content_template.json, filled>"
+   }
+  ]
+ },
+ "api": {
+  "batch": "Files API upload of each PDF (client.files.upload), then Message Batches (client.messages.batches.create) after one cache pre-warm call (prewarm)",
+  "one": "subcommand 'one': Messages stream, max_tokens 64000; inquiry without --review-dir and readiness go through the beta server-side-fallback-2026-07-01 with fallbacks='default', so another model may answer; review and advance runs use no fallback"
+ },
+ "not_set_in_request": [
+  "temperature",
+  "top_p",
+  "top_k",
+  "stop_sequences",
+  "tools",
+  "tool_choice",
+  "thinking",
+  "metadata"
+ ],
+ "structured_output": "none: the schema is in the system text and each answer is validated afterwards",
+ "how_max_tokens_and_effort_are_chosen": "max_tokens REVIEW_MAX_TOKENS when --review-dir is given; effort 'high' by default",
+ "max_tokens_retry": 64000,
+ "system_text_sha256": [
+  "29a333586fa334d4ae8992a15998f3a0e0e12bda5ef9b3841dca92f331c16c9d"
+ ],
+ "system_sha256_method": "what code_papers.py records per batch: sha256 of each system block's text (model and effort not included)",
+ "never_sent_from_this_repository": true,
+ "source": {
+  "system_blocks": "analysis/metascience/tools/code_papers.py:236-262",
+  "params": "analysis/metascience/tools/code_papers.py:485-526",
+  "nature_params": "analysis/metascience/tools/code_papers.py:529-551",
+  "prewarm": "analysis/metascience/tools/code_papers.py:643-658",
+  "cmd_submit": "analysis/metascience/tools/code_papers.py:661-739",
+  "MODEL": "analysis/metascience/tools/code_papers.py (module constant MODEL)"
+ }
+}

@@ -52,7 +52,7 @@ re-query of 7 December 2026 gave 100 to 420 over the same years (`docs/requery_2
 `analysis/metascience/` is a snapshot, with Python code unchanged, of Denolle-Lab/metascience-and-AI at commit
 `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`, with its own `SOURCE_MANIFEST.json`, `LICENSE` and
 `OFFLINE_CHECK_RECEIPT.json`. Credentials are read from the environment or from a key file outside the
-repository (`tools/keys.py`); none is included.
+repository (`analysis/metascience/tools/keys.py`); none is included.
 
 ## Analyses run by AI agents
 
@@ -70,6 +70,23 @@ its producer and human-check status.
 | `figure2_volume_sourcing.json`, `figure2_sourcing_round2.json`, `figure2_simulation_sources.json` | `figure2_archive_volumes_2026-12-07/`, `figure2_volumes_and_simulations_2026-12-07/`, `physics_benchmark_alternatives_2026-12-07/` | Workflow scripts |
 | `figure1_tasks.csv`, `figure1_grades.csv`, `figure2_volumes.csv`, `figure2_simulations.csv`, `review/coder_agreement.json` | `commentary_figure_tables_2026-12-07/` | main-session commands (7 December 2026) |
 | `paper/jgrmlc_commentary/references.bib` | `commentary_bibliography_2026-12-08/` | Workflow script and its input |
+
+## Models used
+
+Every model step behind the report and the Commentary used Claude Opus 5.5 (`claude-opus-5-5`). For the two API steps the
+model is the one the API returned on each result row; for the agent steps it is the model in the subagent or Workflow
+records quoted in each `workflows/` README. The prompts of the API steps, as sent, are in
+[`workflows/model_prompts/`](../workflows/model_prompts/README.md), regenerated from the code by
+`analysis/scripts/export_model_prompts.py` and checked by `tests/test_model_prompts.py`.
+
+| Analysis | Model id | How run | Prompt record | Receipts with model and batch id |
+|---|---|---|---|---|
+| DAS abstract screen | `claude-opus-5-5` | Message Batches API, effort medium, 29 October 2026 | `workflows/model_prompts/das_semantic_screen_2026-10-29/` (hash `fea5a7ace5f4…`) | `data/semantic_screen/das_topic_2026-10-29/batch.json`, `prepare_manifest.json`, `collect_manifest.json` |
+| DAS screen retest | `claude-opus-5-5` | same prompt and parameters, 6 November 2026 | same folder | `docs/das_screen_checks_2026-11-06/second_batch/` |
+| AI-ready audit coding | `claude-opus-5-5` | Message Batches API, effort medium, 7 December 2026 | `workflows/model_prompts/ai_ready_audit_2026-12-07/` (hash `21894a44…`) | `docs/ai_ready_audit_2026-12-07/screen/` |
+| Archive tables, complexity tables, archive offerings | `claude-opus-5-5` | Claude Code subagents | `workflows/archive_readiness_2026-10-30/`, `complexity_2026-10-30/`, `archive_offerings_2026-12-07/` | subagent records, not committed |
+| Figure 1 grading, Figure 2 sourcing, bibliography | `claude-opus-5-5` | Claude Code Workflow scripts | `workflows/figure1_*`, `figure2_*`, `physics_benchmark_alternatives_2026-12-07/`, `commentary_bibliography_2026-12-08/` | workflow records, not committed |
+| Full-text paper coder | `claude-opus-5-5` (code constant) | never run from this repository | `workflows/model_prompts/metascience_paper_coding/` | none |
 
 ## Public summaries of private runs
 

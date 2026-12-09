@@ -18,8 +18,9 @@ corpus/
 fulltext/
 *.key
 
-# pixi environments
+# pixi environments (.pixi without a slash also matches a symlink)
 .pixi/
+.pixi
 
 # Written by analysis/scripts/keyword_series/assemble_analysis.py on every run; not part of the frozen snapshot
 # (its MANIFEST.json is the hash record), and kept out of SHA256SUMS.txt by update_checksums.py.

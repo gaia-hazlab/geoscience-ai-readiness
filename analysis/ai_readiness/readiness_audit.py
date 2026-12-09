@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Code what self-described "AI-ready" geoscience records document, with the Claude API.
 
-Usage (PYTHONPATH=tools):
+Usage (PYTHONPATH=analysis):
   python -m ai_readiness.readiness_audit prepare --frame RUN/frame.jsonl --out RUN/screen
   python -m ai_readiness.readiness_audit pilot   --out RUN/screen --limit 5 --execute
 

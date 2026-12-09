@@ -1,0 +1,6 @@
+Record type from the index: publication ({source})
+Title: {title}
+
+Abstract: {text}
+
+Code this record under the codebook, from the text above only.

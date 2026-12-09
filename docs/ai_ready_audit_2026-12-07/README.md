@@ -19,6 +19,7 @@ The harvest uses the AI-ready phrases and the six geoscience discipline clauses 
 | `receipts.json` | name, URL, HTTP status, SHA256 and retrieval time of each of the 21 requests | `receipts.json`, without the `file` field; no URL carried a key, token or e-mail parameter |
 | `coding_summary.json` | counts and shares (with 95% intervals) from the model coding of the audit frame against criteria A1 to B7 | `screen/summary.json`, written by `analysis/scripts/ai_ready_audit_summary.py` from the model screen (`analysis/ai_readiness/readiness_audit.py`); copied unchanged (aggregates only) |
 | `validation_design.json` | seed, strata and the 40 sampled record ids of the blind human validation | `screen/validation_design.json`, written by `analysis/scripts/ai_ready_audit_validation_sheet.py`; copied unchanged |
+| `screen/manifest.json`, `screen/batch.json`, `screen/collect_manifest.json` | model (`claude-opus-5-5`), effort, prompt hash, batch id `msgbatch_01NWVyvw6Aag4nG6csnzppCV`, statuses, cost ($2.307) and SHA-256 of the model screen; no record text | the same files of `screen/`, written by `analysis/ai_readiness/readiness_audit.py`; copied unchanged on 9 December 2026. The prompt as sent is in `workflows/model_prompts/ai_ready_audit_2026-12-07/` |
 
 ## Harvest counts
 
@@ -66,7 +67,7 @@ every number above is model output.
 
 The harvested records (`datacite_records.jsonl`, `openalex_works.jsonl`), the raw
 responses (`raw/`), the audit frame (`frame.jsonl`, from `analysis/scripts/ai_ready_audit_frame.py`)
-and the model screen with its validation sheet (`screen/`) stay private. They hold
+and the model screen with its validation sheet (`screen/screen.jsonl`, `requests.jsonl`, `pilot.jsonl`, `validation_sheet.csv`) stay private. They hold
 per-record text from third parties and draft codings.
 
 The model coding of what each record states against the codebook criteria is

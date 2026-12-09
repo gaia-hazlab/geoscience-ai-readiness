@@ -1,0 +1,13 @@
+[
+ {
+  "type": "document",
+  "source": {
+   "type": "file",
+   "file_id": "file_RENDER_PLACEHOLDER"
+  }
+ },
+ {
+  "type": "text",
+  "text": "Draft the AI-readiness annotation for this paper. paper_id = {key}; doi = {doi}. Use \"unknown\" or empty lists where the paper gives no evidence; do not infer use from a model name."
+ }
+]
