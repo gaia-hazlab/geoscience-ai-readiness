@@ -25,6 +25,19 @@ The report, the tests, the notebooks and the Commentary name these paths, so the
 | `figure_style.md` | Figure style of the report (`analysis/scripts/figure_style.py`) |
 | `release_0.5.0.md` | Notes for release 0.5.0 |
 
+## Rebuilding the report
+
+```sh
+pixi run -e report report            # rebuild figures and report/ai_readiness_solid_earth.html
+pixi run -e report notebooks         # execute the four notebooks in analysis/notebooks/ in place
+pixi run -e report requery-offline   # check the hashes of the frozen snapshots under data/
+pixi run -e report requery-live      # network: re-query every source, write a dated summary here
+```
+
+The report and notebooks rebuild offline from the frozen inputs. Only `requery-live` contacts
+OpenAlex, DataCite and Hugging Face. On macOS the rebuilt HTML matches the committed file byte for byte;
+on Linux the embedded figures differ because the preferred font is missing.
+
 ## Evidence folders
 
 | Folder | Retrieved | Content | Produced by | Read by |

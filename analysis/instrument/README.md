@@ -10,7 +10,7 @@ objective, evaluation and deployment. Do not sum a universal score. Self-supervi
 pretraining, supervised target quality and pseudo-label self-training differ.
 Community maturity is a separate evidence profile.
 
-Install the root `instrument` extra to run the builder. It writes the dated DOCX
+Run the builder with `pixi run instrument`, or install the root `instrument` extra (`pip install '.[instrument]'`). It writes the dated DOCX
 and TXT beside itself, overwriting example files; work on copies when annotating.
 The Word form was previously rendered and reviewed. No private completed form is
 included. The lecture is acknowledged; third-party works it references retain
