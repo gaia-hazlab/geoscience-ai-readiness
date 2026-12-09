@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Produced | `docs/complexity_2026-10-30/power_laws.json`, `dimensionality.json`, `coupled_pdes.json`, `unobserved_drivers.json`, `ai_evidence.json`; `readiness_profile.json` was written by the main session |
-| Read by | `scripts/complexity_tables.py` (validator), `scripts/complexity_figures.py`, `scripts/build_report.py` (report section 6, figures 10 to 12), notebook 04; Commentary 2 and 4 (rows `ai-28`, `dim-05`, `dim-12`, `dim-18`) |
+| Read by | `analysis/scripts/complexity_tables.py` (validator), `analysis/scripts/complexity_figures.py`, `analysis/scripts/build_report.py` (report section 6, figures 10 to 12), notebook 04; Commentary 2 and 4 (rows `ai-28`, `dim-05`, `dim-12`, `dim-18`) |
 | Model | Claude Opus 5.5 (`claude-opus-5-5`, from the subagent records) |
 | How it ran | Five Claude Code subagents (general-purpose, background), launched from a worktree session; no Workflow script. Every subagent first read [`PROTOCOL.md`](PROTOCOL.md) |
 
@@ -22,10 +22,10 @@
 ## What a person checked
 
 Nothing recorded. The main session re-read some numbers itself (rows named in `docs/complexity_2026-10-30/README.md`); the rest
-were read only by the subagents. `scripts/complexity_tables.py` checks the schema and that every row id cited by the readiness
+were read only by the subagents. `analysis/scripts/complexity_tables.py` checks the schema and that every row id cited by the readiness
 profile exists; it does not recompute values.
 
 ## Rerun
 
 Put `PROTOCOL.md` where the prompts expect it (`<scratch>/research/PROTOCOL.md`), send the five prompts to agents with web
-access, then run `python scripts/complexity_tables.py <folder>` on the output before comparing it with the committed tables.
+access, then run `python analysis/scripts/complexity_tables.py <folder>` on the output before comparing it with the committed tables.

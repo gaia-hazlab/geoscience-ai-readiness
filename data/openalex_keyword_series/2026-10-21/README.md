@@ -5,14 +5,14 @@ abstract matches a keyword query, retrieved from the public OpenAlex Works API o
 without an API key, together with a need-keyword query per topic, the twenty most-cited matched works
 and a preliminary single-reviewer coding of their abstracts. Until December 2026 these files sat in
 `legacy/community_demand/`; they moved here unchanged (same bytes, see `MANIFEST.json`) on 8 and
-9 December 2026. The two scripts that wrote them are in `scripts/keyword_series/`.
+9 December 2026. The two scripts that wrote them are in `analysis/scripts/keyword_series/`.
 
 ## What reads it
 
 | Reader | Uses |
 |---|---|
-| `scripts/build_report.py` | `das_ml_article_review` / `das_article_review` per year, 2020 to 2025: the column "Earlier keyword series, all works, two phrases" of the keyword-versus-screen table in the report's DAS section |
-| `notebooks/01_das_semantic_screen.ipynb` | Same comparison, in the notebook |
+| `analysis/scripts/build_report.py` | `das_ml_article_review` / `das_article_review` per year, 2020 to 2025: the column "Earlier keyword series, all works, two phrases" of the keyword-versus-screen table in the report's DAS section |
+| `analysis/notebooks/01_das_semantic_screen.ipynb` | Same comparison, in the notebook |
 
 ## Files
 
@@ -56,7 +56,7 @@ For each query in `queries_primary.json` followed by `queries_secondary.json`, a
 - `all_article_review_count` is the `all_article_review` count for the same year;
 - `per_100000_all_article_reviews` is `count / all_article_review_count * 100000`, rounded to 6 decimals.
 
-`scripts/keyword_series/assemble_analysis.py` applies these rules. On 9 December 2026 it was rerun on a
+`analysis/scripts/keyword_series/assemble_analysis.py` applies these rules. On 9 December 2026 it was rerun on a
 scratch copy of this folder (default pixi environment, Python 3.12) and rewrote the CSV, `growth_metrics.json`,
 `need_sample_20_coded.json`, `need_sample_20_coded.csv` and `manual_screening_summary.json` byte for byte.
 
@@ -64,9 +64,9 @@ scratch copy of this folder (default pixi environment, Python 3.12) and rewrote 
 
 | Script | Does | Network |
 |---|---|---|
-| `scripts/keyword_series/collect_openalex.py` | Runs the four need queries (per-year counts and six most-cited works each) and writes the `*_need_*` files, `queries_need_and_sample.json` and `need_sample_20.*` here | Yes: OpenAlex, on execution **or import**. Do not import it. Its 2026 API syntax may be obsolete |
-| `scripts/keyword_series/assemble_analysis.py` | Writes the CSV, `growth_metrics.json`, the coded sample, the screening summary, and `provenance_manifest.json` (SHA-256 of the JSON files) | No |
-| `scripts/keyword_series/fetch_raw_responses.py` | Downloads again the responses of the 11 `group_by=publication_year` queries whose URLs are recorded in `queries_primary.json`, `queries_secondary.json`, `queries_need_and_sample.json` and `data/openalex/2026-10-21/manifest.json` (`--include-samples` adds the four need samples), into a folder given with `--out`, with a receipt per request | Yes: OpenAlex, no key. Refuses any folder under `data/` |
+| `analysis/scripts/keyword_series/collect_openalex.py` | Runs the four need queries (per-year counts and six most-cited works each) and writes the `*_need_*` files, `queries_need_and_sample.json` and `need_sample_20.*` here | Yes: OpenAlex, on execution **or import**. Do not import it. Its 2026 API syntax may be obsolete |
+| `analysis/scripts/keyword_series/assemble_analysis.py` | Writes the CSV, `growth_metrics.json`, the coded sample, the screening summary, and `provenance_manifest.json` (SHA-256 of the JSON files) | No |
+| `analysis/scripts/keyword_series/fetch_raw_responses.py` | Downloads again the responses of the 11 `group_by=publication_year` queries whose URLs are recorded in `queries_primary.json`, `queries_secondary.json`, `queries_need_and_sample.json` and `data/openalex/2026-10-21/manifest.json` (`--include-samples` adds the four need samples), into a folder given with `--out`, with a receipt per request | Yes: OpenAlex, no key. Refuses any folder under `data/` |
 
 `collect_openalex.py` and `assemble_analysis.py` read and write this folder (path constant edited when they moved from
 `legacy/community_demand/`; logic unchanged). Rerun them on a copy: they overwrite the frozen files, and the
@@ -80,7 +80,7 @@ re-indexes continuously, so a fresh download will not match the frozen bytes or 
 
 The screen codes in `assemble_analysis.py` are hard-coded by topic and rank. They belong to this snapshot
 only: a refreshed search changes the ranking, and applying them to it would be invalid. New coding must
-bind stable paper IDs, for example with `tools/ai_readiness/`. Some codes and notes carry labels from the
+bind stable paper IDs, for example with `analysis/ai_readiness/`. Some codes and notes carry labels from the
 October 2026 framing, which asked whether papers requested a specific set of shared Earth-science data
 holdings (`outside_target_earth_science_scope`, and notes that mention "targeted" or "proposed" holdings).
 They are kept as written, with the data.

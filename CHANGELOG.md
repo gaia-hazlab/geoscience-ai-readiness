@@ -5,6 +5,39 @@ technical report), the code and frozen data behind them, and every script that d
 papers. Material removed below is in release 0.5.0 on Zenodo (https://doi.org/10.5281/zenodo.24990507) and in
 the git history.
 
+Moved on 9 December 2026, with `git mv` so that `git log --follow` keeps each file's history: the repository now
+has six folders (`paper/`, `docs/`, `data/`, `analysis/`, `workflows/`, `tests/`) plus root files. Every code
+folder moved under `analysis/`, and the provenance manifests under `data/`:
+
+| Path before 9 December 2026 | Path from 9 December 2026 |
+|---|---|
+| `scripts/` | `analysis/scripts/` |
+| `tools/ai_readiness/` | `analysis/ai_readiness/` |
+| `standalone/` | `analysis/literature_study/` |
+| `integration/metascience_support/` | `analysis/metascience/` |
+| `instrument/` | `analysis/instrument/` |
+| `notebooks/` | `analysis/notebooks/` |
+| `protocols/modality_codebook_v0.1.json` | `analysis/ai_readiness/modality_codebook_v0.1.json` |
+| `protocols/README.md` | folded into `analysis/ai_readiness/README.md` |
+| `provenance/` | `data/provenance/` |
+
+What changed with the moves:
+
+- Path constants: scripts in `analysis/scripts/` find the repository root two levels up (`parents[2]`), and
+  `analysis/scripts/keyword_series/` three levels up. Module loads, notebook paths and `PYTHONPATH` entries name
+  `analysis/` instead of `tools/`.
+- `pyproject.toml` installs `ai_readiness` from `analysis/ai_readiness`; the `ai-readiness` command is unchanged.
+  `pixi.toml` tasks, `analysis/scripts/check_offline.py` suites, `.gitattributes`, `.gitignore`, the README files,
+  `docs/provenance.md`, `docs/commentary_data_availability.md`, `THIRD_PARTY_NOTICES.md` and the source cells of the
+  four notebooks name the new paths. The modality-codebook test reads the file from the package folder.
+- The semantic-screen codebook still names `protocols/modality_codebook_v0.1.json`. Its text is part of the prompt
+  behind hash `fea5a7ace5f4`, so it was not edited; the hash recomputed after the move is unchanged.
+  `analysis/ai_readiness/README.md` and `docs/provenance.md` say so.
+- Hash-pinned manifests, receipts and config copies keep the old paths, as do `docs/release_0.5.0.md`, the command
+  logs quoted as run in `workflows/`, and the entries below. `data/README.md` (new) and `docs/provenance.md` give
+  the old-to-new table.
+- `docs/report/ai_readiness_solid_earth.html` was rebuilt; only path text changed.
+
 Restored on 9 December 2026 (95 of the 151 files first removed), on the owner's instruction that the scripts that
 download, ingest and code papers, and the whole analysis behind the report and Commentary figures, stay in the
 repository:

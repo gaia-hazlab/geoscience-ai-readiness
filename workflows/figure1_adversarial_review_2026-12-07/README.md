@@ -6,7 +6,7 @@
 | Date | 7 December 2026, 17:30 US Pacific (2026-12-08 01:30 UTC); 26 minutes |
 | Model | Claude Opus 5.5 (`claude-opus-5-5`, the run's default model) |
 | How it ran | Claude Code Workflow tool, script `figure1-adversarial-review.js`, input `args.json`; 34 agents, none failed |
-| Inputs | `args.json`: the eight datasets, their starting sources and the 88 first-pass grades with a one-line basis each (the first pass is `review/figure1_grades_v1_firstpass.csv`); the rubric text inside the script, condensed from `instrument/` |
+| Inputs | `args.json`: the eight datasets, their starting sources and the 88 first-pass grades with a one-line basis each (the first pass is `review/figure1_grades_v1_firstpass.csv`); the rubric text inside the script, condensed from `analysis/instrument/` |
 | Result | Of 88 grades after calibration: 31 upheld, 5 raised, 48 lowered, 4 changed from NA to a number. The calibration judge raised 7 issues, all applied |
 
 ## Steps

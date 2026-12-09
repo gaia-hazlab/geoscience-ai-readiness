@@ -2,7 +2,7 @@
 
 `literature_study.py` (version 0.3.0, standard library only) harvested the DAS corpus behind the
 semantic screen in `data/semantic_screen/das_topic_2026-10-29/`. The report and notebook 01 name these
-paths.
+paths. The folder was `standalone/` until 9 December 2026.
 
 | File | Role |
 |---|---|
@@ -22,7 +22,7 @@ refused when it contains AI or ML terms, and the sampler stratifies a topic fram
 only.
 
 ```sh
-python standalone/literature_study.py harvest --config standalone/config.das_topic.json --dry-run
+python analysis/literature_study/literature_study.py harvest --config analysis/literature_study/config.das_topic.json --dry-run
 pixi run -e semantic das-harvest     # network; writes runs/das_topic_2026-10-29/
 ```
 
@@ -46,7 +46,7 @@ negatives included, and refuses incomplete frames. `template` writes blank recor
 `report` summarizes reviewed records only. Fill the annotation records against `annotation.schema.json`. Neither deliverable used these four steps; the tests cover them.
 
 ```sh
-python -m unittest discover -s standalone/tests -v
+python -m unittest discover -s analysis/literature_study/tests -v
 ```
 
 OpenAlex documentation used: [searching](https://help.openalex.org/api/searching/),

@@ -7,13 +7,13 @@ removed from the repository can be found.
 
 | Path | Retrieved | Pinned by | Read by |
 |---|---|---|---|
-| `data/openalex/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key | `manifest.json` (query URLs, SHA-256) | `scripts/build_report.py`, `scripts/requery_check.py` |
-| `data/openalex_keyword_series/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key; written by `scripts/keyword_series/collect_openalex.py` and `assemble_analysis.py` | `MANIFEST.json` (29 files) | `scripts/build_report.py`, `scripts/explore_das_semantic.py`, notebook 01 (the CSV only) |
-| `data/semantic_screen/das_topic_2026-10-29/` | harvest 29 October 2026; model screen the same day | `MANIFEST.json` | `scripts/build_report.py`, `scripts/requery_check.py` (manifest hashes), `scripts/explore_das_semantic.py`, notebook 01 |
+| `data/openalex/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key | `manifest.json` (query URLs, SHA-256) | `analysis/scripts/build_report.py`, `analysis/scripts/requery_check.py` |
+| `data/openalex_keyword_series/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key; written by `analysis/scripts/keyword_series/collect_openalex.py` and `assemble_analysis.py` | `MANIFEST.json` (29 files) | `analysis/scripts/build_report.py`, `analysis/scripts/explore_das_semantic.py`, notebook 01 (the CSV only) |
+| `data/semantic_screen/das_topic_2026-10-29/` | harvest 29 October 2026; model screen the same day | `MANIFEST.json` | `analysis/scripts/build_report.py`, `analysis/scripts/requery_check.py` (manifest hashes), `analysis/scripts/explore_das_semantic.py`, notebook 01 |
 | `docs/<topic>_<date>/` | see [docs/README.md](README.md) | receipts in each folder; `SHA256SUMS.txt` | report, notebooks, Commentary |
 
 `pixi run -e report requery-offline` checks the hashes of the 12 frozen files named in the manifests
-that `scripts/requery_check.py` reads. `scripts/verify_release.py` checks every tracked release file against
+that `analysis/scripts/requery_check.py` reads. `analysis/scripts/verify_release.py` checks every tracked release file against
 `SHA256SUMS.txt`.
 
 ## DAS publication counts
@@ -33,23 +33,23 @@ missing abstracts, language coverage, backfilling and publication lag are not co
 worldwide denominator is not a geoscience denominator. A live query returns different counts: the
 re-query of 7 December 2026 gave 100 to 420 over the same years (`docs/requery_2026-12-07/summary.json`,
 `das_series`). These counts are the topic frame of the DAS semantic screen, which
-`standalone/config.das_topic.json` harvests as records.
+`analysis/literature_study/config.das_topic.json` harvests as records.
 
 ## Code that downloads, ingests and codes papers
 
 | Step | Code | Produced |
 |---|---|---|
-| OpenAlex keyword series, need queries, twenty-work sample and its coding | `scripts/keyword_series/collect_openalex.py`, `assemble_analysis.py` | `data/openalex_keyword_series/2026-10-21/` |
-| Fresh download of every recorded keyword-series and need query | `scripts/keyword_series/fetch_raw_responses.py` | a new folder given with `--out`; never `data/` |
-| DAS topic-frame harvest | `standalone/literature_study.py harvest` with `standalone/config.das_topic.json` | the corpus behind `data/semantic_screen/das_topic_2026-10-29/` |
-| DAS works index (abstract-free projection of the harvest) | `scripts/build_works_index.py` | `data/semantic_screen/das_topic_2026-10-29/works_index.jsonl` |
-| DAS abstract screen (Claude) | `tools/ai_readiness/semantic_screen.py` | `data/semantic_screen/das_topic_2026-10-29/` |
-| AI-ready audit harvest and coding (Claude) | `scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py` | `docs/ai_ready_audit_2026-12-07/` |
-| ML-rate, platform and simulation counts | `scripts/ml_share_abstract_counts.py`, `scripts/platform_readiness_counts.py`, `scripts/requery_check.py` | `docs/archive_readiness_2026-10-30/`, `docs/requery_2026-12-07/` |
-| Offline import, sampling, human annotation and reports of existing records | `tools/ai_readiness` (`ai-readiness` command), `standalone/literature_study.py` `screen`, `sample`, `template`, `report` | no committed output: no reviewed real-data annotation exists |
-| DOI selection, publisher full-text download, PDF queue, JATS conversion, full-text coding with Claude | `integration/metascience_support/tools/` (`select_dois.py`, `download_nature.py`, `download_wiley.py`, `fetch_pdfs.py`, `jats_text.py`, `code_papers.py`) | no committed output; neither deliverable reports full-text coding |
+| OpenAlex keyword series, need queries, twenty-work sample and its coding | `analysis/scripts/keyword_series/collect_openalex.py`, `assemble_analysis.py` | `data/openalex_keyword_series/2026-10-21/` |
+| Fresh download of every recorded keyword-series and need query | `analysis/scripts/keyword_series/fetch_raw_responses.py` | a new folder given with `--out`; never `data/` |
+| DAS topic-frame harvest | `analysis/literature_study/literature_study.py harvest` with `analysis/literature_study/config.das_topic.json` | the corpus behind `data/semantic_screen/das_topic_2026-10-29/` |
+| DAS works index (abstract-free projection of the harvest) | `analysis/scripts/build_works_index.py` | `data/semantic_screen/das_topic_2026-10-29/works_index.jsonl` |
+| DAS abstract screen (Claude) | `analysis/ai_readiness/semantic_screen.py` | `data/semantic_screen/das_topic_2026-10-29/` |
+| AI-ready audit harvest and coding (Claude) | `analysis/scripts/ai_ready_audit_*.py`, `analysis/ai_readiness/readiness_audit.py` | `docs/ai_ready_audit_2026-12-07/` |
+| ML-rate, platform and simulation counts | `analysis/scripts/ml_share_abstract_counts.py`, `analysis/scripts/platform_readiness_counts.py`, `analysis/scripts/requery_check.py` | `docs/archive_readiness_2026-10-30/`, `docs/requery_2026-12-07/` |
+| Offline import, sampling, human annotation and reports of existing records | `analysis/ai_readiness` (`ai-readiness` command), `analysis/literature_study/literature_study.py` `screen`, `sample`, `template`, `report` | no committed output: no reviewed real-data annotation exists |
+| DOI selection, publisher full-text download, PDF queue, JATS conversion, full-text coding with Claude | `analysis/metascience/tools/` (`select_dois.py`, `download_nature.py`, `download_wiley.py`, `fetch_pdfs.py`, `jats_text.py`, `code_papers.py`) | no committed output; neither deliverable reports full-text coding |
 
-`integration/metascience_support/` is a snapshot, with Python code unchanged, of Denolle-Lab/metascience-and-AI at commit
+`analysis/metascience/` is a snapshot, with Python code unchanged, of Denolle-Lab/metascience-and-AI at commit
 `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`, with its own `SOURCE_MANIFEST.json`, `LICENSE` and
 `OFFLINE_CHECK_RECEIPT.json`. Credentials are read from the environment or from a key file outside the
 repository (`tools/keys.py`); none is included.
@@ -78,20 +78,47 @@ Runs that hold raw responses, per-record third-party text or draft codings stay 
 
 | Folder | Run | Published | Kept private |
 |---|---|---|---|
-| `docs/requery_2026-12-07/` | `scripts/requery_check.py --with-hf` | comparison table, live counts, summary, 109 request receipts | raw responses, per-metric comparison rows, Hugging Face top-download lists |
+| `docs/requery_2026-12-07/` | `analysis/scripts/requery_check.py --with-hf` | comparison table, live counts, summary, 109 request receipts | raw responses, per-metric comparison rows, Hugging Face top-download lists |
 | `docs/archive_offerings_2026-12-07/` | web-reading AI agents (`workflows/archive_offerings_2026-12-07/`) | 126 rows with stated volume and source URL | page quotes and notes |
-| `docs/ai_ready_audit_2026-12-07/` | `scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py` | harvest totals, 21 receipts, model-coding summary, validation design | harvested records, frame, model screen, validation sheet |
+| `docs/ai_ready_audit_2026-12-07/` | `analysis/scripts/ai_ready_audit_*.py`, `analysis/ai_readiness/readiness_audit.py` | harvest totals, 21 receipts, model-coding summary, validation design | harvested records, frame, model screen, validation sheet |
 
 Receipt URLs were checked for key, token and e-mail parameters; none carried one. Each folder README
 names the command, the date and the source file of every number.
 
-## Manifests in `provenance/`
+## Manifests in `data/provenance/`
 
 | File | Content |
 |---|---|
 | `release_validation_2026-11-06.json` | Checks recorded on 6 November 2026 for 0.4.0 plus the corrections that became the report of that date (tests, notebooks, report build, re-query) |
 | `source_manifest.json` | Original paths and hashes of the files copied in at version 0.3.0 (29 October 2026). Hashes are historical; files changed since are verified by `SHA256SUMS.txt`. Entries for removed paths were dropped on 8 December 2026 and those for restored paths put back on 9 December 2026; moved files carry `moved_from` |
-| `ai_readiness_source_hashes.json` | Hashes of the 16 `tools/ai_readiness` files imported from metascience commit `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`; 15 match, the README was rewritten |
+| `ai_readiness_source_hashes.json` | Hashes of the 16 `analysis/ai_readiness` files imported from metascience commit `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`; 15 match, the README was rewritten |
+
+## Folder layout before 9 December 2026
+
+On 9 December 2026 the code folders moved under `analysis/` and the manifests under `data/provenance/`
+(git history follows each file through `git log --follow`). Paths written before that date keep the
+old layout: the hash-pinned manifests and receipts under `data/` (`MANIFEST.json`, `manifest.json`,
+`harvest_manifest.json`, the config copies), the dated receipts under `docs/`, the historical `path`
+fields of `data/provenance/source_manifest.json`, `data/provenance/release_validation_2026-11-06.json`,
+`docs/release_0.5.0.md`, the `CHANGELOG.md` entries up to 0.5.0, and command logs quoted as run in
+`workflows/`. They were not edited, so their hashes still hold.
+
+| Path before 9 December 2026 | Path from 9 December 2026 |
+|---|---|
+| `scripts/` | `analysis/scripts/` |
+| `tools/ai_readiness/` | `analysis/ai_readiness/` |
+| `standalone/` | `analysis/literature_study/` |
+| `integration/metascience_support/` | `analysis/metascience/` |
+| `instrument/` | `analysis/instrument/` |
+| `notebooks/` | `analysis/notebooks/` |
+| `protocols/modality_codebook_v0.1.json` | `analysis/ai_readiness/modality_codebook_v0.1.json` |
+| `protocols/README.md` | folded into `analysis/ai_readiness/README.md` |
+| `provenance/` | `data/provenance/` |
+
+The semantic-screen codebook (`analysis/ai_readiness/semantic_screen_codebook_v0.1.md`) still names
+`protocols/modality_codebook_v0.1.json`. Its text is part of the prompt behind hash `fea5a7ace5f4`, which
+the report cites, so it was left unedited; the prompt hash recomputed after the move is unchanged. Read that
+path as `analysis/ai_readiness/modality_codebook_v0.1.json`.
 
 ## Removed material
 

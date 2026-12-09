@@ -12,11 +12,12 @@ new scientific findings.
 
 ## Why this directory is separate
 
-The parent project's `tools/ai_readiness/` runs the offline evidence, sampling,
+The parent project's `analysis/ai_readiness/` runs the offline evidence, sampling,
 annotation and reporting workflow. These optional scripts support the larger
 metascience project's acquisition and semantic-coding pipeline. Their original
 relative directory layout is retained so imports and codebook lookups continue
-to resolve. A duplicate of its unchanged `tools/ai_readiness/` is retained here
+to resolve. This folder sat at `integration/metascience_support/` in the parent project
+until 9 December 2026, when it moved to `analysis/metascience/`; its internal layout did not change. A duplicate of its unchanged `tools/ai_readiness/` is retained here
 because the semantic coder looks for it under its own repository root.
 
 Nothing in this directory runs automatically. Do not bulk-execute Python files:

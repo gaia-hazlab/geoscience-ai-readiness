@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Produced | `docs/archive_readiness_2026-10-30/archives.json`, `benchmarks.json`, `simulation_corpora.json`; on 6 November 2026 also `analysis_ready_copies.json` and new rows in `archives.json` and `benchmarks.json` |
-| Read by | `scripts/archive_readiness_figures.py` (writes `build/archive_readiness/archive_pairs.csv` and report figures 5 and 8), `scripts/complexity_figures.py` (readiness profile), `scripts/build_report.py`; Commentary 3.1 to 3.3 and Figure 2 row T1 |
+| Read by | `analysis/scripts/archive_readiness_figures.py` (writes `build/archive_readiness/archive_pairs.csv` and report figures 5 and 8), `analysis/scripts/complexity_figures.py` (readiness profile), `analysis/scripts/build_report.py`; Commentary 3.1 to 3.3 and Figure 2 row T1 |
 | Model | Claude Opus 5.5 (`claude-opus-5-5`, from the subagent records) |
 | How it ran | Three Claude Code subagents (general-purpose, background) on 30 October 2026, launched by the main session; no Workflow script |
 

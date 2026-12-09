@@ -3,13 +3,14 @@
 | Item | Value |
 |---|---|
 | Produced | `docs/archive_readiness_2026-10-30/platform_counts.json`, `platform_receipts.json`, `simulation_counts.json`, `simulation_receipts.json` |
-| Read by | `scripts/archive_readiness_figures.py`, `scripts/build_report.py`, `scripts/ml_share_abstract_counts.py`, `scripts/requery_check.py` (frozen counts to compare with a live re-query), notebooks 02 and 03 |
-| Producer | `scripts/platform_readiness_counts.py` (no model), two runs, then a copy into `docs/` |
+| Read by | `analysis/scripts/archive_readiness_figures.py`, `analysis/scripts/build_report.py`, `analysis/scripts/ml_share_abstract_counts.py`, `analysis/scripts/requery_check.py` (frozen counts to compare with a live re-query), notebooks 02 and 03 |
+| Producer | `analysis/scripts/platform_readiness_counts.py` (no model), two runs, then a copy into `docs/` |
 | Network | Keyless DataCite, Hugging Face and OpenAlex requests; 93 in the first run, 9 in the second |
 
 ## Commands
 
-Run by the main Claude Code session from the repository root, as recorded in the session log. `runs/` is gitignored; the
+Run by the main Claude Code session from the repository root, as recorded in the session log. Commands are
+quoted as run, in the folder layout of that date; the script is now `analysis/scripts/platform_readiness_counts.py`. `runs/` is gitignored; the
 raw responses stay there, and each receipt holds the URL, HTTP status and SHA-256 of one response.
 
 | Time (UTC) | Command | Wrote |
@@ -46,9 +47,9 @@ the User-Agent.
 Both runs query live services, so a rerun gives new counts, not these bytes. With the current script, one run covers all
 four blocks; to keep the committed file layout, run it twice into new dated folders:
 
-    python scripts/platform_readiness_counts.py --out runs/platform_counts_YYYY-MM-DD --skip simulation
-    python scripts/platform_readiness_counts.py --out runs/platform_counts_YYYY-MM-DD_simulation --skip datacite --skip hf --skip openalex
+    python analysis/scripts/platform_readiness_counts.py --out runs/platform_counts_YYYY-MM-DD --skip simulation
+    python analysis/scripts/platform_readiness_counts.py --out runs/platform_counts_YYYY-MM-DD_simulation --skip datacite --skip hf --skip openalex
 
 The first of these writes `simulation` and `surrogate_ml` into `queries`, which the 30 October file lacks. Copy the outputs
-into a new dated folder under `docs/`, not over the frozen files. `scripts/requery_check.py` is the maintained way to compare
+into a new dated folder under `docs/`, not over the frozen files. `analysis/scripts/requery_check.py` is the maintained way to compare
 live counts with these.

@@ -12,7 +12,7 @@ sensing" in title or abstract (`data/openalex/2026-10-21/`): 118 in 2020 to 424 
 shows activity, not use. The semantic screen reads each title and abstract and labels:
 
 - `ai_role`: AI as a method, AI as the subject, none, or unclear;
-- AI method families and measurement families (`protocols/modality_codebook_v0.1.json`);
+- AI method families and measurement families (`analysis/ai_readiness/modality_codebook_v0.1.json`);
 - `das_used`: whether the paper's own analysis uses DAS data;
 - a one-line rationale, model, prompt hash and timestamp.
 
@@ -24,7 +24,7 @@ is screening evidence: it does not establish actual use, which needs the full te
 
 | Step | Command | Result |
 |---|---|---|
-| Topic frame | `standalone/config.das_topic.json` (`frame.kind: topic`), the same filter as the frozen counts | 6 queries, one per year |
+| Topic frame | `analysis/literature_study/config.das_topic.json` (`frame.kind: topic`), the same filter as the frozen counts | 6 queries, one per year |
 | Harvest | `pixi run -e semantic das-harvest` into `runs/das_topic_2026-10-29/` | 18 pages, `frame_complete: true`, 1,423 unique works |
 | OpenAlex counts per year, 2020 to 2025 | from the harvest | 118, 137, 194, 238, 312, 425 (2024 and 2025 one higher than the frozen snapshot) |
 | Prepare | `das-screen-prepare` | 1,264 requests, 159 works without abstract |
@@ -88,7 +88,7 @@ keyword share on the abstracts the screen labeled.
 
 ## Checks added 6 November 2026
 
-`docs/das_screen_checks_2026-11-06/checks.json` (`scripts/das_screen_checks.py`) holds counts only. None
+`docs/das_screen_checks_2026-11-06/checks.json` (`analysis/scripts/das_screen_checks.py`) holds counts only. None
 of them validates the labels.
 
 - A second batch, `msgbatch_01K4bnZbSjUVPqLqgAyxp174`, used the same requests, model and prompt hash at
@@ -106,7 +106,7 @@ year x model-label strata (`validation_design.json`). Two blank sheets, `validat
 `validation_coder_B.csv`, are in the gitignored run folder. Each coder, independently and without opening
 `screen_semantic.jsonl`:
 
-- reads `tools/ai_readiness/semantic_screen_codebook_v0.1.md` and codes from title and abstract only;
+- reads `analysis/ai_readiness/semantic_screen_codebook_v0.1.md` and codes from title and abstract only;
 - fills `human_ai_role` (ai_as_method, ai_as_subject, none, unclear), `human_das_used` (yes, no,
   unclear), and optionally `human_ai_method_families` and `human_measurement_families` as codebook names
   separated by `;`;

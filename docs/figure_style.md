@@ -1,6 +1,6 @@
 # Figure style of the technical report
 
-The report uses a shared editorial style in `scripts/figure_style.py`, applied by
+The report uses a shared editorial style in `analysis/scripts/figure_style.py`, applied by
 `archive_readiness_figures.py` and `explore_das_semantic.py`.
 
 - Ocean teal is the main evidence color; burnt ochre distinguishes solid-earth

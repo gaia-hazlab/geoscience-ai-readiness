@@ -1,6 +1,6 @@
 # Main-session edits of the complexity tables, 30 October 2026
 
-Commands that the main Claude Code session (Claude Opus 5.5) ran on 30 October 2026 to copy the subagent outputs from `<scratch>/research/` into `docs/complexity_2026-10-30/` and to correct them. Quoted from the session record; local paths replaced by `<repo>` and `<scratch>`. `eos_guidelines.json`, written by two of these steps, was later removed from the repository (CHANGELOG, 0.5.0 and later).
+Commands that the main Claude Code session (Claude Opus 5.5) ran on 30 October 2026 to copy the subagent outputs from `<scratch>/research/` into `docs/complexity_2026-10-30/` and to correct them. Quoted from the session record; local paths replaced by `<repo>` and `<scratch>`. Repository paths are those of that date: `scripts/` is now `analysis/scripts/` (old-to-new table in `docs/provenance.md`). `eos_guidelines.json`, written by two of these steps, was later removed from the repository (CHANGELOG, 0.5.0 and later).
 
 ## unobserved_drivers.json: copied; three value_text entries reworded as qualitative
 

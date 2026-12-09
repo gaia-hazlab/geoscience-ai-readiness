@@ -4,12 +4,12 @@ Public summary of the harvest step in the gitignored run folder
 `runs/ai_ready_audit_2026-12-07/`. Retrieved 2026-12-07T22:31:44+00:00
 (`summary.json`, `retrieved_utc`).
 
-Command (from the usage block of `scripts/ai_ready_audit_harvest.py`):
+Command (from the usage block of `analysis/scripts/ai_ready_audit_harvest.py`):
 
-    python scripts/ai_ready_audit_harvest.py --out runs/ai_ready_audit_2026-12-07
+    python analysis/scripts/ai_ready_audit_harvest.py --out runs/ai_ready_audit_2026-12-07
 
 The harvest uses the AI-ready phrases and the six geoscience discipline clauses of
-`scripts/platform_readiness_counts.py`, so its population matches the counts in
+`analysis/scripts/platform_readiness_counts.py`, so its population matches the counts in
 `docs/archive_readiness_2026-10-30/platform_counts.json`. The script reads
 `OPENALEX_API_KEY` when set and never writes it to a receipt.
 
@@ -17,8 +17,8 @@ The harvest uses the AI-ready phrases and the six geoscience discipline clauses 
 |---|---|---|
 | `summary.json` | query strings, API totals and harvested counts per source and discipline | `summary.json`, copied unchanged |
 | `receipts.json` | name, URL, HTTP status, SHA256 and retrieval time of each of the 21 requests | `receipts.json`, without the `file` field; no URL carried a key, token or e-mail parameter |
-| `coding_summary.json` | counts and shares (with 95% intervals) from the model coding of the audit frame against criteria A1 to B7 | `screen/summary.json`, written by `scripts/ai_ready_audit_summary.py` from the model screen (`tools/ai_readiness/readiness_audit.py`); copied unchanged (aggregates only) |
-| `validation_design.json` | seed, strata and the 40 sampled record ids of the blind human validation | `screen/validation_design.json`, written by `scripts/ai_ready_audit_validation_sheet.py`; copied unchanged |
+| `coding_summary.json` | counts and shares (with 95% intervals) from the model coding of the audit frame against criteria A1 to B7 | `screen/summary.json`, written by `analysis/scripts/ai_ready_audit_summary.py` from the model screen (`analysis/ai_readiness/readiness_audit.py`); copied unchanged (aggregates only) |
+| `validation_design.json` | seed, strata and the 40 sampled record ids of the blind human validation | `screen/validation_design.json`, written by `analysis/scripts/ai_ready_audit_validation_sheet.py`; copied unchanged |
 
 ## Harvest counts
 
@@ -39,7 +39,7 @@ All values from `summary.json`.
 
 The frame holds 253 records; the model coded 184 as in scope (the record concerns
 Earth or environmental observations, measurements, reanalyses or simulations;
-`tools/ai_readiness/readiness_audit_codebook_v0.1.md`), 51 as out of scope and
+`analysis/ai_readiness/readiness_audit_codebook_v0.1.md`), 51 as out of scope and
 18 as unclear (`coding_summary.json`, `in_scope`). For the 184 in-scope
 records, how many state each criterion at all, and how many state it specifically enough for
 another team to check (`criterion_stated_any`, `criterion_stated_specific`; intervals in the file):
@@ -65,7 +65,7 @@ every number above is model output.
 ## Not published
 
 The harvested records (`datacite_records.jsonl`, `openalex_works.jsonl`), the raw
-responses (`raw/`), the audit frame (`frame.jsonl`, from `scripts/ai_ready_audit_frame.py`)
+responses (`raw/`), the audit frame (`frame.jsonl`, from `analysis/scripts/ai_ready_audit_frame.py`)
 and the model screen with its validation sheet (`screen/`) stay private. They hold
 per-record text from third parties and draft codings.
 

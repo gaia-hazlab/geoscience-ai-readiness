@@ -6,7 +6,7 @@ sets, analysis-ready cloud copies, samples and tutorials, APIs and services,
 pretrained models, AI-readiness programs, or nothing found. Retrieved 2026-12-07
 (`merged.json`, `retrieved`).
 
-How it was produced: no script in `scripts/` or task in `pixi.toml` made this file.
+How it was produced: no script in `analysis/scripts/` or task in `pixi.toml` made this file.
 Web-reading agent sessions read archive pages on 2026-12-07 and wrote one JSON file
 per scope (satellite; solid earth; weather, climate, ocean, water); the three files were
 merged into `merged.json`. A ScienceBase catalog sweep for USGS solid-earth releases

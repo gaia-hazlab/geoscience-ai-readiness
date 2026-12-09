@@ -1,7 +1,7 @@
 # Commentary figure tables, 7 December 2026
 
 The tables in `paper/jgrmlc_commentary/figures/data/` were written by the main Claude Code session (Claude Opus 5.5), not by a
-script in `scripts/`. It typed values returned by the agent workflows in the sibling folders, plus guidance from M. Denolle given
+script in `analysis/scripts/`. It typed values returned by the agent workflows in the sibling folders, plus guidance from M. Denolle given
 in the session, into CSV files. [`main_session_steps.md`](main_session_steps.md) quotes the commands.
 
 | File | Written by | Values from |
@@ -15,7 +15,7 @@ in the session, into CSV files. [`main_session_steps.md`](main_session_steps.md)
 | `figure2_simulations.csv` | steps 7, 9 to 11 | [`../figure2_volumes_and_simulations_2026-12-07/`](../figure2_volumes_and_simulations_2026-12-07/) (The Well, ClimSim, OpenFWI, simulation archives), [`../physics_benchmark_alternatives_2026-12-07/`](../physics_benchmark_alternatives_2026-12-07/) (HEMEW-3D, SDL, CyberShake, the 20-benchmark mean) |
 | `figure2_volume_sourcing.json`, `figure2_sourcing_round2.json` | the agent that ends each workflow | their workflows |
 | `figure2_simulation_sources.json` | main session, 8 December 2026 | `physics_benchmarks.json` of the simulation benchmark screen, with two sentences removed |
-| `figure2_audit_summary_unvalidated.json` | copied by the main session from `runs/ai_ready_audit_2026-12-07/screen/summary.json` | `scripts/ai_ready_audit_summary.py` (byte-identical to `docs/ai_ready_audit_2026-12-07/coding_summary.json`) |
+| `figure2_audit_summary_unvalidated.json` | copied by the main session from `runs/ai_ready_audit_2026-12-07/screen/summary.json` | `analysis/scripts/ai_ready_audit_summary.py` (byte-identical to `docs/ai_ready_audit_2026-12-07/coding_summary.json`) |
 
 On 8 December 2026 an agent of the release-preparation workflow replaced the run ids in the `source` columns of the two Figure 2
 CSV files with citations of the committed sourcing JSON files. It changed no number.

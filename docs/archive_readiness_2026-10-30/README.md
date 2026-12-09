@@ -12,19 +12,19 @@ Files in this folder:
 | `archives.json` | 20 raw-archive volumes with source, date and quote | web research by AI agents, 2026-10-30; 4 rows added 2026-11-06 from page summaries |
 | `benchmarks.json` | 30 curated ML benchmarks | web research by AI agents, 2026-10-30; ARCO-ERA5 moved out and Major TOM L1C added 2026-11-06 |
 | `analysis_ready_copies.json` | whole-record copies, separate from benchmarks | page summaries, 2026-11-06 |
-| `ml_share_abstract_2026-11-06.json`, `_receipts.json` | ML rate with articles with an abstract as denominator | `scripts/ml_share_abstract_counts.py`, 6 keyless requests |
-| `platform_counts.json` | DataCite, Hugging Face and OpenAlex counts | `scripts/platform_readiness_counts.py --out runs/platform_counts_2026-10-30`, 93 keyless requests, 2026-10-30 11:48 UTC; `counts.json` copied here |
+| `ml_share_abstract_2026-11-06.json`, `_receipts.json` | ML rate with articles with an abstract as denominator | `analysis/scripts/ml_share_abstract_counts.py`, 6 keyless requests |
+| `platform_counts.json` | DataCite, Hugging Face and OpenAlex counts | `analysis/scripts/platform_readiness_counts.py --out runs/platform_counts_2026-10-30`, 93 keyless requests, 2026-10-30 11:48 UTC; `counts.json` copied here |
 | `platform_receipts.json` | URL, status and SHA256 of every response | same run, `receipts.json` copied here; raw responses in gitignored `runs/platform_counts_2026-10-30/raw/` |
 | `simulation_counts.json`, `simulation_receipts.json` | simulation and ML-surrogate article counts by field, subfield, year | second run of the same script, 12:18 UTC, simulation block only (`--out runs/platform_counts_2026-10-30_simulation --skip datacite --skip hf --skip openalex`), 9 requests; `counts.json` and `receipts.json` copied here |
 | `simulation_corpora.json` | 16 simulation archives and ML-ready simulation corpora | web research by AI agents, 2026-10-30 |
-| `requery_2026-11-06.md`, `requery_2026-11-06_summary.json` | live re-query against the frozen counts; the report reads the newest summary here | `scripts/requery_check.py --publish` |
+| `requery_2026-11-06.md`, `requery_2026-11-06_summary.json` | live re-query against the frozen counts; the report reads the newest summary here | `analysis/scripts/requery_check.py --publish` |
 
 The four count and receipt files are the run outputs copied under new names with `cp`, nothing else; on 9 December 2026
 their SHA-256 still equalled those of the run outputs. The exact commands are in
 `workflows/platform_counts_2026-10-30/README.md`.
 
 Figures and `archive_pairs.csv` rebuild offline with
-`python scripts/archive_readiness_figures.py` into `build/archive_readiness/`.
+`python analysis/scripts/archive_readiness_figures.py` into `build/archive_readiness/`.
 
 ## Corrected on 6 November 2026
 

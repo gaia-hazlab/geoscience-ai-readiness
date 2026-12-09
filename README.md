@@ -23,8 +23,8 @@ This repository holds two deliverables and the code and frozen data behind them.
 | Result | Produced by | Status |
 |---|---|---|
 | ML mention rates, platform counts, simulation counts, DAS keyword series | scripts from frozen OpenAlex, DataCite and Hugging Face responses with receipts | keyword and metadata counts, not use |
-| DAS semantic screen (`data/semantic_screen/das_topic_2026-10-29/`) | Claude, codebook `tools/ai_readiness/semantic_screen_codebook_v0.1.md` | model coding, **not validated by a person**; 130-abstract validation pending |
-| Audit of records labeled AI-ready (`docs/ai_ready_audit_2026-12-07/`) | Claude, codebook `tools/ai_readiness/readiness_audit_codebook_v0.1.md` | model coding, **not validated by a person**; 40-record validation pending |
+| DAS semantic screen (`data/semantic_screen/das_topic_2026-10-29/`) | Claude, codebook `analysis/ai_readiness/semantic_screen_codebook_v0.1.md` | model coding, **not validated by a person**; 130-abstract validation pending |
+| Audit of records labeled AI-ready (`docs/ai_ready_audit_2026-12-07/`) | Claude, codebook `analysis/ai_readiness/readiness_audit_codebook_v0.1.md` | model coding, **not validated by a person**; 40-record validation pending |
 | Commentary Figure 1 grades (`paper/jgrmlc_commentary/figures/data/figure1_grades.csv`) | adversarial review by AI agents | adopted by the authors on 7 December 2026; not checked cell by cell |
 | Archive volumes, benchmark sizes, simulation corpora, archive offerings, complexity tables, Figure 2 volumes and simulation grades | AI agents reading web pages and papers; prompts and workflow scripts in [workflows/](workflows/README.md) | each row has a source and quote; not checked row by row by a person |
 
@@ -32,24 +32,30 @@ No field-wide AI-readiness score is supplied. Test fixtures are synthetic.
 
 ## Contents
 
-| Location | Content |
+Six folders, plus the release, citation and environment files at the root.
+
+| Folder | Content |
 |---|---|
-| `docs/report/` | The technical report |
-| `paper/jgrmlc_commentary/` | The Commentary: manuscript (export-ignored), figure code, figure data and grade tables (`figures/`) |
-| `docs/<topic>_<date>/` | Frozen evidence and public summaries of private runs; index and naming rule in [docs/README.md](docs/README.md) |
-| `docs/` (top level) | Data-availability map of the Commentary, provenance, DAS screen method record, figure style, release notes |
-| `data/` | Hash-pinned raw snapshots: OpenAlex DAS counts (`openalex/2026-10-21/`), OpenAlex keyword series with the October need queries, twenty-work need sample and its coding (`openalex_keyword_series/2026-10-21/`), DAS semantic screen (`semantic_screen/das_topic_2026-10-29/`) |
-| `scripts/` | Report and figure builds, live re-query, ML-rate and platform counts, DAS screen checks, AI-ready audit (harvest, frame, summary, validation sheet), release packaging, checksums, Overleaf sync |
+| `paper/` | The Commentary (`jgrmlc_commentary/`): manuscript mirrored from Overleaf (export-ignored), figure code, figure data and grade tables (`figures/`) |
+| `docs/` | The technical report (`report/`, served on GitHub Pages), dated evidence and public summaries of private runs (`<topic>_<date>/`), the data-availability map of the Commentary, provenance, DAS screen method record, figure style, release notes. Index and naming rule in [docs/README.md](docs/README.md) |
+| `data/` | Hash-pinned raw snapshots: OpenAlex DAS counts (`openalex/2026-10-21/`), OpenAlex keyword series with the October need queries, twenty-work need sample and its coding (`openalex_keyword_series/2026-10-21/`), DAS semantic screen (`semantic_screen/das_topic_2026-10-29/`); validation receipt, source manifest and `ai_readiness` source hashes (`provenance/`). See [data/README.md](data/README.md) |
+| `analysis/` | All code that produces the numbers, listed below |
 | `workflows/` | Records of the analyses run by AI agents: Claude Code Workflow scripts, subagent prompts and main-session commands behind the agent-compiled tables and the Commentary figure tables, with date, model, inputs and human-check status ([index](workflows/README.md)) |
-| `scripts/keyword_series/` | OpenAlex collector and assembler of the October 2026 keyword series and need sample (`collect_openalex.py`, `assemble_analysis.py`) |
+| `tests/` | Repository-level offline tests: report transparency, complexity tables, re-query, works index, raw-response fetcher |
+
+| `analysis/` subfolder | Content |
+|---|---|
+| `scripts/` | Report and figure builds, live re-query, ML-rate and platform counts, DAS screen checks, AI-ready audit (harvest, frame, summary, validation sheet), works index, release packaging, checksums, Overleaf sync |
+| `scripts/keyword_series/` | OpenAlex collector, assembler and raw-response fetcher of the October 2026 keyword series and need sample |
 | `notebooks/` | The four analysis notebooks the report draws on |
-| `tools/ai_readiness/` | Python package: the DAS semantic screen, the AI-ready audit coder, their codebooks, the offline evidence functions they share, and the `ai-readiness` command (import, sample, annotate, report, plot) |
-| `standalone/` | OpenAlex topic-frame harvester that produced the DAS corpus, with its offline screen, sample, annotation and report steps |
-| `integration/metascience_support/` | Snapshot of Denolle-Lab/metascience-and-AI: DOI selection, publisher full-text download, PDF queue, JATS conversion, the Claude paper coder and its codebooks and checks. Opt-in; nothing runs by default |
+| `ai_readiness/` | Python package: the DAS semantic screen, the AI-ready audit coder, their codebooks, the measurement-family codebook named in the screen prompt, the offline evidence functions they share, and the `ai-readiness` command (import, sample, annotate, report, plot) |
+| `literature_study/` | OpenAlex topic-frame harvester that produced the DAS corpus, with its offline screen, sample, annotation and report steps |
+| `metascience/` | Snapshot of Denolle-Lab/metascience-and-AI: DOI selection, publisher full-text download, PDF queue, JATS conversion, the Claude paper coder and its codebooks and checks. Opt-in; nothing runs by default |
 | `instrument/` | Task-conditioned readiness instrument (criteria A1 to A4 and B1 to B7) and its builder |
-| `protocols/` | Measurement-family codebook named in the semantic-screen prompt |
-| `tests/` | Report transparency, complexity-table and re-query tests |
-| `provenance/` | Validation receipt of 6 November 2026, source manifest, `ai_readiness` source hashes (`docs/provenance.md`) |
+
+The folders moved into this layout on 9 December 2026. Records written before then (manifests, receipts,
+release notes, `CHANGELOG.md` entries up to 0.5.0) keep the old paths; the old-to-new table is in
+[data/README.md](data/README.md) and [docs/provenance.md](docs/provenance.md).
 
 ## Install
 
@@ -73,7 +79,7 @@ pixi run -e report commentary-figures -- --final # rebuild into paper/jgrmlc_com
 
 The second command overwrites the 21 committed files in `paper/jgrmlc_commentary/figures/out/` with a
 new date stamp and new SVG clip-path ids, so `pixi run verify` fails until you run
-`python scripts/update_checksums.py`. Use the check task alone to confirm the figures reproduce.
+`python analysis/scripts/update_checksums.py`. Use the check task alone to confirm the figures reproduce.
 
 Inputs are the tables in `paper/jgrmlc_commentary/figures/data/`; the sourcing record of each grade and
 volume is described in `paper/jgrmlc_commentary/figures/README.md`, and the agent runs that produced them
@@ -98,28 +104,28 @@ The DAS semantic screen and the AI-ready audit call the Claude API only when run
 the `semantic` environment (`pixi run -e semantic das-harvest`, then the `das-screen-*` tasks), and need
 existing credentials (`OPENALEX_API_KEY`, `ANTHROPIC_API_KEY`). Nothing in the repository creates a key.
 The default environment never imports the API client. Commands and validation steps are in
-[tools/ai_readiness/README.md](tools/ai_readiness/README.md) and
+[analysis/ai_readiness/README.md](analysis/ai_readiness/README.md) and
 [docs/semantic_scan_workflow_2026-10-29.md](docs/semantic_scan_workflow_2026-10-29.md).
 
-Paper download and full-text coding live in `integration/metascience_support/` (DOI selection, Nature and
+Paper download and full-text coding live in `analysis/metascience/` (DOI selection, Nature and
 Wiley downloads, `code_papers.py`). They need publisher entitlements or API keys that the user already holds,
 read from the environment or a key file outside the repository; read
-[integration/metascience_support/README.md](integration/metascience_support/README.md) before running any of them.
+[analysis/metascience/README.md](analysis/metascience/README.md) before running any of them.
 Its own offline tests: from that folder, `METASCIENCE_KEYS=/nonexistent python -m unittest discover -s tools -p 'test_*.py'`.
 
 To rebuild the instrument forms, run `pixi run instrument`. It overwrites the dated example forms in
-`instrument/`, so work on a copy when filling one in. Do not sum the instrument into one score.
+`analysis/instrument/`, so work on a copy when filling one in. Do not sum the instrument into one score.
 
 ## Offline checks
 
 ```sh
-python scripts/check_offline.py    # tests/, tools/ai_readiness/tests, standalone/tests, integration/metascience_support suites
-python scripts/verify_release.py   # SHA-256 of every release file against SHA256SUMS.txt
+python analysis/scripts/check_offline.py    # tests/, analysis/ai_readiness/tests, analysis/literature_study/tests, analysis/metascience suites
+python analysis/scripts/verify_release.py   # SHA-256 of every release file against SHA256SUMS.txt
 ```
 
-After editing tracked files, run `python scripts/update_checksums.py` before `verify_release.py`. CI
+After editing tracked files, run `python analysis/scripts/update_checksums.py` before `verify_release.py`. CI
 (`.github/workflows/checks.yml`) runs `pixi run all`, `commentary-figures-check` and `report` on Linux
-and macOS. The latest validation receipt is `provenance/release_validation_2026-11-06.json`.
+and macOS. The latest validation receipt is `data/provenance/release_validation_2026-11-06.json`.
 
 ## Removed material
 
