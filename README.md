@@ -2,182 +2,141 @@
 
 **Version 0.5.0 · December 8, 2026** · Marine Denolle, University of Washington.
 
-A technical report on the AI readiness of the geosciences
-([docs/report/ai_readiness_solid_earth.html](docs/report/ai_readiness_solid_earth.html)),
-the frozen hash-checked snapshots and query receipts behind it, and the scripts that
-compute its numbers. The repository also holds a task-conditioned readiness
-instrument, an audit of records labeled AI-ready, a semantic screen of distributed
-acoustic sensing (DAS) abstracts, and the figure code and data of a Commentary in
-preparation for JGR: Machine Learning and Computation.
+This repository holds two deliverables and the code and frozen data behind them.
 
-**Evidence status:** the report's literature numbers are OpenAlex keyword counts
-(ML mentions in titles and abstracts, DAS publication activity), not measured
-adoption. The model coding of the DAS screen and of the AI-ready audit is
-**unvalidated** until the human coding sheets are returned. The human-reviewed,
-full-text adoption study designed in `protocols/` **has not been run**. No
-field-wide AI-readiness score is supplied. Test fixtures are synthetic.
+- **The technical report**, [docs/report/ai_readiness_solid_earth.html](docs/report/ai_readiness_solid_earth.html),
+  dated 6 November 2026 and served on the repository's GitHub Pages site. It measures, from a
+  solid-earth perspective, how often geoscience papers mention machine learning (ML), how much of each
+  raw archive has been packaged as curated ML benchmarks or whole-record cloud copies, how simulation
+  output is used and published, how geoscience datasets appear on data platforms, and how complex
+  the geosciences are along four measurable directions. It is a keyword and metadata study: no
+  number in it measures actual use or reuse.
+- **The Commentary** "Assessing AI-readiness in Geosciences", in preparation for JGR: Machine Learning
+  and Computation, in `paper/jgrmlc_commentary/`. It separates analysis readiness, which archives
+  provide, from readiness for a declared learning task, and proposes a shared rubric. Its two figures
+  are built here. The manuscript text is kept on Overleaf and mirrored in that folder; it is not part of
+  the release archive. [docs/commentary_data_availability.md](docs/commentary_data_availability.md)
+  maps every number in it to a file and field.
+
+## Evidence status
+
+| Result | Produced by | Status |
+|---|---|---|
+| ML mention rates, platform counts, simulation counts, DAS keyword series | scripts from frozen OpenAlex, DataCite and Hugging Face responses with receipts | keyword and metadata counts, not use |
+| DAS semantic screen (`data/semantic_screen/das_topic_2026-10-29/`) | Claude, codebook `tools/ai_readiness/semantic_screen_codebook_v0.1.md` | model coding, **not validated by a person**; 130-abstract validation pending |
+| Audit of records labeled AI-ready (`docs/ai_ready_audit_2026-12-07/`) | Claude, codebook `tools/ai_readiness/readiness_audit_codebook_v0.1.md` | model coding, **not validated by a person**; 40-record validation pending |
+| Commentary Figure 1 grades (`paper/jgrmlc_commentary/figures/data/figure1_grades.csv`) | adversarial review by AI agents | adopted by the authors on 7 December 2026; not checked cell by cell |
+| Archive volumes, benchmark sizes, simulation corpora, archive offerings, complexity tables | AI agents reading web pages and papers | each row has a source and quote; not checked row by row by a person |
+
+No field-wide AI-readiness score is supplied. Test fixtures are synthetic.
 
 ## Contents
 
-| Location | Purpose and status |
+| Location | Content |
 |---|---|
-| `tools/ai_readiness/` | Preferred analysis for existing literature records: identity-bound sampling, annotations, evidence-gated reports, endpoint comparisons and plots. Matches the current metascience snapshot. |
-| `standalone/` | Earlier standard-library harvest/sample/report prototype. Retrieval is opt-in; example source IDs are unresolved. Separate schema and runs from the preferred workflow. |
-| `instrument/` | Task-conditioned readiness rubric, Word/text forms and Python builder. Research instrument, not a validated universal score. |
-| `src/aidatasets_figures/` | Offline figure generators: revised DAS graph and two labeled conceptual schematics. |
-| `data/`, `reference/` | Frozen DAS inputs, query hashes and dated reference exports. |
-| `protocols/` | Proposed study design/codebook; some planned analyses remain unimplemented. |
-| `integration/metascience_support/` | Optional retrieval/semantic-coding snapshot with its own provenance. Not installed/run by default. |
-| `legacy/` | Original exploratory analysis and targeted evidence assembler, preserved for audit, not new inference. |
-| `docs/report/`, `docs/archive_readiness_2026-10-30/`, `notebooks/` | Technical report, its sourced tables and receipts, and the notebooks that run its analyses. |
-| `scripts/` | Report and figure builds, live re-query, ML-rate counts, DAS screen checks, AI-ready audit (harvest, frame, summary, validation sheet), release packaging and Overleaf sync. |
-| `paper/jgrmlc_commentary/` | Commentary in preparation. Its figure code, data and grade tables (`figures/`) are in the release; the manuscript text is kept out of the release archive. |
-| `docs/requery_2026-12-07/`, `docs/archive_offerings_2026-12-07/`, `docs/ai_ready_audit_2026-12-07/` | Dated summaries: live re-query against the frozen counts, what archives offer under an AI-ready or analysis-ready label, and the AI-ready audit (harvest totals, model-coding summary not yet validated by a person, validation design). |
-| `provenance/`, `docs/` | Source hashes, interpretation, status and validation receipts. |
+| `docs/report/` | The technical report |
+| `paper/jgrmlc_commentary/` | The Commentary: manuscript (export-ignored), figure code, figure data and grade tables (`figures/`) |
+| `docs/<topic>_<date>/` | Frozen evidence and public summaries of private runs; index and naming rule in [docs/README.md](docs/README.md) |
+| `docs/` (top level) | Data-availability map of the Commentary, provenance, DAS screen method record, figure style, release notes |
+| `data/` | Hash-pinned raw snapshots: OpenAlex DAS counts (`openalex/2026-10-21/`), OpenAlex keyword series (`openalex_keyword_series/2026-10-21/`), DAS semantic screen (`semantic_screen/das_topic_2026-10-29/`) |
+| `scripts/` | Report and figure builds, live re-query, ML-rate and platform counts, DAS screen checks, AI-ready audit (harvest, frame, summary, validation sheet), release packaging, checksums, Overleaf sync |
+| `notebooks/` | The four analysis notebooks the report draws on |
+| `tools/ai_readiness/` | Python package: the DAS semantic screen, the AI-ready audit coder, their codebooks, and the offline evidence functions they share |
+| `standalone/` | OpenAlex topic-frame harvester that produced the DAS corpus |
+| `instrument/` | Task-conditioned readiness instrument (criteria A1 to A4 and B1 to B7) and its builder |
+| `protocols/` | Measurement-family codebook named in the semantic-screen prompt |
+| `tests/` | Report transparency, complexity-table and re-query tests |
+| `provenance/` | Validation receipt of 6 November 2026, source manifest, `ai_readiness` source hashes (`docs/provenance.md`) |
 
-## Install and reproduce the completed figure
+## Install
 
-The recommended environment is managed with [pixi](https://pixi.sh). The
-manifest `pixi.toml` and lock file `pixi.lock` pin Python 3.12, NumPy, ReportLab,
-Pillow, Poppler (for `pdftoppm`), Matplotlib and python-docx from conda-forge for
-macOS (Apple silicon and Intel) and Linux (x86-64 and aarch64), and install this
-package in editable mode.
-
-```sh
-pixi install          # create the environment from pixi.lock
-pixi run all          # verify hashes, run the three offline test suites, rebuild figures
-pixi run figures      # figures only, written to build/figures
-pixi task list        # other tasks: check, verify, instrument, dry-run, readiness-help
-```
-
-`pixi shell` opens a shell with the commands `aidatasets-figures` and
-`ai-readiness` on the path. A smaller environment without Matplotlib and
-python-docx is available as `pixi run -e core figures`.
-
-Without pixi, use Python 3.10+ and install Poppler (`pdftoppm`) through your
-system package manager, or set `PDFTOPPM` to its executable:
+The environment is managed with [pixi](https://pixi.sh). `pixi.toml` and `pixi.lock` pin Python 3.12,
+NumPy, Matplotlib and python-docx from conda-forge for macOS (Apple silicon and Intel) and Linux (x86-64
+and aarch64), and install `ai_readiness` in editable mode. The `report` environment adds nbformat,
+nbclient and ipykernel.
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-python -m aidatasets_figures --out build/figures
+pixi install          # default environment, from pixi.lock
+pixi run all          # verify release hashes and run the three offline test suites
+pixi task list        # all tasks
 ```
 
-This makes three SVG/PDF/PNG figures, captions, DAS data and a reproduction receipt
-**offline** using packaged, hash-checked inputs. No API/model call or private file
-is needed. Installed commands `aidatasets-figures` and `ai-readiness` also work
-outside this folder. Without installation, from this folder:
+## Reproduce the Commentary figures
 
 ```sh
-PYTHONPATH=src:tools python -m aidatasets_figures --out build/figures
-PYTHONPATH=tools python -m ai_readiness --help
+pixi run -e report commentary-figures-check      # validate inputs, rebuild all figures in a temporary folder
+pixi run -e report commentary-figures -- --final # rebuild into paper/jgrmlc_commentary/figures/out
 ```
 
-The DAS counts for 2020–2025 are **118, 137, 194, 238, 311 and 424**: worldwide
-indexed article/review matches in titles/abstracts. The normalized panel uses all
-indexed articles/reviews, not a geoscience denominator. These are not actual AI
-use, multimodality, users, reuse, community demand or causal adoption barriers.
-See [methods and provenance](docs/provenance.md).
+Inputs are the tables in `paper/jgrmlc_commentary/figures/data/`; the sourcing record of each grade and
+volume is described in `paper/jgrmlc_commentary/figures/README.md`. No network access is needed.
 
-## Continue the broader study
-
-1. Use `ai_readiness` for existing metascience records, or the separate standalone
-   prototype for a new bounded harvest. Keep their schemas and run folders separate.
-2. Verify/freeze a defensible frame, including conference coverage for AI/CS.
-   Keep AI keywords out of the primary denominator; align planned and implemented
-   sampling allocations before acquisition.
-3. Preserve metadata receipts, stable identities and sampling probabilities.
-   Ranked convenience cohorts remain descriptive.
-4. Calibrate the codebook, review full-text evidence, double-code the pilot and
-   adjudicate. Unknown/inaccessible never means no.
-5. Assess uncertainty, coverage and nonresponse before field-wide claims. Sparse
-   FM mentions cannot establish adoption barriers or whether lean models meet needs.
-
-Labels distinguish AI, DL, neural FM use and FM pretraining; scientific measurement
-families and CS information channels; co-use and joint model inputs; supervised,
-self-supervised and pseudo-label self-training regimes. Supervised readiness needs
-reliable task-specific targets; pretraining readiness needs defensible samples,
-objectives, correspondence, permissions and scalable access. File homogenization
-alone establishes neither.
-
-For the abstract-level semantic screen (AI as method, measurement families, DAS
-use from title and abstract through the Claude API, opt-in, with human validation
-before any figure) see the semantic screen section of the same guide and
-`docs/semantic_scan_workflow_2026-10-29.md`. The DAS topic frame is
-`standalone/config.das_topic.json`; `pixi run -e semantic das-harvest` and the
-`das-screen-*` tasks run it once `OPENALEX_API_KEY` and Claude credentials exist.
-
-A domain-level assessment, framed from a solid-earth perspective, is in
-[docs/report/ai_readiness_solid_earth.html](docs/report/ai_readiness_solid_earth.html)
-with its data and method notes in `docs/archive_readiness_2026-10-30/`, checks on the DAS
-labels in `docs/das_screen_checks_2026-11-06/` and the analysis notebooks in `notebooks/`.
-Each report figure follows a statement of how it was made. Rebuild and check it with `pixi run -e report report`,
-`pixi run -e report notebooks` and `pixi run -e report requery-live`.
-
-Start with [the preferred workflow guide](tools/ai_readiness/README.md):
+## Rebuild the report
 
 ```sh
-ai-readiness --help
-python standalone/literature_study.py harvest \
-  --config standalone/config.example.json --dry-run
+pixi run -e report report            # rebuild figures and docs/report/ai_readiness_solid_earth.html
+pixi run -e report notebooks         # execute the four notebooks in place
+pixi run -e report requery-offline   # check the hashes of the frozen snapshots
+pixi run -e report requery-live      # network: re-query every source, write a dated summary to docs/
 ```
 
-The dry run makes no network call and reports unresolved source IDs. Historical
-API syntax/limits must be checked before new retrieval. This release includes one
-harvest, one live re-query and the model coding of the AI-ready audit (7 December 2026,
-summaries in `docs/`); the default package runs no acquisition or model job. Optional metascience clients can retrieve
-content or spend model credits when explicitly run; the default package never
-imports them or loads credentials. See their separate README.
+The report and notebooks rebuild offline from the frozen inputs. Only `requery-live` contacts
+OpenAlex, DataCite and Hugging Face. On macOS the rebuilt HTML matches the committed file byte for byte;
+on Linux the embedded figures differ because the preferred font is missing.
 
-Optional plotting of **reviewed** reports uses Matplotlib:
+## Model-coded steps (opt-in, spend money)
 
-```sh
-python -m pip install '.[study]'
-python -m ai_readiness.plot_report reviewed_report.json \
-  --outprefix build/study/readiness
-```
+The DAS semantic screen and the AI-ready audit call the Claude API only when run with `--execute`, in
+the `semantic` environment (`pixi run -e semantic das-harvest`, then the `das-screen-*` tasks), and need
+existing credentials (`OPENALEX_API_KEY`, `ANTHROPIC_API_KEY`). Nothing in the repository creates a key.
+The default environment never imports the API client. Commands and validation steps are in
+[tools/ai_readiness/README.md](tools/ai_readiness/README.md) and
+[docs/semantic_scan_workflow_2026-10-29.md](docs/semantic_scan_workflow_2026-10-29.md).
 
-The plotter refuses empty/unreviewed templates. No placeholder adoption curve is
-presented as a result. To rebuild the instrument, install `.[instrument]` then
-run `python instrument/build_readiness_instrument.py`; this overwrites the dated
-example forms beside the builder. Make a working copy before annotating them.
-Documentation and task adequacy remain separate; **do not sum a universal score**.
+To rebuild the instrument forms, run `pixi run instrument`. It overwrites the dated example forms in
+`instrument/`, so work on a copy when filling one in. Do not sum the instrument into one score.
 
 ## Offline checks
 
 ```sh
-python scripts/check_offline.py
-python scripts/verify_release.py
-python -m aidatasets_figures --out build/figures
+python scripts/check_offline.py    # tests/, tools/ai_readiness/tests, standalone/tests
+python scripts/verify_release.py   # SHA-256 of every release file against SHA256SUMS.txt
 ```
 
-The first runs the figure, preferred-analysis and standalone suites, without
-retrieval or model execution. The second checks release-file hashes; use it before
-editing. The latest recorded checks are in
-`provenance/release_validation_2026-11-06.json`; earlier receipts are historical.
-Optional Matplotlib rendering status is recorded separately.
+After editing tracked files, run `python scripts/update_checksums.py` before `verify_release.py`. CI
+(`.github/workflows/checks.yml`) runs `pixi run all`, `commentary-figures-check` and `report` on Linux
+and macOS. The latest validation receipt is `provenance/release_validation_2026-11-06.json`.
 
-## GitHub and citation
+## Removed material
 
-The repository is hosted at <https://github.com/gaia-hazlab/geoscience-ai-readiness>.
-Python sources, tests, frozen inputs, the pixi manifest and lock file, and citation
-metadata are under version control. The ignore file excludes environments,
-credentials, working corpora and generated outputs. No budgets, personnel disclosures, author proposal text,
-private partner inventories or article PDFs are included. The author e-mail addresses in the Commentary
-manuscript under `paper/` stay out of the release archives (`.gitattributes`, `export-ignore`).
-`pixi.toml` carries the maintainer e-mail as package metadata (`pyproject.toml` carries the name only);
-this is the only personal data in the release archive.
+Proposal-era figures and their package, the October 2026 community-demand analysis, the metascience
+support snapshot, the unrun full-text adoption study and older receipts were removed after release
+0.5.0. They remain in release 0.5.0 on Zenodo (https://doi.org/10.5281/zenodo.24990507) and in the git
+history. `CHANGELOG.md` lists every removed path.
 
-`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.5.0. Each GitHub
-release is archived on Zenodo through the GitHub integration and filed in the
-gaia-hazlab community. Version 0.5.0 is https://doi.org/10.5281/zenodo.24990507; the concept DOI
-https://doi.org/10.5281/zenodo.24990506 always resolves to the latest version.
+## Citation
+
+`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.5.0. Each GitHub release is archived
+on Zenodo and filed in the gaia-hazlab community.
+
+| | DOI |
+|---|---|
+| Version 0.5.0 | https://doi.org/10.5281/zenodo.24990507 |
+| All versions (concept DOI, resolves to the latest) | https://doi.org/10.5281/zenodo.24990506 |
 
 > Denolle, M. (2026). *Measuring the AI readiness of the geosciences: technical
 > report, data and toolkit* (Version 0.5.0) [Computer software].
 > Zenodo. https://doi.org/10.5281/zenodo.24990507
 
-Cite OpenAlex separately for DAS inputs. A software citation does not establish execution of
-the broader study. See `LICENSE` and `THIRD_PARTY_NOTICES.md` for licensing. The Commentary figures and figure data in
-`paper/jgrmlc_commentary/figures/` are CC BY 4.0 (that folder's `LICENSE`); the code is MIT.
+Cite OpenAlex separately for the literature counts.
+
+## License and personal data
+
+The code is MIT (`LICENSE`). The Commentary figures, their PDF, SVG and PNG exports and the tables in
+`paper/jgrmlc_commentary/figures/` are CC BY 4.0 (`paper/jgrmlc_commentary/figures/LICENSE`). Frozen
+OpenAlex responses keep OpenAlex's CC0 terms. Third-party terms are in `THIRD_PARTY_NOTICES.md`.
+
+The repository is at <https://github.com/gaia-hazlab/geoscience-ai-readiness>. It holds no budgets,
+proposal text, private partner inventories, article PDFs or credentials. The Commentary manuscript,
+which lists the authors' e-mail addresses, is `export-ignore` in `.gitattributes`, so it is not in the
+release archives. `pixi.toml` carries the maintainer e-mail as package metadata.

@@ -55,6 +55,31 @@ Build and configuration:
   moved files; `provenance/ai_readiness_source_hashes.json` lists the 8 removed toolkit files under
   `removed_2026-12-08`. Hashes of kept entries are unchanged (historical).
 
+Documentation:
+
+- `README.md` rewritten around the two deliverables: what the report and the Commentary are, an evidence-status
+  table (which results are model coding not yet validated by a person), the contents of the folders that remain,
+  "Reproduce the Commentary figures", "Rebuild the report", citation and licensing. The sections on the proposal
+  figure and the broader literature study are gone.
+- New `docs/commentary_data_availability.md`: every number and claim in `paper/jgrmlc_commentary/manuscript.tex`
+  mapped to file and field, marked as script, agent or model output, with four claims that have no source in the
+  repository.
+- New `docs/README.md`: index of the evidence folders and the `<topic>_<date>` naming rule.
+- `docs/provenance.md` rewritten: frozen inputs, DAS counts, public summaries of private runs, manifests, and where
+  removed material is. The history of the proposal figures is dropped.
+- `docs/semantic_scan_workflow_2026-10-29.md` cut to the method record of the DAS screen: journal-frame candidates,
+  the proposal-figure plan, the full-text tier and the state of 29 October before the run are gone; the keyword
+  baseline points to `data/openalex_keyword_series/2026-10-21/`.
+- `tools/ai_readiness/README.md`, `standalone/README.md` and `protocols/README.md` describe only what the folders
+  now hold. `THIRD_PARTY_NOTICES.md` lists the files copied from metascience-and-AI that remain.
+- `docs/complexity_2026-10-30/README.md`: rows for the removed Eos and summary files dropped; the sourcing note says
+  which values AI agents read and which a coordinating agent re-read. `docs/archive_readiness_2026-10-30/README.md`:
+  the files table lists the 2026-11-06 re-query instead of the removed 2026-10-30 one, and agent and proposal wording
+  is replaced. `docs/ai_ready_audit_2026-12-07/README.md` names the scripts that wrote `coding_summary.json` and
+  `validation_design.json`. `docs/figure_style.md` is retitled. JSON data files in these folders are unchanged.
+- `CITATION.cff` abstract and `.zenodo.json` description no longer mention the unrun study in `protocols/`;
+  version fields stay 0.5.0.
+
 # 0.5.0 — 2026-12-08
 
 - Audit of records labeled AI-ready (`scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py`

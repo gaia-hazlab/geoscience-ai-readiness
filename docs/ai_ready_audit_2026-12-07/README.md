@@ -17,8 +17,8 @@ The harvest uses the AI-ready phrases and the six geoscience discipline clauses 
 |---|---|---|
 | `summary.json` | query strings, API totals and harvested counts per source and discipline | `summary.json`, copied unchanged |
 | `receipts.json` | name, URL, HTTP status, SHA256 and retrieval time of each of the 21 requests | `receipts.json`, without the `file` field; no URL carried a key, token or e-mail parameter |
-| `coding_summary.json` | counts and shares (with 95% intervals) from the model coding of the audit frame against criteria A1 to B7 | `screen/summary.json`, copied unchanged (aggregates only) |
-| `validation_design.json` | seed, strata and the 40 sampled record ids of the blind human validation | `screen/validation_design.json`, copied unchanged |
+| `coding_summary.json` | counts and shares (with 95% intervals) from the model coding of the audit frame against criteria A1 to B7 | `screen/summary.json`, written by `scripts/ai_ready_audit_summary.py` from the model screen (`tools/ai_readiness/readiness_audit.py`); copied unchanged (aggregates only) |
+| `validation_design.json` | seed, strata and the 40 sampled record ids of the blind human validation | `screen/validation_design.json`, written by `scripts/ai_ready_audit_validation_sheet.py`; copied unchanged |
 
 ## Harvest counts
 

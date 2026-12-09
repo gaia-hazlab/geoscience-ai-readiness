@@ -1,4 +1,4 @@
-# Figures for an Earth science opinion piece
+# Figure style of the technical report
 
 The report uses a shared editorial style in `scripts/figure_style.py`, applied by
 `archive_readiness_figures.py` and `explore_das_semantic.py`.
