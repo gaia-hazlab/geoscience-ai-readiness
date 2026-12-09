@@ -41,6 +41,10 @@ Build and configuration:
 
 - `pixi.toml`: tasks `figures` and `readiness-help` removed; `all` is `verify` and `check`; `reportlab`, `pillow`
   and `poppler` dropped from the default dependencies (`pillow` still arrives through matplotlib).
+- `pixi.lock`: the packages that only those removals pulled in (reportlab, rlpycairo, pycairo, freetype-py,
+  poppler, poppler-data, libcurl, nss, nspr and their own dependencies) are pruned from every environment,
+  and `reportlab` is gone from the editable package's `requires_dist`. Every other pin is unchanged. The
+  lock was pruned offline, not re-solved; `pixi lock --check --offline` reports it up to date.
 - `pyproject.toml`: one package, `ai_readiness`; console scripts `aidatasets-figures` and `ai-readiness` and the
   `reportlab` dependency removed.
 - CI (`.github/workflows/checks.yml`) also runs `commentary-figures-check` and rebuilds the report in the

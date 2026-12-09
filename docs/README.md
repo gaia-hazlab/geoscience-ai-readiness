@@ -6,7 +6,8 @@ technical report and the JGR: Machine Learning and Computation Commentary.
 ## Naming rule
 
 An evidence folder is named `<topic>_<date>`, where the date is the day the data were retrieved or the
-run was made (ISO, `YYYY-MM-DD`). Once a folder is cited, its files are not edited. A newer retrieval
+run was made (ISO, `YYYY-MM-DD`). Once a folder is cited, its data files are not edited; its README may be corrected, and any file
+removed from it is listed in `CHANGELOG.md`. A newer retrieval
 gets a new folder with its own date. Corrections are written as new dated files beside the old ones,
 as in `archive_readiness_2026-10-30/` (files dated 2026-11-06), and the folder README says what changed.
 The report, the tests, the notebooks and the Commentary name these paths, so they do not move.

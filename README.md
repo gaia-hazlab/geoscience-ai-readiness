@@ -68,6 +68,10 @@ pixi run -e report commentary-figures-check      # validate inputs, rebuild all 
 pixi run -e report commentary-figures -- --final # rebuild into paper/jgrmlc_commentary/figures/out
 ```
 
+The second command overwrites the 21 committed files in `paper/jgrmlc_commentary/figures/out/` with a
+new date stamp and new SVG clip-path ids, so `pixi run verify` fails until you run
+`python scripts/update_checksums.py`. Use the check task alone to confirm the figures reproduce.
+
 Inputs are the tables in `paper/jgrmlc_commentary/figures/data/`; the sourcing record of each grade and
 volume is described in `paper/jgrmlc_commentary/figures/README.md`. No network access is needed.
 

@@ -8,8 +8,8 @@ removed from the repository can be found.
 | Path | Retrieved | Pinned by | Read by |
 |---|---|---|---|
 | `data/openalex/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key | `manifest.json` (query URLs, SHA-256) | `scripts/build_report.py`, `scripts/requery_check.py` |
-| `data/openalex_keyword_series/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key | `MANIFEST.json` | `scripts/build_report.py`, notebook 01 |
-| `data/semantic_screen/das_topic_2026-10-29/` | harvest 29 October 2026; model screen the same day | `MANIFEST.json` | `scripts/build_report.py`, `scripts/das_screen_checks.py`, notebook 01 |
+| `data/openalex_keyword_series/2026-10-21/` | 21 October 2026, OpenAlex Works API, no key | `MANIFEST.json` | `scripts/build_report.py`, `scripts/explore_das_semantic.py`, notebook 01 |
+| `data/semantic_screen/das_topic_2026-10-29/` | harvest 29 October 2026; model screen the same day | `MANIFEST.json` | `scripts/build_report.py`, `scripts/requery_check.py` (manifest hashes), `scripts/explore_das_semantic.py`, notebook 01 |
 | `docs/<topic>_<date>/` | see [docs/README.md](README.md) | receipts in each folder; `SHA256SUMS.txt` | report, notebooks, Commentary |
 
 `pixi run -e report requery-offline` checks the hashes of the 12 frozen files named in the manifests
