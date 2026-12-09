@@ -230,8 +230,9 @@
       "package_path": "agents/coder/CODEBOOK.md",
       "bytes": 19442,
       "sha256": "ade1d0c5749d381dfe07218c89c451a17ae94347890fb2cb110d10fe9e2b05cf",
-      "copied_unchanged": true,
-      "release_sha256": "ade1d0c5749d381dfe07218c89c451a17ae94347890fb2cb110d10fe9e2b05cf"
+      "copied_unchanged": false,
+      "change": "Wording edit of 2026-12-08: in the version-history row 1.4.1, a workflow run id was replaced by 'internal review, 2026-10-25'; no change to any coding rule.",
+      "release_sha256": "07806f8cca6e0c4288e9dce3f6b8484c24c69e18b43e0a27fcfd78cc7a137af4"
     },
     {
       "source_path": "agents/coder/RUNBOOK.md",

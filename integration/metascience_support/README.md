@@ -1,6 +1,6 @@
 # Optional metascience acquisition and semantic support
 
-Prepared October 29, 2026. This is a compact source snapshot (Python code unchanged; three historical directory examples generalized) from
+Prepared October 29, 2026. This is a compact source snapshot (Python code unchanged; three historical directory examples generalized; on 8 December 2026 a workflow run id in the version history of `agents/coder/CODEBOOK.md` was replaced, see `SOURCE_MANIFEST.json`) from
 `Denolle-Lab/metascience-and-AI`, commit
 `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`.
 

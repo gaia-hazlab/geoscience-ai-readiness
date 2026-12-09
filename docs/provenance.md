@@ -40,14 +40,16 @@ re-query of 7 December 2026 gave 100 to 420 over the same years (`docs/requery_2
 | Step | Code | Produced |
 |---|---|---|
 | OpenAlex keyword series, need queries, twenty-work sample and its coding | `scripts/keyword_series/collect_openalex.py`, `assemble_analysis.py` | `data/openalex_keyword_series/2026-10-21/` |
+| Fresh download of every recorded keyword-series and need query | `scripts/keyword_series/fetch_raw_responses.py` | a new folder given with `--out`; never `data/` |
 | DAS topic-frame harvest | `standalone/literature_study.py harvest` with `standalone/config.das_topic.json` | the corpus behind `data/semantic_screen/das_topic_2026-10-29/` |
+| DAS works index (abstract-free projection of the harvest) | `scripts/build_works_index.py` | `data/semantic_screen/das_topic_2026-10-29/works_index.jsonl` |
 | DAS abstract screen (Claude) | `tools/ai_readiness/semantic_screen.py` | `data/semantic_screen/das_topic_2026-10-29/` |
 | AI-ready audit harvest and coding (Claude) | `scripts/ai_ready_audit_*.py`, `tools/ai_readiness/readiness_audit.py` | `docs/ai_ready_audit_2026-12-07/` |
 | ML-rate, platform and simulation counts | `scripts/ml_share_abstract_counts.py`, `scripts/platform_readiness_counts.py`, `scripts/requery_check.py` | `docs/archive_readiness_2026-10-30/`, `docs/requery_2026-12-07/` |
 | Offline import, sampling, human annotation and reports of existing records | `tools/ai_readiness` (`ai-readiness` command), `standalone/literature_study.py` `screen`, `sample`, `template`, `report` | no committed output: no reviewed real-data annotation exists |
 | DOI selection, publisher full-text download, PDF queue, JATS conversion, full-text coding with Claude | `integration/metascience_support/tools/` (`select_dois.py`, `download_nature.py`, `download_wiley.py`, `fetch_pdfs.py`, `jats_text.py`, `code_papers.py`) | no committed output; neither deliverable reports full-text coding |
 
-`integration/metascience_support/` is an unchanged snapshot of Denolle-Lab/metascience-and-AI at commit
+`integration/metascience_support/` is a snapshot, with Python code unchanged, of Denolle-Lab/metascience-and-AI at commit
 `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`, with its own `SOURCE_MANIFEST.json`, `LICENSE` and
 `OFFLINE_CHECK_RECEIPT.json`. Credentials are read from the environment or from a key file outside the
 repository (`tools/keys.py`); none is included.

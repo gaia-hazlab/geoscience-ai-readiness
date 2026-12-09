@@ -60,7 +60,7 @@ nbclient and ipykernel.
 
 ```sh
 pixi install          # default environment, from pixi.lock
-pixi run all          # verify release hashes, run the three offline test suites, print `ai-readiness --help`
+pixi run all          # verify release hashes, run the five offline test suites, print `ai-readiness --help`
 pixi task list        # all tasks
 ```
 
@@ -113,7 +113,7 @@ To rebuild the instrument forms, run `pixi run instrument`. It overwrites the da
 ## Offline checks
 
 ```sh
-python scripts/check_offline.py    # tests/, tools/ai_readiness/tests, standalone/tests
+python scripts/check_offline.py    # tests/, tools/ai_readiness/tests, standalone/tests, integration/metascience_support suites
 python scripts/verify_release.py   # SHA-256 of every release file against SHA256SUMS.txt
 ```
 

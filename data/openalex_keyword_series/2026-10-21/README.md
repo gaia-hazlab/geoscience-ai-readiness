@@ -66,10 +66,17 @@ scratch copy of this folder (default pixi environment, Python 3.12) and rewrote 
 |---|---|---|
 | `scripts/keyword_series/collect_openalex.py` | Runs the four need queries (per-year counts and six most-cited works each) and writes the `*_need_*` files, `queries_need_and_sample.json` and `need_sample_20.*` here | Yes: OpenAlex, on execution **or import**. Do not import it. Its 2026 API syntax may be obsolete |
 | `scripts/keyword_series/assemble_analysis.py` | Writes the CSV, `growth_metrics.json`, the coded sample, the screening summary, and `provenance_manifest.json` (SHA-256 of the JSON files) | No |
+| `scripts/keyword_series/fetch_raw_responses.py` | Downloads again the responses of the 11 `group_by=publication_year` queries whose URLs are recorded in `queries_primary.json`, `queries_secondary.json`, `queries_need_and_sample.json` and `data/openalex/2026-10-21/manifest.json` (`--include-samples` adds the four need samples), into a folder given with `--out`, with a receipt per request | Yes: OpenAlex, no key. Refuses any folder under `data/` |
 
-Both scripts read and write this folder (path constant edited when they moved from `legacy/community_demand/`;
-logic unchanged). Rerun them on a copy: they overwrite the frozen files, and the uncommitted
-`provenance_manifest.json` that `assemble_analysis.py` writes would also hash `MANIFEST.json`.
+`collect_openalex.py` and `assemble_analysis.py` read and write this folder (path constant edited when they moved from
+`legacy/community_demand/`; logic unchanged). Rerun them on a copy: they overwrite the frozen files, and the
+`provenance_manifest.json` that `assemble_analysis.py` writes would also hash `MANIFEST.json`. That file is not part of the
+snapshot and is gitignored since 9 December 2026.
+
+No script in the repository wrote the seven `*_article_review.json` responses; their URLs are in the query files.
+`fetch_raw_responses.py` downloads them (and the four need series) again, but live counts change: OpenAlex
+re-indexes continuously, so a fresh download will not match the frozen bytes or the 21 October 2026 counts. Compare
+`meta.count` and the per-year groups (the receipt lists the frozen file's SHA-256 next to the new one), not hashes.
 
 The screen codes in `assemble_analysis.py` are hard-coded by topic and rank. They belong to this snapshot
 only: a refreshed search changes the ranking, and applying them to it would be invalid. New coding must

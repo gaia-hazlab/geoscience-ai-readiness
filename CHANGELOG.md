@@ -11,7 +11,7 @@ repository:
 
 | Path | Files | What it is |
 |---|---|---|
-| `integration/metascience_support/` | 59 | Snapshot of Denolle-Lab/metascience-and-AI at `dc19d45`: DOI selection, Nature and Wiley full-text download, PDF queue, JATS conversion, the Claude paper coder (`code_papers.py`), coding checks, codebooks and schemas. Unchanged; keys come from the environment or a local file outside the repository (`tools/keys.py`), none is included |
+| `integration/metascience_support/` | 59 | Snapshot of Denolle-Lab/metascience-and-AI at `dc19d45`: DOI selection, Nature and Wiley full-text download, PDF queue, JATS conversion, the Claude paper coder (`code_papers.py`), coding checks, codebooks and schemas. Python code unchanged; one run id in the version history of `agents/coder/CODEBOOK.md` was replaced on 8 December, now recorded in its `SOURCE_MANIFEST.json`; keys come from the environment or a local file outside the repository (`tools/keys.py`), none is included |
 | `tools/ai_readiness/`: `adapter.py`, `__main__.py`, `plot_report.py`, `annotation.schema.json`, `cohort_protocol.example.json`, `endpoint_protocol.example.json`, `tests/test_adapter.py`, `tests/test_plot_report.py` | 8 | The offline `ai-readiness` command: import, bind selections, sample, annotate, report, plot. Unchanged |
 | `standalone/annotation.schema.json` | 1 | Annotation contract of the standalone `template` and `report` steps. Unchanged |
 | `legacy/community_demand/collect_openalex.py`, `assemble_analysis.py` | 2 | Now `scripts/keyword_series/`. Only the path constant changed, to read and write `data/openalex_keyword_series/2026-10-21/` |
@@ -27,6 +27,24 @@ README gives date, model, inputs, outputs, human check and rerun steps; `workflo
 input by producer and lists what has no surviving record. Prompts and scripts are verbatim from the session records except for
 local paths, run ids and one person's name. `README.md`, `docs/README.md`, `docs/provenance.md` and
 `docs/commentary_data_availability.md` (new Producer column) link to it.
+
+Also on 9 December 2026:
+
+- `scripts/build_works_index.py` writes the abstract-free `works_index.jsonl` of the DAS harvest. Run on the private
+  `works.jsonl` it reproduces the committed `data/semantic_screen/das_topic_2026-10-29/works_index.jsonl` byte for byte.
+  That folder has a README with its producers.
+- `scripts/keyword_series/fetch_raw_responses.py` downloads again every OpenAlex query whose URL is recorded in the
+  keyword-series and `data/openalex/2026-10-21/` query files, into a new folder; it refuses `data/`. Offline test in
+  `tests/test_fetch_raw_responses.py`.
+- `workflows/platform_counts_2026-10-30/` records the two runs of `scripts/platform_readiness_counts.py` and the four `cp`
+  commands behind the platform and simulation count files in `docs/archive_readiness_2026-10-30/` (hashes equal the run
+  outputs).
+- `scripts/check_offline.py` (and so `pixi run all` and CI) also runs the two `integration/metascience_support` suites
+  (70 and 61 tests) from that folder, with `METASCIENCE_KEYS` set to a nonexistent path.
+- `data/semantic_screen/das_topic_2026-10-29/harvest_config.json`: the opening clause of `frame.definition` reworded to
+  "Topic frame for the DAS adoption measurement:"; its hash in that folder's `MANIFEST.json` updated. No other change.
+- `.gitignore`: the `provenance_manifest.json` that `assemble_analysis.py` writes into the keyword-series folder is ignored,
+  so `update_checksums.py` cannot pick it up.
 
 Still removed (56 tracked files):
 
