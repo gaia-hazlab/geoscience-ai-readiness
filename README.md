@@ -57,6 +57,55 @@ in the 0.5.0 Zenodo archive and the git history, and `CHANGELOG.md` lists every 
 
 No field-wide AI-readiness score is supplied. Test fixtures are synthetic.
 
+## How readiness is measured
+
+### The criteria
+
+Readiness is defined for one dataset and one declared use, never for a dataset alone. The criteria come from
+the task-conditioned readiness instrument of 23 October 2026
+([analysis/instrument/](analysis/instrument/README.md)), adapted from M. Denolle's MLGeo lecture on AI-ready
+data. They fall into two groups:
+
+| Group | Criteria | Question |
+|---|---|---|
+| Analysis readiness | A1 provenance and permission, A2 homogenization and physical comparability, A3 quality and gaps, A4 structure and metadata | Can a person or a program read and trust the data? |
+| Readiness for training | B1 diversity and independence, B2 distribution, B3 noise, B4 augmentation, B5 labels or learning structure, B6 dimensionality, B7 partitioning | Does the dataset carry the evidence a model needs to learn the task and to test the claimed generalization? |
+
+B7 asks for a domain partition: which domain the training data represent and which domain the test leaves,
+statistically, in space and time, or physically. A random hold-out does not meet it.
+
+### Four ways the repository measures readiness
+
+| Method | Unit | How the criteria are encoded | Who codes | Output |
+|---|---|---|---|---|
+| Instrument (proposed rubric) | one dataset, version and declared use | Documentation 0 (confirmed missing), 1 (incomplete), 2 (another team can verify it), U (unassessed), N/A (with a reason); separately, adequacy for the use S (supported), C (conditional), N (not supported), U (unresolved). Grades are never summed | a reviewer filling in the form | blank form only; no completed review is in the repository |
+| Curated-dataset grading (Commentary Figure 1) | 8 curated training datasets, each for one named task, by 11 criteria (88 cells) | 0, 25, 50, 75, 100 (another team could check it) or NA, from the dataset's own documentation | Claude Opus 5.5: first pass, then an adversarial review by 34 agents (three skeptics per dataset, a resolver, a calibration judge); adopted by M. Denolle on 7 December 2026 | `paper/jgrmlc_commentary/figures/data/figure1_grades.csv`; method in [GRADING_METHODS.md](paper/jgrmlc_commentary/figures/data/review/GRADING_METHODS.md) |
+| Audit of records labeled AI-ready (Commentary 3.4) | 253 records whose title, description or abstract says AI-ready, ML-ready or machine-learning-ready, harvested from DataCite (six geoscience discipline queries) and OpenAlex (a geoscience term also required), with versions collapsed into one family, retrieved 7 December 2026; 184 coded in scope | each criterion 0 (not stated), 1 (mentioned without the detail another team would need), 2 (stated so another team could check it); plus `names_use` (yes/no), `ai_ready_refers_to` (what the phrase is attached to) and `reduces_to_analysis_ready` (yes when every supporting property is an A criterion) | Claude Opus 5.5 under [the audit codebook](analysis/ai_readiness/readiness_audit_codebook_v0.1.md); 40-record human validation pending | shares of the 184 with 95% Wilson intervals, in `docs/ai_ready_audit_2026-12-07/coding_summary.json` |
+| Archive and literature measures (technical report, Figure 2) | archives, benchmarks, simulation corpora, OpenAlex articles | no grade: bytes and counts. Curated share = benchmark bytes divided by archive bytes, written "at most" when the archive volume is a lower bound. ML share = articles whose title or abstract matches "machine learning", "deep learning" or "neural network", over articles with an abstract | scripts for the counts; AI agents for archive and benchmark volumes, each row with a source and quote | `docs/archive_readiness_2026-10-30/`, `docs/requery_2026-12-07/`, `paper/jgrmlc_commentary/figures/data/figure2_*` |
+
+The DAS abstract screen of the report is a fifth coding, but of AI adoption, not readiness: each of 1,264
+abstracts gets an `ai_role` (`ai_as_method`, `ai_as_subject`, `none`, `unclear`), method and measurement families
+and `das_used` ([codebook](analysis/ai_readiness/semantic_screen_codebook_v0.1.md)). A second batch with the same
+prompt agreed on 99.6% of AI roles (kappa 0.99, `docs/das_screen_checks_2026-11-06/checks.json`).
+
+### Scores derived from the grades
+
+- **Figure 1** shows the 88 grades as they are; nothing is added up.
+- **Figure 2** places each dataset vertically by its training readiness: the mean of B1, B2, B3, B5, B6 and B7 from
+  Figure 1. B4 is left out as a modeling choice (`TRAIN_CRIT` in `paper/jgrmlc_commentary/figures/make_figures.py`).
+  Simulation archives are drawn at 60%, the mean of 20 curated simulation benchmarks.
+- **The audit** reports, per criterion, the share of records coded at least 1 ("stated") and the share coded 2
+  ("stated specifically"). These are unweighted model shares. Once the 40-record sample (5 strata) is coded by a
+  person, each stratum is weighted by N/n to compare with the model (`docs/ai_ready_audit_2026-12-07/validation_design.json`).
+
+### The three scales are not yet aligned
+
+The instrument, Figure 1 and the audit grade the same eleven criteria on three scales: 0/1/2 plus U, N/A and a
+separate adequacy judgment; 0 to 100 in steps of 25; and 0/1/2 from the record's text alone. Only the instrument
+separates documentation from adequacy for the use, which is what the Commentary proposes. Figure 1 and the audit
+grade documentation only. The top code means the same thing in all three ("another team could check it"); the
+intermediate codes do not map one to one.
+
 ## Reproduce
 
 The environment is managed with [pixi](https://pixi.sh): `pixi.toml` and `pixi.lock` pin Python 3.12 and
