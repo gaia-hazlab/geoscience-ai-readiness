@@ -1,6 +1,6 @@
 # Keeping Overleaf and GitHub in step
 
-`scripts/overleaf_sync.py` syncs this folder, `paper/jgrmlc_commentary/`, with an Overleaf
+`analysis/scripts/overleaf_sync.py` syncs this folder, `paper/jgrmlc_commentary/`, with an Overleaf
 project through Overleaf's own git remote. No second GitHub repository is needed. Overleaf's Git
 integration needs a paid or institutional plan and an Overleaf git token (Account settings,
 Git integration; the token starts with `olp_`).
@@ -19,8 +19,8 @@ Overleaf. Keep reviewer replies and private comments out of the Overleaf project
 git remote add overleaf https://git.overleaf.com/<project id>
 git config credential.https://git.overleaf.com.username git
 git config --global credential.helper osxkeychain
-python3 scripts/overleaf_sync.py check      # asks for the password once: paste the olp_ token
-python3 scripts/overleaf_sync.py sync       # sends this folder; replaces the blank project's main.tex
+python3 analysis/scripts/overleaf_sync.py check      # asks for the password once: paste the olp_ token
+python3 analysis/scripts/overleaf_sync.py sync       # sends this folder; replaces the blank project's main.tex
 ```
 
 Then on Overleaf: upload `agujournal2019.cls` (from AGU's template), set Menu, Main document to
@@ -28,7 +28,7 @@ Then on Overleaf: upload `agujournal2019.cls` (from AGU's template), set Menu, M
 
 ## Day to day
 
-Commit your changes, then `python3 scripts/overleaf_sync.py sync`. It merges both sides:
+Commit your changes, then `python3 analysis/scripts/overleaf_sync.py sync`. It merges both sides:
 colleagues' Overleaf edits arrive here as a commit, and your committed changes go to Overleaf.
 If the same lines changed on both sides, it stops and changes nothing; undo one of the two edits,
 commit, and sync again.
@@ -46,5 +46,5 @@ Figures stay under GitHub's control: `pixi run -e report commentary-figures`, co
 
 `.gitattributes` marks the manuscript text (`manuscript.tex`, `references.bib`, the
 folder README, AGU class and style files) as `export-ignore`: they are not in the
-GitHub source archive Zenodo deposits, nor in `scripts/build_release.py` packages or
+GitHub source archive Zenodo deposits, nor in `analysis/scripts/build_release.py` packages or
 `SHA256SUMS.txt`. Figure code, figure data and grading records in `figures/` are in the release.

@@ -13,7 +13,7 @@ Figure 1 shows, for eight curated training datasets, a readiness percentage for 
 | 100 | fully, so that another team could check it |
 | NA | the criterion does not apply to this dataset and task; a reason is required |
 
-Criterion definitions are those of the task-conditioned readiness instrument (`instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`). A grade describes what the documentation lets a user establish for the named training task, not the quality of the underlying data.
+Criterion definitions are those of the task-conditioned readiness instrument (`analysis/instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`). A grade describes what the documentation lets a user establish for the named training task, not the quality of the underlying data.
 
 ## Coder 1: first pass (single reader)
 

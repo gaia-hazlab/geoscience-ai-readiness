@@ -8,13 +8,13 @@ Two publications: this Commentary, and the full technical report (`docs/report/`
 | File | Role |
 |---|---|
 | `references.bib` | Bibliography; 32 entries checked field by field on 8 December 2026 |
-| `manuscript.tex` | Master copy since the move to Overleaf; synced both ways with `scripts/overleaf_sync.py` |
+| `manuscript.tex` | Master copy since the move to Overleaf; synced both ways with `analysis/scripts/overleaf_sync.py` |
 | `OVERLEAF_SYNC.md` | How to sync between Overleaf and this repository |
 | `figures/` | Figure scripts, input tables and exports (`figures/README.md`) |
 
 ## Workflow: Overleaf and this folder
 
-1. Sync with Overleaf with `python3 scripts/overleaf_sync.py sync` (Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
+1. Sync with Overleaf with `python3 analysis/scripts/overleaf_sync.py sync` (Overleaf's own git remote; no second GitHub repository). Setup and rules: `OVERLEAF_SYNC.md`.
 2. `manuscript.tex` is the master copy. The first draft was generated from markdown with pandoc; that pipeline (`manuscript.md`, `build.sh`, `agu-template.tex`) was retired on 9 December 2026 and is in git history.
 3. The manuscript text and this README are excluded from the Zenodo release archive (`.gitattributes`, `export-ignore`); `figures/` and `OVERLEAF_SYNC.md` are in it.
 
@@ -43,7 +43,7 @@ How counted: `texcount -sum <part>.tex` (TeX Live texcount) on each part cut out
 | Section | Dimension | Evidence (source) |
 |---|---|---|
 | 1 A label without a definition | AI-ready claims | audit frame by year (`docs/ai_ready_audit_2026-12-07`) |
-| 2 Two kinds of readiness | definition | instrument `instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`; Figure 1 |
+| 2 Two kinds of readiness | definition | instrument `analysis/instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`; Figure 1 |
 | 3.1 Observational data | observations | ML share (`docs/requery_2026-12-07`); benchmark shares (report section 3) |
 | 3.2 Cloud archives | cloud readiness | archive sweep (`docs/archive_offerings_2026-12-07`) |
 | 3.3 Simulations | simulations | report section 4; re-freeze before submission |
