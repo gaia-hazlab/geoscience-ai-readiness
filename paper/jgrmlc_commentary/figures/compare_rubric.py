@@ -37,9 +37,9 @@ def kappa(pairs):
 def main():
     pct = {(g["task_id"], g["criterion"]): g["readiness_percent"] for g in csv.DictReader(open(HERE / "data/figure1_grades.csv"))}
     rub = {(g["task_id"], g["criterion"]): g for g in csv.DictReader(open(HERE / "data/figure1_rubric.csv"))}
-    tasks = [t["task_id"] for t in csv.DictReader(open(HERE / "data/figure1_tasks.csv"))]
-    keys = [(t, c) for t in tasks for c in CRIT]
-    assert set(keys) == set(rub) == set(pct), "both tables must cover the same 88 cells"
+    tasks = [t["task_id"] for t in csv.DictReader(open(HERE / "data/figure1_tasks.csv")) if (t["task_id"], "A1") in pct]
+    keys = [(t, c) for t in tasks for c in CRIT]           # the 88 cells graded on both scales
+    assert set(keys) == set(pct) and set(keys) <= set(rub), "the percent cells must all be recoded"
     mapped = {k: percent_to_doc(pct[k]) for k in keys}
     cross = Counter((mapped[k], rub[k]["documentation"]) for k in keys)
     numeric = [(mapped[k], rub[k]["documentation"]) for k in keys

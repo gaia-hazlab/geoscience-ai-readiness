@@ -76,6 +76,7 @@ def figure1_percent(draft, slide):
     tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
     grades = {(g["task_id"], g["criterion"]): (float(g["readiness_percent"]) if g["readiness_percent"] else None)
               for g in csv.DictReader(open(GRADES))}
+    tasks = [t for t in tasks if (t["task_id"], "A1") in grades]   # datasets added later have rubric codes only
     crit = list(CRIT_NAMES)
     # rows: applications trained on curated datasets; columns: criteria
     # Journal: printed at 6.5 in wide, so the smallest text is about 10 pt and row labels 14 pt.
@@ -257,6 +258,34 @@ def training_score(codes, key):
     return sum(vals) / len(vals) if vals else None
 
 
+ANALYSIS_CRIT = ("A1", "A2", "A3", "A4")
+
+
+def analysis_score(codes, key):
+    """Mean documentation code (0, 1, 2) over A1 to A4; N/A and U are left out."""
+    vals = [int(codes[(key, c)]) for c in ANALYSIS_CRIT if codes.get((key, c)) in ("0", "1", "2")]
+    return sum(vals) / len(vals) if vals else None
+
+
+def readiness(codes, key):
+    """(A, B, AI readiness): the analysis and training means, and their average, each group weighted equally."""
+    a, b = analysis_score(codes, key), training_score(codes, key)
+    return a, b, (a + b) / 2
+
+
+def split_disk(ax, x, y, a, b, color, r):
+    """A disk in two halves filled from the bottom: left = analysis mean A, right = training mean B, full at code 2."""
+    from matplotlib.patches import Rectangle
+    ax.add_patch(Circle((x, y), r, facecolor=PAPER, edgecolor=color, lw=1.4, zorder=3))
+    for frac, (t0, t1), x0 in ((a / 2, (90, 270), x - r), (b / 2, (-90, 90), x)):
+        half = Wedge((x, y), r, t0, t1, facecolor="none", edgecolor="none")
+        ax.add_patch(half)
+        fill = Rectangle((x0, y - r), r, 2 * r * frac, facecolor=color, edgecolor="none", zorder=4)
+        ax.add_patch(fill)
+        fill.set_clip_path(half)
+    ax.plot([x, x], [y - r, y + r], color=color, lw=0.9, zorder=5)
+
+
 def read_codes():
     """Documentation codes of every dataset coded on the rubric, keyed (id, criterion), and the curated simulation ids."""
     codes = {(g["task_id"], g["criterion"]): g["documentation"] for g in csv.DictReader(open(HERE / "data/figure1_rubric.csv"))}
@@ -276,8 +305,9 @@ def figure2(draft, slide):
     tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
     sims = list(csv.DictReader(open(HERE / "data/figure2_simulations.csv")))
     codes, curated = read_codes()
-    sim_score = {sm["rubric_id"]: training_score(codes, sm["rubric_id"]) for sm in sims if sm["rubric_id"] != "curated"}
-    sim_score["curated"] = sum(training_score(codes, i) for i in curated) / len(curated)   # mean of the curated benchmarks
+    sim_score = {sm["rubric_id"]: readiness(codes, sm["rubric_id"]) for sm in sims if sm["rubric_id"] != "curated"}
+    cur = [readiness(codes, i) for i in curated]          # simulation archives "if curated": mean of the curated benchmarks
+    sim_score["curated"] = tuple(sum(v[k] for v in cur) / len(cur) for k in range(3))
     vols = {v["task_id"]: v for v in csv.DictReader(open(HERE / "data/figure2_volumes.csv"))}
     # Text sizes in points. Journal: printed at about 6.5 in wide (scale 0.93), so 12 pt prints near 11 pt.
     T = (dict(tick=16, label=15, legend=15, title=22, note=13) if slide else
@@ -288,7 +318,6 @@ def figure2(draft, slide):
     ax = fig.add_axes([0.0, 0.06, 1.0, 0.80] if slide else [0.0, 0.0, 1.0, 1.0])
     lx = lambda b: math.log10(float(b)) - 12          # 0 = 1 TB ... 6 = 1 EB
     ymap = lambda m: (m - 0.75) / 0.25                 # y axis spans mean code 0.75 to 1.75
-    pct = lambda m: 50 * m                             # disk fill: share of the top code 2
     gx = -1.0                                          # column for fields whose volume is not sourced yet
     ax.set_xlim(gx - 2.3, 6.3); ax.set_ylim(-1.0, 4.65 if slide else 4.08); ax.set_aspect("equal"); ax.axis("off")
     for v in (0.75, 1.0, 1.25, 1.5, 1.75):
@@ -298,25 +327,25 @@ def figure2(draft, slide):
         ax.plot([k, k], [0, 4], color=GRID, lw=0.8, zorder=1)
         ax.text(k, -0.16, lab, ha="center", va="top", fontsize=T["tick"], color=MUTED)
     ax.text(2.5, -0.52, "Archive volume", ha="center", va="top", fontsize=T["title"], color=TEAL, fontweight="bold")
-    ax.text(-1.55 if slide else -0.92, 4.42 if slide else 3.8, "Training readiness", ha="left", va="center",
+    ax.text(-1.55 if slide else -0.92, 4.42 if slide else 3.8, "AI readiness", ha="left", va="center",
             fontsize=T["title"], color=OCHRE, fontweight="bold")   # journal: inside the empty top of the plot
     r = 0.15
     placed, gutter, pts = [], [], []
     for t in tasks:
-        score = training_score(codes, t["task_id"])
+        a, b, score = readiness(codes, t["task_id"])
         v = vols.get(t["task_id"], {})
         y = ymap(score) if score is not None else 0
         if v.get("bytes_low"):
             x0 = lx(v["bytes_low"]); x1 = lx(v["bytes_high"]) if v.get("bytes_high") else None
             xp = lx(v["bytes_point"]) if v.get("bytes_point") else ((x0 + x1) / 2 if x1 else x0)
-            pts.append((xp, ymap(score), pct(score), v, t, x0, x1, OCHRE, v.get("label_pos", "above")))
+            pts.append((xp, ymap(score), (a, b), v, t, x0, x1, OCHRE, v.get("label_pos", "above")))
         else:
-            gutter.append((y, pct(score), t))
+            gutter.append((y, (a, b), t))
     for sm in sims:
-        score = sim_score[sm["rubric_id"]]
+        a, b, score = sim_score[sm["rubric_id"]]
         x0 = lx(sm["bytes_low"]); x1 = lx(sm["bytes_high"]) if sm.get("bytes_high") else None
         xp = lx(sm["bytes_point"]) if sm.get("bytes_point") else ((x0 + x1) / 2 if x1 else x0)
-        pts.append((xp, ymap(score), pct(score),
+        pts.append((xp, ymap(score), (a, b),
                     {"status": "sim_unreleased" if sm["name"] == "Simulation archives" else "sim"}, {"application": sm["label"]}, x0, x1, VIOLET,
                     sm.get("label_pos", "above")))
     def label(x, y, text, color, where, arrow, x_end=None):
@@ -333,12 +362,14 @@ def figure2(draft, slide):
     for x, y, score, v, t, x0, x1, col, where in sorted(pts, key=lambda p: -p[1]):
         if x1:
             ax.plot([x0, x1], [y, y], color=TEAL if col == OCHRE else col, lw=5, alpha=0.35, solid_capstyle="round", zorder=2)
-        disk(ax, x, y, score, col, r)
+        split_disk(ax, x, y, *score, col, r)
         if v["status"] == "sim_unreleased":
             ax.add_patch(Circle((x, y), r + 0.05, facecolor="none", edgecolor=col, lw=1.2, ls=(0, (2, 2)), zorder=5))
         if v["status"].startswith("lower_bound"):
             ax.annotate("", xy=(x + 0.45, y), xytext=(x + r + 0.02, y), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.6))
-        label(x, y, t["application"], INK if col == OCHRE else col, where, v["status"].startswith("lower_bound"), x1)
+        if where != "hidden":   # "hidden": drawn at the same place as another dataset, which carries the label
+            label(x, y, v.get("figure2_label") or t["application"], INK if col == OCHRE else col, where,
+                  v["status"].startswith("lower_bound"), x1)
     if gutter:   # fields whose volume is not sourced yet sit in a labeled side column
         ax.text(gx - 0.5, 4.42, "volume\nnot sourced", ha="center", va="center", fontsize=T["note"], color=MUTED, linespacing=1.0)
         ax.plot([gx + 0.3, gx + 0.3], [0, 4], color=GRID, lw=1.0, ls=(0, (2, 3)))
@@ -349,7 +380,7 @@ def figure2(draft, slide):
         if last is not None and last - y < 0.45:
             y = last - 0.45
         last = y
-        disk(ax, gx, y, score, MUTED, r * 0.85)
+        split_disk(ax, gx, y, *score, MUTED, r * 0.85)
         ax.text(gx - 0.25, y, t["application"], ha="right", va="center", fontsize=T["label"], color=MUTED)
     # legend row: observations, simulations, estimate range, lower bound
     if slide:     # legend in the band above the plot
@@ -357,7 +388,7 @@ def figure2(draft, slide):
         x0, s1 = 2.75, 2.3
         x2, a2, c2 = -0.9, 2.6, 4.4
         for k, (col, lab) in enumerate(((OCHRE, "observations"), (VIOLET, "simulations"))):
-            disk(ax, x0 + k * s1, ly, 75, col, r * 0.7)
+            split_disk(ax, x0 + k * s1, ly, 1.5, 1.0, col, r * 0.7)
             ax.text(x0 + 0.2 + k * s1, ly, lab, va="center", fontsize=T["legend"], color=MUTED)
         ax.plot([x2, x2 + 0.4], [ly2, ly2], color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
         ax.text(x2 + 0.5, ly2, "estimated range", va="center", fontsize=T["legend"], color=MUTED)
@@ -374,7 +405,9 @@ def figure2(draft, slide):
             return inv.transform((bb.x1, 0))[0] - inv.transform((bb.x0, 0))[0]
         def glyph(kind, x, y):
             if kind in ("obs", "sim"):
-                disk(ax, x + 0.15, y, 75, OCHRE if kind == "obs" else VIOLET, r * 0.7)
+                split_disk(ax, x + 0.15, y, 1.5, 1.0, OCHRE if kind == "obs" else VIOLET, r * 0.7)
+            elif kind == "ab":
+                split_disk(ax, x + 0.15, y, 2.0, 1.0, MUTED, r * 0.7)
             elif kind == "range":
                 ax.plot([x, x + 0.3], [y, y], color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
             elif kind == "least":
@@ -382,7 +415,7 @@ def figure2(draft, slide):
             else:
                 ax.add_patch(Circle((x + 0.15, y), r * 0.75, facecolor="none", edgecolor=VIOLET, lw=1.2, ls=(0, (2, 2))))
         rows = ((-1.02, (("obs", "observations"), ("sim", "simulations"), ("curated", "if curated"))),
-                (-1.34, (("range", "estimated range"), ("least", "at least"))))
+                (-1.34, (("ab", "fill: analysis (left), training (right)"), ("range", "estimated range"), ("least", "at least"))))
         gl, gap, cx = 0.42, 0.4, 2.5                      # glyph width, gap between entries, row center
         for y, items in rows:
             texts = [ax.text(0, y, lab, va="center", fontsize=T["legend"], color=MUTED) for _, lab in items]
@@ -394,9 +427,10 @@ def figure2(draft, slide):
                 x += gl + wd + gap
         ax.set_ylim(-1.5, 4.08)
     if slide:
-        fig.text(0.02, 0.97, "Where the data are, and how ready they are for training", fontsize=30, fontfamily="DejaVu Serif",
+        fig.text(0.02, 0.97, "Where the data are, and how ready they are for AI", fontsize=30, fontfamily="DejaVu Serif",
                  color=INK, va="top")
-        fig.text(0.02, 0.012, "Height and fill = mean documentation code (0 to 2) over criteria B1-B7 that apply to the stated use. " + LICENSE, fontsize=10, color=MUTED)
+        fig.text(0.02, 0.012, "Height = mean of A (analysis, A1-A4) and B (training, B1-B7) documentation means, codes 0 to 2. "
+                 "Disk: left half filled to A, right half to B. " + LICENSE, fontsize=10, color=MUTED)
     save(fig, "figure2_slide" if slide else "figure2_journal", draft)
 
 

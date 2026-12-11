@@ -21,9 +21,10 @@ NAMES = ["figure1_journal", "figure1_slide", "figure2_journal", "figure2_slide",
 tasks = [t["task_id"] for t in csv.DictReader(open(HERE / "data/figure1_tasks.csv"))]
 grades = list(csv.DictReader(open(HERE / "data/figure1_grades.csv")))
 pairs = {(g["task_id"], g["criterion"]) for g in grades}
-missing = [(t, c) for t in tasks for c in CRIT if (t, c) not in pairs]
+graded = sorted({g["task_id"] for g in grades})          # tasks added after 7 Dec 2026 have rubric codes only
+missing = [(t, c) for t in graded for c in CRIT if (t, c) not in pairs]
 bad = [g for g in grades if g["readiness_percent"] not in ("", "0", "25", "50", "75", "100")]
-if missing or bad or len(grades) != len(tasks) * len(CRIT):
+if missing or bad or len(grades) != len(graded) * len(CRIT) or set(graded) - set(tasks):
     sys.exit(f"grade table problem: missing {missing}, invalid {[(g['task_id'], g['criterion']) for g in bad]}")
 rubric = list(csv.DictReader(open(HERE / "data/figure1_rubric.csv")))
 rpairs = {(g["task_id"], g["criterion"]) for g in rubric}

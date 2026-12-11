@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Write the figure tables from the rubric-documentation workflow result.
 
-Usage: python ingest.py RESULT.json
-RESULT.json is the object the workflow returned ({datasets, merged, calibration, missing}). Codes are taken in this
+Usage: python ingest.py RESULT.json [MORE.json ...]
+Each RESULT.json is the object one run of the workflow returned ({datasets, merged, calibration, missing}); a later run
+adds datasets coded against the earlier tables (args.reference). The first is written to
+review/rubric_documentation_raw.json, each later one to review/rubric_documentation_raw_<ids>.json. Codes are taken in this
 order: the resolver's code, replaced by the skeptic's where the skeptic changed it (already applied in `merged`),
 replaced by the calibration judge's where it changed it, replaced by overrides.csv (rules the main session applied after
 the run, each with its reason). Writes, under paper/jgrmlc_commentary/figures/data/:
@@ -21,9 +23,12 @@ CRIT = ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 CODES = {"0", "1", "2", "U", "N/A"}
 
 
-def main(path):
-    res = json.load(open(path))
-    assert not res.get("missing"), f"datasets without a result: {res['missing']}"
+def main(paths):
+    runs = [json.load(open(p)) for p in paths]
+    for r in runs:
+        assert not r.get("missing"), f"datasets without a result: {r['missing']}"
+    res = {"datasets": [d for r in runs for d in r["datasets"]], "merged": [m for r in runs for m in r["merged"]],
+           "calibration": {"changes": [c for r in runs for c in r["calibration"]["changes"]]}}
     cal = {(c["id"], c["criterion"]): c for c in res["calibration"]["changes"]}
     by_id = {d["id"]: d for d in res["datasets"]}
     table = {}
@@ -66,10 +71,13 @@ def main(path):
           ["id", "name", "figure", "use", "learning_regime", "quote", "source", "other_uses_stated", "label_matches"],
           [[i, by_id[i]["name"], by_id[i]["figure"]] + [by_id[i]["use"][k] for k in
            ("use", "learning_regime", "quote", "source", "other_uses_stated", "label_matches")] for i in ids])
-    (DATA / "review/rubric_documentation_raw.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    for k, r in enumerate(runs):
+        name = "rubric_documentation_raw.json" if k == 0 else \
+            "rubric_documentation_raw_" + "_".join(d["id"] for d in r["datasets"]) + ".json"
+        (DATA / "review" / name).write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"datasets": len(ids), "cells": len(table), "calibration_changes": len(cal),
-                      "skeptic_changes": sum(len(d.get("verify", {}).get("cells", [])) for d in res["datasets"])}))
+                      "skeptic_changes": sum(len((d.get("verify") or {}).get("cells", [])) for d in res["datasets"])}))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1:])

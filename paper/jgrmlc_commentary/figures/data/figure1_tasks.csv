@@ -1,6 +1,7 @@
 task_id,application,discipline,dataset,task_detail
 T1,Earthquakes,Seismology,STEAD,"Training and comparing supervised models: detection, phase picking, denoising, classification"
 T6,Fiber sensing,Seismology,QuakeFlow DAS,P and S phase picking on fiber-optic cables (semi-supervised)
+T9,Offshore fiber,Seismology,Cook Inlet DAS (denoised waveforms and picks),Release of a study's outputs: denoised offshore DAS earthquake waveforms and P and S picks from a pretrained ensemble picker
 T2,Weather,Atmosphere,WeatherBench 2 (ERA5),Medium-range forecasting
 T7,Air quality,Atmospheric chemistry,AQ-Bench,Ozone metrics at stations from site conditions
 T3,Floods,Radar remote sensing,Sen1Floods11,Flood mapping

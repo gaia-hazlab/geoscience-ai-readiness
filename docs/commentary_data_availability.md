@@ -253,28 +253,31 @@ proposed each value from a repository file, and a second agent opened the file a
 | 112 | human validation of a stratified sample of 40 records is planned | validation_design.json n 40. | script | confirmed |
 | 112 | through an adversarial review by 34 agents | GRADING_METHODS.md Coder 2: '34 AI agents (Claude Opus 5.5), none failed'. | agent, adopted | confirmed |
 
-## Figures 1 and 2 on the rubric's documentation codes (branch `claude/figure1-rubric`, 10 December 2026)
+## Figures 1 and 2 on the rubric's documentation codes (branch `claude/figure1-rubric`, 10 and 11 December 2026)
 
-Lines 64 and 80 and both captions now describe `paper/jgrmlc_commentary/figures/data/figure1_rubric.csv` and
-`figure2_rubric_simulations.csv` (code: agent workflow `workflows/rubric_documentation_2026-12-10/`, then `ingest.py`
-with one override; not yet adopted). Values recounted from those files on 10 December 2026; training readiness is
-`training_score` in `make_figures.py` (mean code over B1 to B7, N/A and U left out).
+Lines 64, 66 and 80 and both captions now describe `paper/jgrmlc_commentary/figures/data/figure1_rubric.csv` and
+`figure2_rubric_simulations.csv` (code: agent workflow `workflows/rubric_documentation_2026-12-10/`, two runs, then
+`ingest.py` with one override; not yet adopted). Values recounted from those files on 11 December 2026. A is
+`analysis_score` and B is `training_score` in `make_figures.py` (mean code over A1 to A4 and over B1 to B7, N/A and U
+left out); AI readiness is `readiness`, their average.
 
 | Line | Claim | Value | File and field |
 |---|---|---|---|
-| 64 | Cells another team could verify | 1 of 88, AQ-Bench A4 | `figure1_rubric.csv`, `documentation` = 2 |
-| 64 | A1 to A4 cells incomplete | 30 of 32 | `documentation` = 1, criteria A1 to A4 |
-| 64 | A1 incomplete for seven, missing for Sen1Floods11; A2 incomplete for all eight | 7 + 1; 8 | rows A1, A2 |
-| 64 | B7: none verifiable, six incomplete, STEAD and Caravan 0 | 0; 6; 2 | rows B7 (both 0 codes set by `overrides.csv`) |
-| 64 | B4 not applicable for five of eight | STEAD, WeatherBench 2, AQ-Bench, Caravan, GeoPlant | rows B4, `documentation` = N/A |
+| 64 | Datasets graded | 9, including Cook Inlet DAS (T9, second run) | `figure1_rubric.csv`, `task_id` T1 to T9 |
+| 64, 66 | Cells another team could verify | 1 of 99, AQ-Bench A4 | `figure1_rubric.csv`, `documentation` = 2 |
+| 64 | A1 to A4 cells incomplete | 34 of 36 | `documentation` = 1, criteria A1 to A4 |
+| 64 | A1 incomplete for eight, missing for Sen1Floods11; A2 incomplete for all nine | 8 + 1; 9 | rows A1, A2 |
+| 64 | B7: none verifiable, seven incomplete, STEAD and Caravan 0 | 0; 7; 2 | rows B7 (both 0 codes set by `overrides.csv`) |
+| 64 | B4 not applicable for six of nine | STEAD, Cook Inlet DAS, WeatherBench 2, AQ-Bench, Caravan, GeoPlant | rows B4, `documentation` = N/A |
 | 64, caption | Each dataset coded for the use its authors state | quotes and sources | `review/rubric_documentation_uses.csv` |
-| 80 | Curated benchmarks named (OpenFWI, The Well, ClimSim, PDEBench, HEMEW-3D) | 1.00 to 1.33 | `figure2_rubric_simulations.csv` S21 1.00, S18 1.17, S20 1.17, S19 1.33, S10 1.33 |
-| 80, Figure 2 caption | Observational datasets | 0.83 (STEAD, Caravan) to 1.00 | `figure1_rubric.csv` |
-| 80, Figure 2 caption | SDL rupture scenarios and CyberShake: stated uses without training; B4, B5, B7 N/A; scores | 1.25; 1.00 (4 criteria each) | `figure2_rubric_simulations.csv` S08, S09; uses in `review/rubric_documentation_uses.csv` |
-| Figure 2 caption | Simulation archives point | 1.22, mean of 20 curated benchmarks | `figure2_rubric_simulations.csv`, `curated` = yes |
-| Figure 1 caption | Agents, date, steps | 173, 10 December 2026 | `workflows/rubric_documentation_2026-12-10/README.md` |
-| Figure 1 caption | Three-coder unanimity | 78 of 88 | `review/rubric_documentation_raw.json`, `datasets[].codes` |
-| Figure 1 caption | Agreement with the mapped percent grades | 81 of 88; kappa 0.66 (83 cells) | `review/rubric_vs_percent.json` |
+| 80 | Curated benchmarks named, AI readiness | OpenFWI 1.00, The Well 1.08, HEMEW-3D 1.17, PDEBench 1.29, ClimSim 1.33 | `figure2_rubric_simulations.csv` S21, S18, S10, S19, S20 |
+| 80, Figure 2 caption | Observational datasets, AI readiness | 0.88 (Sen1Floods11) to 1.13 (AQ-Bench); STEAD and Caravan 0.92; other five 1.00 | `figure1_rubric.csv` |
+| 80, Figure 2 caption | SDL rupture scenarios and CyberShake: B over 4 criteria; AI readiness | B 1.25, 1.00; AI readiness 1.13, 1.00 | `figure2_rubric_simulations.csv` S08, S09 |
+| Figure 2 caption | Simulation archives point; range of curated benchmarks | 1.22, mean of 20; 1.00 to 1.63 | `figure2_rubric_simulations.csv`, `curated` = yes |
+| Figure 1 caption | Agents, dates | 173, then 7 for Cook Inlet DAS, 10 December 2026 | `workflows/rubric_documentation_2026-12-10/README.md` |
+| Figure 1 caption | Co-authorship of Cook Inlet DAS | M. Denolle | Zenodo 10.5281/zenodo.11642688; Shi et al. 2025 |
+| Figure 1 caption | Three-coder unanimity | 86 of 99 (78 of 88, then 8 of 11) | `review/rubric_documentation_raw.json`, `review/rubric_documentation_raw_T9.json`, `datasets[].codes` |
+| Figure 1 caption | Agreement with the mapped percent grades, first eight datasets | 81 of 88; kappa 0.66 (83 cells) | `review/rubric_vs_percent.json` |
 
 ## Values with no source in the repository
 

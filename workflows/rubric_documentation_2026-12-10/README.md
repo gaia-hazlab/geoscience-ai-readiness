@@ -86,12 +86,38 @@ from 2 to 1 (AQ-Bench B6).
 Nothing cell by cell. The override rule was applied by the main session and is flagged for the authors. Every cell
 carries its evidence and source for that check.
 
+## Second run: Cook Inlet DAS (T9), 10 December 2026
+
+Added at Marine Denolle's request after the first run, as a second offshore fiber dataset: the Zenodo release of
+denoised Cook Inlet DAS earthquake waveforms and ELEP P and S picks (Shi 2024, 10.5281/zenodo.11642688, CC BY 4.0;
+`CIDAS_picks.csv` 5.4 MB, `das_denoised.hdf5` 10.26 GB). Marine Denolle is a co-author of the release and of the paper
+that produced it (Shi et al. 2025, JGR Solid Earth); the figure caption says so.
+
+| Item | Value |
+|---|---|
+| Arguments | `args_cook_inlet.json` (one dataset), `reference` = `figure1_rubric.csv` and `figure2_rubric_simulations.csv` |
+| Workflow run | `wf_c627d1cb-210`, 7 agents (stated use, 3 coders, resolver, skeptic, calibration judge) |
+| Record | `review/rubric_documentation_raw_T9.json` |
+| Stated use | released outputs of the Shi et al. 2025 workflow, so others can reproduce its denoising and picking; the picks are not described as training labels |
+| Codes | A1 to A4 and B1 to B3, B5 to B7 at 1; B4 N/A |
+| Three coders unanimous | 8 of 11 |
+| Skeptic | B2 U to 1 |
+| Calibration | no change |
+
+Two options were added to `rubric-documentation.js` for this run, and leave the first run's prompts unchanged when
+absent: a dataset may carry `papers` (publications about it, passed to every agent), and `args.reference` lists
+repository tables already coded, which the calibration judge reads but may not change. `args_cook_inlet.json` states
+that Xiao et al. 2026 (DeepSubDAS) reuse the Alaska picks as labels; the run did not confirm this, and no code depends
+on it.
+
 ## Rerun
 
 ```
 python build_args.py > args.json
 # Claude Code Workflow tool: scriptPath rubric-documentation.js, args {"repo": "<absolute repo path>", "datasets": <args.json>}
 python ingest.py <the run's returned result, saved as JSON>
+# second run: args {"repo": ..., "datasets": <args_cook_inlet.json>, "reference": ["paper/jgrmlc_commentary/figures/data/figure1_rubric.csv", "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv"]}
+python ingest.py <first result>.json <second result>.json   # later runs are written to review/rubric_documentation_raw_<ids>.json
 ```
 
 Agents read live web pages, so a rerun will not reproduce every code. `ingest.py` overwrites the four produced files.

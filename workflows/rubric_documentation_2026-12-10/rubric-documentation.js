@@ -45,7 +45,9 @@ function describe(d) {
   const ev = d.evidence.map(e => `${REPO}/${e}`).join('; ')
   return `Dataset: ${d.name} (id ${d.id}; Commentary Figure ${d.figure}${d.curated ? `; curated for machine learning: ${d.curated}` : ''}).` +
     (d.use_label ? ` Figure label for its use: "${d.use_label}".` : '') +
-    (d.source_url ? ` Landing page: ${d.source_url}.` : '') + ` Repository evidence: ${ev}.`
+    (d.source_url ? ` Landing page: ${d.source_url}.` : '') +
+    (d.papers ? ` Publications about it: ${d.papers}.` : '') +
+    (ev ? ` Repository evidence: ${ev}.` : ' No repository evidence exists yet: work from the public record.')
 }
 
 const results = await pipeline(args.datasets,
@@ -82,6 +84,9 @@ const CAL = { type: 'object', properties: { changes: { type: 'array', items: { t
   id: { type: 'string' }, criterion: { type: 'string', enum: CRITS }, documentation: { type: 'string', enum: ['0', '1', '2', 'U', 'N/A'] }, reason: { type: 'string' } },
   required: ['id', 'criterion', 'documentation', 'reason'] } }, notes: { type: 'string' } }, required: ['changes', 'notes'] }
 phase('Calibrate')
-const cal = await agent(`${RULES}\n\nCalibration judge across all ${merged.length} datasets. Check that the same documentary fact receives the same code everywhere: for example, a dataset updated in place without versions gets the same A1 code in every row; augmentation not addressed is 0, or N/A only with a reason tied to the stated use; a split described in words but with no split files or rule another team can rerun is 1, not 2. List only the cells to change, with reasons. Resolved tables:\n${JSON.stringify(merged)}`,
+// args.reference (optional): repository files holding datasets already coded and calibrated in an earlier run. The judge
+// reads them for consistency but changes only the cells of this run's datasets.
+const REF = args.reference ? `\nDatasets already coded and calibrated in an earlier run of this protocol, for reference only (read them; do not change them): ${args.reference.map(f => `${REPO}/${f}`).join('; ')}. List changes only for the datasets in the resolved tables below, so that the same documentary fact gets the same code as in the reference.` : ''
+const cal = await agent(`${RULES}${REF}\n\nCalibration judge across all ${merged.length} datasets. Check that the same documentary fact receives the same code everywhere: for example, a dataset updated in place without versions gets the same A1 code in every row; augmentation not addressed is 0, or N/A only with a reason tied to the stated use; a split described in words but with no split files or rule another team can rerun is 1, not 2. List only the cells to change, with reasons. Resolved tables:\n${JSON.stringify(merged)}`,
   { label: 'calibrate', phase: 'Calibrate', schema: CAL })
 return { datasets: ok, merged, calibration: cal, missing }

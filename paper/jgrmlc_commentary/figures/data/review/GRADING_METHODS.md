@@ -102,22 +102,29 @@ datasets. Changes: skeptic 12 cells, calibration 7. One rule was then applied by
 (`overrides.csv`): B7 is 0 when the authors state no partition at all, even if identifiers would let a user build one.
 It changed STEAD B7 and Caravan B7 from 1 to 0 and is flagged for the authors.
 
-**Scores.** Codes are not summed in Figure 1. For Figure 2 only, each dataset is placed by its training readiness: the
-mean code (0, 1, 2) over the B criteria (B1 to B7) that apply to its stated use; N/A and U are left out, and the number
-of criteria used is part of the record. The point for simulation archives, "if curated", sits at the mean of the 20
-curated benchmarks' scores. These means summarize; the cell that limits a use can be a single 0 (STEAD and Caravan B7).
+**Scores.** Codes are not summed in Figure 1. Figure 2 places each dataset by its AI readiness, the average of two
+means: A, the mean code (0, 1, 2) over A1 to A4, and B, the mean code over the B criteria (B1 to B7) that apply to its
+stated use; N/A and U are left out, and each group weighs equally whatever its number of criteria (`readiness` in
+`make_figures.py`). The disk's left half is filled to A and its right half to B. The point for simulation archives,
+"if curated", sits at the mean of the 20 curated benchmarks' scores. These means summarize; the cell that limits a use
+can be a single 0 (STEAD and Caravan B7, Sen1Floods11 A1).
+
+**Cook Inlet DAS (T9).** Added on 10 December 2026 in a second run of the same protocol (7 agents; record
+`rubric_documentation_raw_T9.json`), with the calibration judge reading the first run's tables as reference. Marine
+Denolle is a co-author of this release. Its authors state it as the released output of a study (denoised waveforms and
+P and S picks), not as training labels. All its cells are 1 except B4 (N/A).
 
 **Results** (recounted from the committed tables by `compare_rubric.py` and `make_figures.py`):
 
 | Measure | Value |
 |---|---|
-| Figure 1 codes (88 cells) | 79 at 1; 3 at 0 (Sen1Floods11 A1, STEAD B7, Caravan B7); 1 at 2 (AQ-Bench A4); 5 N/A (B4 for STEAD, WeatherBench 2, AQ-Bench, Caravan, GeoPlant: no augmentation applied or named in the stated use); no U |
+| Figure 1 codes (99 cells, 9 datasets) | 89 at 1; 3 at 0 (Sen1Floods11 A1, STEAD B7, Caravan B7); 1 at 2 (AQ-Bench A4); 6 N/A (B4 for STEAD, Cook Inlet DAS, WeatherBench 2, AQ-Bench, Caravan, GeoPlant: no augmentation applied or named in the stated use); no U |
 | Simulation codes (21 datasets coded only for Figure 2, 231 cells) | 162 at 1, 48 at 2, 19 N/A, 1 U, 1 at 0 |
-| Training readiness, Figure 1 datasets | 0.83 (STEAD, Caravan); 1.00 (the other six) |
-| Training readiness, curated simulation benchmarks (20) | mean 1.22; range 1.00 to 1.71 |
-| Training readiness, simulations plotted | HEMEW-3D 1.33, SDL rupture scenarios 1.25 (4 criteria apply), The Well 1.17, ClimSim 1.17, OpenFWI 1.00, CyberShake 1.00 (4 criteria apply) |
-| Three coders unanimous before resolution | 78 of 88 (Figure 1); 171 of 231 (simulations) |
-| Agreement with the first recode of the same day | 77 of 88 |
+| A, B and AI readiness, Figure 1 datasets | STEAD 1.00, 0.83, 0.92; Caravan 1.00, 0.83, 0.92; Sen1Floods11 0.75, 1.00, 0.88; AQ-Bench 1.25, 1.00, 1.13; QuakeFlow DAS, Cook Inlet DAS, WeatherBench 2, OceanBench, GeoPlant 1.00, 1.00, 1.00 |
+| Curated simulation benchmarks (20) | mean A 1.23, B 1.22, AI readiness 1.22; AI readiness range 1.00 to 1.63 |
+| A, B and AI readiness, simulations plotted | ClimSim 1.50, 1.17, 1.33; HEMEW-3D 1.00, 1.33, 1.17; SDL rupture scenarios 1.00, 1.25, 1.13 (4 B criteria apply); The Well 1.00, 1.17, 1.08; OpenFWI 1.00, 1.00, 1.00; CyberShake 1.00, 1.00, 1.00 (4 B criteria apply) |
+| Three coders unanimous before resolution | 86 of 99 (Figure 1: 78 of 88 in the first run, 8 of 11 for Cook Inlet DAS); 171 of 231 (simulations) |
+| Agreement with the first recode of the same day (first eight datasets) | 77 of 88 |
 | Agreement with the 7 December percent grades mapped by meaning (0 to 0; 25, 50, 75 to 1; 100 to 2) | 81 of 88; kappa 0.66 on the 83 cells both code 0, 1 or 2 |
 
 **Limits.** All coders are AI models reading public documents. Agreement between them is agreement between AI

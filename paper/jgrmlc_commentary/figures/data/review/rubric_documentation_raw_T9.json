@@ -1,0 +1,391 @@
+{
+ "datasets": [
+  {
+   "id": "T9",
+   "name": "Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",
+   "figure": "1",
+   "curated": "",
+   "use": {
+    "use": "Released output of the Shi et al. 2025 workflow: MAE-denoised Cook Inlet DAS earthquake waveforms (das_denoised.hdf5) plus ELEP P/S phase picks (CIDAS_picks.csv), deposited so others can access and reproduce the study's denoising and picking results, which feed earthquake detection and catalog building. Inputs: raw Cook Inlet DAS earthquake windows. Outputs: denoised waveforms and picks. Zenodo record has no description or data card; the use is stated only in the paper.",
+    "learning_regime": "Other: a data product of model inference. The denoiser that produced it is self-supervised (MAE trained on randomly masked channels, raw2raw reconstruction), and the picks come from the pretrained ELEP ensemble picker applied to the denoised data. The authors do not describe the picks as supervised training labels in the paper or on the Zenodo record.",
+    "quote": "\"The denoised waveform data and phase picks are available at https://zenodo.org/records/11642688 (Q. Shi, 2024a).\"",
+    "source": "Shi, Denolle, Ni, Williams, You 2025, JGR Solid Earth 130, e2024JB029728, https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JB029728, Data Availability Statement; Abstract (\"We develop a self-supervised deep learning algorithm, a masked auto-encoder (MAE), to denoise DAS data for seismological purposes\"). Zenodo API https://zenodo.org/api/records/11642688 (title, CC BY 4.0, v0.0, 2024-06-13, files CIDAS_picks.csv and das_denoised.hdf5, description field empty). Workflow README https://github.com/Denolle-Lab/Shi_etal_2023_denoiseDAS (preprocess, denoise with pretrained model, pick with ELEP, associate with PyOcto). All read on 2026-12-10; the Wiley full text was read in the browser.",
+    "other_uses_stated": "One downstream use, not confirmed in full text: Xiao, Tilmann, van den Ende, Rivet, Loureiro, Tsuji, Ugalde, Shi, Denolle 2026 (GJI 245, ggag061, DeepSubDAS). Shi and Denolle are co-authors. The abstract trains a DeepLab v3 phase picker on about 57 million \"manually and semi-automatically labelled seismic records from multiple globally distributed submarine sites\", which would use these picks as supervised labels. The abstract does not name Cook Inlet or Alaska. The GJI full text was behind a bot check, so I could not confirm that the Alaska picks are among the labels. Shi et al. 2025 also states the paper's purposes: denoising, picking with higher SNR (2.7 times more S picks), event association and catalog building. Not checked: Golos et al. 2026 (SRL) and Ni et al. 2024 (JGR-MLC).",
+    "label_matches": "partly"
+   },
+   "codes": [
+    {
+     "cells": [
+      {
+       "criterion": "A1",
+       "documentation": "1",
+       "evidence": "Zenodo API gives title, CC BY 4.0, version 0.0, DOI citation, but description and related_identifiers are empty, so no link from the files to raw data, model version or code. Processing is traced only through the GitHub README and the paper.",
+       "source": "https://zenodo.org/api/records/11642688 (metadata: license, version, description=None, related_identifiers=None), read 2026-12-10; https://github.com/Denolle-Lab/Shi_etal_2023_denoiseDAS README"
+      },
+      {
+       "criterion": "A2",
+       "documentation": "1",
+       "evidence": "Picks CSV gives UTC times, 25 Hz sampling and channel coordinates; units of das_denoised.hdf5 (strain or strain rate) are not stated on the record. Bandpass 0.5-12 Hz and two-cable merge appear only in notebook code.",
+       "source": "CIDAS_picks.csv header (first 1.5 kB via range request); examples/paper1_denoise_pick.ipynb ('butter(4, (0.5, 12)...)', 'Merge two DAS cables'), Denolle-Lab/Shi_etal_2023_denoiseDAS"
+      },
+      {
+       "criterion": "A3",
+       "documentation": "1",
+       "evidence": "Event selection by a ground-motion threshold on the USGS/IRIS catalog is in notebook code only. CSV has a blank row 0, many empty pick fields and an empty trace_snr_db column, with no explanation on the record.",
+       "source": "examples/paper0_dataprep_akdas.ipynb (ak_catalog 'USGS AK catalog meeting GMM threshold'); CIDAS_picks.csv rows 0-9; Zenodo record has no description"
+      },
+      {
+       "criterion": "A4",
+       "documentation": "1",
+       "evidence": "The CSV has readable, SeisBench-style column names. The 10.26 GB HDF5 has no dataset or axis description, no manifest and no loader; the notebooks read local intermediate files (/mnt/..., /fd1/...), not the Zenodo files.",
+       "source": "https://zenodo.org/api/records/11642688 (files: CIDAS_picks.csv 5.4 MB, das_denoised.hdf5 10.26 GB); examples/paper1_denoise_pick.ipynb h5py reads"
+      },
+      {
+       "criterion": "B1",
+       "documentation": "1",
+       "evidence": "The notebooks name two cables (KKFLS, TERRA) and windows from Dec 2023 to Feb 2024. Neither the Zenodo record nor the repository gives counts of events, channels or time span; the paper full text (Wiley, ESS Open Archive) was behind access or bot checks for me.",
+       "source": "examples/paper0_dataprep_akdas.ipynb (seis_arrays = ['KKFLS','TERRA']); paper1_denoise_pick.ipynb ('TERRAtill2024_02_24.hdf5'); Zenodo record"
+      },
+      {
+       "criterion": "B2",
+       "documentation": "U",
+       "evidence": "Zenodo record and README give no magnitude, distance or pick-type distribution. A notebook (paper2_phase_pick_stats.ipynb) and the paper may hold it, but I did not read them in full; the paper was behind access checks.",
+       "source": "https://zenodo.org/api/records/11642688; https://github.com/Denolle-Lab/Shi_etal_2023_denoiseDAS/tree/main/examples; doi:10.1029/2024JB029728 (not reached)"
+      },
+      {
+       "criterion": "B3",
+       "documentation": "1",
+       "evidence": "Noise removal is the product's purpose; the paper abstract states the MAE denoiser and the task record reports 2.7 times more S picks. The record gives no residual-noise or signal-suppression check, and raw windows are only on the separate dasway archive.",
+       "source": "Shi et al. 2025 JGR Solid Earth abstract (via task record); https://dasway.ess.washington.edu/gci/index.html (raw event data by date); Zenodo record"
+      },
+      {
+       "criterion": "B4",
+       "documentation": "N/A",
+       "evidence": "The released files are inference outputs; no augmentation is applied to them. Random channel masking belongs to training the MAE denoiser (Zenodo 10.5281/zenodo.13984656), a separate artifact.",
+       "source": "Stated use and learning regime in task record; Shi et al. 2025 abstract ('self-supervised ... masked auto-encoder (MAE)')"
+      },
+      {
+       "criterion": "B5",
+       "documentation": "1",
+       "evidence": "Pick provenance (pretrained ELEP on denoised data) is in the README: 'Use the ELEP tool to pick P and S phases in batch.' Pick uncertainty, thresholds and onset or SNR columns are empty or undocumented in CIDAS_picks.csv.",
+       "source": "Denolle-Lab/Shi_etal_2023_denoiseDAS README step 3; CIDAS_picks.csv (trace_P_onset, trace_snr_db empty)"
+      },
+      {
+       "criterion": "B6",
+       "documentation": "1",
+       "evidence": "Array shapes appear only in code ('np.zeros((len(elist), 7500, 1500))', 25 Hz, 60 s windows). The record does not state the HDF5 dataset shape, channel spacing or the channel subset (ch_max).",
+       "source": "examples/paper0_dataprep_akdas.ipynb (dataprep_akdas); examples/paper1_denoise_pick.ipynb (ch_max, sub_rawdata slices)"
+      },
+      {
+       "criterion": "B7",
+       "documentation": "1",
+       "evidence": "A temporal split appears only as code comments: 'TERRAtill2023_11_11.hdf5' marked '## training data', the Feb 2024 file '## testing data'. The record does not say whether released windows overlap the denoiser's training period.",
+       "source": "examples/paper1_denoise_pick.ipynb, 'Merge two DAS cables' cell, Denolle-Lab/Shi_etal_2023_denoiseDAS"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "criterion": "A1",
+       "documentation": "1",
+       "evidence": "License (CC BY 4.0), DOI, version 0.0, date 2024-06-13 and creator ORCID are checkable via the API. The record has no description and no related identifiers. Derivation is traceable only from the paper's Data Availability Statement and the GitHub workflow. The exact model checkpoint and environment that produced the files are not stated.",
+       "source": "https://zenodo.org/api/records/11642688 (metadata, read 2026-12-10); Shi et al. 2025 JGR Solid Earth doi:10.1029/2024JB029728, Data Availability Statement; https://github.com/Denolle-Lab/Shi_etal_2023_denoiseDAS README"
+      },
+      {
+       "criterion": "A2",
+       "documentation": "1",
+       "evidence": "The paper gives 25 Hz decimation, 9.57 m channel spacing and the gauge-length change (17.55 m to 23.93 m in September). das_denoised.hdf5 carries no attributes: no units, time axis or normalization. Picks CSV start times differ by cable (…57.2 vs …56.88 s), and nothing explains why.",
+       "source": "Shi et al. 2025, Section 2.1; das_denoised.hdf5 read by HTTP range on 2026-12-10 (dataset das_denoise, attrs empty); CIDAS_picks.csv column trace_start_time"
+      },
+      {
+       "criterion": "A3",
+       "documentation": "1",
+       "evidence": "The paper documents channel selection 100-4,600 and pick QC (picks more than 3 s from TauP/IASP91 times are dropped). The paper says pick quality metrics were output, but none are in the CSV: trace_snr_db and the onset columns are empty in all 42,750 rows, and nothing marks which picks were cross-correlation refined.",
+       "source": "Shi et al. 2025, Sections 2.2.1, 4.2-4.3 (\"We output the new picks and their quality metrics as metadata\"); CIDAS_picks.csv downloaded 2026-12-10, md5 8e21357d… matches Zenodo"
+      },
+      {
+       "criterion": "A4",
+       "documentation": "0",
+       "evidence": "I looked for an event manifest and found none. The HDF5 file has a single unlabeled float64 array das_denoise (95, 9000, 1500) with no attributes, event IDs or channel coordinates. The CSV event_id column is empty in every row and the header omits the leading index column. There is no README or data card, so picks cannot be joined to waveforms or USGS events.",
+       "source": "das_denoised.hdf5 structure via h5py over HTTP range reads, 2026-12-10; CIDAS_picks.csv column profile (event_id 0 non-empty values); Zenodo record description empty"
+      },
+      {
+       "criterion": "B1",
+       "documentation": "1",
+       "evidence": "The released set matches Data set C: 95 USGS events in December 2023 selected by M-10a+b·log(R)≥0 with a=-1, on two cables. I confirmed 95 rows per pseudo-station across 450 pick stations, all dated 2023-12. No USGS event IDs or locations are released, so the event list cannot be checked.",
+       "source": "Shi et al. 2025, Sections 2.2.1 and 2.3 (Data set C, 95 earthquakes); CIDAS_picks.csv (450 station_code values × 95 rows; trace_start_time all 2023-12)"
+      },
+      {
+       "criterion": "B2",
+       "documentation": "1",
+       "evidence": "The paper states the sampling policy (magnitude-distance criterion, December winter storm conditions, magnitudes about 1-5) and shows the events in Figure 1. The release has no magnitudes, depths or distances, so the distribution cannot be reproduced from the deposit. The CSV holds 5,897 P picks and 11,715 S picks across 42,750 channel rows.",
+       "source": "Shi et al. 2025, Sections 2.3 and Figure 1; CIDAS_picks.csv counts of non-empty trace_p_arrival and trace_s_arrival"
+      },
+      {
+       "criterion": "B3",
+       "documentation": "1",
+       "evidence": "The paper separates instrumental noise (optical decay, common mode, cable coupling) from ocean signals and reports a 2.5 dB mean SNR gain for S waves. Only denoised waveforms are deposited, and the per-trace SNR column is empty. Checking what denoising removed requires the raw data (dasway page) and rerunning the model.",
+       "source": "Shi et al. 2025, Abstract, Section 1 and Section 4; CIDAS_picks.csv trace_snr_db empty; https://dasway.ess.washington.edu/gci/index.html"
+      },
+      {
+       "criterion": "B4",
+       "documentation": "N/A",
+       "evidence": "The released files are inference output on evaluation Data set C, which received no augmentation: \"Data augmentation is not needed for Data sets C and D.\" The denoiser's training augmentation (subarrays, 50% channel masking) is documented separately in Section 2.2.2.",
+       "source": "Shi et al. 2025, Section 2.3 and Section 2.2.2"
+      },
+      {
+       "criterion": "B5",
+       "documentation": "1",
+       "evidence": "Picks come from a pretrained teacher: the ELEP ensemble of EqTransformer base models, P/S thresholds 0.1/0.05, a ±3 s TauP residual filter and S-wave cross-correlation refinement. The CSV has no per-pick uncertainty, probability, quality metric or flag for refined versus raw ELEP picks, so pick provenance cannot be checked row by row.",
+       "source": "Shi et al. 2025, Sections 3 (ELEP picking) and 4.2-4.3; CIDAS_picks.csv column profile"
+      },
+      {
+       "criterion": "B6",
+       "documentation": "1",
+       "evidence": "I read the array shape (95, 9000, 1500) float64, which matches the 10,260,002,048-byte file: 95 events × 9,000 channels × 60 s at 25 Hz. The paper gives 4,500 channels per cable. The axis order, the cable concatenation and the channel-to-CSV station mapping (450 das* stations) are not documented anywhere I found.",
+       "source": "das_denoised.hdf5 via h5py range reads 2026-12-10; Zenodo API file size; Shi et al. 2025, Sections 2.1 and 2.2.2"
+      },
+      {
+       "criterion": "B7",
+       "documentation": "2",
+       "evidence": "The paper gives the split rule: Data set A (Jun 10 to Oct 10, 2023) split 70/15/15 at random, and evaluation sets C/D from December 1-31, 2023. I confirmed every released start time falls in 2023-12, outside the training period. The event lists for the A splits are not published, but this release is out-of-period.",
+       "source": "Shi et al. 2025, Sections 2.2.1 and 2.3; CIDAS_picks.csv trace_start_time values"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "criterion": "A1",
+       "documentation": "1",
+       "evidence": "Zenodo gives title, DOI, CC BY 4.0, version 0.0, date 2024-06-13, but an empty description: no link to raw source, paper or code. The paper's Data Availability and the GitHub README trace processing (preprocess, pretrained denoiser, ELEP, PyOcto); the environment is unpinned pip installs.",
+       "source": "https://zenodo.org/api/records/11642688 (metadata, read 2026-12-10); https://github.com/Denolle-Lab/Shi_etal_2023_denoiseDAS README Installation; Shi et al. 2025 JGR Solid Earth, Data Availability Statement"
+      },
+      {
+       "criterion": "A2",
+       "documentation": "1",
+       "evidence": "The pick CSV gives UTC times, channel coordinates and 25 Hz sampling. The record does not state waveform units, gauge length or cable response, and does not say the two cables (KKFLS, TERRA) were merged. Those details are only in the notebook code (bandpass 0.5-12 Hz).",
+       "source": "CIDAS_picks.csv from https://zenodo.org/records/11642688 (downloaded and parsed 2026-12-10); examples/paper1_denoise_pick.ipynb section 1 'Read DAS data'"
+      },
+      {
+       "criterion": "A3",
+       "documentation": "1",
+       "evidence": "The record has no quality flags and no rule for event selection or exclusion. trace_snr_db is empty in all rows, and blank pick fields are not explained (S filled in 11715 of 42750 rows, P in 5897). The notebook shows NaN zeroing and a bandpass filter.",
+       "source": "CIDAS_picks.csv, Zenodo 11642688 (parsed 2026-12-10); paper1_denoise_pick.ipynb ('rawdata = np.nan_to_num(rawdata)')"
+      },
+      {
+       "criterion": "A4",
+       "documentation": "1",
+       "evidence": "The pick CSV header has 19 names but every row has 20 fields, so the column labels are misaligned (coordinates sit under the wrong names). The record has no data card or HDF5 layout. The notebook loaders read local paths such as /fd1/QibinShi_data.",
+       "source": "CIDAS_picks.csv, Zenodo 11642688 (field counts checked 2026-12-10); das_denoised.hdf5 structure not read (10.26 GB); paper1_denoise_pick.ipynb"
+      },
+      {
+       "criterion": "B1",
+       "documentation": "1",
+       "evidence": "Counts can be derived from the CSV: 186 distinct window start times and 450 channel locations from one DAS array. The record does not state event counts, dependence, or coverage relative to the Cook Inlet target population. I could not read the paper's full text (Wiley blocked automated fetch).",
+       "source": "CIDAS_picks.csv, Zenodo 11642688 (counted 2026-12-10); Shi et al. 2025 doi:10.1029/2024JB029728 (full text not reached)"
+      },
+      {
+       "criterion": "B2",
+       "documentation": "U",
+       "evidence": "The CSV has no event magnitude, distance or catalog ID (event_id is a row index), and the record names no reference catalog. Any distribution of magnitudes or distances would be in the paper, which I could not read.",
+       "source": "CIDAS_picks.csv columns, Zenodo 11642688; Shi et al. 2025 JGR Solid Earth full text (not reached 2026-12-10)"
+      },
+      {
+       "criterion": "B3",
+       "documentation": "1",
+       "evidence": "Noise is the subject of the paper (MAE denoising, abstract), and the notebook shows the bandpass applied. The released CSV leaves its SNR column empty, and the record does not separate instrument or processing noise from signal for the picks.",
+       "source": "Shi et al. 2025 Abstract; paper1_denoise_pick.ipynb; CIDAS_picks.csv trace_snr_db column (empty)"
+      },
+      {
+       "criterion": "B4",
+       "documentation": "N/A",
+       "evidence": "The stated use releases inference outputs for reproduction; no model is trained on this deposit. The channel masking belongs to training the MAE denoiser on other data, not to this product.",
+       "source": "Stated use (Shi et al. 2025 Data Availability Statement); https://doi.org/10.5281/zenodo.13984656 (denoiser code)"
+      },
+      {
+       "criterion": "B5",
+       "documentation": "1",
+       "evidence": "The README names ELEP as the picker that made the picks. The record gives no ELEP model version or weights, no pick threshold, and no per-pick probability or uncertainty, and the misaligned header leaves P/S column identity to inference.",
+       "source": "Denolle-Lab/Shi_etal_2023_denoiseDAS README step 3 ('Use the ELEP tool to pick P and S phases'); CIDAS_picks.csv"
+      },
+      {
+       "criterion": "B6",
+       "documentation": "1",
+       "evidence": "Sampling at 25 Hz, 450 channels and a 10,260,002,048-byte HDF5 are on the record or in the CSV. The README describes 2-D space-time images. The HDF5 array shape and axes are not documented on the record, and I did not read the file.",
+       "source": "Zenodo API files list; CIDAS_picks.csv; README workflow step 1"
+      },
+      {
+       "criterion": "B7",
+       "documentation": "1",
+       "evidence": "A notebook comment implies a time split for the denoiser: 'training data' till 2023-11-11 and 'testing data' till 2024-02-24. Neither the record nor the README says whether the released windows (Dec 2023 times in the CSV) are all held out from denoiser training.",
+       "source": "examples/paper1_denoise_pick.ipynb, 'Merge two DAS cables' cell; CIDAS_picks.csv trace times"
+      }
+     ]
+    }
+   ],
+   "resolved": {
+    "cells": [
+     {
+      "criterion": "A1",
+      "documentation": "1",
+      "evidence": "votes 1/1/1; Zenodo gives title, DOI, CC BY 4.0, v0.0, 2024-06-13 but an empty description and no related identifiers. Derivation is traceable only via the paper's Data Availability Statement and the GitHub README; checkpoint and environment are not pinned.",
+      "source": "https://zenodo.org/api/records/11642688 (metadata, read 2026-12-10); https://github.com/Denolle-Lab/Shi_etal_2023_denoiseDAS README; Shi et al. 2025 JGR Solid Earth doi:10.1029/2024JB029728, Data Availability Statement"
+     },
+     {
+      "criterion": "A2",
+      "documentation": "1",
+      "evidence": "votes 1/1/1; paper Section 2.1 gives 25 Hz decimation, 9.57 m spacing and gauge-length change. das_denoised.hdf5 has no attributes (units, time axis, normalization); bandpass 0.5-12 Hz and cable merge appear only in notebook code.",
+      "source": "Shi et al. 2025, Section 2.1; das_denoised.hdf5 via HTTP range reads 2026-12-10; examples/paper1_denoise_pick.ipynb, Denolle-Lab/Shi_etal_2023_denoiseDAS"
+     },
+     {
+      "criterion": "A3",
+      "documentation": "1",
+      "evidence": "votes 1/1/1; paper documents channel selection 100-4,600 and a ±3 s TauP pick filter, but the CSV's trace_snr_db and onset columns are empty in all 42,750 rows and blank pick fields are unexplained on the record.",
+      "source": "Shi et al. 2025, Sections 2.2.1, 4.2-4.3; CIDAS_picks.csv from https://zenodo.org/records/11642688 (parsed 2026-12-10)"
+     },
+     {
+      "criterion": "A4",
+      "documentation": "1",
+      "evidence": "votes 1/0/1; no data card, manifest or loader. HDF5 holds one unlabeled array das_denoise (95, 9000, 1500), event_id is empty or a row index, and the CSV header has 19 names for 20 fields.",
+      "source": "https://zenodo.org/api/records/11642688 (files, empty description); das_denoised.hdf5 via h5py range reads 2026-12-10; CIDAS_picks.csv header and field counts"
+     },
+     {
+      "criterion": "B1",
+      "documentation": "1",
+      "evidence": "votes 1/1/1; paper describes Data set C: 95 USGS events, December 2023, two cables, selected by a magnitude-distance rule. CSV confirms 95 rows per pseudo-station across 450 stations, but no event IDs or locations are released.",
+      "source": "Shi et al. 2025, Sections 2.2.1 and 2.3; CIDAS_picks.csv (station_code and trace_start_time counts, 2026-12-10)"
+     },
+     {
+      "criterion": "B2",
+      "documentation": "U",
+      "evidence": "votes U/1/U; majority U: two coders could not reach the paper. The third read Section 2.3 (magnitude-distance criterion, M about 1-5, Figure 1) but found no magnitudes, depths or distances in the deposit.",
+      "source": "Shi et al. 2025, Section 2.3 and Figure 1 (read by one coder only); https://zenodo.org/api/records/11642688; CIDAS_picks.csv columns"
+     },
+     {
+      "criterion": "B3",
+      "documentation": "1",
+      "evidence": "votes 1/1/1; the paper characterizes instrumental noise and reports SNR gains, but only denoised waveforms are deposited and the per-trace SNR column is empty. Raw windows sit separately on the dasway page.",
+      "source": "Shi et al. 2025, Abstract, Sections 1 and 4; CIDAS_picks.csv trace_snr_db; https://dasway.ess.washington.edu/gci/index.html"
+     },
+     {
+      "criterion": "B4",
+      "documentation": "N/A",
+      "evidence": "votes N/A/N/A/N/A; released files are inference output on evaluation Data set C. Paper: \"Data augmentation is not needed for Data sets C and D.\" Masking belongs to denoiser training.",
+      "source": "Shi et al. 2025, Sections 2.2.2 and 2.3; denoiser code https://doi.org/10.5281/zenodo.13984656"
+     },
+     {
+      "criterion": "B5",
+      "documentation": "1",
+      "evidence": "votes 1/1/1; picks come from pretrained ELEP (EqTransformer ensemble, thresholds 0.1/0.05, TauP filter, S cross-correlation refinement) per paper and README. CSV carries no per-pick probability, uncertainty or refined-versus-raw flag.",
+      "source": "Shi et al. 2025, Sections 3 and 4.2-4.3; Denolle-Lab/Shi_etal_2023_denoiseDAS README step 3; CIDAS_picks.csv column profile"
+     },
+     {
+      "criterion": "B6",
+      "documentation": "1",
+      "evidence": "votes 1/1/1; one coder read shape (95, 9000, 1500) float64 matching the 10,260,002,048-byte file. Axis order, cable concatenation and channel-to-CSV station mapping are undocumented; shapes otherwise appear only in notebook code.",
+      "source": "das_denoised.hdf5 via h5py range reads 2026-12-10; Zenodo API file size; Shi et al. 2025, Sections 2.1, 2.2.2; examples/paper0_dataprep_akdas.ipynb"
+     },
+     {
+      "criterion": "B7",
+      "documentation": "1",
+      "evidence": "votes 1/2/1; majority 1. Record and README give no split; one coder found the paper's rule (training Jun 10 to Oct 10, 2023; evaluation December 2023) and confirmed CSV times are all 2023-12, but A-split event lists are unpublished.",
+      "source": "Shi et al. 2025, Sections 2.2.1 and 2.3; examples/paper1_denoise_pick.ipynb 'Merge two DAS cables' cell; CIDAS_picks.csv trace_start_time"
+     }
+    ]
+   },
+   "verify": {
+    "cells": [
+     {
+      "criterion": "B2",
+      "documentation": "1",
+      "evidence": "Paper reached: Sec. 2.3 sets the Dec 2023 evaluation population by a magnitude-distance criterion (Data set C, 95 events; D, 555), M 1-5, winter storm noise. CIDAS_picks.csv has no magnitude, location or catalog ID, and its 186 windows match neither set.",
+      "source": "Shi et al. 2025 JGR Solid Earth, https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JB029728, Sections 2.2.1, 2.3, 3.6 (Fig. 7, Fig. S7); https://zenodo.org/records/11642688/files/CIDAS_picks.csv (42,750 rows, source_type empty, start times 2023-12-01 to 2023-12-30)"
+     }
+    ]
+   }
+  }
+ ],
+ "merged": [
+  {
+   "id": "T9",
+   "name": "Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",
+   "use": "Released output of the Shi et al. 2025 workflow: MAE-denoised Cook Inlet DAS earthquake waveforms (das_denoised.hdf5) plus ELEP P/S phase picks (CIDAS_picks.csv), deposited so others can access and reproduce the study's denoising and picking results, which feed earthquake detection and catalog building. Inputs: raw Cook Inlet DAS earthquake windows. Outputs: denoised waveforms and picks. Zenodo record has no description or data card; the use is stated only in the paper.",
+   "cells": [
+    {
+     "criterion": "A1",
+     "documentation": "1",
+     "evidence": "votes 1/1/1; Zenodo gives title, DOI, CC BY 4.0, v0.0, 2024-06-13 but an empty description and no related identifiers. Derivation is traceable only via the paper's Data Availability Statement and the GitHub README; checkpoint and environment are not pinned.",
+     "source": "https://zenodo.org/api/records/11642688 (metadata, read 2026-12-10); https://github.com/Denolle-Lab/Shi_etal_2023_denoiseDAS README; Shi et al. 2025 JGR Solid Earth doi:10.1029/2024JB029728, Data Availability Statement"
+    },
+    {
+     "criterion": "A2",
+     "documentation": "1",
+     "evidence": "votes 1/1/1; paper Section 2.1 gives 25 Hz decimation, 9.57 m spacing and gauge-length change. das_denoised.hdf5 has no attributes (units, time axis, normalization); bandpass 0.5-12 Hz and cable merge appear only in notebook code.",
+     "source": "Shi et al. 2025, Section 2.1; das_denoised.hdf5 via HTTP range reads 2026-12-10; examples/paper1_denoise_pick.ipynb, Denolle-Lab/Shi_etal_2023_denoiseDAS"
+    },
+    {
+     "criterion": "A3",
+     "documentation": "1",
+     "evidence": "votes 1/1/1; paper documents channel selection 100-4,600 and a ±3 s TauP pick filter, but the CSV's trace_snr_db and onset columns are empty in all 42,750 rows and blank pick fields are unexplained on the record.",
+     "source": "Shi et al. 2025, Sections 2.2.1, 4.2-4.3; CIDAS_picks.csv from https://zenodo.org/records/11642688 (parsed 2026-12-10)"
+    },
+    {
+     "criterion": "A4",
+     "documentation": "1",
+     "evidence": "votes 1/0/1; no data card, manifest or loader. HDF5 holds one unlabeled array das_denoise (95, 9000, 1500), event_id is empty or a row index, and the CSV header has 19 names for 20 fields.",
+     "source": "https://zenodo.org/api/records/11642688 (files, empty description); das_denoised.hdf5 via h5py range reads 2026-12-10; CIDAS_picks.csv header and field counts"
+    },
+    {
+     "criterion": "B1",
+     "documentation": "1",
+     "evidence": "votes 1/1/1; paper describes Data set C: 95 USGS events, December 2023, two cables, selected by a magnitude-distance rule. CSV confirms 95 rows per pseudo-station across 450 stations, but no event IDs or locations are released.",
+     "source": "Shi et al. 2025, Sections 2.2.1 and 2.3; CIDAS_picks.csv (station_code and trace_start_time counts, 2026-12-10)"
+    },
+    {
+     "criterion": "B2",
+     "documentation": "1",
+     "evidence": "skeptic changed U to 1: Paper reached: Sec. 2.3 sets the Dec 2023 evaluation population by a magnitude-distance criterion (Data set C, 95 events; D, 555), M 1-5, winter storm noise. CIDAS_picks.csv has no magnitude, location or catalog ID, and its 186 windows match neither set.",
+     "source": "Shi et al. 2025 JGR Solid Earth, https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JB029728, Sections 2.2.1, 2.3, 3.6 (Fig. 7, Fig. S7); https://zenodo.org/records/11642688/files/CIDAS_picks.csv (42,750 rows, source_type empty, start times 2023-12-01 to 2023-12-30)",
+     "before_verify": "U"
+    },
+    {
+     "criterion": "B3",
+     "documentation": "1",
+     "evidence": "votes 1/1/1; the paper characterizes instrumental noise and reports SNR gains, but only denoised waveforms are deposited and the per-trace SNR column is empty. Raw windows sit separately on the dasway page.",
+     "source": "Shi et al. 2025, Abstract, Sections 1 and 4; CIDAS_picks.csv trace_snr_db; https://dasway.ess.washington.edu/gci/index.html"
+    },
+    {
+     "criterion": "B4",
+     "documentation": "N/A",
+     "evidence": "votes N/A/N/A/N/A; released files are inference output on evaluation Data set C. Paper: \"Data augmentation is not needed for Data sets C and D.\" Masking belongs to denoiser training.",
+     "source": "Shi et al. 2025, Sections 2.2.2 and 2.3; denoiser code https://doi.org/10.5281/zenodo.13984656"
+    },
+    {
+     "criterion": "B5",
+     "documentation": "1",
+     "evidence": "votes 1/1/1; picks come from pretrained ELEP (EqTransformer ensemble, thresholds 0.1/0.05, TauP filter, S cross-correlation refinement) per paper and README. CSV carries no per-pick probability, uncertainty or refined-versus-raw flag.",
+     "source": "Shi et al. 2025, Sections 3 and 4.2-4.3; Denolle-Lab/Shi_etal_2023_denoiseDAS README step 3; CIDAS_picks.csv column profile"
+    },
+    {
+     "criterion": "B6",
+     "documentation": "1",
+     "evidence": "votes 1/1/1; one coder read shape (95, 9000, 1500) float64 matching the 10,260,002,048-byte file. Axis order, cable concatenation and channel-to-CSV station mapping are undocumented; shapes otherwise appear only in notebook code.",
+     "source": "das_denoised.hdf5 via h5py range reads 2026-12-10; Zenodo API file size; Shi et al. 2025, Sections 2.1, 2.2.2; examples/paper0_dataprep_akdas.ipynb"
+    },
+    {
+     "criterion": "B7",
+     "documentation": "1",
+     "evidence": "votes 1/2/1; majority 1. Record and README give no split; one coder found the paper's rule (training Jun 10 to Oct 10, 2023; evaluation December 2023) and confirmed CSV times are all 2023-12, but A-split event lists are unpublished.",
+     "source": "Shi et al. 2025, Sections 2.2.1 and 2.3; examples/paper1_denoise_pick.ipynb 'Merge two DAS cables' cell; CIDAS_picks.csv trace_start_time"
+    }
+   ]
+  }
+ ],
+ "calibration": {
+  "changes": [],
+  "notes": "I recommend no changes to T9 (Cook Inlet DAS, Zenodo 10.5281/zenodo.11642688). Every T9 cell gets the same code that the reference rows give for the same documentary fact. I checked this by reading the instrument (analysis/instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt, A4, B4 and B7 definitions), paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (T1-T8) and figure2_rubric_simulations.csv (S01-S21). I did not reopen any web sources. No file was edited.\n\n| T9 cell | Code | Matching reference row(s) | Same fact |\n|---|---|---|---|\n| A1 | 1 | T1, T6, S05, S16 (all 1) | DOI/licence and source stated, but no description, changelog or pinned processing trace |\n| A2 | 1 | T1 A2 (1) | processing given in prose or code only; files carry no units or normalization attributes |\n| A3 | 1 | T1 A3 (1) | QC described in the paper; per-trace QC fields not released (here the trace_snr_db column is empty) |\n| A4 | 1 | T1 A4 (1) | no data dictionary or manifest; a 0 would contradict T1, which also lacks a dictionary |\n| B1 | 1 | T1 B1 (1) | population described in the paper; event IDs or locations not released |\n| B2 | 1 | T1 B2 (1) | population described, but the released files carry no metadata to check it against |\n| B3 | 1 | — | noise characterized in the paper, but no per-trace SNR in the release; no reference conflict |\n| B4 | N/A | T1, T8, S01, S04, S05, S06, S10, S13, S19, S20 (all N/A) | release applies no augmentation and the stated use has none; the paper says 'Data augmentation is not needed for Data sets C and D', so the reason is tied to the use |\n| B5 | 1 | T1 B5 (1) | label provenance stated, but per-pick uncertainty or probability absent |\n| B6 | 1 | — | shapes readable, but axis order and the channel-to-station mapping are undocumented; no reference conflict |\n| B7 | 1 | T6, S10, S16 (all 1) | split rule stated in the paper (train Jun 10 to Oct 10, 2023; evaluation December 2023), but no split files or event lists |\n\nB7 is not a case for the 10 December 2026 override that set T1 B7 and T4 B7 to 0. That rule covers datasets whose authors state no partition at all, and T9's authors state one."
+ },
+ "missing": []
+}
