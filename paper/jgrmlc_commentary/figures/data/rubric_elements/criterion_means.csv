@@ -1,0 +1,12 @@
+criterion,figure1_mean_percent,figure1_datasets,curated_benchmarks_mean_percent,curated_benchmarks_datasets
+A1,73.0,9,83.6,20
+A2,68.1,9,70.7,20
+A3,40.7,9,27.7,20
+A4,79.6,9,64.2,20
+B1,82.3,9,77.6,20
+B2,51.1,9,57.6,20
+B3,50.0,9,28.8,20
+B4,44.4,3,60.0,5
+B5,72.5,8,65.0,20
+B6,63.0,9,58.3,20
+B7,54.8,9,77.3,20

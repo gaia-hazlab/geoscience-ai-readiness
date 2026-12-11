@@ -1,5 +1,10 @@
 # Rubric documentation coding, 10 December 2026
 
+**Superseded on 11 December 2026** by the element coding in [`../rubric_elements_2026-12-11/`](../rubric_elements_2026-12-11/):
+on this 0/1/2 scale nearly every cell was 1, so scores could not separate datasets. Its stated uses
+(`review/rubric_documentation_uses.csv`) are still the uses the element coding codes against. No figure is drawn from
+its codes.
+
 Codes every dataset in Commentary Figures 1 and 2 on the documentation scale of the proposed rubric, for the use the
 dataset's own authors state. Supersedes the first recode of the same day
 ([`../figure1_instrument_recode_2026-12-10/`](../figure1_instrument_recode_2026-12-10/)), which also coded adequacy for

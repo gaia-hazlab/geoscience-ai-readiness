@@ -2,8 +2,10 @@
 """Figures 1 and 2 of the JGR: Machine Learning and Computation Commentary.
 
 Usage: python make_figures.py [--final]
-Reads data/figure1_tasks.csv and data/figure1_grades.csv (readiness per criterion for training tasks and one deployment) and
-data/figure2_audit_summary_unvalidated.json (model coding of AI-ready records).
+Reads data/figure1_tasks.csv, the final element codes in data/rubric_elements/ (item_scores.csv for Figure 1,
+dataset_scores.csv for Figure 2; encoding of 11 December 2026), data/figure2_volumes.csv, data/figure2_simulations.csv
+and data/figure2_audit_summary_unvalidated.json (model coding of AI-ready records). The earlier tables
+(figure1_grades.csv, figure1_rubric.csv, figure2_rubric_simulations.csv) are read only for the comparison figures.
 Writes, for each figure, a journal version (6.5 in wide, no title: the caption carries it)
 and a 16:9 slide version (title, source line, license), as PDF, SVG and PNG (300 dpi).
 Without --final every export carries a DRAFT stamp.
@@ -71,11 +73,13 @@ def disk(ax, x, y, pct, color, r):
         ax.add_patch(Wedge((x, y), r, 90 - 3.6 * pct, 90, facecolor=color, edgecolor="none", zorder=4))
 
 
-def figure1_percent(draft, slide):
-    """Earlier Figure 1: five-step percent grades (data/figure1_grades.csv). Kept for comparison; --percent draws it."""
+def figure1_percent(draft, slide, grades=None, name="figure1_percent"):
+    """Figure 1 as percent disks. Default: the earlier five-step percent grades (data/figure1_grades.csv), kept for
+    comparison (--percent). figure1() passes the element-level percents of the final encoding."""
     tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
-    grades = {(g["task_id"], g["criterion"]): (float(g["readiness_percent"]) if g["readiness_percent"] else None)
-              for g in csv.DictReader(open(GRADES))}
+    if grades is None:
+        grades = {(g["task_id"], g["criterion"]): (float(g["readiness_percent"]) if g["readiness_percent"] else None)
+                  for g in csv.DictReader(open(GRADES))}
     tasks = [t for t in tasks if (t["task_id"], "A1") in grades]   # datasets added later have rubric codes only
     crit = list(CRIT_NAMES)
     # rows: applications trained on curated datasets; columns: criteria
@@ -116,8 +120,8 @@ def figure1_percent(draft, slide):
     ax.text(cx + 0.42, ly, "not applicable", fontsize=fs - 4, color=MUTED, va="center")
     if slide:
         fig.text(0.02, 0.95, "Training readiness depends on the task", fontsize=26, fontfamily="DejaVu Serif", color=INK, va="top")
-        fig.text(0.02, 0.012, "Curated training datasets graded under the task-conditioned readiness rubric. " + LICENSE, fontsize=9, color=MUTED)
-    save(fig, "figure1_percent_slide" if slide else "figure1_percent_journal", draft)
+        fig.text(0.02, 0.012, ("Share of each rubric item's elements that the documentation states specifically. " if name == "figure1" else "Curated training datasets graded under the task-conditioned readiness rubric. ") + LICENSE, fontsize=9, color=MUTED)
+    save(fig, f"{name}_slide" if slide else f"{name}_journal", draft)
 
 
 RUBRIC = HERE / "data/figure1_rubric.csv"
@@ -145,7 +149,34 @@ def read_rubric(path=None):
     return {(g["task_id"], g["criterion"]): g["documentation"] for g in rows}
 
 
+ELEMENTS = HERE / "data/rubric_elements"
+
+
+def item_percents():
+    """Final encoding (11 Dec 2026): per dataset and rubric item, the percent of applicable elements stated specifically
+    (data/rubric_elements/item_scores.csv); None where no element applies."""
+    return {(g["id"], g["criterion"]): (float(g["percent"]) if g["percent"] != "" else None)
+            for g in csv.DictReader(open(ELEMENTS / "item_scores.csv"))}
+
+
+def read_scores():
+    """Final encoding: (A, B, AI readiness) in percent per dataset, and the ids of the 20 curated benchmarks
+    (19 curated simulation sets plus WeatherBench 2, coded once as T2)."""
+    scores, curated = {}, []
+    for g in csv.DictReader(open(ELEMENTS / "dataset_scores.csv")):
+        scores[g["id"]] = tuple(float(g[k]) for k in ("A_percent", "B_percent", "ai_readiness_percent"))
+        if g["curated"] == "yes" or g["id"] == "T2":
+            curated.append(g["id"])
+    return scores, curated
+
+
 def figure1(draft, slide):
+    """Figure 1, final encoding: each disk is filled to the share of a rubric item's applicable elements that the
+    dataset's documentation states specifically; a dash where no element applies to the stated use."""
+    figure1_percent(draft, slide, grades=item_percents(), name="figure1")
+
+
+def figure1_rubric3(draft, slide):
     """Figure 1 on the rubric's documentation scale: 0/1/2/U/N/A. Adequacy for a use is not shown: the Commentary
     declares no use for these datasets."""
     tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
@@ -187,7 +218,7 @@ def figure1(draft, slide):
     if slide:
         fig.text(0.02, 0.95, "Training readiness depends on the task", fontsize=26, fontfamily="DejaVu Serif", color=INK, va="top")
         fig.text(0.02, 0.012, "Documentation of curated training datasets, graded on the readiness rubric's scale. " + LICENSE, fontsize=9, color=MUTED)
-    save(fig, "figure1_slide" if slide else "figure1_journal", draft)
+    save(fig, "figure1_rubric3_slide" if slide else "figure1_rubric3_journal", draft)
 
 
 def audit(draft, slide):
@@ -274,10 +305,10 @@ def readiness(codes, key):
 
 
 def split_disk(ax, x, y, a, b, color, r):
-    """A disk in two halves filled from the bottom: left = analysis mean A, right = training mean B, full at code 2."""
+    """A disk in two halves filled from the bottom: left = analysis score A, right = training score B, in percent."""
     from matplotlib.patches import Rectangle
     ax.add_patch(Circle((x, y), r, facecolor=PAPER, edgecolor=color, lw=1.4, zorder=3))
-    for frac, (t0, t1), x0 in ((a / 2, (90, 270), x - r), (b / 2, (-90, 90), x)):
+    for frac, (t0, t1), x0 in ((a / 100, (90, 270), x - r), (b / 100, (-90, 90), x)):
         half = Wedge((x, y), r, t0, t1, facecolor="none", edgecolor="none")
         ax.add_patch(half)
         fill = Rectangle((x0, y - r), r, 2 * r * frac, facecolor=color, edgecolor="none", zorder=4)
@@ -304,9 +335,9 @@ def figure2(draft, slide):
     import math
     tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
     sims = list(csv.DictReader(open(HERE / "data/figure2_simulations.csv")))
-    codes, curated = read_codes()
-    sim_score = {sm["rubric_id"]: readiness(codes, sm["rubric_id"]) for sm in sims if sm["rubric_id"] != "curated"}
-    cur = [readiness(codes, i) for i in curated]          # simulation archives "if curated": mean of the curated benchmarks
+    scores, curated = read_scores()
+    sim_score = {sm["rubric_id"]: scores[sm["rubric_id"]] for sm in sims if sm["rubric_id"] != "curated"}
+    cur = [scores[i] for i in curated]          # simulation archives "if curated": mean of the curated benchmarks
     sim_score["curated"] = tuple(sum(v[k] for v in cur) / len(cur) for k in range(3))
     vols = {v["task_id"]: v for v in csv.DictReader(open(HERE / "data/figure2_volumes.csv"))}
     # Text sizes in points. Journal: printed at about 6.5 in wide (scale 0.93), so 12 pt prints near 11 pt.
@@ -317,22 +348,22 @@ def figure2(draft, slide):
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0.0, 0.06, 1.0, 0.80] if slide else [0.0, 0.0, 1.0, 1.0])
     lx = lambda b: math.log10(float(b)) - 12          # 0 = 1 TB ... 6 = 1 EB
-    ymap = lambda m: (m - 0.75) / 0.25                 # y axis spans mean code 0.75 to 1.75
+    ymap = lambda m: (m - 40) / 10                     # y axis spans AI readiness 40% to 80%
     gx = -1.0                                          # column for fields whose volume is not sourced yet
-    ax.set_xlim(gx - 2.3, 6.3); ax.set_ylim(-1.0, 4.65 if slide else 4.08); ax.set_aspect("equal"); ax.axis("off")
-    for v in (0.75, 1.0, 1.25, 1.5, 1.75):
+    ax.set_xlim(gx - 2.3, 6.3); ax.set_ylim(-1.0, 4.95 if slide else 4.08); ax.set_aspect("equal"); ax.axis("off")
+    for v in (40, 50, 60, 70, 80):
         ax.plot([-1, 6], [ymap(v), ymap(v)], color=GRID, lw=0.8, zorder=1)
-        ax.text(-1.12, ymap(v), f"{v:.2f}", ha="right", va="center", fontsize=T["tick"], color=MUTED)
+        ax.text(-1.12, ymap(v), f"{v:g}%", ha="right", va="center", fontsize=T["tick"], color=MUTED)
     for k, lab in enumerate(("100 GB", "1 TB", "10 TB", "100 TB", "1 PB", "10 PB", "100 PB", "1 EB"), start=-1):
         ax.plot([k, k], [0, 4], color=GRID, lw=0.8, zorder=1)
         ax.text(k, -0.16, lab, ha="center", va="top", fontsize=T["tick"], color=MUTED)
     ax.text(2.5, -0.52, "Archive volume", ha="center", va="top", fontsize=T["title"], color=TEAL, fontweight="bold")
-    ax.text(-1.55 if slide else -0.92, 4.42 if slide else 3.8, "AI readiness", ha="left", va="center",
+    ax.text(-1.55 if slide else -0.92, 4.72 if slide else 3.8, "AI readiness", ha="left", va="center",
             fontsize=T["title"], color=OCHRE, fontweight="bold")   # journal: inside the empty top of the plot
     r = 0.15
     placed, gutter, pts = [], [], []
     for t in tasks:
-        a, b, score = readiness(codes, t["task_id"])
+        a, b, score = scores[t["task_id"]]
         v = vols.get(t["task_id"], {})
         y = ymap(score) if score is not None else 0
         if v.get("bytes_low"):
@@ -384,11 +415,11 @@ def figure2(draft, slide):
         ax.text(gx - 0.25, y, t["application"], ha="right", va="center", fontsize=T["label"], color=MUTED)
     # legend row: observations, simulations, estimate range, lower bound
     if slide:     # legend in the band above the plot
-        ly, ly2 = 4.42, 4.04
+        ly, ly2 = 4.72, 4.36
         x0, s1 = 2.75, 2.3
         x2, a2, c2 = -0.9, 2.6, 4.4
         for k, (col, lab) in enumerate(((OCHRE, "observations"), (VIOLET, "simulations"))):
-            split_disk(ax, x0 + k * s1, ly, 1.5, 1.0, col, r * 0.7)
+            split_disk(ax, x0 + k * s1, ly, 75, 50, col, r * 0.7)
             ax.text(x0 + 0.2 + k * s1, ly, lab, va="center", fontsize=T["legend"], color=MUTED)
         ax.plot([x2, x2 + 0.4], [ly2, ly2], color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
         ax.text(x2 + 0.5, ly2, "estimated range", va="center", fontsize=T["legend"], color=MUTED)
@@ -405,9 +436,9 @@ def figure2(draft, slide):
             return inv.transform((bb.x1, 0))[0] - inv.transform((bb.x0, 0))[0]
         def glyph(kind, x, y):
             if kind in ("obs", "sim"):
-                split_disk(ax, x + 0.15, y, 1.5, 1.0, OCHRE if kind == "obs" else VIOLET, r * 0.7)
+                split_disk(ax, x + 0.15, y, 75, 50, OCHRE if kind == "obs" else VIOLET, r * 0.7)
             elif kind == "ab":
-                split_disk(ax, x + 0.15, y, 2.0, 1.0, MUTED, r * 0.7)
+                split_disk(ax, x + 0.15, y, 100, 50, MUTED, r * 0.7)
             elif kind == "range":
                 ax.plot([x, x + 0.3], [y, y], color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
             elif kind == "least":
@@ -429,7 +460,7 @@ def figure2(draft, slide):
     if slide:
         fig.text(0.02, 0.97, "Where the data are, and how ready they are for AI", fontsize=30, fontfamily="DejaVu Serif",
                  color=INK, va="top")
-        fig.text(0.02, 0.012, "Height = mean of A (analysis, A1-A4) and B (training, B1-B7) documentation means, codes 0 to 2. "
+        fig.text(0.02, 0.012, "Height = AI readiness, the mean of A (analysis, A1-A4) and B (training, B1-B7): the share of each rubric item's elements stated specifically.\n"
                  "Disk: left half filled to A, right half to B. " + LICENSE, fontsize=10, color=MUTED)
     save(fig, "figure2_slide" if slide else "figure2_journal", draft)
 

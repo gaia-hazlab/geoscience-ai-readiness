@@ -1,8 +1,54 @@
 # How the Commentary figure grades were coded
 
-Since 10 December 2026, Figures 1 and 2 are drawn from documentation codes on the scale of the rubric the Commentary
-proposes; the method is in the last section, "Rubric documentation coding". The sections before it describe the
-earlier percent grades (`../figure1_grades.csv`, adopted 7 December 2026), which are kept for comparison.
+Since 11 December 2026, Figures 1 and 2 are drawn from **element codes**: each rubric criterion is split into the
+elements its wording names, and each element is coded 1, 0, N/A or U. That method is the next section and is final.
+The sections after it describe the earlier encodings, kept for comparison: the documentation codes 0/1/2 of
+10 December 2026 (`../figure1_rubric.csv`, `../figure2_rubric_simulations.csv`) and the percent grades of
+7 December 2026 (`../figure1_grades.csv`). No figure is drawn from them.
+
+## Element coding: the method behind Figures 1 and 2 (11 December 2026, final)
+
+**Why.** On the 0/1/2 scale nearly every criterion of every dataset was coded 1 ("documented, but incompletely"), so the
+AI readiness scores of Figure 2 sat between 0.88 and 1.33 on a 0 to 2 scale and could not separate datasets. Splitting
+each criterion into its elements records *what* is documented, and turns a partial grade into a share.
+
+**The elements.** `analysis/instrument/rubric_elements.csv`: 72 elements taken from the wording of the rubric
+(`analysis/instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`), approved by M. Denolle on
+11 December 2026. Elements per criterion: A1 7, A2 8, A3 6, A4 6, B1 8, B2 8, B3 4, B4 3, B5 10, B6 6, B7 6.
+
+**Codes.**
+
+| Code | Meaning | Recorded with it |
+|---|---|---|
+| 1 | stated specifically enough that another team could check it: a value, a count, a file, a rule, a named standard, or a method with its parameters | verbatim quote, source id, location |
+| 0 | not found, or mentioned only in general terms (flag `mentioned_only`) | where the coder looked |
+| N/A | does not apply to the dataset's stated use | the reason |
+| U | the place it would be documented could not be reached | the place |
+
+Fixed N/A cases, the same for every dataset: B1.5 for observations; B2.2 when the stated use has no targets; B4 when no
+augmentation is applied or named; B5 by learning regime (supervised: B5.1 to B5.5 apply; self-supervised: B5.6 to
+B5.8; pseudo-labels: all ten); B6.4 and B6.5 when no dimensionality reduction is applied or named.
+
+**Scores.** A criterion's percent is (elements coded 1) / (elements coded 1 or 0); N/A and U are left out. A is the
+mean of A1 to A4, B the mean of B1 to B7, and AI readiness = (A + B) / 2. Criteria weigh equally (decision of
+M. Denolle, 11 December 2026); `docs/rubric/index.html` recomputes the scores with weights a reader chooses.
+
+**Datasets.** The 9 datasets of Figure 1 (T1 to T9; T9 Cook Inlet DAS added 10 December 2026) and the 21 simulation
+datasets of Figure 2 (S01 to S21), 30 in all. Curated benchmarks for the Figure 2 mean: S01 to S21 except S08 and S09
+(uncurated releases), plus T2 WeatherBench 2: 20 datasets.
+
+**Procedure.** Two Claude Code workflows, prompts and records in `workflows/rubric_elements_2026-12-11/`: per dataset a
+source registry, three independent coders (auditor, reproducer, literalist), a majority resolver, a skeptic on every
+element that is not a unanimous 1, and a quote checker on every 1; then 11 calibration judges across datasets, and a
+second quote check on the 22 elements calibration raised to 1 (20 kept, 2 reverted). Counts per step, provenance and
+limits: `workflows/rubric_elements_2026-12-11/README.md`.
+
+**Outputs** (`../rubric_elements/`): `element_codes.csv` (2160 rows with every intermediate code), `sources.csv` (729
+sources with URL, version and access date), `item_scores.csv`, `dataset_scores.csv`, `criterion_means.csv`, and
+`review/` (structured agent outputs and distilled agent logs). `check_figures.py` checks that every 1 has a quote and
+a registered source and that the scores recompute from the codes.
+
+## Percent grades (7 December 2026, superseded)
 
 For eight curated training datasets, each percent grade codes one of eleven criteria (A1 to A4 analysis readiness, B1 to B7 readiness for training) from the dataset's own public documentation: its paper, data card, README, repository and DOI landing page. Two coders produced the percent grades. The adopted grades come from the second.
 
@@ -66,9 +112,9 @@ The first pass was systematically generous. It credited documentation that sits 
 
 Both coders are AI models reading public documents; neither is an independent human coder, so the kappa above measures agreement between two AI procedures, not inter-rater reliability in the usual sense. The review lowers codes when evidence is not found, so a grade can be low because documentation is hard to find rather than absent. Sources that blocked automated access were read through archived copies or not at all; the review report lists them.
 
-## Rubric documentation coding: the method behind Figures 1 and 2 (10 December 2026)
+## Rubric documentation coding, 0/1/2 (10 December 2026, superseded on 11 December 2026)
 
-Since 10 December 2026 both figures use the documentation scale of the rubric the Commentary proposes
+From 10 to 11 December 2026 both figures used the documentation scale of the rubric the Commentary proposes
 (`analysis/instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`). The percent grades above remain in
 `../figure1_grades.csv` for comparison and for `make_figures.py --percent`; no figure is drawn from them.
 

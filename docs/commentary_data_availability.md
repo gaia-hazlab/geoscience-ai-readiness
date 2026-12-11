@@ -253,7 +253,32 @@ proposed each value from a repository file, and a second agent opened the file a
 | 112 | human validation of a stratified sample of 40 records is planned | validation_design.json n 40. | script | confirmed |
 | 112 | through an adversarial review by 34 agents | GRADING_METHODS.md Coder 2: '34 AI agents (Claude Opus 5.5), none failed'. | agent, adopted | confirmed |
 
-## Figures 1 and 2 on the rubric's documentation codes (branch `claude/figure1-rubric`, 10 and 11 December 2026)
+## Figures 1 and 2 on rubric element codes (branch `claude/figure1-rubric`, 11 December 2026, final encoding)
+
+Lines 64, 66 and 80, both captions and the AI-use statement now describe the element codes in
+`paper/jgrmlc_commentary/figures/data/rubric_elements/` (code: agent workflows `workflows/rubric_elements_2026-12-11/`,
+runs `wf_dbc72a83-be6` and `wf_eb14ee8c-201`, then `ingest.py`). Values recounted from those files on 11 December 2026;
+`check_figures.py` recomputes every score from `element_codes.csv`. A criterion's percent is elements coded 1 over
+elements coded 1 or 0 (`item_scores.csv`); A, B and AI readiness are in `dataset_scores.csv`.
+
+| Line | Claim | Value | File and field |
+|---|---|---|---|
+| 64 | Disks that apply; disks at 100% | 92 of 99; 6: STEAD A4 and B5, Caravan A1, OceanBench B1, AQ-Bench A4, Cook Inlet DAS B7 | `item_scores.csv`, ids T1 to T9, `percent` blank or 100.0 |
+| 64 | A1 to A4 disks below 100% | 33 of 36 | `item_scores.csv`, criteria A1 to A4 |
+| 64 | A1.6 and A1.7 coded 0 | 7 of 9 each | `element_codes.csv`, ids T1 to T9 |
+| 64 | B7.3 coded 1 | 2 of 9 (Sen1Floods11, Cook Inlet DAS) | `element_codes.csv`, `element_id` B7.3 |
+| 64 | B7 at 0% | STEAD, Caravan | `item_scores.csv`, B7 |
+| 64 | B4 not applicable | 6 of 9 (STEAD, WeatherBench 2, Caravan, OceanBench, AQ-Bench, Cook Inlet DAS) | `item_scores.csv`, B4, `percent` blank |
+| 66, Figure 1 caption | Elements | 72 | `analysis/instrument/rubric_elements.csv` |
+| 80 | Curated benchmarks named, AI readiness | OpenFWI 49.8, PDEBench 56.6, The Well 62.6, HEMEW-3D 71.4, ClimSim 74.4 (written 50% to 74%) | `dataset_scores.csv` S21, S19, S18, S10, S20 |
+| 80, Figure 2 caption | Observational datasets, AI readiness | OceanBench 52.8, QuakeFlow DAS 58.6, Caravan 62.9, Sen1Floods11 63.2, GeoPlant 63.4, WeatherBench 2 65.8, Cook Inlet DAS 66.7, AQ-Bench 67.3, STEAD 68.9 | `dataset_scores.csv` T1 to T9 |
+| 80, Figure 2 caption | SDL rupture scenarios and CyberShake: B over 5 criteria (B4, B5 N/A); AI readiness | B 34.8, 80.8; AI readiness 45.1, 79.3 | `dataset_scores.csv` S08, S09; `item_scores.csv` |
+| Figure 2 caption | Simulation archives point; range of curated benchmarks | 61.0, mean of 20 (19 curated simulation sets plus WeatherBench 2); 46.4 (WaveBench) to 75.2 (FlowersBench) | `dataset_scores.csv`, `curated` = yes, plus T2 |
+| Figure 1 caption | Agents, date | 221, then 15 for the second quote check, 11 December 2026 | `rubric_elements/review/logs_wf_dbc72a83-be6/agents.csv`, `logs_wf_eb14ee8c-201/agents.csv` |
+| Figure 1 caption | Three-coder unanimity, Figure 1 datasets | 574 of 648 elements | `element_codes.csv`, ids T1 to T9, `code_auditor` = `code_reproducer` = `code_literalist` |
+| AI-use statement | Agents in the element coding | 236 (221 + 15) | same |
+
+## Superseded 11 Dec 2026: Figures 1 and 2 on the rubric's documentation codes (10 December 2026)
 
 Lines 64, 66 and 80 and both captions now describe `paper/jgrmlc_commentary/figures/data/figure1_rubric.csv` and
 `figure2_rubric_simulations.csv` (code: agent workflow `workflows/rubric_documentation_2026-12-10/`, two runs, then

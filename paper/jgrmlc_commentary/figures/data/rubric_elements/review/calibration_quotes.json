@@ -1,0 +1,257 @@
+{
+ "checks": [
+  {
+   "id": "T1",
+   "checks": [
+    {
+     "element_id": "B1.8",
+     "result": "verified",
+     "quote": "Future directions will concentrate on expanding the data set to regional (400 to 2000 km distance) and teleseismic (> 2000 km distance) earthquake seismograms",
+     "source_id": "P1",
+     "location": "P1 (ACCESS2947848.pdf), Sec. V Conclusion, p. 10, right column; supported by Sec. II Properties of the Data Set, p. 3",
+     "note": "STEAD's own paper sets its coverage (local only, within 350 km; Sec. II says 'At this stage the earthquake class contains only one category of local-earthquakes', mostly US and Europe since 2000) against the global target it claims, and names the missing distance ranges with km bounds plus the missing non-earthquake source categories, so another team can check the gap. It is a stated, bounded gap and not a quantitative comparison of distributions. I re-downloaded the PDF on 2026-12-11 and extracted it with pdftotext."
+    }
+   ]
+  },
+  {
+   "id": "T6",
+   "checks": [
+    {
+     "element_id": "B2.4",
+     "result": "verified",
+     "quote": "we obtained a dataset of 1056 events and 1116 events from the Mammoth north and Mammoth south cables, and 597 events and 1430 events",
+     "source_id": "P1",
+     "location": "P1 Methods, Training data, sentence beginning 'In the first iteration using PhaseNet as the pre-trained model'; the next sentence gives second-iteration counts 3405/3437/3590/3311",
+     "note": "Counts training events by cable for both iterations (first iteration ranges from 597 to 1430), so another team can check the cable imbalance; the judge's evidence is wrong, because Table S1 in O1 counts model output picks by array and model, not training labels by phase, so the quote and location should be replaced with this one."
+    },
+    {
+     "element_id": "B2.5",
+     "result": "not_found",
+     "quote": "",
+     "source_id": "P1",
+     "location": "P1 Discussion (limitations paragraph); D1 Data Format note, line 75",
+     "note": "P1 mentions 'single-component data' only in passing, as a cause of pseudo-label bias, and D1 says only that 'Some files ... may have missing event attributes'; neither source gives a checkable inventory of what modality, field or subset is absent, and the T9 analogy is not evidence for T6."
+    },
+    {
+     "element_id": "B4.1",
+     "result": "verified",
+     "quote": "if self.stack_event and (snr > 10) and (np.random.rand() < 0.3):",
+     "source_id": "c-zenodo-eqnet-2023",
+     "location": "EQNet-zenodo.zip, EQNet-zenodo/eqnet/data/das.py, lines 653-712 (resample_time factors 3/0.5 at p 0.2 each; stack_event snr>10, p 0.3; resample_space 5/0.5; stack_noise p 0.8; flip_lr p 0.5; masking p 0.3)",
+     "note": "This is the paper-pinned code snapshot cited in P1 Code availability, Zenodo doi:10.5281/zenodo.10043122 (https://zenodo.org/records/10043122, 2023-10-26), and it gives each augmentation the P1 Methods sentence names with its probability or factor; current EQNet main (F7, lines 733-783) has different values (stack_noise 0.5, masking 0.2), so cite the Zenodo snapshot, not F7."
+    }
+   ]
+  },
+  {
+   "id": "T4",
+   "checks": [
+    {
+     "element_id": "A3.2",
+     "result": "verified",
+     "quote": "Fixed replacing negative CAMELS US values with NaN (-999 in CAMELS indicates missing observation).",
+     "source_id": "L1",
+     "location": "Zenodo concept record 6522634 (resolves to 15529786, v1.6), record description, Channel Log entry '15 June 2022: Version 0.4'",
+     "note": "Refetched 2026-12-11. This states a checkable rule for Caravan itself: missing CAMELS US streamflow observations, coded -999 in the source, are NaN in Caravan, so each gap can be found cell by cell. It covers only the CAMELS US subset and sits in a changelog. The paper (P1) body was rechecked and says nothing about gaps, NaN or missing records."
+    }
+   ]
+  },
+  {
+   "id": "T8",
+   "checks": [
+    {
+     "element_id": "B1.6",
+     "result": "verified",
+     "quote": "we used a spatial block hold-out procedure [51] using a spatial grid with 10\u00d710km cells",
+     "source_id": "P1",
+     "location": "arXiv:2408.13928v2, Sec. 3.1 Species Observation Data, p.4, paragraph on Presence-Absence (PA) surveys",
+     "note": "Re-downloaded and re-read 2026-12-11. GeoPlant states its own rule for spatial dependence: a 10x10 km block hold-out, which yields 88,987 training and 4,716 test surveys. Ref [51] is Roberts et al. 2017, 'Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure'. The statement is a rule with a parameter; it gives no autocorrelation range and no rationale for the block size."
+    },
+    {
+     "element_id": "B2.5",
+     "result": "verified",
+     "quote": "The temperature variables continue up to december 2019 but not precipitations.",
+     "source_id": "F12",
+     "location": "GeoPlant Seafile EnvironmentalRasters/Climate/Climatic_Monthly_1979-2019/Readme.txt, paragraph 2",
+     "note": "Re-downloaded 2026-12-11. The file names the missing variable (CHELSA monthly precipitation) and the period (after June 2019, while temperature runs to December 2019). The P1 Datasheet p.20 adds only a vague mention: 'some environmental variables, like along coastlines, are missing for a minor part of the instances'. Neither source counts missing items per instance."
+    }
+   ]
+  },
+  {
+   "id": "S01",
+   "checks": [
+    {
+     "element_id": "B1.8",
+     "result": "verified",
+     "quote": "While WaveBench contains a broad range of wave propagation PDE problems, we note that all WaveBench datasets are presently simulated on 2D domains.",
+     "source_id": "P1",
+     "location": "Sec. 5 Limitations paragraph, PDF p. 11 (pdftotext -layout of HAL hal-04503454v1, lines 646-647); continues p. 12: 'We leave this aspect for future work.'",
+     "note": "WaveBench's own paper sets its coverage (2D only) against the target design space and names the missing part: 3D is 'a more realistic and challenging setting', and the paper calls that 'future work'. Another team could check this gap against the deposit. The comparison is qualitative only, so the 1 rests on a named, checkable gap and not on a quantified coverage comparison. I re-downloaded and re-read the source on 2026-12-11."
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "checks": [
+    {
+     "element_id": "B2.7",
+     "result": "verified",
+     "quote": "the operating parameters in the test set are never seen during training, we require that the frames of each case are never distributed among different splits",
+     "source_id": "P1",
+     "location": "Sec. 3.6.2 Data Splitting, p.11 (arXiv 2310.05963v2 PDF)",
+     "note": "P1 states CFDBench's own train-test shift as a checkable rule: test cases have unseen operating parameters (BC, PROP or GEO subsets), enforced by a case-level 8:1:1 split, which matches the seeded case shuffle in src/dataset/cavity.py lines 376-378 (F3). Sec. 5.1.2 on p.16 adds that the PROP subset has a smaller train-test domain gap. That claim is qualitative only, so the split rule is the specific evidence. Read from the downloaded PDF; pages confirmed with pdftotext."
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "checks": [
+    {
+     "element_id": "B3.1",
+     "result": "verified",
+     "quote": "Due to accumulated single-precision floating-point errors and rounding operations in the codes, we do not expect to exactly reproduce reference solutions. Typically, we see differences of O(0.1%)",
+     "source_id": "P1",
+     "location": "P1, Sec. 3.2.6 Verification and validation (saved copy elements_dl/s09/p1.txt)",
+     "note": "Verbatim in P1, a paper about computing Study 22.12. It gives the numerical-precision floor of the CyberShake codes as O(0.1%) differences between systems. That counts as B3.1 only under the S20 convention, which reads simulator numerical error as measurement uncertainty. The statement covers the CyberShake codes in general rather than Study 22.12 output in particular, and it is a cross-platform reproducibility difference, not an error bar on the values. The same quote already supports B3.2, so the B3.2 recheck against W1 the judge requested is still needed."
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "checks": [
+    {
+     "element_id": "B1.8",
+     "result": "verified",
+     "quote": "such as at two asperity stress levels on a single rectangular patch, with only 30/148 scenarios. The GNS then generalizes to strongly spatially variable stress distributions",
+     "source_id": "P1",
+     "location": "Sec. 4 Discussion, first paragraph block, p. 18 (checked against the published PDF text extract eqgns.txt, page footer 18 of 21)",
+     "note": "The authors state their own training coverage in checkable counts: two asperity stress levels, one rectangular patch, 30 (M2) and 148 (M3) scenarios. They set it against the wider target space they evaluated, D3 fractal stresses. Sec. 2.4 and the Fig. 3 caption (p. 7) give the matching values: 35/55 MPa in training, 45/50 MPa unseen in test, D3 roughness 0.1/0.5/0.9. The same paragraph says early-termination ruptures are sparsely represented. The intended application space (friction laws, real fault stresses) is named only as categories, so this passes on the sampled-versus-evaluated design space, not on a quantified target population. The calibration's analogy with other datasets played no part in this check."
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "checks": [
+    {
+     "element_id": "A1.2",
+     "result": "verified",
+     "quote": "2023-09-22 17:01:02 GMT by grib_to_netcdf-2.25.1",
+     "source_id": "l-1",
+     "location": "LEAP/ChaosBench era5/era5_chunks.tar.gz.aa (HF commit 9243dc67), tar member era5_tmp/era5_full_1.5deg_19841004.zarr/.zattrs (repeated in .zmetadata), global attribute 'history'",
+     "note": "Rechecked now by decompressing the existing 8 MB range peek (scratchpad elements_dl/s14/zarrpeek/era5_head.bin): the released ChaosBench ERA5 store carries its own CDS retrieval date, though only as per-file metadata (other stores in the chunk give 2023-09-11 and 2023-09-23); no documentation source (D1, R1, P1, P1S) states a release version or retrieval date, and the repo has no tags."
+    },
+    {
+     "element_id": "B1.1",
+     "result": "verified",
+     "quote": "Physics-based forecasts are generated from four national weather agencies with 44-day lead-time and serve as baselines to data-driven forecasts.",
+     "source_id": "P1",
+     "location": "P1 (NeurIPS 2024 proceedings PDF), page 2, Figure 1 caption; Sec 3.1 (page 3) names the three reanalysis products ERA5, ORAS5 and LRA5",
+     "note": "The ChaosBench paper itself counts its independent sources (four forecast centers, named UKMO, NCEP, CMA and ECMWF in Sec 3.2, plus three named reanalyses), so the count is stated for this dataset; it does not count independent samples or events, which is a stricter reading the coders' note applied."
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "checks": [
+    {
+     "element_id": "A3.2",
+     "result": "verified",
+     "quote": "Is any information missing from individual instances? No.",
+     "source_id": "P1",
+     "location": "P1 (DMLR vol. 2 paper 8, version of record), Appendix H.2 Composition, p. 43",
+     "note": "SuperBench's own datasheet states zero missing information per instance, a checkable claim for this dataset; it covers within-instance completeness only and, together with Section 3.1.3 'sampled at a frequency of 24 hours (at 00:00 UTC everyday) for 7 years' (p. 9), does not locate the leap-day omission seen in the 365-sample 2008 file (s-1), so it is documented but inaccurate at the record level; reread from scratch copy of P1 text on 2026-12-11.",
+     "quote_check": "",
+     "source_id_note": ""
+    },
+    {
+     "element_id": "B1.6",
+     "result": "verified",
+     "quote": "Note that the training/validation and testing datasets are from two independent pairs of simulations.",
+     "source_id": "P1",
+     "location": "P1, Section 3.1.2 Cosmology Hydrodynamics, Data paragraph, p. 8",
+     "note": "States the sample grouping for this dataset (independent simulations across splits); Section 3.1.1 p. 7 likewise says train and validation snapshots come from the first trajectory and test from the second, so shared-trajectory dependence is identifiable, though within-trajectory autocorrelation is never quantified and Appendix H.2 answers 'relationships between individual instances made explicit? No.'"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "checks": [
+    {
+     "element_id": "B7.4",
+     "result": "verified",
+     "quote": "here we test the original FNO, conv-FNO, and U-FNO at a temporal resolution that was not used in training.",
+     "source_id": "P1",
+     "location": "arXiv:2109.03697v3, Sec. 5.3 'Inference at unseen time steps', p. 20 (Table 5); held-out split stated in Sec. 3.4, p. 12: '9/1/1 split ... 4,500 samples for training, 500 samples for validation, and 500 samples for testing'",
+     "note": "S16's own paper states two test types, each tied to a claim: a random 9/1/1 held-out test (500 samples) for accuracy on unseen data (Sec. 4.1, p. 14) and a separate test at unseen temporal resolution (50 new samples, 48 time steps, step refined by 50%, Sec. 5.3) for the claim of prediction at unseen time steps; text re-read from the downloaded v3 PDF on 2026-12-11, so the 1 stands on this dataset's own documentation, not on the S14/S19 comparison."
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "checks": [
+    {
+     "element_id": "A3.5",
+     "result": "not_found",
+     "quote": "",
+     "source_id": "R1",
+     "location": "README.md, Numbering paragraph (line 36 of the 10,170-byte Zenodo file); also P1 Sec. 3 p. 5 and Sec. 4 p. 13",
+     "note": "Rechecked README.md and the arXiv PDF (v1) on 2026-12-11. The closest statement is README Numbering: geometry indices 0 to 250, 244 included, and 'Gaps in the numbering correspond to geometries rejected during generation or removed at later stages of the workflow.' That leaves 7 excluded main-set geometries only by subtraction. The paper and README name no cause per excluded geometry, and no count for the subset gaps (9000-9023 and 5026-5187 ranges, 18 kept in each), for excluded property/well combinations ('not every combination is included') or for failed simulations (P1 Sec. 3: 'configurations that fail these checks are discarded'). Rejected geometries are also 'rejected and regenerated' (P1 Sec. 3.1), so they are never counted. The sources give rules but no exclusion counts tied to causes, so the raise rests on the analogy with T1 and S09, not on a statement in S17's own sources."
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "checks": [
+    {
+     "element_id": "B1.7",
+     "result": "verified",
+     "quote": "At most we rejected meaningless solutions because of the failure of numerical simulations, such as data with all zeros or Nan values.",
+     "source_id": "D1",
+     "location": "arXiv:2210.07182v7 App. K.4 (Preprocessing/cleaning/labeling) item 1, p. 31",
+     "note": "PDEBench's own datasheet names a checkable exclusion rule (all-zero or NaN solutions rejected); no count of excluded samples is given. Re-read from the v7 PDF downloaded 2026-12-11."
+    },
+    {
+     "element_id": "B2.6",
+     "result": "verified",
+     "quote": "Ai is a random float number uniformly chosen in [0, 1], and \u03d5i is the randomly chosen phase in (0, 2\u03c0).",
+     "source_id": "P1",
+     "location": "arXiv:2210.07182v7 App. D.1, text after Eq. 8 (p. 18 region); D.2 reuses Eq. 8",
+     "note": "PDEBench's own text states the sampling policy for initial conditions with parameters (k_max = 8, N = 2 for 1D advection). This defines the population the samples come from. K.2 item 3 says only 'representative of challenging physical systems', which is too vague to count by itself."
+    },
+    {
+     "element_id": "B5.3",
+     "result": "verified",
+     "quote": "At most we rejected meaningless solutions because of the failure of numerical simulations, such as data with all zeros or Nan values.",
+     "source_id": "P1",
+     "location": "arXiv:2210.07182v7 App. K.4 item 1 (p. 31); supporting: App. H and Table 18 (p. 22)",
+     "note": "Weak 1. PDEBench's own text states a rerunnable screen on the target fields (all-zero or NaN), and App. H checks one PDE (2D diffusion-reaction) against a 512x512 solver run, with Table 18 reporting low-resolution solver errors. The authors say a sensitivity analysis is still needed, and the other ten PDEs get no comparable target check."
+    }
+   ]
+  },
+  {
+   "id": "S21",
+   "checks": [
+    {
+     "element_id": "B1.1",
+     "result": "verified",
+     "quote": "Each file contains 500 samples. The training set and testing set are split as 24K/6K",
+     "source_id": "P1",
+     "location": "arXiv:2111.02926v6 App. D.1 Vel Family (p. 17); per-dataset counts also in Sec. 3 Table 2 #Train/#Test column (FlatVel-A/B 24K/6K ... Kimberlina-CO2 15K/4430, 3D Kimberlina-V1 1664/163)",
+     "note": "OpenFWI states its own sample counts per dataset (each sample one velocity map with its simulated seismic data), checkable against the files; the number of independent Kimberlina source simulations behind the CO2 snapshots is not stated, so the count is partial for that family."
+    }
+   ]
+  },
+  {
+   "id": "T9",
+   "checks": [
+    {
+     "element_id": "A3.6",
+     "result": "verified",
+     "quote": "The 460 remaining events in Data set D have lower magnitudes and are expected to be generally noisier than Data sets A, B, and C.",
+     "source_id": "P1",
+     "location": "P1 Section 2.3 (Data for Extra Evaluation), paragraph defining Data sets C and D; checked against the saved P1 text capture scratchpad/t9/paper.txt (source a-1), line 147",
+     "note": "The paper states this for T9's own evaluation sets: the selection rule (a = -1 gives 95 events 'of relatively high magnitude'; a = -1.2 gives 555) shifts the population toward lower magnitude and noisier records, so another team can check that direction against the USGS catalog; the same paragraph also gives the magnitude range 1 to 5. Quote rechecked in the local capture, not on the live Wiley page this run."
+    }
+   ]
+  }
+ ]
+}

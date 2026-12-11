@@ -1,0 +1,8 @@
+label,phase,agent_id,model,start,end,minutes,turns,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,cost_usd_api_rates,web_fetch,web_search,read,bash,other_tools
+use:T9,Use,ac510da5b3e703027,claude-opus-5-5,2026-12-11T05:25:38.806Z,2026-12-11T05:33:09.374Z,7.5,20,44,6115,148334,832592,1.476,0,0,0,11,9
+code:T9:auditor,Code,af930ad0a4f134db5,claude-opus-5-5,2026-12-11T05:33:09.477Z,2026-12-11T05:35:03.992Z,1.9,7,14,5468,54202,274004,0.598,0,0,0,6,0
+code:T9:reproducer,Code,ad55839e99ec35f24,claude-opus-5-5,2026-12-11T05:33:10.804Z,2026-12-11T07:44:59.371Z,131.8,24,50,12669,180879,1326836,1.966,0,0,2,18,5
+code:T9:literalist,Code,a87f0ba56587d120a,claude-opus-5-5,2026-12-11T05:33:10.806Z,2026-12-11T05:35:31.270Z,2.3,9,18,6819,37359,382871,0.512,0,0,0,8,0
+resolve:T9,Resolve,a02931595f52118f2,claude-opus-5-5,2026-12-11T07:44:59.401Z,2026-12-11T07:45:25.984Z,0.4,1,2,3298,29223,13276,0.302,0,0,0,0,0
+verify:T9,Verify,a5658045c3849b070,claude-opus-5-5,2026-12-11T07:45:25.993Z,2026-12-11T07:46:27.259Z,1.0,13,28,3899,85425,547255,0.871,0,0,0,8,4
+calibrate,Calibrate,ae6fcd16a9afbd57c,claude-opus-5-5,2026-12-11T07:46:27.268Z,2026-12-11T07:54:14.431Z,7.8,6,14,2867,107632,176815,0.954,0,0,0,4,0

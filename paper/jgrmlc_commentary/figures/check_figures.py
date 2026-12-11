@@ -4,7 +4,8 @@
 Usage: python check_figures.py
 Checks the input tables (every task has a grade for all 11 criteria; percent grades are 0, 25, 50, 75, 100 or blank;
 rubric documentation codes are 0, 1, 2, U or N/A, each with evidence and source, for the Figure 1 datasets and for
-every simulation dataset Figure 2 uses; every plotted simulation points to a coded dataset),
+every simulation dataset Figure 2 uses; every plotted simulation points to a coded dataset; the final element codes
+in data/rubric_elements are complete, each 1 has a quote and a registered source, and the scores recompute),
 runs make_figures.py into a fresh folder, and confirms that each expected PDF, SVG and PNG exists and is not empty.
 Exit code 0 means the figures are reproducible from the files in this folder.
 """
@@ -42,6 +43,35 @@ plotted = {s["rubric_id"] for s in csv.DictReader(open(HERE / "data/figure2_simu
 if plotted - set(sids):
     sys.exit(f"Figure 2 plots simulations with no rubric codes: {sorted(plotted - set(sids))}")
 
+
+# Element codes (final encoding, 11 Dec 2026): every dataset x every rubric element, coded 1, 0, N/A or U;
+# every 1 carries a quote and a source registered in sources.csv; item and dataset scores recompute from the codes.
+E = HERE / "data/rubric_elements"
+elements = [r["element_id"] for r in csv.DictReader(open(HERE.parents[2] / "analysis/instrument/rubric_elements.csv"))]
+codes = list(csv.DictReader(open(E / "element_codes.csv")))
+eids = sorted({r["id"] for r in codes})
+srcs = {(s["id"], s["source_id"]) for s in csv.DictReader(open(E / "sources.csv"))}
+ebad = [(r["id"], r["element_id"]) for r in codes if r["code"] not in ("1", "0", "N/A", "U")
+        or (r["code"] == "1" and (not r["quote"].strip() or (r["id"], r["source_id"]) not in srcs))
+        or (r["code"] == "N/A" and not r["note"].strip())]
+if ebad or len(codes) != len(eids) * len(elements) or \
+        {(r["id"], r["element_id"]) for r in codes} != {(i, x) for i in eids for x in elements}:
+    sys.exit(f"element code table problem: invalid or incomplete cells {ebad[:20]}")
+if set(tasks) - set(eids) or plotted - set(eids):
+    sys.exit(f"datasets with no element codes: {sorted((set(tasks) | plotted) - set(eids))}")
+long_quotes = sum(r["code"] == "1" and len(r["quote"].split()) > 25 for r in codes)
+items = {}
+for r in codes:
+    k = items.setdefault((r["id"], r["element_id"].split(".")[0]), [0, 0])
+    k[0] += r["code"] == "1"; k[1] += r["code"] in ("1", "0")
+scores = {r["id"]: r for r in csv.DictReader(open(E / "dataset_scores.csv"))}
+for i in eids:
+    pa = [100 * n / d for (j, c), (n, d) in items.items() if j == i and c.startswith("A") and d]
+    pb = [100 * n / d for (j, c), (n, d) in items.items() if j == i and c.startswith("B") and d]
+    a, b = sum(pa) / len(pa), sum(pb) / len(pb)
+    if abs(a - float(scores[i]["A_percent"])) > 0.06 or abs((a + b) / 2 - float(scores[i]["ai_readiness_percent"])) > 0.06:
+        sys.exit(f"dataset_scores.csv does not recompute from element_codes.csv for {i}")
+
 with tempfile.TemporaryDirectory() as tmp:
     out = Path(tmp)
     run = subprocess.run([sys.executable, str(HERE / "make_figures.py"), "--out", str(out)], capture_output=True, text=True)
@@ -52,4 +82,5 @@ with tempfile.TemporaryDirectory() as tmp:
     if empty:
         sys.exit(f"missing or empty outputs: {empty}")
     print(f"ok: {len(tasks)} Figure 1 datasets and {len(sids)} simulation datasets x {len(CRIT)} criteria coded on the "
-          f"documentation scale; {len(expected)} files rebuilt from scratch")
+          f"documentation scale; {len(eids)} datasets x {len(elements)} elements coded ({long_quotes} quotes over 25 words); "
+          f"{len(expected)} files rebuilt from scratch")

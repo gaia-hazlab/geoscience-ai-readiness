@@ -1,0 +1,73 @@
+element_id,criterion,element,applies_when
+A1.1,A1,"Source named (network, mission, model or archive)",always; N/A with a reason if the stated use excludes it
+A1.2,A1,Version or retrieval date,always; N/A with a reason if the stated use excludes it
+A1.3,A1,Citable identifier for the dataset (DOI or reference),always; N/A with a reason if the stated use excludes it
+A1.4,A1,Access terms or license,always; N/A with a reason if the stated use excludes it
+A1.5,A1,"Permission for model training (stated, or covered by the license)",always; N/A with a reason if the stated use excludes it
+A1.6,A1,"Redistribution rights, including those of upstream sources",always; N/A with a reason if the stated use excludes it
+A1.7,A1,"Derived records traced to processing code, version and parameters",always; N/A with a reason if the stated use excludes it
+A2.1,A2,Units of every variable,always; N/A with a reason if the stated use excludes it
+A2.2,A2,"Time base (time standard, sampling, timestamp convention)",always; N/A with a reason if the stated use excludes it
+A2.3,A2,"Spatial reference (coordinates, datum, grid or projection)",always; N/A with a reason if the stated use excludes it
+A2.4,A2,"Instrument response, or sensor or model changes over the record",always; N/A with a reason if the stated use excludes it
+A2.5,A2,Native resolution or support stated or preserved,always; N/A with a reason if the stated use excludes it
+A2.6,A2,Uncertainty carried or stated,always; N/A with a reason if the stated use excludes it
+A2.7,A2,Each transformation listed with its parameters,always; N/A with a reason if the stated use excludes it
+A2.8,A2,"Origin of each variable: observed, simulated or derived",always; N/A with a reason if the stated use excludes it
+A3.1,A3,Quality flags defined,always; N/A with a reason if the stated use excludes it
+A3.2,A3,Gaps and missing data located or counted,always; N/A with a reason if the stated use excludes it
+A3.3,A3,Fill or sentinel values defined,always; N/A with a reason if the stated use excludes it
+A3.4,A3,Censoring and detection limits,always; N/A with a reason if the stated use excludes it
+A3.5,A3,"Exclusions, with causes and counts",always; N/A with a reason if the stated use excludes it
+A3.6,A3,Effect of cleaning or selection on the population,always; N/A with a reason if the stated use excludes it
+A4.1,A4,Variable names defined (data dictionary),always; N/A with a reason if the stated use excludes it
+A4.2,A4,Axes and dimensions described in the files,always; N/A with a reason if the stated use excludes it
+A4.3,A4,Units in the file metadata,always; N/A with a reason if the stated use excludes it
+A4.4,A4,Relationships between files or tables (keys),always; N/A with a reason if the stated use excludes it
+A4.5,A4,Sample manifest with identifiers,always; N/A with a reason if the stated use excludes it
+A4.6,A4,Reproducible loader or partial-read example,always; N/A with a reason if the stated use excludes it
+B1.1,B1,Count of independent events or sources,always; N/A with a reason if the stated use excludes it
+B1.2,B1,Count of sites or stations,always; N/A with a reason if the stated use excludes it
+B1.3,B1,Regions covered,always; N/A with a reason if the stated use excludes it
+B1.4,B1,Time span,always; N/A with a reason if the stated use excludes it
+B1.5,B1,Simulation families (N/A for observations),always; N/A with a reason if the stated use excludes it
+B1.6,B1,Dependence between samples,always; N/A with a reason if the stated use excludes it
+B1.7,B1,Exclusions,always; N/A with a reason if the stated use excludes it
+B1.8,B1,Coverage compared with the intended population or design space,always; N/A with a reason if the stated use excludes it
+B2.1,B2,Input distribution,always; N/A with a reason if the stated use excludes it
+B2.2,B2,Target distribution (N/A without targets),always; N/A with a reason if the stated use excludes it
+B2.3,B2,Rare conditions identified,always; N/A with a reason if the stated use excludes it
+B2.4,B2,Imbalance quantified,always; N/A with a reason if the stated use excludes it
+B2.5,B2,Missing modalities,always; N/A with a reason if the stated use excludes it
+B2.6,B2,Reference population and sampling policy,always; N/A with a reason if the stated use excludes it
+B2.7,B2,Known shifts,always; N/A with a reason if the stated use excludes it
+B2.8,B2,Natural frequencies kept separate from training reweighting,always; N/A with a reason if the stated use excludes it
+B3.1,B3,Instrument or measurement uncertainty,always; N/A with a reason if the stated use excludes it
+B3.2,B3,Processing uncertainty,always; N/A with a reason if the stated use excludes it
+B3.3,B3,What counts as signal and what as noise for the stated use,always; N/A with a reason if the stated use excludes it
+B3.4,B3,"Effect of filtering, compression or normalization on the information the use needs",always; N/A with a reason if the stated use excludes it
+B4.1,B4,Each transformation listed with its parameters,augmentation applied or named in the stated use
+B4.2,B4,Physical or task justification,augmentation applied or named in the stated use
+B4.3,B4,Test that the relevant observables or targets are preserved,augmentation applied or named in the stated use
+B5.1,B5,Target definition,supervised or pseudo-label
+B5.2,B5,Label provenance,supervised or pseudo-label
+B5.3,B5,Label consistency check,supervised or pseudo-label
+B5.4,B5,Label uncertainty,supervised or pseudo-label
+B5.5,B5,Negatives defined,supervised or pseudo-label
+B5.6,B5,"Context, views or pairing defined",self-supervised or pseudo-label
+B5.7,B5,Sampling defined,self-supervised or pseudo-label
+B5.8,B5,Independent evaluation set,self-supervised or pseudo-label
+B5.9,B5,Teacher provenance,pseudo-label
+B5.10,B5,Error check on the pseudo-labels,pseudo-label
+B6.1,B6,Sample axes and shape,always; N/A with a reason if the stated use excludes it
+B6.2,B6,Native resolution,always; N/A with a reason if the stated use excludes it
+B6.3,B6,Independent samples relative to features,always; N/A with a reason if the stated use excludes it
+B6.4,B6,Reduction tested for task information (N/A if no reduction),always; N/A with a reason if the stated use excludes it
+B6.5,B6,Rare behavior kept after reduction (N/A if no reduction),always; N/A with a reason if the stated use excludes it
+B6.6,B6,"Bytes, throughput, memory or compute at the tested scale",always; N/A with a reason if the stated use excludes it
+B7.1,B7,Partition defined (files or rule),always; N/A with a reason if the stated use excludes it
+B7.2,B7,"Grouping unit independent (event, site, period)",always; N/A with a reason if the stated use excludes it
+B7.3,B7,Final test protected from tuning and preprocessing leakage,always; N/A with a reason if the stated use excludes it
+B7.4,B7,"Test type matched to the claim (statistical, spatiotemporal or physical) and stated",always; N/A with a reason if the stated use excludes it
+B7.5,B7,Within-domain and transfer results reported separately,always; N/A with a reason if the stated use excludes it
+B7.6,B7,Uncertainty and failures reported,always; N/A with a reason if the stated use excludes it

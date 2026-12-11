@@ -1,0 +1,331 @@
+id,dataset,figure,curated,criterion,coded_1,applicable,U,N/A,percent
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,A1,5,7,0,0,71.4
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,A2,5,8,0,0,62.5
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,A3,0,5,0,1,0.0
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,A4,3,6,0,0,50.0
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,B1,4,7,0,1,57.1
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,B2,4,7,0,1,57.1
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,B3,0,4,0,0,0.0
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,B4,0,0,0,3,
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,B5,2,4,0,6,50.0
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,B6,3,6,0,0,50.0
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,B7,4,6,0,0,66.7
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,A1,6,7,0,0,85.7
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,A2,3,7,0,1,42.9
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,A3,0,5,0,1,0.0
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,A4,3,5,1,0,60.0
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,B1,3,5,0,3,60.0
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,B2,5,7,0,1,71.4
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,B3,3,4,0,0,75.0
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,B4,1,3,0,0,33.3
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,B5,4,4,0,6,100.0
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,B6,4,6,0,0,66.7
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,B7,4,6,0,0,66.7
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,A1,7,7,0,0,100.0
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,A2,6,8,0,0,75.0
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,A3,2,5,0,1,40.0
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,A4,4,6,0,0,66.7
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,B1,6,6,0,2,100.0
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,B2,3,7,0,1,42.9
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,B3,2,4,0,0,50.0
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,B4,2,3,0,0,66.7
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,B5,3,4,0,6,75.0
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,B6,3,6,0,0,50.0
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,B7,4,6,0,0,66.7
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,A1,6,7,0,0,85.7
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,A2,5,8,0,0,62.5
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,A3,1,5,0,1,20.0
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,A4,3,6,0,0,50.0
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,B1,6,7,0,1,85.7
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,B2,3,8,0,0,37.5
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,B3,0,4,0,0,0.0
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,B4,0,0,0,3,
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,B5,2,4,0,6,50.0
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,B6,3,4,0,2,75.0
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,B7,5,6,0,0,83.3
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,A1,6,7,0,0,85.7
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,A2,6,7,0,1,85.7
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,A3,2,5,0,1,40.0
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,A4,5,6,0,0,83.3
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,B1,4,5,0,3,80.0
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,B2,3,7,0,1,42.9
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,B3,1,4,0,0,25.0
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,B4,0,0,0,3,
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,B5,3,4,0,6,75.0
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,B6,3,6,0,0,50.0
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,B7,6,6,0,0,100.0
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,A1,5,7,0,0,71.4
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,A2,5,8,0,0,62.5
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,A3,1,5,0,1,20.0
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,A4,2,6,0,0,33.3
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,B1,4,6,0,2,66.7
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,B2,4,7,0,1,57.1
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,B3,1,4,0,0,25.0
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,B4,0,0,0,3,
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,B5,2,4,0,6,50.0
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,B6,2,6,0,0,33.3
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,B7,4,6,0,0,66.7
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,A1,7,7,0,0,100.0
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,A2,7,8,0,0,87.5
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,A3,2,5,0,1,40.0
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,A4,5,6,0,0,83.3
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,B1,6,6,0,2,100.0
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,B2,3,7,0,1,42.9
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,B3,2,4,0,0,50.0
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,B4,2,3,0,0,66.7
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,B5,3,4,0,6,75.0
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,B6,3,6,0,0,50.0
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,B7,4,5,0,1,80.0
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,A1,5,7,0,0,71.4
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,A2,4,8,0,0,50.0
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,A3,1,6,0,0,16.7
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,A4,5,6,0,0,83.3
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,B1,4,7,0,1,57.1
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,B2,1,6,0,2,16.7
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,B3,0,4,0,0,0.0
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,B4,0,0,0,3,
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,B5,0,0,0,10,
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,B6,3,3,0,3,100.0
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,B7,0,2,0,4,0.0
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,A1,4,7,0,0,57.1
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,A2,7,8,0,0,87.5
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,A3,4,6,0,0,66.7
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,A4,6,6,0,0,100.0
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,B1,3,8,0,0,37.5
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,B2,4,6,0,2,66.7
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,B3,4,4,0,0,100.0
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,B4,0,0,0,3,
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,B5,0,0,0,10,
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,B6,3,3,0,3,100.0
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,B7,2,2,0,4,100.0
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,A1,7,7,0,0,100.0
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,A2,6,8,0,0,75.0
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,A3,1,6,0,0,16.7
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,A4,4,6,0,0,66.7
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,B1,6,7,0,1,85.7
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,B2,7,7,0,1,100.0
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,B3,1,4,0,0,25.0
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,B4,0,0,0,3,
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,B5,3,4,0,6,75.0
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,B6,4,4,0,2,100.0
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,B7,5,6,0,0,83.3
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,A1,7,7,0,0,100.0
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,A2,5,8,0,0,62.5
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,A3,1,5,0,1,20.0
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,A4,3,6,0,0,50.0
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,B1,4,6,0,2,66.7
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,B2,4,7,0,1,57.1
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,B3,1,4,0,0,25.0
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,B4,2,3,0,0,66.7
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,B5,2,4,0,6,50.0
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,B6,3,4,0,2,75.0
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,B7,5,6,0,0,83.3
+S12,ClimateBench v1.0,2,yes,A1,6,7,0,0,85.7
+S12,ClimateBench v1.0,2,yes,A2,7,8,0,0,87.5
+S12,ClimateBench v1.0,2,yes,A3,3,5,0,1,60.0
+S12,ClimateBench v1.0,2,yes,A4,5,6,0,0,83.3
+S12,ClimateBench v1.0,2,yes,B1,6,7,0,1,85.7
+S12,ClimateBench v1.0,2,yes,B2,3,7,0,1,42.9
+S12,ClimateBench v1.0,2,yes,B3,1,4,0,0,25.0
+S12,ClimateBench v1.0,2,yes,B4,0,0,0,3,
+S12,ClimateBench v1.0,2,yes,B5,3,4,0,6,75.0
+S12,ClimateBench v1.0,2,yes,B6,3,6,0,0,50.0
+S12,ClimateBench v1.0,2,yes,B7,6,6,0,0,100.0
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,A1,6,7,0,0,85.7
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,A2,6,7,1,0,85.7
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,A3,3,5,0,1,60.0
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,A4,4,6,0,0,66.7
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,B1,6,7,0,1,85.7
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,B2,5,7,0,1,71.4
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,B3,0,4,0,0,0.0
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,B4,0,0,0,3,
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,B5,2,4,0,6,50.0
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,B6,3,6,0,0,50.0
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,B7,5,6,0,0,83.3
+S14,ChaosBench (LEAP),2,yes,A1,5,7,0,0,71.4
+S14,ChaosBench (LEAP),2,yes,A2,7,8,0,0,87.5
+S14,ChaosBench (LEAP),2,yes,A3,1,6,0,0,16.7
+S14,ChaosBench (LEAP),2,yes,A4,3,4,2,0,75.0
+S14,ChaosBench (LEAP),2,yes,B1,4,7,0,1,57.1
+S14,ChaosBench (LEAP),2,yes,B2,2,7,0,1,28.6
+S14,ChaosBench (LEAP),2,yes,B3,1,4,0,0,25.0
+S14,ChaosBench (LEAP),2,yes,B4,0,0,0,3,
+S14,ChaosBench (LEAP),2,yes,B5,2,4,0,6,50.0
+S14,ChaosBench (LEAP),2,yes,B6,3,6,0,0,50.0
+S14,ChaosBench (LEAP),2,yes,B7,3,6,0,0,50.0
+S15,SuperBench,2,yes,A1,5,7,0,0,71.4
+S15,SuperBench,2,yes,A2,4,8,0,0,50.0
+S15,SuperBench,2,yes,A3,1,6,0,0,16.7
+S15,SuperBench,2,yes,A4,3,6,0,0,50.0
+S15,SuperBench,2,yes,B1,6,7,0,1,85.7
+S15,SuperBench,2,yes,B2,3,7,0,1,42.9
+S15,SuperBench,2,yes,B3,1,4,0,0,25.0
+S15,SuperBench,2,yes,B4,0,0,0,3,
+S15,SuperBench,2,yes,B5,3,4,0,6,75.0
+S15,SuperBench,2,yes,B6,3,6,0,0,50.0
+S15,SuperBench,2,yes,B7,4,6,0,0,66.7
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,A1,5,7,0,0,71.4
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,A2,4,8,0,0,50.0
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,A3,1,5,0,1,20.0
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,A4,2,6,0,0,33.3
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,B1,3,6,0,2,50.0
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,B2,4,7,0,1,57.1
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,B3,1,4,0,0,25.0
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,B4,0,0,0,3,
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,B5,2,4,0,6,50.0
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,B6,3,4,0,2,75.0
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,B7,4,6,0,0,66.7
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,A1,6,7,0,0,85.7
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,A2,7,8,0,0,87.5
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,A3,3,6,0,0,50.0
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,A4,5,6,0,0,83.3
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,B1,6,6,0,2,100.0
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,B2,8,8,0,0,100.0
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,B3,2,4,0,0,50.0
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,B4,2,3,0,0,66.7
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,B5,2,4,0,6,50.0
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,B6,3,6,0,0,50.0
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,B7,6,6,0,0,100.0
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,A1,5,7,0,0,71.4
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,A2,6,8,0,0,75.0
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,A3,2,5,0,1,40.0
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,A4,4,6,0,0,66.7
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,B1,5,6,0,2,83.3
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,B2,5,7,0,1,71.4
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,B3,1,4,0,0,25.0
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,B4,0,0,0,3,
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,B5,3,4,0,6,75.0
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,B6,3,6,0,0,50.0
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,B7,4,6,0,0,66.7
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,A1,7,7,0,0,100.0
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,A2,4,8,0,0,50.0
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,A3,1,5,0,1,20.0
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,A4,3,6,0,0,50.0
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,B1,5,6,0,2,83.3
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,B2,4,7,0,1,57.1
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,B3,0,4,0,0,0.0
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,B4,0,0,0,3,
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,B5,3,4,0,6,75.0
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,B6,3,6,0,0,50.0
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,B7,5,6,0,0,83.3
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,A1,6,7,0,0,85.7
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,A2,8,8,0,0,100.0
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,A3,2,5,0,1,40.0
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,A4,4,6,0,0,66.7
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,B1,7,7,0,1,100.0
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,B2,5,7,0,1,71.4
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,B3,2,4,0,0,50.0
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,B4,0,0,0,3,
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,B5,3,4,0,6,75.0
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,B6,3,4,0,2,75.0
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,B7,5,6,0,0,83.3
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,A1,5,7,0,0,71.4
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,A2,5,8,0,0,62.5
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,A3,0,5,0,1,0.0
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,A4,5,6,0,0,83.3
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,B1,5,8,0,0,62.5
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,B2,3,7,0,1,42.9
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,B3,0,4,0,0,0.0
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,B4,0,0,0,3,
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,B5,2,4,0,6,50.0
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,B6,3,6,0,0,50.0
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,B7,4,6,0,0,66.7
+T1,STEAD,1,,A1,5,7,0,0,71.4
+T1,STEAD,1,,A2,6,8,0,0,75.0
+T1,STEAD,1,,A3,3,6,0,0,50.0
+T1,STEAD,1,,A4,6,6,0,0,100.0
+T1,STEAD,1,,B1,6,7,0,1,85.7
+T1,STEAD,1,,B2,5,7,0,1,71.4
+T1,STEAD,1,,B3,3,4,0,0,75.0
+T1,STEAD,1,,B4,0,0,0,3,
+T1,STEAD,1,,B5,5,5,0,5,100.0
+T1,STEAD,1,,B6,2,4,0,2,50.0
+T1,STEAD,1,,B7,0,6,0,0,0.0
+T2,WeatherBench 2 (ERA5),1,,A1,5,7,0,0,71.4
+T2,WeatherBench 2 (ERA5),1,,A2,5,8,0,0,62.5
+T2,WeatherBench 2 (ERA5),1,,A3,2,6,0,0,33.3
+T2,WeatherBench 2 (ERA5),1,,A4,5,6,0,0,83.3
+T2,WeatherBench 2 (ERA5),1,,B1,4,7,0,1,57.1
+T2,WeatherBench 2 (ERA5),1,,B2,4,7,0,1,57.1
+T2,WeatherBench 2 (ERA5),1,,B3,3,4,0,0,75.0
+T2,WeatherBench 2 (ERA5),1,,B4,0,0,0,3,
+T2,WeatherBench 2 (ERA5),1,,B5,3,4,0,6,75.0
+T2,WeatherBench 2 (ERA5),1,,B6,4,6,0,0,66.7
+T2,WeatherBench 2 (ERA5),1,,B7,5,6,0,0,83.3
+T3,Sen1Floods11,1,,A1,4,7,0,0,57.1
+T3,Sen1Floods11,1,,A2,5,8,0,0,62.5
+T3,Sen1Floods11,1,,A3,3,6,0,0,50.0
+T3,Sen1Floods11,1,,A4,5,6,0,0,83.3
+T3,Sen1Floods11,1,,B1,5,6,0,2,83.3
+T3,Sen1Floods11,1,,B2,5,8,0,0,62.5
+T3,Sen1Floods11,1,,B3,2,4,0,0,50.0
+T3,Sen1Floods11,1,,B4,1,3,0,0,33.3
+T3,Sen1Floods11,1,,B5,4,5,0,5,80.0
+T3,Sen1Floods11,1,,B6,2,4,0,2,50.0
+T3,Sen1Floods11,1,,B7,5,6,0,0,83.3
+T4,Caravan,1,,A1,7,7,0,0,100.0
+T4,Caravan,1,,A2,6,8,0,0,75.0
+T4,Caravan,1,,A3,4,6,0,0,66.7
+T4,Caravan,1,,A4,5,6,0,0,83.3
+T4,Caravan,1,,B1,6,7,0,1,85.7
+T4,Caravan,1,,B2,4,7,0,1,57.1
+T4,Caravan,1,,B3,1,4,0,0,25.0
+T4,Caravan,1,,B4,0,0,0,3,
+T4,Caravan,1,,B5,2,4,0,6,50.0
+T4,Caravan,1,,B6,3,6,0,0,50.0
+T4,Caravan,1,,B7,0,6,0,0,0.0
+T5,OceanBench,1,,A1,5,7,0,0,71.4
+T5,OceanBench,1,,A2,6,8,0,0,75.0
+T5,OceanBench,1,,A3,1,6,0,0,16.7
+T5,OceanBench,1,,A4,5,6,0,0,83.3
+T5,OceanBench,1,,B1,7,7,0,1,100.0
+T5,OceanBench,1,,B2,1,7,0,1,14.3
+T5,OceanBench,1,,B3,0,4,0,0,0.0
+T5,OceanBench,1,,B4,0,0,0,3,
+T5,OceanBench,1,,B5,2,4,0,6,50.0
+T5,OceanBench,1,,B6,3,6,0,0,50.0
+T5,OceanBench,1,,B7,3,6,0,0,50.0
+T6,QuakeFlow DAS,1,,A1,4,7,0,0,57.1
+T6,QuakeFlow DAS,1,,A2,3,8,0,0,37.5
+T6,QuakeFlow DAS,1,,A3,2,6,0,0,33.3
+T6,QuakeFlow DAS,1,,A4,5,6,0,0,83.3
+T6,QuakeFlow DAS,1,,B1,6,7,0,1,85.7
+T6,QuakeFlow DAS,1,,B2,4,8,0,0,50.0
+T6,QuakeFlow DAS,1,,B3,2,4,0,0,50.0
+T6,QuakeFlow DAS,1,,B4,2,3,0,0,66.7
+T6,QuakeFlow DAS,1,,B5,9,10,0,0,90.0
+T6,QuakeFlow DAS,1,,B6,3,4,0,2,75.0
+T6,QuakeFlow DAS,1,,B7,2,6,0,0,33.3
+T7,AQ-Bench,1,,A1,5,7,0,0,71.4
+T7,AQ-Bench,1,,A2,6,8,0,0,75.0
+T7,AQ-Bench,1,,A3,3,6,0,0,50.0
+T7,AQ-Bench,1,,A4,6,6,0,0,100.0
+T7,AQ-Bench,1,,B1,6,7,0,1,85.7
+T7,AQ-Bench,1,,B2,3,7,0,1,42.9
+T7,AQ-Bench,1,,B3,1,4,0,0,25.0
+T7,AQ-Bench,1,,B4,0,0,0,3,
+T7,AQ-Bench,1,,B5,3,4,0,6,75.0
+T7,AQ-Bench,1,,B6,3,4,0,2,75.0
+T7,AQ-Bench,1,,B7,3,5,0,1,60.0
+T8,GeoPlant (GeoLifeCLEF 2024),1,,A1,5,7,0,0,71.4
+T8,GeoPlant (GeoLifeCLEF 2024),1,,A2,5,8,0,0,62.5
+T8,GeoPlant (GeoLifeCLEF 2024),1,,A3,2,6,0,0,33.3
+T8,GeoPlant (GeoLifeCLEF 2024),1,,A4,5,6,0,0,83.3
+T8,GeoPlant (GeoLifeCLEF 2024),1,,B1,6,7,0,1,85.7
+T8,GeoPlant (GeoLifeCLEF 2024),1,,B2,3,8,0,0,37.5
+T8,GeoPlant (GeoLifeCLEF 2024),1,,B3,3,4,0,0,75.0
+T8,GeoPlant (GeoLifeCLEF 2024),1,,B4,1,3,0,0,33.3
+T8,GeoPlant (GeoLifeCLEF 2024),1,,B5,3,5,0,5,60.0
+T8,GeoPlant (GeoLifeCLEF 2024),1,,B6,3,4,0,2,75.0
+T8,GeoPlant (GeoLifeCLEF 2024),1,,B7,5,6,0,0,83.3
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,A1,6,7,0,0,85.7
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,A2,7,8,0,0,87.5
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,A3,2,6,0,0,33.3
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,A4,1,6,0,0,16.7
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,B1,5,7,0,1,71.4
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,B2,4,6,0,2,66.7
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,B3,3,4,0,0,75.0
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,B4,0,0,0,3,
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,B5,0,0,0,10,
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,B6,3,4,0,2,75.0
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,B7,6,6,0,0,100.0

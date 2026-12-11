@@ -1,0 +1,31 @@
+id,dataset,figure,curated,A_percent,A_items,B_percent,B_items,ai_readiness_percent
+T1,STEAD,1,,74.1,4,63.7,6,68.9
+T6,QuakeFlow DAS,1,,52.8,4,64.4,7,58.6
+T2,WeatherBench 2 (ERA5),1,,62.6,4,69.0,6,65.8
+T7,AQ-Bench,1,,74.1,4,60.6,6,67.3
+T3,Sen1Floods11,1,,63.2,4,63.2,7,63.2
+T4,Caravan,1,,81.2,4,44.6,6,62.9
+T5,OceanBench,1,,61.6,4,44.1,6,52.8
+T8,GeoPlant (GeoLifeCLEF 2024),1,,62.6,4,64.3,7,63.4
+S01,"WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",2,yes,46.0,4,46.8,6,46.4
+S02,"DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",2,yes,47.1,4,67.6,7,57.4
+S03,"BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",2,yes,70.4,4,64.5,7,67.4
+S04,"PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",2,yes,54.5,4,55.2,6,54.9
+S05,"AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",2,yes,73.7,4,62.1,6,67.9
+S06,"CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",2,yes,46.8,4,49.8,6,48.3
+S07,"LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",2,yes,77.7,4,66.4,7,72.0
+S08,"Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",2,no,55.4,4,34.8,5,45.1
+S09,"CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",2,no,77.8,4,80.8,5,79.3
+S10,"HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",2,yes,64.6,4,78.2,6,71.4
+S11,"EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",2,yes,58.1,4,60.5,7,59.3
+S12,ClimateBench v1.0,2,yes,79.1,4,63.1,6,71.1
+S13,"ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",2,yes,74.5,4,56.7,6,65.6
+S14,ChaosBench (LEAP),2,yes,62.6,4,43.4,6,53.0
+S15,SuperBench,2,yes,47.0,4,57.6,6,52.3
+S16,"U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",2,yes,43.7,4,54.0,6,48.8
+S17,"FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",2,yes,76.6,4,73.8,7,75.2
+S18,"The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",2,yes,63.3,4,61.9,6,62.6
+S19,"PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",2,yes,55.0,4,58.1,6,56.6
+S20,"ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",2,yes,73.1,4,75.8,6,74.4
+S21,"OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",2,yes,54.3,4,45.4,6,49.8
+T9,"Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",1,,55.8,4,77.6,5,66.7

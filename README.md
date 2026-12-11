@@ -52,7 +52,8 @@ in the 0.5.0 Zenodo archive and the git history, and `CHANGELOG.md` lists every 
 | ML mention rates, platform counts, simulation counts, DAS keyword series | scripts from frozen OpenAlex, DataCite and Hugging Face responses with receipts | keyword and metadata counts, not use |
 | DAS semantic screen (`data/semantic_screen/das_topic_2026-10-29/`) | Claude, codebook `analysis/ai_readiness/semantic_screen_codebook_v0.1.md` | model coding, **not validated by a person**; 130-abstract validation pending |
 | Audit of records labeled AI-ready (`docs/ai_ready_audit_2026-12-07/`) | Claude, codebook `analysis/ai_readiness/readiness_audit_codebook_v0.1.md` | model coding, **not validated by a person**; 40-record validation pending |
-| Commentary Figures 1 and 2 documentation codes (`paper/jgrmlc_commentary/figures/data/figure1_rubric.csv`, `figure2_rubric_simulations.csv`) | AI-agent coding workflow, 10 December 2026 | **not yet adopted**; not checked cell by cell; one override rule flagged for the authors |
+| Commentary Figures 1 and 2 element codes (`paper/jgrmlc_commentary/figures/data/rubric_elements/`) | AI-agent coding workflow, 11 December 2026; element list, codes and equal weights approved by M. Denolle | final encoding; every code of 1 backed by a verbatim quote reopened by a quote checker; not checked element by element by a person |
+| Superseded documentation codes 0/1/2 (`figure1_rubric.csv`, `figure2_rubric_simulations.csv`) | AI-agent coding workflow, 10 December 2026 | kept for comparison, no figure drawn from them |
 | Earlier percent grades (`paper/jgrmlc_commentary/figures/data/figure1_grades.csv`) | adversarial review by AI agents | adopted on 7 December 2026; kept for comparison, no figure drawn from them |
 | Archive volumes, benchmark sizes, simulation corpora, archive offerings, complexity tables, Figure 2 volumes and simulation grades | AI agents reading web pages and papers ([workflows/](workflows/README.md)) | each row has a source and quote; not checked row by row by a person |
 
@@ -80,7 +81,7 @@ statistically, in space and time, or physically. A random hold-out does not meet
 | Method | Unit | How the criteria are encoded | Who codes | Output |
 |---|---|---|---|---|
 | Instrument (proposed rubric) | one dataset, version and declared use | Documentation 0 (confirmed missing), 1 (incomplete), 2 (another team can verify it), U (unassessed), N/A (with a reason); separately, adequacy for the use S (supported), C (conditional), N (not supported), U (unresolved). Grades are never summed | a reviewer filling in the form | blank form only; no completed review is in the repository |
-| Dataset grading (Commentary Figures 1 and 2) | 9 curated observational datasets (Figure 1) and 22 simulation datasets (Figure 2), each by 11 criteria, for the use the dataset's own authors state (quoted in `review/rubric_documentation_uses.csv`; one use among others) | the instrument's documentation scale 0, 1, 2, U, N/A; no adequacy, since the Commentary declares no use | Claude Opus 5.5, 173 agents on 10 December 2026: stated use, three blind coders, resolver, skeptic, calibration judge ([workflow](workflows/rubric_documentation_2026-12-10/README.md)); one override rule (B7 is 0 when no partition is stated); not yet adopted. The earlier percent grades (0 to 100 in steps of 25; 34-agent adversarial review, adopted 7 December 2026) are kept for comparison | `paper/jgrmlc_commentary/figures/data/figure1_rubric.csv`, `figure2_rubric_simulations.csv`; method in [GRADING_METHODS.md](paper/jgrmlc_commentary/figures/data/review/GRADING_METHODS.md) |
+| Dataset grading (Commentary Figures 1 and 2) | 9 curated observational datasets (Figure 1) and 22 simulation datasets (Figure 2), each by 11 criteria, for the use the dataset's own authors state (quoted in `review/rubric_documentation_uses.csv`; one use among others) | each criterion split into the elements its wording names (72, `analysis/instrument/rubric_elements.csv`); each element 1 (stated specifically enough to check, with a verbatim quote and source), 0 (absent or mentioned only in general terms), N/A (with a reason) or U (unreachable); no adequacy, since the Commentary declares no use | Claude Opus 5.5, 221 + 15 agents on 11 December 2026: source registry, three blind coders, resolver, skeptic, quote checker, 11 calibration judges, second quote check ([workflow](workflows/rubric_elements_2026-12-11/README.md)). Earlier encodings kept for comparison: documentation codes 0/1/2 (173 agents, 10 December 2026) and percent grades (34 agents, 7 December 2026) | `paper/jgrmlc_commentary/figures/data/rubric_elements/` (`element_codes.csv`, `sources.csv`, scores); method in [GRADING_METHODS.md](paper/jgrmlc_commentary/figures/data/review/GRADING_METHODS.md) |
 | Audit of records labeled AI-ready (Commentary 3.4) | 253 records whose title, description or abstract says AI-ready, ML-ready or machine-learning-ready, harvested from DataCite (six geoscience discipline queries) and OpenAlex (a geoscience term also required), with versions collapsed into one family, retrieved 7 December 2026; 184 coded in scope | each criterion 0 (not stated), 1 (mentioned without the detail another team would need), 2 (stated so another team could check it); plus `names_use` (yes/no), `ai_ready_refers_to` (what the phrase is attached to) and `reduces_to_analysis_ready` (yes when every supporting property is an A criterion) | Claude Opus 5.5 under [the audit codebook](analysis/ai_readiness/readiness_audit_codebook_v0.1.md); 40-record human validation pending | shares of the 184 with 95% Wilson intervals, in `docs/ai_ready_audit_2026-12-07/coding_summary.json` |
 | Archive and literature measures (technical report, Figure 2) | archives, benchmarks, simulation corpora, OpenAlex articles | no grade: bytes and counts. Curated share = benchmark bytes divided by archive bytes, written "at most" when the archive volume is a lower bound. ML share = articles whose title or abstract matches "machine learning", "deep learning" or "neural network", over articles with an abstract | scripts for the counts; AI agents for archive and benchmark volumes, each row with a source and quote | `docs/archive_readiness_2026-10-30/`, `docs/requery_2026-12-07/`, `paper/jgrmlc_commentary/figures/data/figure2_*` |
 
@@ -91,18 +92,18 @@ prompt agreed on 99.6% of AI roles (kappa 0.99, `docs/das_screen_checks_2026-11-
 
 ### Scores derived from the grades
 
-- **Figure 1** shows the 99 documentation codes (9 datasets) as they are; nothing is added up.
-- **Figure 2** places each dataset vertically by its AI readiness: the average of A, the mean documentation code
-  (0, 1, 2) over A1 to A4, and B, the mean over the B criteria that apply to its stated use, N/A and U left out
-  (`readiness` in `paper/jgrmlc_commentary/figures/make_figures.py`); the disk's halves are filled to A and B.
-  Simulation archives are drawn at 1.22, the mean of the 20 curated simulation benchmarks. The mean is a summary for placing points; Figure 1 keeps every cell.
+- **Figure 1** shows, for each of the 99 dataset-criterion pairs (9 datasets), the share of the criterion's elements coded 1 among those coded 1 or 0 (`item_scores.csv`).
+- **Figure 2** places each dataset vertically by its AI readiness in percent: the average of A, the mean of the A1
+  to A4 shares, and B, the mean of the shares of the B criteria that apply to its stated use (`dataset_scores.csv`);
+  the disk's halves are filled to A and B. Criteria weigh equally; `docs/rubric/index.html` lets a reader set other
+  weights. Simulation archives are drawn at 61%, the mean of the 20 curated benchmarks. The mean is a summary for placing points; Figure 1 keeps every cell.
 - **The audit** reports, per criterion, the share of records coded at least 1 ("stated") and the share coded 2
   ("stated specifically"). These are unweighted model shares. Once the 40-record sample (5 strata) is coded by a
   person, each stratum is weighted by N/n to compare with the model (`docs/ai_ready_audit_2026-12-07/validation_design.json`).
 
 ### The three scales are not yet aligned
 
-The instrument (and Figures 1 and 2, which use its documentation scale), the earlier percent grades and the audit grade
+The instrument, the superseded 0/1/2 codes and percent grades, and the audit grade
 the same eleven criteria on three scales: 0/1/2 plus U, N/A and a separate adequacy judgment once a use is declared;
 0 to 100 in steps of 25; and 0/1/2 from the record's text alone. The 88 Figure 1 cells agree with the percent grades
 mapped by meaning in 81 cases (kappa 0.66, `paper/jgrmlc_commentary/figures/data/review/rubric_vs_percent.json`). All
@@ -144,7 +145,8 @@ full-text coder in `analysis/metascience/`. The latest validation receipt is
 |---|---|---|---|---|
 | DAS abstract screen (report) | `claude-opus-5-5` | API, Message Batches, 29 Oct 2026; retest 6 Nov | 1,264 abstracts | pending |
 | AI-ready audit (Commentary 3.4) | `claude-opus-5-5` | API, Message Batches, 7 Dec 2026 | 253 records | pending |
-| Figures 1 and 2 documentation codes | `claude-opus-5-5` | Claude Code Workflow, 173 agents, 10 Dec 2026 | 29 datasets | none yet |
+| Figures 1 and 2 element codes (final) | `claude-opus-5-5` | Claude Code Workflows, 221 + 15 agents, 11 Dec 2026 | 30 datasets x 72 elements | quotes reopened by agents; no person yet |
+| Documentation codes 0/1/2 (superseded) | `claude-opus-5-5` | Claude Code Workflow, 173 + 7 agents, 10 Dec 2026 | 30 datasets | none |
 | Earlier percent grades (Figure 1 until 10 Dec) | `claude-opus-5-5` | Claude Code Workflow, 34 agents | 8 datasets | adopted as a whole |
 | Figure 2 sourcing | `claude-opus-5-5` | 3 Claude Code Workflows, 16 + 32 + 44 agents | volumes, simulations | none |
 | Archive tables (report) | `claude-opus-5-5` | 3 Claude Code subagents | archives, benchmarks, corpora | none |
