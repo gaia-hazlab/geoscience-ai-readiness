@@ -275,7 +275,6 @@ left out); AI readiness is `readiness`, their average.
 | 80, Figure 2 caption | SDL rupture scenarios and CyberShake: B over 4 criteria; AI readiness | B 1.25, 1.00; AI readiness 1.13, 1.00 | `figure2_rubric_simulations.csv` S08, S09 |
 | Figure 2 caption | Simulation archives point; range of curated benchmarks | 1.22, mean of 20; 1.00 to 1.63 | `figure2_rubric_simulations.csv`, `curated` = yes |
 | Figure 1 caption | Agents, dates | 173, then 7 for Cook Inlet DAS, 10 December 2026 | `workflows/rubric_documentation_2026-12-10/README.md` |
-| Figure 1 caption | Co-authorship of Cook Inlet DAS | M. Denolle | Zenodo 10.5281/zenodo.11642688; Shi et al. 2025 |
 | Figure 1 caption | Three-coder unanimity | 86 of 99 (78 of 88, then 8 of 11) | `review/rubric_documentation_raw.json`, `review/rubric_documentation_raw_T9.json`, `datasets[].codes` |
 | Figure 1 caption | Agreement with the mapped percent grades, first eight datasets | 81 of 88; kappa 0.66 (83 cells) | `review/rubric_vs_percent.json` |
 

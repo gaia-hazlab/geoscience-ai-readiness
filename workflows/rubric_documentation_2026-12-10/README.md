@@ -91,7 +91,7 @@ carries its evidence and source for that check.
 Added at Marine Denolle's request after the first run, as a second offshore fiber dataset: the Zenodo release of
 denoised Cook Inlet DAS earthquake waveforms and ELEP P and S picks (Shi 2024, 10.5281/zenodo.11642688, CC BY 4.0;
 `CIDAS_picks.csv` 5.4 MB, `das_denoised.hdf5` 10.26 GB). Marine Denolle is a co-author of the release and of the paper
-that produced it (Shi et al. 2025, JGR Solid Earth); the figure caption says so.
+that produced it (Shi et al. 2025, JGR Solid Earth); at her request the caption does not mention it.
 
 | Item | Value |
 |---|---|
