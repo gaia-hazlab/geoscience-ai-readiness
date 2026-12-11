@@ -261,10 +261,10 @@ Line 64, line 66 and the Figure 1 caption now describe `paper/jgrmlc_commentary/
 | Line | Claim | Value | File and field |
 |---|---|---|---|
 | 64 | Cells documented so another team could verify them | 2 of 88, both AQ-Bench (A4, B6) | `documentation` = 2 |
-| 64 | A1 to A4 cells incomplete; conditional for the task | 29 of 32; 26 of 32 | `documentation` = 1; `adequacy` = C, criteria A1 to A4 |
+| 64 | A1 to A4 cells incomplete | 29 of 32 | `documentation` = 1, criteria A1 to A4 |
 | 64 | A1 incomplete for seven datasets, missing for Sen1Floods11; A2 incomplete for all eight | 7 + 1; 8 | rows A1 and A2 |
-| 64 | B7 supports no task; conditional for WeatherBench 2 and AQ-Bench; not supported for six; documented 0 for STEAD, QuakeFlow DAS, Caravan | 0; 2; 6; 3 | rows B7 |
-| caption | Three-coder unanimity | 68 of 81 documentation, 60 of 81 adequacy | `figure1_rubric_raw.json`, coders |
+| 64 | B7 coded 2 for none, 1 for five, 0 for STEAD, QuakeFlow DAS, Caravan | 0; 5; 3 | rows B7, `documentation` |
+| caption | Three-coder unanimity | 68 of 81 documentation | `figure1_rubric_raw.json`, coders |
 | caption | Agreement with the mapped percent grades | 80 of 88; kappa 0.60 | `data/review/rubric_vs_percent.json` |
 | Figure 2 caption | Training readiness still from the five-step percent grades | 29% to 63% | `figure1_grades.csv` |
 

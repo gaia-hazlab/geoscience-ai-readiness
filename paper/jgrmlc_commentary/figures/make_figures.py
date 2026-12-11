@@ -36,9 +36,6 @@ TEAL, OCHRE = "#00809A", "#BB542F"
 TEAL_LIGHT, OCHRE_LIGHT = "#A9D3DC", "#E9C2B2"
 TEAL_BAND, OCHRE_BAND = "#EAF4F6", "#F8EDE8"
 PAPER, INK, MUTED, GRID = "#FFFFFF", "#243C40", "#586663", "#DCE2DB"
-# adequacy is a state, so it wears status colors, always with its word beside it
-STATUS = {"S": ("#2E7D32", "supported"), "C": ("#B7791F", "conditional"), "N": ("#B23A3A", "not supported"),
-          "U": ("#8A8F8C", "unresolved"), "NA": ("#B8BCB9", "not applicable")}
 LICENSE = "CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation) · github.com/gaia-hazlab/geoscience-ai-readiness"
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "svg.fonttype": "none", "pdf.fonttype": 42,
@@ -127,9 +124,8 @@ DOC_LEVELS = ("0", "1", "2", "U", "N/A")
 DOC_WORDS = {"0": "missing", "1": "incomplete", "2": "verifiable", "U": "unassessed", "N/A": "not applicable"}
 
 
-def rubric_disk(ax, x, y, doc, adequacy, color, r, badge=True):
-    """Documentation as the fill of a disk (0 empty, 1 half, 2 full; U dashed ring; N/A a dash) and adequacy for the
-    task as a status-colored badge with its letter at the lower right."""
+def rubric_disk(ax, x, y, doc, color, r):
+    """Documentation as the fill of a disk: 0 empty, 1 half, 2 full; U a dashed ring with a question mark; N/A a dash."""
     if doc == "N/A":
         ax.plot([x - r * 0.6, x + r * 0.6], [y, y], color="#B8BCB9", lw=2.0, solid_capstyle="round", zorder=3)
     elif doc == "U":
@@ -141,24 +137,20 @@ def rubric_disk(ax, x, y, doc, adequacy, color, r, badge=True):
             ax.add_patch(Circle((x, y), r, facecolor=color, edgecolor=color, lw=1.4, zorder=4))
         elif doc == "1":
             ax.add_patch(Wedge((x, y), r, -90, 90, facecolor=color, edgecolor="none", zorder=4))
-    if badge and adequacy in STATUS and adequacy != "NA":
-        col = STATUS[adequacy][0]
-        bx, by, br = x + r * 0.80, y + r * 0.80, r * 0.58     # y axis points down: lower right
-        ax.add_patch(Circle((bx, by), br, facecolor=col, edgecolor=PAPER, lw=1.2, zorder=6))
-        ax.text(bx, by, adequacy, ha="center", va="center", fontsize=br * 26, color="white", fontweight="bold", zorder=7)
 
 
 def read_rubric(path=None):
     rows = list(csv.DictReader(open(path or RUBRIC)))
-    return {(g["task_id"], g["criterion"]): (g["documentation"], g["adequacy"].replace("N/A", "NA")) for g in rows}
+    return {(g["task_id"], g["criterion"]): g["documentation"] for g in rows}
 
 
 def figure1(draft, slide):
-    """Figure 1 on the instrument's scales: documentation 0/1/2/U/N/A and adequacy for the declared task S/C/N/U."""
+    """Figure 1 on the rubric's documentation scale: 0/1/2/U/N/A. Adequacy for a use is not shown: the Commentary
+    declares no use for these datasets."""
     tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
     cells = read_rubric()
     crit = list(CRIT_NAMES)
-    w, h, fs = (13.33, 7.5, 19) if slide else (6.5, 5.4, 14)
+    w, h, fs = (13.33, 7.5, 19) if slide else (6.5, 4.8, 14)
     x0, dx, rowh, r = (4.9, 1.30, 1.0, 0.36) if slide else (4.35, 1.0, 1.0, 0.36)
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0.02, 0.05, 0.96, 0.80] if slide else [0, 0, 1, 1])
@@ -171,7 +163,7 @@ def figure1(draft, slide):
     ys = [top + k * rowh for k in range(len(tasks))]
     y_end = ys[-1] + rowh / 2
     ty = -0.35 if slide else 0.25
-    ax.set_xlim(0, x - dx / 2 + 0.25); ax.set_ylim(y_end + 3.0, ty - 0.35); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(0, x - dx / 2 + 0.25); ax.set_ylim(y_end + 1.6, ty - 0.35); ax.set_aspect("equal"); ax.axis("off")
     for c in crit:
         ink = TEAL if c.startswith("A") else OCHRE
         ax.text(xs[c], top - 0.78, c, fontsize=fs - 2, color=ink, fontweight="bold", ha="center", va="center")
@@ -182,29 +174,18 @@ def figure1(draft, slide):
     for yy, t in zip(ys, tasks):
         ax.text(0.1, yy, t["application"], fontsize=fs, color=INK, va="center")
         for c in crit:
-            doc, adq = cells[(t["task_id"], c)]
-            rubric_disk(ax, xs[c], yy, doc, adq, TEAL if c.startswith("A") else OCHRE, r)
-    # legend: documentation (fill) and adequacy for the task (badge), each a titled row
+            rubric_disk(ax, xs[c], yy, cells[(t["task_id"], c)], TEAL if c.startswith("A") else OCHRE, r)
+    # legend: documentation (fill)
     ly = y_end + 0.45
     ax.text(0.1, ly, "Documentation of the criterion", fontsize=fs - 4, color=INK, va="center", fontweight="bold")
     ly += 0.6
     doc_x = (0.45, 3.0, 6.35, 9.4, 12.75) if not slide else (0.45, 4.0, 8.0, 11.8, 16.0)
     for cx, d in zip(doc_x, DOC_LEVELS):
-        rubric_disk(ax, cx, ly, d, None, MUTED, r * 0.75, badge=False)
+        rubric_disk(ax, cx, ly, d, MUTED, r * 0.75)
         ax.text(cx + 0.45, ly, DOC_WORDS[d] if d == "N/A" else f"{d} {DOC_WORDS[d]}", fontsize=fs - 5, color=MUTED, va="center")
-    ly += 0.75
-    ax.text(0.1, ly, "Adequacy for the declared task", fontsize=fs - 4, color=INK, va="center", fontweight="bold")
-    ly += 0.6
-    adq_x = (0.45, 3.4, 6.7, 10.5) if not slide else (0.45, 4.2, 8.2, 12.6)
-    for cx, a in zip(adq_x, ("S", "C", "N", "U")):
-        col, word = STATUS[a]
-        br = r * 0.55
-        ax.add_patch(Circle((cx, ly), br, facecolor=col, edgecolor=PAPER, lw=1.0, zorder=6))
-        ax.text(cx, ly, a, ha="center", va="center", fontsize=br * (34 if slide else 26), color="white", fontweight="bold", zorder=7)
-        ax.text(cx + 0.45, ly, word, fontsize=fs - 5, color=MUTED, va="center")
     if slide:
         fig.text(0.02, 0.95, "Training readiness depends on the task", fontsize=26, fontfamily="DejaVu Serif", color=INK, va="top")
-        fig.text(0.02, 0.012, "Curated training datasets reviewed with the task-conditioned readiness rubric. " + LICENSE, fontsize=9, color=MUTED)
+        fig.text(0.02, 0.012, "Documentation of curated training datasets, graded on the readiness rubric's scale. " + LICENSE, fontsize=9, color=MUTED)
     save(fig, "figure1_slide" if slide else "figure1_journal", draft)
 
 

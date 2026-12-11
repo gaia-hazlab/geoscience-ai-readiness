@@ -64,14 +64,13 @@ Both coders are AI models reading public documents; neither is an independent hu
 
 ## Recoding on the instrument's scales (10 December 2026)
 
-The Commentary proposes a rubric that grades documentation and adequacy for a declared use separately. Figure 1 now
-uses it. `../figure1_rubric.csv` codes each of the 88 cells on the scales of the task-conditioned instrument
+The Commentary proposes a rubric that grades documentation and, once a use is declared, adequacy for that use. Figure 1
+now uses its documentation scale. `../figure1_rubric.csv` codes each of the 88 cells on the scales of the task-conditioned instrument
 (`analysis/instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`):
 
 | Scale | Codes |
 |---|---|
 | Documentation | 0 a required element is confirmed missing; 1 incomplete; 2 another team can verify it; U unassessed or insufficient evidence; N/A inapplicable, with a reason |
-| Adequacy for the declared task | S supported; C conditional; N not supported; U unresolved |
 
 - Run: workflow `wf_861ce617-e55`, 10 December 2026, 33 AI agents (Claude Opus 5.5), none failed. Three coders per
   dataset, each with one lens (documentation auditor, task-adequacy assessor, rubric literalist), coded blind to the
@@ -89,11 +88,13 @@ the percent codes by meaning (0 to 0; 25, 50, 75 to 1; 100 to 2):
 | Documentation codes, recoding | 73 cells at 1, 13 at 0, 2 at 2, none U or N/A |
 | Exact agreement with the mapped percent grades | 80 of 88 (6 cells 1 to 0, 2 cells 1 to 2) |
 | Cohen's kappa on 0, 1, 2 | 0.60 |
-| Adequacy codes | 60 C, 10 N, 9 S, 9 U |
-| Mean percent grade of the cells coded S, C, N, U | 63.9, 51.7, 30.0, 19.4 |
-| Three-coder unanimity, before resolution (81 cells coded by all three) | documentation 68, adequacy 60 |
+| Three-coder unanimity, before resolution (81 cells coded by all three) | documentation 68 |
 
 What the test shows: on the instrument's three-level documentation scale almost every cell is "incomplete", so
 documentation alone no longer separates the datasets; the five-step percent scale was resolving degrees of
-incompleteness. Adequacy for the task carries the distinction instead, and it tracks the percent grades in order.
-B7 (domain partition) is not supported for six of the eight tasks, B4 (augmentation) is unresolved for five.
+incompleteness.
+
+Adequacy dropped (10 December 2026). The run above also coded adequacy (S, C, N, U) for a task inferred from each
+dataset's paper. The authors declined it: the Commentary declares no task for these datasets and does not prescribe
+one, so adequacy has no use to be judged against. The adequacy codes remain in `figure1_rubric_raw.json` as a record
+of the run; they were removed from `../figure1_rubric.csv` and are not shown, counted or cited.

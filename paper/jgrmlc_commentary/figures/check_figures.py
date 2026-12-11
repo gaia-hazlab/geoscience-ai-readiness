@@ -3,7 +3,7 @@
 
 Usage: python check_figures.py
 Checks the input tables (every task has a grade for all 11 criteria; percent grades are 0, 25, 50, 75, 100 or blank;
-rubric codes are documentation 0, 1, 2, U or N/A and adequacy S, C, N, U, or N/A only with documentation N/A),
+rubric documentation codes are 0, 1, 2, U or N/A, each with evidence),
 runs make_figures.py into a fresh folder, and confirms that each expected PDF, SVG and PNG exists and is not empty.
 Exit code 0 means the figures are reproducible from the files in this folder.
 """
@@ -27,8 +27,7 @@ if missing or bad or len(grades) != len(tasks) * len(CRIT):
 rubric = list(csv.DictReader(open(HERE / "data/figure1_rubric.csv")))
 rpairs = {(g["task_id"], g["criterion"]) for g in rubric}
 rbad = [(g["task_id"], g["criterion"]) for g in rubric
-        if g["documentation"] not in ("0", "1", "2", "U", "N/A") or g["adequacy"] not in ("S", "C", "N", "U", "N/A")
-        or (g["adequacy"] == "N/A") != (g["documentation"] == "N/A") or not g["evidence"].strip()]
+        if g["documentation"] not in ("0", "1", "2", "U", "N/A") or not g["evidence"].strip()]
 if rbad or len(rubric) != len(tasks) * len(CRIT) or rpairs != {(t, c) for t in tasks for c in CRIT}:
     sys.exit(f"rubric table problem: invalid or incomplete cells {rbad}")
 
@@ -41,4 +40,4 @@ with tempfile.TemporaryDirectory() as tmp:
     empty = [p.name for p in expected if not p.exists() or p.stat().st_size == 0]
     if empty:
         sys.exit(f"missing or empty outputs: {empty}")
-    print(f"ok: {len(tasks)} tasks x {len(CRIT)} criteria graded on both scales; {len(expected)} files rebuilt from scratch")
+    print(f"ok: {len(tasks)} tasks x {len(CRIT)} criteria coded on the documentation scale; {len(expected)} files rebuilt from scratch")
