@@ -100,6 +100,10 @@ readiness. The validation sheet holds record text only, never the model labels.
 
 ## Study toolkit (`ai-readiness` command)
 
+The semantic screen and the AI-ready audit above produced committed data. The toolkit below did not: it is kept as
+the importing, sampling and annotation tool of the wider study (see `docs/provenance.md`), and `pixi run all` checks
+that its command still starts.
+
 ```sh
 ai-readiness --help                    # or: PYTHONPATH=analysis python -m ai_readiness --help
 ai-readiness import --input works.jsonl --out runs/x/records.jsonl --cohort earth --ontology earth_measurement_families

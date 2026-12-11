@@ -1,0 +1,2228 @@
+[
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-08,dim-09",
+  "citation": "Ajo-Franklin et al. (2019), Scientific Reports",
+  "url": "https://doi.org/10.1038/s41598-018-36675-8",
+  "n": 0
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-28",
+  "citation": "Allen & Stogaitis (2022), Science",
+  "url": "https://doi.org/10.1126/science.abl5435",
+  "n": 1
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-18",
+  "citation": "American Geosciences Institute (2018), Geoscience Currents fact sheet 'Geologic Mapping for the Nation: The NCGMP'",
+  "url": "https://www.americangeosciences.org/static/files/profession/geoscience-currents/CI_Factsheet_NCGMP.pdf",
+  "n": 2
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-14",
+  "citation": "Baum, Savage & Godt (2008), TRIGRS version 2.0, USGS Open-File Report 2008-1159 (implements Iverson 2000)",
+  "url": "https://doi.org/10.3133/ofr20081159",
+  "n": 3
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-09",
+  "citation": "Belan & Cataldo (2012), A model for steady flows of magma-volatile mixtures, arXiv:1207.4506",
+  "url": "https://arxiv.org/pdf/1207.4506",
+  "n": 4
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-05",
+  "citation": "Bi et al. (2023), Nature",
+  "url": "https://doi.org/10.1038/s41586-023-06185-3",
+  "n": 5
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-23",
+  "citation": "Blewitt et al. (2018), Eos",
+  "url": "https://doi.org/10.1029/2018EO104623",
+  "n": 6
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-09",
+  "citation": "Bonavita (2024), Geophysical Research Letters",
+  "url": "https://doi.org/10.1029/2023GL107377",
+  "n": 7
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-15",
+  "citation": "Bonnet, Bour, Odling, Davy, Main, Cowie & Berkowitz (2001), Reviews of Geophysics",
+  "url": "https://doi.org/10.1029/1999RG000074",
+  "n": 8
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-01",
+  "citation": "Bouwer (2011), Bulletin of the American Meteorological Society",
+  "url": "https://doi.org/10.1175/2010BAMS3092.1",
+  "n": 9
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-26,dim-27,dim-28,dim-29",
+  "citation": "Bretherton et al. (1999), Journal of Climate",
+  "url": "https://doi.org/10.1175/1520-0442(1999)012<1990:TENOSD>2.0.CO;2",
+  "n": 10
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-06",
+  "citation": "Brun et al. (2019), Journal of Mathematical Analysis and Applications (arXiv:1807.01171)",
+  "url": "https://doi.org/10.1016/j.jmaa.2018.10.074",
+  "n": 11
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-27",
+  "citation": "Burroughs & Tebbens (2005), Pure and Applied Geophysics",
+  "url": "https://doi.org/10.1007/s00024-004-2603-5",
+  "n": 12
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-01,pl-24,pl-25,pl-29,pl-30,pl-31,pl-32,pl-33,pl-summary-clauset",
+  "citation": "Clauset, Shalizi & Newman (2009), SIAM Review",
+  "url": "https://doi.org/10.1137/070710111",
+  "n": 13
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-13",
+  "citation": "Composite: Gagliardini et al. (2013) GMD + Jenkins (2011) JPO",
+  "url": "https://gmd.copernicus.org/articles/6/1299/2013/gmd-6-1299-2013.pdf ; https://nora.nerc.ac.uk/id/eprint/16507/1/jpo-d-11-03%252E1.pdf",
+  "n": 14
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-04",
+  "citation": "Copernicus Climate Data Store (2026), ERA5 hourly data on pressure levels from 1940 to present, dataset overview",
+  "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels?tab=overview",
+  "n": 15
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-02,pl-03,pl-22,pl-23,pl-26",
+  "citation": "Corral & Gonzalez (2019), Earth and Space Science",
+  "url": "https://doi.org/10.1029/2018EA000479",
+  "n": 16
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-24",
+  "citation": "CRED (2021), Cred Crunch No. 63 'Missing data on economic losses variables from EM-DAT'",
+  "url": "https://www.cred.be/sites/default/files/CredCrunch63_JvLFinal.pdf",
+  "n": 17
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-03",
+  "citation": "Crowley et al. (2005), Earthquake Engineering & Structural Dynamics",
+  "url": "https://doi.org/10.1002/eqe.498",
+  "n": 18
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-30",
+  "citation": "Dascher-Cousineau et al. (2023), Geophysical Research Letters",
+  "url": "https://doi.org/10.1029/2023gl103909",
+  "n": 19
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-20",
+  "citation": "Deligne, Coles & Sparks (2010), Journal of Geophysical Research",
+  "url": "https://doi.org/10.1029/2009JB006554",
+  "n": 20
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ",
+  "citation": "DeVries, Vi\u00e9gas, Wattenberg & Meade (2018), Nature (named in the text as an exemplar removed from the evidence table)",
+  "url": "https://doi.org/10.1038/s41586-018-0438-y",
+  "n": 21
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-17,pl-18",
+  "citation": "Dodds & Rothman (1999), Physical Review E, citing Maritan et al. (1996), Phys. Rev. E 53, 1510 (doi 10.1103/PhysRevE.53.1510)",
+  "url": "https://doi.org/10.1103/PhysRevE.59.4865",
+  "n": 22
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-25",
+  "citation": "Dong et al. (2006), Journal of Geophysical Research: Solid Earth",
+  "url": "https://doi.org/10.1029/2005JB003806",
+  "n": 23
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-13",
+  "citation": "Dussauge, Grasso & Helmstetter (2003), Journal of Geophysical Research",
+  "url": "https://doi.org/10.1029/2001JB000650",
+  "n": 24
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-22",
+  "citation": "Ebmeier (2016), Journal of Geophysical Research: Solid Earth",
+  "url": "https://doi.org/10.1002/2016JB013765",
+  "n": 25
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-03",
+  "citation": "ECMWF (2026), ERA5: data documentation, Copernicus Knowledge Base (Confluence)",
+  "url": "https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation",
+  "n": 26
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-07",
+  "citation": "El-Isa & Eaton (2014), Tectonophysics",
+  "url": "https://doi.org/10.1016/j.tecto.2013.12.001",
+  "n": 27
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-06",
+  "citation": "England & Jackson (2011), Nature Geoscience",
+  "url": "https://doi.org/10.1038/ngeo1168",
+  "n": 28
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-01",
+  "citation": "Erickson & Jiang (2018), SEAS Benchmark Problem BP1-QD description, SCEC; published in Erickson et al. (2020), Seismological Research Letters",
+  "url": "https://doi.org/10.1785/0220190248",
+  "n": 29
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-02",
+  "citation": "Erickson & Jiang (2019), SEAS Benchmark Problem BP1-FD description, SCEC; results in Erickson et al. (2023), BSSA",
+  "url": "https://doi.org/10.1785/0120220066",
+  "n": 30
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-19",
+  "citation": "ESA (n.d.), SentiWiki, S1 Mission",
+  "url": "https://sentiwiki.copernicus.eu/web/s1-mission",
+  "n": 31
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-06",
+  "citation": "Eyring et al. (2016), Geoscientific Model Development",
+  "url": "https://doi.org/10.5194/gmd-9-1937-2016",
+  "n": 32
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-33",
+  "citation": "Faranda, Messori & Yiou (2017), Scientific Reports",
+  "url": "https://doi.org/10.1038/srep41278",
+  "n": 33
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-16",
+  "citation": "FDSN (n.d.), FDSN Source Identifiers specification v1.0, channel codes",
+  "url": "https://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html",
+  "n": 34
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-18",
+  "citation": "Fefferman (2006), Existence and smoothness of the Navier-Stokes equation, Clay Mathematics Institute Millennium Prize Problems",
+  "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+  "n": 35
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-10,uo-11,uo-12",
+  "citation": "Field et al. (2014), Bulletin of the Seismological Society of America 104(3)",
+  "url": "https://doi.org/10.1785/0120130164",
+  "n": 36
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-02",
+  "citation": "Formetta & Feyen (2019), Global Environmental Change",
+  "url": "https://doi.org/10.1016/j.gloenvcha.2019.05.004",
+  "n": 37
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-25",
+  "citation": "Froude & Petley (2018), Natural Hazards and Earth System Sciences (citing Petley 2012)",
+  "url": "https://doi.org/10.5194/nhess-18-2161-2018",
+  "n": 38
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-20,dim-21",
+  "citation": "Gaddes et al. (2018), Journal of Geophysical Research: Solid Earth",
+  "url": "https://doi.org/10.1029/2018JB016210",
+  "n": 39
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-11",
+  "citation": "Gagliardini et al. (2013), Geoscientific Model Development 6:1299-1318",
+  "url": "https://doi.org/10.5194/gmd-6-1299-2013",
+  "n": 40
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-19,pde-20",
+  "citation": "Goedbloed, lecture notes Chapter 4 'The MHD model' for Goedbloed & Poedts (2004), Principles of Magnetohydrodynamics, Cambridge University Press",
+  "url": "https://doi.org/10.1017/CBO9780511616945",
+  "n": 41
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-10",
+  "citation": "Gonnermann & Manga (2007), Annual Review of Fluid Mechanics 39:321-356",
+  "url": "https://doi.org/10.1146/annurev.fluid.39.050905.110207",
+  "n": 42
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-24",
+  "citation": "Gruszczynski et al. (2016), Acta Geodynamica et Geomaterialia",
+  "url": "https://doi.org/10.13168/AGG.2016.0011",
+  "n": 43
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-11",
+  "citation": "Guzzetti, Malamud, Turcotte & Reichenbach (2002), Earth and Planetary Science Letters",
+  "url": "https://doi.org/10.1016/S0012-821X(01)00589-1",
+  "n": 44
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-16",
+  "citation": "Hack (1957), USGS Professional Paper 294-B",
+  "url": "https://doi.org/10.3133/pp294B",
+  "n": 45
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-08",
+  "citation": "Hamling et al. (2017), Science",
+  "url": "https://doi.org/10.1126/science.aam7194",
+  "n": 46
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-27",
+  "citation": "Hannah et al. (2011), Hydrological Processes",
+  "url": "https://doi.org/10.1002/hyp.7794",
+  "n": 47
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-19",
+  "citation": "Herfort et al. (2023), Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-023-39698-6",
+  "n": 48
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-01,dim-02",
+  "citation": "Hersbach et al. (2020), Quarterly Journal of the Royal Meteorological Society",
+  "url": "https://doi.org/10.1002/qj.3803",
+  "n": 49
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-11,dim-13",
+  "citation": "Issah & Martin (n.d., CWP-1027), Center for Wave Phenomena Report, Colorado School of Mines",
+  "url": "https://wpfiles.mines.edu/cwp/Website/Publications/Reports/CWP-1027_Issah.pdf",
+  "n": 50
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-16",
+  "citation": "Jasechko et al. (2024), Nature",
+  "url": "https://doi.org/10.1038/s41586-023-06879-8",
+  "n": 51
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-12",
+  "citation": "Jenkins (2011), Journal of Physical Oceanography 41:2279-2294 (model of Jenkins 1991; interface closure as in Holland & Jenkins 1999)",
+  "url": "https://doi.org/10.1175/JPO-D-11-03.1",
+  "n": 52
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-03",
+  "citation": "Jiang & Erickson (2020, updated 2023), SEAS Benchmark Problems BP5-QD and BP5-FD description, SCEC; results in Jiang et al. (2022), JGR Solid Earth",
+  "url": "https://doi.org/10.1029/2021JB023519",
+  "n": 53
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-23",
+  "citation": "Jones, Guha-Sapir & Tubeuf (2022), Scientific Data",
+  "url": "https://doi.org/10.1038/s41597-022-01667-x",
+  "n": 54
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-07",
+  "citation": "Juckes et al. (2020), Geoscientific Model Development",
+  "url": "https://doi.org/10.5194/gmd-13-201-2020",
+  "n": 55
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-04",
+  "citation": "Kagan (2010), Tectonophysics",
+  "url": "https://doi.org/10.1016/j.tecto.2010.04.034",
+  "n": 56
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-13,ai-14",
+  "citation": "Kochkov et al. (2024), Nature",
+  "url": "https://doi.org/10.1038/s41586-024-07744-y",
+  "n": 57
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-26",
+  "citation": "Krabbenhoft et al. (2022), Nature Sustainability",
+  "url": "https://doi.org/10.1038/s41893-022-00873-0",
+  "n": 58
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-04",
+  "citation": "Lam et al. (2023), Science",
+  "url": "https://doi.org/10.1126/science.adi2336",
+  "n": 59
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-04",
+  "citation": "Lambert & Dunham (2021), SEAS Benchmark Problems BP6-QD-A/S/C description, SCEC",
+  "url": "https://strike.scec.org/cvws/seas/download/SEAS_BP6_Nov18.pdf",
+  "n": 60
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-41",
+  "citation": "Levina & Bickel (2004/2005), Advances in Neural Information Processing Systems 17",
+  "url": "https://www.stat.berkeley.edu/~bickel/mldim.pdf",
+  "n": 61
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-12",
+  "citation": "Lindsey et al. (2017), Geophysical Research Letters",
+  "url": "https://doi.org/10.1002/2017GL075722",
+  "n": 62
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-34",
+  "citation": "Lorenz (1969); Lorenz (1991)",
+  "url": "",
+  "n": 63
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-14",
+  "citation": "Malamud & Turcotte (2006), Journal of Hydrology",
+  "url": "https://doi.org/10.1016/j.jhydrol.2005.02.032",
+  "n": 64
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-21",
+  "citation": "Malamud, Morein & Turcotte (1998), Science, as reported in Corral & Gonzalez (2019), Earth and Space Science",
+  "url": "https://doi.org/10.1126/science.281.5384.1840",
+  "n": 65
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-10",
+  "citation": "Malamud, Turcotte, Guzzetti & Reichenbach (2004), Earth Surface Processes and Landforms",
+  "url": "https://doi.org/10.1002/esp.1064",
+  "n": 66
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-28",
+  "citation": "Mandelbrot (1967), Science",
+  "url": "https://doi.org/10.1126/science.156.3775.636",
+  "n": 67
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-04",
+  "citation": "Markhvida et al. (2020), Proc. 17th World Conference on Earthquake Engineering (paper C000796)",
+  "url": "https://www.jackwbaker.com/Publications/Markhvida_et_al_(2020),_Epistemic,_WCEE.pdf",
+  "n": 68
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-08",
+  "citation": "McKenzie (1984), Journal of Petrology 25(3) 713",
+  "url": "https://doi.org/10.1093/petrology/25.3.713",
+  "n": 69
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-05",
+  "citation": "Merxhani (2016), An introduction to linear poroelasticity, arXiv:1607.04274 (follows Verruijt 1969 and Biot)",
+  "url": "https://arxiv.org/pdf/1607.04274",
+  "n": 70
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-25,ai-26",
+  "citation": "Microsoft (2026), GlobalMLBuildingFootprints repository README",
+  "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+  "n": 71
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-22",
+  "citation": "Mignan & Broccardo (2019), Nature",
+  "url": "https://doi.org/10.1038/s41586-019-1582-8",
+  "n": 72
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-15,pde-16",
+  "citation": "MITgcm User Manual, Section 1.3 'Continuous equations in r coordinates' (model of Marshall et al. 1997)",
+  "url": "https://mitgcm.readthedocs.io/en/latest/overview/overview.html",
+  "n": 73
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-17",
+  "citation": "MITgcm User Manual: Section 1.3 and the SEAICE package chapter",
+  "url": "https://mitgcm.readthedocs.io/en/latest/phys_pkgs/seaice.html",
+  "n": 74
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-02",
+  "citation": "Mousavi et al. (2020), Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-020-17591-w",
+  "n": 75
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-20",
+  "citation": "Munchmeyer et al. (2021), Geophysical Journal International",
+  "url": "https://doi.org/10.1093/gji/ggab139",
+  "n": 76
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-28",
+  "citation": "Munchmeyer et al. (2022), JGR Solid Earth",
+  "url": "https://doi.org/10.1029/2021JB023499",
+  "n": 77
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-37",
+  "citation": "NASA JPL PO.DAAC (n.d.), Pre-SWOT LLC4320 README",
+  "url": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-docs/web-misc/SWOT/Pre-SWOT_LLC4320/README",
+  "n": 78
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-14,dim-15",
+  "citation": "Ni et al. (2025), Seismica (arXiv 2505.18874)",
+  "url": "https://doi.org/10.26443/seismica.v4i2.1738",
+  "n": 79
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-14",
+  "citation": "Nippon Foundation-GEBCO Seabed 2030 announcement, reported by Hellenic Shipping News",
+  "url": "https://www.hellenicshippingnews.com/?p=1130588",
+  "n": 80
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-19",
+  "citation": "Papale (2018), Scientific Reports",
+  "url": "https://doi.org/10.1038/s41598-018-25286-y",
+  "n": 81
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-38,dim-39,dim-40",
+  "citation": "Pope et al. (2021), ICLR (arXiv 2104.08894)",
+  "url": "https://arxiv.org/pdf/2104.08894",
+  "n": 82
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-15",
+  "citation": "Popov et al. (1999), Tectonophysics",
+  "url": "https://doi.org/10.1016/s0040-1951(99)00065-7",
+  "n": 83
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-06",
+  "citation": "Price et al. (2025), Nature",
+  "url": "https://doi.org/10.1038/s41586-024-08252-9",
+  "n": 84
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-07",
+  "citation": "Quigley et al. (2012), Geology 40(1)",
+  "url": "https://doi.org/10.1130/G32528.1",
+  "n": 85
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-11,ai-12",
+  "citation": "Rasp, Pritchard & Gentine (2018), PNAS",
+  "url": "https://doi.org/10.1073/pnas.1810286115",
+  "n": 86
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-09",
+  "citation": "Reitman et al. (2023), The Seismic Record",
+  "url": "https://doi.org/10.1785/0320230029",
+  "n": 87
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pde-07",
+  "citation": "Rhebergen et al. (2014), SIAM Journal on Scientific Computing 36(4) A1960-A1977 (arXiv:1311.6372), restating McKenzie (1984)",
+  "url": "https://doi.org/10.1137/130946678",
+  "n": 88
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-01",
+  "citation": "Ross et al. (2019), Science",
+  "url": "https://doi.org/10.1126/science.aaw6888",
+  "n": 89
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-15",
+  "citation": "Rouet-Leduc et al. (2017), Geophysical Research Letters",
+  "url": "https://doi.org/10.1002/2017GL074677",
+  "n": 90
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-08",
+  "citation": "Rouet-Leduc et al. (2021), Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-021-26254-3",
+  "n": 91
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-36",
+  "citation": "San Diego Supercomputer Center (2008), press release PR112408",
+  "url": "https://www.sdsc.edu/news/2008/PR112408_seismicwave.html",
+  "n": 92
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-10",
+  "citation": "Selz & Craig (2023), Geophysical Research Letters",
+  "url": "https://doi.org/10.1029/2023GL105747",
+  "n": 93
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-23,ai-24",
+  "citation": "Sirko et al. (2021), arXiv preprint 2107.12283",
+  "url": "https://arxiv.org/pdf/2107.12283",
+  "n": 94
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-22",
+  "citation": "Smith et al. (2019), Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-019-09282-y",
+  "n": 95
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-17",
+  "citation": "Soller & Berg (1997), Geotimes ('The National Geologic Map Database -- A Progress Report'), hosted by USGS NGMDB",
+  "url": "https://ngmdb.usgs.gov/Info/reports/geotimes97.html",
+  "n": 96
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-05,pl-06",
+  "citation": "Sornette, Knopoff, Kagan & Vanneste (1996), Journal of Geophysical Research",
+  "url": "https://doi.org/10.1029/96JB00177",
+  "n": 97
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-12",
+  "citation": "Stark & Hovius (2001), Geophysical Research Letters, as reported in Guzzetti (2006), PhD dissertation ch. 5 'Statistics of landslide size'",
+  "url": "https://doi.org/10.1029/2000GL008527",
+  "n": 98
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-31",
+  "citation": "Stockman, Lawson & Werner (2023), Earth's Future",
+  "url": "https://doi.org/10.1029/2023ef003777",
+  "n": 99
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-13",
+  "citation": "Styron & Pagani (2020), Earthquake Spectra",
+  "url": "https://doi.org/10.1177/8755293020944182",
+  "n": 100
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-19",
+  "citation": "Sun et al. (2025), PNAS",
+  "url": "https://doi.org/10.1073/pnas.2420914122",
+  "n": 101
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-27",
+  "citation": "Tan et al. (2021), The Seismic Record",
+  "url": "https://doi.org/10.1785/0320210001",
+  "n": 102
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-17",
+  "citation": "Taylor et al. (2010), arXiv 1007.3553, citing De Lauro et al. (2008), J. Geophys. Res. 113, B02302",
+  "url": "https://arxiv.org/pdf/1007.3553",
+  "n": 103
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-20",
+  "citation": "UN Statistics Division (2026), SDG Extended Report 2026, Goal 11",
+  "url": "https://unstats.un.org/sdgs/report/2026/extended-report/Extended-Report-2026_Goal-11.pdf",
+  "n": 104
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows pl-08,pl-09",
+  "citation": "Utsu, Ogata & Matsu'ura (1995), Journal of Physics of the Earth",
+  "url": "https://doi.org/10.4294/jpe1952.43.1",
+  "n": 105
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-30,dim-31,dim-32",
+  "citation": "Wang & Shen (1999), Journal of Climate",
+  "url": "https://doi.org/10.1175/1520-0442(1999)012<1280:EOSDOF>2.0.CO;2",
+  "n": 106
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-18",
+  "citation": "Wessel et al. (2026), arXiv preprint 2610.20519",
+  "url": "https://arxiv.org/pdf/2610.20519",
+  "n": 107
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-10",
+  "citation": "Wilcock et al. (2023), JASA Express Letters",
+  "url": "https://doi.org/10.1121/10.0017104",
+  "n": 108
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows uo-21",
+  "citation": "Yepes-Estrada et al. (2023), Earthquake Spectra (abstract only) and GEM exposure documentation",
+  "url": "https://doi.org/10.1177/87552930231194048",
+  "n": 109
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-17",
+  "citation": "Zhang et al. (2026), Science Advances",
+  "url": "https://doi.org/10.1126/sciadv.aec1433",
+  "n": 110
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows dim-35",
+  "citation": "Zhao, Lavrentiadis & Asimaki (2026), arXiv 2605.24284",
+  "url": "https://arxiv.org/pdf/2605.24284",
+  "n": 111
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-03",
+  "citation": "Zhu & Beroza (2019), Geophysical Journal International",
+  "url": "https://doi.org/10.1093/gji/ggy423",
+  "n": 112
+ },
+ {
+  "origin": "report",
+  "where": "report complexity/AI-evidence rows ai-07",
+  "citation": "Zhu et al. (2023), Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-023-43355-3",
+  "n": 113
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "STEAD",
+  "url": "https://github.com/smousavi05/STEAD",
+  "n": 114
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "INSTANCE",
+  "url": "https://seisbench.readthedocs.io/en/main/pages/data/benchmark_datasets.html",
+  "n": 115
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "ETHZ",
+  "url": "https://seisbench.readthedocs.io/en/main/pages/data/benchmark_datasets.html",
+  "n": 116
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "PNW-ML ComCat",
+  "url": "https://github.com/niyiyu/PNW-ML",
+  "n": 117
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "CEED",
+  "url": "https://seisbench.readthedocs.io/en/main/pages/data/benchmark_datasets.html",
+  "n": 118
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "SCEDC (SeisBench)",
+  "url": "https://seisbench.readthedocs.io/en/main/pages/data/benchmark_datasets.html",
+  "n": 119
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "CREW",
+  "url": "https://seisbench.readthedocs.io/en/main/pages/data/benchmark_datasets.html",
+  "n": 120
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "MLAAPDE",
+  "url": "https://www.usgs.gov/publications/mlaapde-a-machine-learning-dataset-determining-global-earthquake-source-parameters",
+  "n": 121
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "QuakeFlow DAS",
+  "url": "https://huggingface.co/datasets/AI4EPS/quakeflow_das",
+  "n": 122
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "DeepSubDAS",
+  "url": "https://doi.org/10.5281/zenodo.16014744",
+  "n": 123
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Stanford DAS earthquake detection",
+  "url": "https://zenodo.org/records/6344570",
+  "n": 124
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "DAS fin whale labeled",
+  "url": "https://zenodo.org/records/15008561",
+  "n": 125
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Hephaestus",
+  "url": "https://arxiv.org/abs/2204.09435",
+  "n": 126
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Major TOM Core-S1RTC",
+  "url": "https://huggingface.co/Major-TOM",
+  "n": 127
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Sen1Floods11",
+  "url": "https://github.com/cloudtostreet/Sen1Floods11",
+  "n": 128
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "BigEarthNet v2.0",
+  "url": "https://zenodo.org/records/10891137",
+  "n": 129
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "SEN12MS",
+  "url": "https://arxiv.org/abs/1906.07789",
+  "n": 130
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "SSL4EO-S12",
+  "url": "https://github.com/zhu-xlab/SSL4EO-S12",
+  "n": 131
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Major TOM Core-S2L2A",
+  "url": "https://huggingface.co/Major-TOM",
+  "n": 132
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "SatlasPretrain",
+  "url": "https://github.com/allenai/satlas/blob/main/SatlasPretrain.md",
+  "n": 133
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Prithvi-EO-2.0 pretraining",
+  "url": "https://arxiv.org/abs/2412.02732",
+  "n": 134
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "WeatherBench 2",
+  "url": "https://weatherbench2.readthedocs.io/en/latest/data-guide.html",
+  "n": 135
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "ClimSim high-res",
+  "url": "https://leap-stc.github.io/ClimSim/dataset.html",
+  "n": 136
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "ClimateBench",
+  "url": "https://doi.org/10.5281/zenodo.7064308",
+  "n": 137
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "CAMELS US",
+  "url": "https://zenodo.org/records/15529996",
+  "n": 138
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Caravan v1.6",
+  "url": "https://zenodo.org/records/15529786",
+  "n": 139
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "LamaH-CE",
+  "url": "https://zenodo.org/records/5153305",
+  "n": 140
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Samudra-OM4",
+  "url": "https://huggingface.co/datasets/M2LInES/Samudra-OM4",
+  "n": 141
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "OceanBench",
+  "url": "https://github.com/mercator-ocean/oceanbench",
+  "n": 142
+ },
+ {
+  "origin": "report",
+  "where": "report benchmarks",
+  "citation": "Major TOM Core-S2L1C",
+  "url": "https://huggingface.co/Major-TOM",
+  "n": 143
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "CyberShake Study 22.12, archived",
+  "url": "https://strike.scec.org/scecpedia/CyberShake_Study_22.12",
+  "n": 144
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "CyberShake Study 22.12, managed during run",
+  "url": "https://strike.scec.org/scecpedia/CyberShake_Study_22.12",
+  "n": 145
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "CyberShake Study 24.8, archived",
+  "url": "https://strike.scec.org/scecpedia/CyberShake_Study_24.8",
+  "n": 146
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "CyberShake Study 24.8, managed during run",
+  "url": "https://strike.scec.org/scecpedia/CyberShake_Study_24.8",
+  "n": 147
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "Syngine/Instaseis, one 2 s database",
+  "url": "https://se.copernicus.org/articles/6/701/2015/",
+  "n": 148
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "OpenFWI",
+  "url": "https://arxiv.org/abs/2111.02926",
+  "n": 149
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "HEMEW-3D",
+  "url": "https://github.com/lehmannfa/HEMEW3D",
+  "n": 150
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "EQGNS rupture GNN",
+  "url": "https://zenodo.org/records/17095311",
+  "n": 151
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "RuptureNet2D",
+  "url": "https://zenodo.org/records/15187742",
+  "n": 152
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "DrivAerNet++",
+  "url": "https://arxiv.org/abs/2406.09624",
+  "n": 153
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "The Well",
+  "url": "https://arxiv.org/abs/2412.00568",
+  "n": 154
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "PDEBench",
+  "url": "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/darus-2986",
+  "n": 155
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "BLASTNet 2.0",
+  "url": "https://papers.NeurIPS.cc/paper_files/paper/2023/hash/f458af2455b1e12608c2a16c308d663d-Abstract-Datasets_and_Benchmarks.html",
+  "n": 156
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "WaveBench",
+  "url": "https://zenodo.org/records/10629581",
+  "n": 157
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "AirfRANS",
+  "url": "https://airfrans.readthedocs.io/en/latest/notes/dataset.html",
+  "n": 158
+ },
+ {
+  "origin": "report",
+  "where": "report corpora",
+  "citation": "ClimSim high-res",
+  "url": "https://leap-stc.github.io/ClimSim/dataset.html",
+  "n": 159
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "NASA EOSDIS (Earthdata), incl. cloud copies",
+  "url": "https://www.earthdata.nasa.gov/about/data-metrics",
+  "n": 160
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "NASA Earth Science, deduplicated",
+  "url": "https://ntrs.nasa.gov/api/citations/20260001965/downloads/NASA%20SMD%20FY2024%20Science%20Data%20Repository%20Metrics.pdf",
+  "n": 161
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "ASF DAAC SAR archive",
+  "url": "https://www.isprs.org/news/announcements/details.aspx?ID=320",
+  "n": 162
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "NISAR expected volume",
+  "url": "https://www.gi.alaska.edu/news/uaf-satellite-facility-manage-massive-nasa-data-surge",
+  "n": 163
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "EarthScope seismic archive",
+  "url": "https://academic.oup.com/gji/article/243/1/ggaf322/8237470",
+  "n": 164
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "EarthScope geodetic archive (GAGE)",
+  "url": "https://nsf-gov-resources.nsf.gov/about/budget/fy2021/pdf/40e_fy2021.pdf",
+  "n": 165
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "USGS Landsat archive",
+  "url": "https://www.usgs.gov/landsat-missions/news/landsat-celebrates-major-open-data-milestone",
+  "n": 166
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "Copernicus Data Space Ecosystem (Sentinel)",
+  "url": "https://dataspace.copernicus.eu/news/2026-9-24-copernicus-data-space-ecosystem-cdse-releases-annual-report-2025",
+  "n": 167
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "NSF NCAR GDEX (former RDA)",
+  "url": "https://arc.ucar.edu/articles/915",
+  "n": 168
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "NOAA NCEI",
+  "url": "https://www.ncei.noaa.gov/news/NOAAArchive",
+  "n": 169
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "ECMWF MARS",
+  "url": "https://events.ecmwf.int/event/480/contributions/5160/attachments/3317/5542/mars%202025.pdf",
+  "n": 170
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "ECMWF ERA5 (raw, on MARS)",
+  "url": "https://confluence.ecmwf.int/spaces/CKB/pages/129135000/How+to+download+ERA5",
+  "n": 171
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "CMIP6 on ESGF, distinct",
+  "url": "https://gmd.copernicus.org/articles/19/8977/2026/",
+  "n": 172
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "OOI raw data",
+  "url": "https://oceanobservatories.org/2025/01/processing-an-ocean-of-data-ooi-insights-from-the-nsf-ci-compass-workshop/",
+  "n": 173
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "USGS NWIS / Water Data for the Nation",
+  "url": "https://www.usgs.gov/centers/ny-water/science/nwis-usgs-data-archive",
+  "n": 174
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "DAS raw data (no central archive)",
+  "url": "",
+  "n": 175
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "US seismic archives combined (EarthScope, NCEDC, SCEDC), as processed by Ni et al. 2025",
+  "url": "https://doi.org/10.26443/seismica.v4i2.1738",
+  "n": 176
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "NCEDC holdings",
+  "url": "https://ncedc.org/blog",
+  "n": 177
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "SCEDC open data set on AWS",
+  "url": "https://seismosoc.secure-platform.com/a/solicitations/9/sessiongallery/191/application/5424",
+  "n": 178
+ },
+ {
+  "origin": "report",
+  "where": "report archives",
+  "citation": "ERA5 total as stated by the ARCO-ERA5 project",
+  "url": "https://github.com/google-research/arco-era5",
+  "n": 179
+ },
+ {
+  "origin": "report",
+  "where": "report copies",
+  "citation": "ARCO-ERA5, 0.25 degree pressure and surface levels",
+  "url": "https://github.com/google-research/arco-era5",
+  "n": 180
+ },
+ {
+  "origin": "report",
+  "where": "report copies",
+  "citation": "ARCO-ERA5, 0.25 degree model levels",
+  "url": "https://github.com/google-research/arco-era5",
+  "n": 181
+ },
+ {
+  "origin": "report",
+  "where": "report copies",
+  "citation": "ARCO-ERA5, four native-grid stores",
+  "url": "https://github.com/google-research/arco-era5",
+  "n": 182
+ },
+ {
+  "origin": "report",
+  "where": "report copies",
+  "citation": "Pangeo CMIP6 on Google Cloud, AWS mirror",
+  "url": "https://speakerdeck.com/jbusecke/going-both-far-and-fast-as-a-community-climate-science-with-pangeo",
+  "n": 183
+ },
+ {
+  "origin": "report",
+  "where": "report copies",
+  "citation": "EarthScope, NCEDC and SCEDC read in cloud by Ni et al. 2025",
+  "url": "https://doi.org/10.26443/seismica.v4i2.1738",
+  "n": 184
+ },
+ {
+  "origin": "report",
+  "where": "report copies",
+  "citation": "Sentinel-2 L2A Cloud-Optimized GeoTIFFs on AWS",
+  "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+  "n": 185
+ },
+ {
+  "origin": "rubric",
+  "where": "T1 (STEAD) P1 paper",
+  "citation": "Mousavi, S. M., Sheng, Y., Zhu, W., Beroza, G. C. (2019). STanford EArthquake Dataset (STEAD): A Global Data Set of Seismic Signals for AI. IEEE Access 7, 179464-179476. doi:10.1109/ACCESS.2019.2947848. Read from the authors' copy ACCESS2947848.pdf in the STEAD repository.",
+  "url": "https://raw.githubusercontent.com/smousavi05/STEAD/master/ACCESS2947848.pdf",
+  "n": 186
+ },
+ {
+  "origin": "rubric",
+  "where": "T1 (STEAD) P2 paper",
+  "citation": "Mousavi, S. M., Ellsworth, W. L., Zhu, W., Chuang, L. Y., Beroza, G. C. (2020). Earthquake transformer. Nature Communications 11, 3952.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7415159/",
+  "n": 187
+ },
+ {
+  "origin": "rubric",
+  "where": "T1 (STEAD) O4 landing_page",
+  "citation": "IEEE Xplore page and publisher PDF for doi:10.1109/ACCESS.2019.2947848; Crossref record",
+  "url": "https://ieeexplore.ieee.org/document/8871127/",
+  "n": 188
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) P1 paper",
+  "citation": "Zhu, W., Biondi, E., Li, J., Yin, J., Ross, Z. E., Zhan, Z. (2023). Seismic arrival-time picking on distributed acoustic sensing data using semi-supervised learning. Nature Communications 14, 8192",
+  "url": "https://www.nature.com/articles/s41467-023-43355-3",
+  "n": 189
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) P2 preprint",
+  "citation": "Zhu et al., Seismic Arrival-time Picking on Distributed Acoustic Sensing Data using Semi-supervised Learning, arXiv:2302.08747",
+  "url": "https://arxiv.org/abs/2302.08747",
+  "n": 190
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) O1 supplement",
+  "citation": "Zhu et al. 2023, Nature Communications 14:8192, Supplementary Information (41467_2023_43355_MOESM1_ESM.pdf)",
+  "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-43355-3/MediaObjects/41467_2023_43355_MOESM1_ESM.pdf",
+  "n": 191
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) L1 landing_page",
+  "citation": "Hugging Face dataset page AI4EPS/quakeflow_das and its DOI 10.57967/hf/0962 (via HF API)",
+  "url": "https://huggingface.co/api/datasets/AI4EPS/quakeflow_das",
+  "n": 192
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) O3 landing_page",
+  "citation": "McGuire et al., Arcata, California, DAS experiment: 2022 M6.4 Ferndale Aftershock Sequence (ver. 3.0, February 2026), USGS data release, doi:10.5066/P1V7CKGA",
+  "url": "https://www.sciencebase.gov/catalog/item/65c6bd1ed34ef4b119cb2a80?format=json",
+  "n": 193
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) O4 landing_page",
+  "citation": "Spring 2022 Arcata to Eureka California, DAS experiment, USGS data release, doi:10.5066/P9NYAT5Z",
+  "url": "https://www.sciencebase.gov/catalog/item/62fd776fd34e3a444286cd54",
+  "n": 194
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) O6 paper",
+  "citation": "Romanowicz et al. 2023, SeaFOAM: A Year-Long DAS Deployment in Monterey Bay, California, Seismological Research Letters 94(5):2348-2359, doi:10.1785/0220230047",
+  "url": "https://doi.org/10.1785/0220230047",
+  "n": 195
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) O7 paper",
+  "citation": "McGuire et al. 2025, The GorDAS DAS Experiment Above the Cascadia Locked Zone and Subducted Gorda Slab, Seismological Research Letters 96(4):2489-2503, doi:10.1785/0220240415",
+  "url": "https://doi.org/10.1785/0220240415",
+  "n": 196
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) O8 paper",
+  "citation": "Zhu et al. 2023, PMC copy PMC10713581",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713581/",
+  "n": 197
+ },
+ {
+  "origin": "rubric",
+  "where": "T6 (QuakeFlow DAS) c-zenodo-eqnet-2023 other",
+  "citation": "This is the paper-pinned code snapshot cited in P1 Code availability, Zenodo doi:10.5281/zenodo.10043122 (https://zenodo.org/records/10043122, 2023-10-26), and it gives each augmentation the P1 Methods sentence names with its probability or factor; current EQNet main (F7, lines 733-783) has different values (stack_noise 0.5, masking 0.2), so cite the Zenodo snapshot, not F7.",
+  "url": "",
+  "n": 198
+ },
+ {
+  "origin": "rubric",
+  "where": "T2 (WeatherBench 2 (ERA5)) P1 preprint",
+  "citation": "Rasp S., Hoyer S., Merose A., et al. (2023/2024), WeatherBench 2: A benchmark for the next generation of data-driven global weather models, arXiv:2308.15560 v2 (includes Supplement, Figs. S1-S10)",
+  "url": "https://arxiv.org/pdf/2308.15560v2",
+  "n": 199
+ },
+ {
+  "origin": "rubric",
+  "where": "T2 (WeatherBench 2 (ERA5)) P2 paper",
+  "citation": "Rasp S. et al. (2024), WeatherBench 2, JAMES 16(6), e2023MS004019, doi:10.1029/2023MS004019",
+  "url": "https://doi.org/10.1029/2023MS004019",
+  "n": 200
+ },
+ {
+  "origin": "rubric",
+  "where": "T2 (WeatherBench 2 (ERA5)) O1 other",
+  "citation": "Copernicus CDS catalogue: ERA5 pressure levels (doi:10.24381/cds.bd0915c6) and single levels (doi:10.24381/cds.adbb2d47)",
+  "url": "https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-era5-pressure-levels",
+  "n": 201
+ },
+ {
+  "origin": "rubric",
+  "where": "T2 (WeatherBench 2 (ERA5)) O2 other",
+  "citation": "Hersbach H. et al. (2020), The ERA5 global reanalysis, QJRMS 146, 1999-2049, doi:10.1002/qj.3803",
+  "url": "https://doi.org/10.1002/qj.3803",
+  "n": 202
+ },
+ {
+  "origin": "rubric",
+  "where": "T7 (AQ-Bench) P1 paper",
+  "citation": "Betancourt, C., Stomberg, T., Roscher, R., Schultz, M. G., Stadtler, S. (2021). AQ-Bench: a benchmark dataset for machine learning on global air quality metrics. Earth Syst. Sci. Data 13, 3013-3033, doi:10.5194/essd-13-3013-2021",
+  "url": "https://essd.copernicus.org/articles/13/3013/2021/essd-13-3013-2021.pdf",
+  "n": 203
+ },
+ {
+  "origin": "rubric",
+  "where": "T7 (AQ-Bench) P2 preprint",
+  "citation": "Betancourt et al. (2020). AQ-Bench: a benchmark dataset for machine learning on global air quality metrics. ESSD Discussions, essd-2020-380 (preprint manuscript)",
+  "url": "https://essd.copernicus.org/preprints/essd-2020-380/essd-2020-380.pdf",
+  "n": 204
+ },
+ {
+  "origin": "rubric",
+  "where": "T7 (AQ-Bench) L1 landing_page",
+  "citation": "Betancourt, C., Stomberg, T., Stadtler, S., Roscher, R., Schultz, M. G. (2020). AQ-Bench [data set]. B2SHARE (EUDAT), record xp9ww-efm51, DOI 10.23728/b2share.30d42b5a87344e82855a486bf2123e9f",
+  "url": "https://b2share.eudat.eu/api/records/xp9ww-efm51",
+  "n": 205
+ },
+ {
+  "origin": "rubric",
+  "where": "T7 (AQ-Bench) O2 other",
+  "citation": "Schultz, M. G. et al. (2017). Tropospheric Ozone Assessment Report: Database and metrics data of global surface ozone observations. Elementa 5:58, doi:10.1525/elementa.244",
+  "url": "https://doi.org/10.1525/elementa.244",
+  "n": 206
+ },
+ {
+  "origin": "rubric",
+  "where": "T7 (AQ-Bench) O3 paper",
+  "citation": "Betancourt, C. et al. (2022). Global, high-resolution mapping of tropospheric ozone: explainable machine learning and impact of uncertainties. Geosci. Model Dev. 15, 4331-4354",
+  "url": "https://gmd.copernicus.org/articles/15/4331/2022/",
+  "n": 207
+ },
+ {
+  "origin": "rubric",
+  "where": "T7 (AQ-Bench) O4 paper",
+  "citation": "Stadtler, S. et al. (2022). Explainable machine learning reveals capabilities, redundancy, and limitations of a geospatial air quality benchmark dataset. Mach. Learn. Knowl. Extr. 4(1), 8",
+  "url": "https://www.mdpi.com/2504-4990/4/1/8",
+  "n": 208
+ },
+ {
+  "origin": "rubric",
+  "where": "T3 (Sen1Floods11) P1 paper",
+  "citation": "Bonafilia, D., Tellman, B., Anderson, T., Issenberg, E. (2020). Sen1Floods11: a georeferenced dataset to train and test deep learning flood algorithms for Sentinel-1. CVPR Workshops (CVF open-access copy).",
+  "url": "https://openaccess.thecvf.com/content_CVPRW_2020/papers/w11/Bonafilia_Sen1Floods11_A_Georeferenced_Dataset_to_Train_and_Test_Deep_Learning_CVPRW_2020_paper.pdf",
+  "n": 209
+ },
+ {
+  "origin": "rubric",
+  "where": "T3 (Sen1Floods11) P2 paper",
+  "citation": "Same paper, IEEE Xplore version of record, doi:10.1109/CVPRW50498.2020.00113 (document 9150760)",
+  "url": "https://ieeexplore.ieee.org/document/9150760/",
+  "n": 210
+ },
+ {
+  "origin": "rubric",
+  "where": "T4 (Caravan) P1 paper",
+  "citation": "Kratzert, F., et al. (2023). Caravan - A global community dataset for large-sample hydrology. Scientific Data 10:61",
+  "url": "https://www.nature.com/articles/s41597-023-01975-w",
+  "n": 211
+ },
+ {
+  "origin": "rubric",
+  "where": "T4 (Caravan) P2 preprint",
+  "citation": "Kratzert et al. (2022). Caravan - A global community dataset for large-sample hydrology. EarthArXiv preprint",
+  "url": "https://doi.org/10.31223/X50S70",
+  "n": 212
+ },
+ {
+  "origin": "rubric",
+  "where": "T4 (Caravan) L1 landing_page",
+  "citation": "Kratzert et al. Caravan, Zenodo, netCDF version (concept DOI 10.5281/zenodo.6522634; latest 10.5281/zenodo.15529786)",
+  "url": "https://zenodo.org/api/records/6522634",
+  "n": 213
+ },
+ {
+  "origin": "rubric",
+  "where": "T4 (Caravan) O1 preprint",
+  "citation": "Caravan MultiMet, arXiv 2411.09459",
+  "url": "https://arxiv.org/abs/2411.09459",
+  "n": 214
+ },
+ {
+  "origin": "rubric",
+  "where": "T5 (OceanBench) P1 paper",
+  "citation": "Johnson, J. E., Febvre, Q., Gorbunova, A., Metref, S., Ballarotta, M., Le Sommer, J., Fablet, R. (2023). OceanBench: The Sea Surface Height Edition. NeurIPS 36, Datasets and Benchmarks Track. Main paper incl. checklist.",
+  "url": "https://proceedings.nips.cc/paper_files/paper/2023/file/f6ccbf94fa57c2ae372ece91b537574d-Paper-Datasets_and_Benchmarks.pdf",
+  "n": 215
+ },
+ {
+  "origin": "rubric",
+  "where": "T5 (OceanBench) P2 supplement",
+  "citation": "Johnson, Febvre et al. (2023). OceanBench: The Sea Surface Height Edition - Supplementary Material. NeurIPS 2023 Datasets and Benchmarks.",
+  "url": "https://proceedings.nips.cc/paper_files/paper/2023/file/f6ccbf94fa57c2ae372ece91b537574d-Supplemental-Datasets_and_Benchmarks.pdf",
+  "n": 216
+ },
+ {
+  "origin": "rubric",
+  "where": "T5 (OceanBench) P3 preprint",
+  "citation": "Johnson, Febvre et al. (2023). OceanBench: The Sea Surface Height Edition. arXiv:2309.15599v1.",
+  "url": "https://arxiv.org/pdf/2309.15599v1",
+  "n": 217
+ },
+ {
+  "origin": "rubric",
+  "where": "T5 (OceanBench) L1 landing_page",
+  "citation": "AVISO+, 2020a_SSH_mapping_NATL60 product page (DOI 10.24400/527896/a01-2020.002).",
+  "url": "https://www.aviso.altimetry.fr/en/data/products/ocean-data-challenges/2020a-ssh-mapping-natl60.html",
+  "n": 218
+ },
+ {
+  "origin": "rubric",
+  "where": "T5 (OceanBench) L2 landing_page",
+  "citation": "AVISO+, 2021a_SSH_mapping_OSE product page (DOI 10.24400/527896/a01-2021.005).",
+  "url": "https://www.aviso.altimetry.fr/en/data/products/ocean-data-challenges/2021a-ssh-mapping-ose.html",
+  "n": 219
+ },
+ {
+  "origin": "rubric",
+  "where": "T8 (GeoPlant (GeoLifeCLEF 2024)) P1 paper",
+  "citation": "Picek L., Botella C., Servajean M., Leblanc C., Palard R., Larcher T., Deneu B., Marcos D., Bonnet P., Joly A. (2024). GeoPlant: Spatial Plant Species Prediction Dataset. arXiv:2408.13928v2 [cs.CV]",
+  "url": "https://arxiv.org/pdf/2408.13928v2",
+  "n": 220
+ },
+ {
+  "origin": "rubric",
+  "where": "T8 (GeoPlant (GeoLifeCLEF 2024)) P2 paper",
+  "citation": "Picek L. et al. (2024). GeoPlant: Spatial Plant Species Prediction Dataset. NeurIPS 37 Datasets and Benchmarks Track",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/e4e7de47202bda8133dd3e8b46205cf2-Paper-Datasets_and_Benchmarks_Track.pdf",
+  "n": 221
+ },
+ {
+  "origin": "rubric",
+  "where": "T8 (GeoPlant (GeoLifeCLEF 2024)) O1 paper",
+  "citation": "Picek L. et al. (2024). Overview of GeoLifeCLEF 2024. CEUR-WS Vol-3740, paper-186",
+  "url": "https://ceur-ws.org/Vol-3740/paper-186.pdf",
+  "n": 222
+ },
+ {
+  "origin": "rubric",
+  "where": "T8 (GeoPlant (GeoLifeCLEF 2024)) O2 paper",
+  "citation": "Picek L. et al. (2025). Overview of GeoLifeCLEF 2025. CEUR-WS Vol-4038, paper_234",
+  "url": "https://ceur-ws.org/Vol-4038/paper_234.pdf",
+  "n": 223
+ },
+ {
+  "origin": "rubric",
+  "where": "T8 (GeoPlant (GeoLifeCLEF 2024)) O3 other",
+  "citation": "GBIF occurrence download 10.15468/dl.4ysfh4",
+  "url": "https://api.gbif.org/v1/occurrence/download/10.15468/dl.4ysfh4",
+  "n": 224
+ },
+ {
+  "origin": "rubric",
+  "where": "T8 (GeoPlant (GeoLifeCLEF 2024)) O4 other",
+  "citation": "GBIF occurrence download 10.15468/dl.8wvzqf",
+  "url": "https://api.gbif.org/v1/occurrence/download/10.15468/dl.8wvzqf",
+  "n": 225
+ },
+ {
+  "origin": "rubric",
+  "where": "T8 (GeoPlant (GeoLifeCLEF 2024)) O5 landing_page",
+  "citation": "EVA project selection #196 MAMBO, DOI 10.58060/qe37-tk48",
+  "url": "https://euroveg.org/eva-database/project-selection/29",
+  "n": 226
+ },
+ {
+  "origin": "rubric",
+  "where": "S01 (WaveBench (Liu, Lara Benitez, Faucher, K) P1 paper",
+  "citation": "Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic (2024). WaveBench: Benchmarking Data-driven Solvers for Linear Wave Propagation PDEs. Transactions on Machine Learning Research (02/2024). Author-deposited copy HAL hal-04503454v1",
+  "url": "https://hal.science/hal-04503454/document",
+  "n": 227
+ },
+ {
+  "origin": "rubric",
+  "where": "S01 (WaveBench (Liu, Lara Benitez, Faucher, K) P2 paper",
+  "citation": "Same paper, OpenReview forum and PDF, id 6wpInwnzs8 (TMLR venue copy)",
+  "url": "https://openreview.net/pdf?id=6wpInwnzs8",
+  "n": 228
+ },
+ {
+  "origin": "rubric",
+  "where": "S01 (WaveBench (Liu, Lara Benitez, Faucher, K) O1 documentation_site",
+  "citation": "hawen website and repository (Faucher; JOSS 10.21105/joss.02699), solver for the time-harmonic sets",
+  "url": "https://ffaucher.gitlab.io/hawen-website/",
+  "n": 229
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) P1 paper",
+  "citation": "Elrefaie M., Morar F., Dai A., Ahmed F. (2024). DrivAerNet++: A Large-Scale Multimodal Car Dataset with Computational Fluid Dynamics Simulations and Deep Learning Benchmarks. NeurIPS 37, Datasets and Benchmarks Track, pp. 499-536. DOI 10.52202/079017-0016",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/013cf29a9e68e4411d0593040a8a1eb3-Paper-Datasets_and_Benchmarks_Track.pdf",
+  "n": 230
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) P2 preprint",
+  "citation": "Elrefaie et al., arXiv:2406.09624v2 [cs.LG], 13 Feb 2025 (v1 13 Jun 2024)",
+  "url": "https://arxiv.org/pdf/2406.09624v2",
+  "n": 231
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L2 landing_page",
+  "citation": "DrivAerNet++: CFD, Harvard Dataverse, doi:10.7910/DVN/EEYHUA",
+  "url": "https://doi.org/10.7910/DVN/EEYHUA",
+  "n": 232
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L3 landing_page",
+  "citation": "DrivAerNet++: 3D Meshes, Harvard Dataverse, doi:10.7910/DVN/OYU2FG",
+  "url": "https://doi.org/10.7910/DVN/OYU2FG",
+  "n": 233
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L4 landing_page",
+  "citation": "DrivAerNet++: Pressure, Harvard Dataverse, doi:10.7910/DVN/K7PWNJ",
+  "url": "https://doi.org/10.7910/DVN/K7PWNJ",
+  "n": 234
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L5 landing_page",
+  "citation": "DrivAerNet++: Wall Shear Stress, Harvard Dataverse, doi:10.7910/DVN/PCZYL4",
+  "url": "https://doi.org/10.7910/DVN/PCZYL4",
+  "n": 235
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L6 landing_page",
+  "citation": "DrivAerNet++: Annotations, Harvard Dataverse, doi:10.7910/DVN/CAWRXI",
+  "url": "https://doi.org/10.7910/DVN/CAWRXI",
+  "n": 236
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L7 landing_page",
+  "citation": "DrivAerNet++: Sketches, Harvard Dataverse, doi:10.7910/DVN/JRHNAX",
+  "url": "https://doi.org/10.7910/DVN/JRHNAX",
+  "n": 237
+ },
+ {
+  "origin": "rubric",
+  "where": "S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L8 landing_page",
+  "citation": "DrivAerNet++: Renderings, Harvard Dataverse, doi:10.7910/DVN/XKW8WI",
+  "url": "https://doi.org/10.7910/DVN/XKW8WI",
+  "n": 238
+ },
+ {
+  "origin": "rubric",
+  "where": "S03 (BubbleML (Hassan et al., NeurIPS 2023 Da) P1 paper",
+  "citation": "Hassan, Feeney, Dhruv, Kim, Suh, Ryu, Won, Chandramowlishwaran (2023). BubbleML: A Multiphase Multiphysics Dataset and Benchmarks for Machine Learning. NeurIPS 36, Datasets and Benchmarks Track. DOI 10.52202/075280-0021",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/01726ae05d72ddba3ac784a5944fa1ef-Paper-Datasets_and_Benchmarks.pdf",
+  "n": 239
+ },
+ {
+  "origin": "rubric",
+  "where": "S03 (BubbleML (Hassan et al., NeurIPS 2023 Da) P2 preprint",
+  "citation": "Hassan et al. (2023). BubbleML: A Multi-Physics Dataset and Benchmarks for Machine Learning. arXiv:2307.14623v2",
+  "url": "https://arxiv.org/pdf/2307.14623v2",
+  "n": 240
+ },
+ {
+  "origin": "rubric",
+  "where": "S03 (BubbleML (Hassan et al., NeurIPS 2023 Da) D1 supplement",
+  "citation": "Hassan et al. (2023). BubbleML Datasheet (Appendix F), NeurIPS 2023 Supplemental",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/01726ae05d72ddba3ac784a5944fa1ef-Supplemental-Datasets_and_Benchmarks.pdf",
+  "n": 241
+ },
+ {
+  "origin": "rubric",
+  "where": "S03 (BubbleML (Hassan et al., NeurIPS 2023 Da) O1 landing_page",
+  "citation": "Zenodo record: BubbleML (concept DOI 10.5281/zenodo.8039786)",
+  "url": "https://zenodo.org/api/records/8039786",
+  "n": 242
+ },
+ {
+  "origin": "rubric",
+  "where": "S04 (PDEArena (Gupta and Brandstetter, arXiv ) P1 preprint",
+  "citation": "Gupta, J. K. and Brandstetter, J. (2022). Towards Multi-spatiotemporal-scale Generalized PDE Modeling. arXiv 2209.15616v2",
+  "url": "https://arxiv.org/pdf/2209.15616v2",
+  "n": 243
+ },
+ {
+  "origin": "rubric",
+  "where": "S04 (PDEArena (Gupta and Brandstetter, arXiv ) P2 paper",
+  "citation": "Gupta, J. K. and Brandstetter, J. (2023). Towards Multi-spatiotemporal-scale Generalized PDE Modeling. Transactions on Machine Learning Research (OpenReview forum dPSTDbGtBY)",
+  "url": "https://openreview.net/forum?id=dPSTDbGtBY",
+  "n": 244
+ },
+ {
+  "origin": "rubric",
+  "where": "S04 (PDEArena (Gupta and Brandstetter, arXiv ) P3 paper",
+  "citation": "Brandstetter, J., van den Berg, R., Welling, M. and Gupta, J. K. (2022/2023). Clifford Neural Layers for PDE Modeling. arXiv 2209.04934v2",
+  "url": "https://arxiv.org/pdf/2209.04934v2",
+  "n": 245
+ },
+ {
+  "origin": "rubric",
+  "where": "S04 (PDEArena (Gupta and Brandstetter, arXiv ) O1 other",
+  "citation": "OpenAlex work W4300980636 (venue record for the PDEArena paper)",
+  "url": "https://api.openalex.org/works/doi:10.48550/arxiv.2209.15616",
+  "n": 246
+ },
+ {
+  "origin": "rubric",
+  "where": "S05 (AirfRANS (Bonnet et al., NeurIPS 2022 Da) P1 preprint",
+  "citation": "Bonnet, F., Mazari, J. A., Cinnella, P., Gallinari, P. (2022/2023). AirfRANS: High Fidelity Computational Fluid Dynamics Dataset for Approximating Reynolds-Averaged Navier-Stokes Solutions. arXiv:2212.07564v3 (journal_ref: NeurIPS 2022 Datasets and Benchmarks Track)",
+  "url": "https://arxiv.org/pdf/2212.07564v3",
+  "n": 247
+ },
+ {
+  "origin": "rubric",
+  "where": "S05 (AirfRANS (Bonnet et al., NeurIPS 2022 Da) P2 paper",
+  "citation": "Bonnet et al. (2022). AirfRANS. Advances in Neural Information Processing Systems 35, Datasets and Benchmarks Track (proceedings version)",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/94ab7b23a345f93333eac8748a66c763-Paper-Datasets_and_Benchmarks.pdf",
+  "n": 248
+ },
+ {
+  "origin": "rubric",
+  "where": "S05 (AirfRANS (Bonnet et al., NeurIPS 2022 Da) P3 supplement",
+  "citation": "Bonnet et al. (2022). AirfRANS, NeurIPS 2022 Datasets and Benchmarks supplemental material",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/94ab7b23a345f93333eac8748a66c763-Supplemental-Datasets_and_Benchmarks.pdf",
+  "n": 249
+ },
+ {
+  "origin": "rubric",
+  "where": "S06 (CFDBench (Luo, Chen, Zhang; arXiv 2310.0) P1 preprint",
+  "citation": "Luo Y., Chen Y., Zhang Z. (2024). CFDBench: A Large-Scale Benchmark for Machine Learning Methods in Fluid Dynamics. arXiv:2310.05963v2 [cs.LG]",
+  "url": "https://arxiv.org/pdf/2310.05963v2",
+  "n": 250
+ },
+ {
+  "origin": "rubric",
+  "where": "S06 (CFDBench (Luo, Chen, Zhang; arXiv 2310.0) P2 preprint",
+  "citation": "Luo Y., Chen Y., Zhang Z. (2023). CFDBench: A Comprehensive Benchmark for Machine Learning Methods in Fluid Dynamics. Preprints.org 202309.1550 v1, doi:10.20944/preprints202309.1550.v1",
+  "url": "https://www.preprints.org/manuscript/202309.1550/v1",
+  "n": 251
+ },
+ {
+  "origin": "rubric",
+  "where": "S07 (LagrangeBench Datasets (Toshev et al., N) P1 paper",
+  "citation": "Toshev, A. P., Galletti, G., Fritz, F., Adami, S., Adams, N. A. (2023). LagrangeBench: A Lagrangian Fluid Mechanics Benchmarking Suite. NeurIPS 2023 Datasets and Benchmarks Track, doi 10.52202/075280-2830",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/ccac3b120c7dc86d45f56830732b62be-Paper-Datasets_and_Benchmarks.pdf",
+  "n": 252
+ },
+ {
+  "origin": "rubric",
+  "where": "S07 (LagrangeBench Datasets (Toshev et al., N) P2 preprint",
+  "citation": "Toshev et al. (2023). LagrangeBench. arXiv:2309.16342v2",
+  "url": "https://arxiv.org/pdf/2309.16342v2",
+  "n": 253
+ },
+ {
+  "origin": "rubric",
+  "where": "S07 (LagrangeBench Datasets (Toshev et al., N) P3 supplement",
+  "citation": "NeurIPS 2023 Supplemental zip for LagrangeBench (code snapshot lagrangebench-0.0.2)",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/ccac3b120c7dc86d45f56830732b62be-Supplemental-Datasets_and_Benchmarks.zip",
+  "n": 254
+ },
+ {
+  "origin": "rubric",
+  "where": "S07 (LagrangeBench Datasets (Toshev et al., N) L1 landing_page",
+  "citation": "Toshev, A. P., Adams, N. A. LagrangeBench Datasets, Zenodo record 10491868, doi 10.5281/zenodo.10491868",
+  "url": "https://zenodo.org/records/10491868",
+  "n": 255
+ },
+ {
+  "origin": "rubric",
+  "where": "S07 (LagrangeBench Datasets (Toshev et al., N) O2 preprint",
+  "citation": "Toshev, A. P., et al. (2024). JAX-SPH. arXiv:2403.04750",
+  "url": "https://arxiv.org/abs/2403.04750",
+  "n": 256
+ },
+ {
+  "origin": "rubric",
+  "where": "S08 (Geo-INQUIRE Simulation Data Lake (SDL, h) L1 landing_page",
+  "citation": "Simulation Data Lake (CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC', JSON version record (Madden, Ulrich, Christadler, Gabriel), doi:10.82554/sdl-266.264",
+  "url": "https://sdl.hpc.cineca.it/api/experiments/266/versions/1.0.0?format=application/json",
+  "n": 257
+ },
+ {
+  "origin": "rubric",
+  "where": "S08 (Geo-INQUIRE Simulation Data Lake (SDL, h) O1 other",
+  "citation": "DataCite metadata for doi:10.82554/sdl-266.264 (publisher 'Simulation Data Lake')",
+  "url": "https://doi.org/10.82554/sdl-266.264",
+  "n": 258
+ },
+ {
+  "origin": "rubric",
+  "where": "S08 (Geo-INQUIRE Simulation Data Lake (SDL, h) P1 paper",
+  "citation": "Madden, E., Christadler, I., Ulrich, T., and Gabriel, A.-A. (2026). Earthquake rupture models with very high spatial and temporal resolution: Data management and insight into co-seismic stress evolution. EGU General Assembly 2026, EGU26-12706",
+  "url": "https://meetingorganizer.copernicus.org/EGU26/EGU26-12706.html",
+  "n": 259
+ },
+ {
+  "origin": "rubric",
+  "where": "S09 (CyberShake Study 22.12 data products (LF) P1 paper",
+  "citation": "Callaghan, Maechling, Silva, Su, Milner, Graves, Olsen, Cui, Vahi, Kottke, Goulet, Deelman, Jordan and Ben-Zion (2024). Using open-science workflow tools to produce SCEC CyberShake physics-based probabilistic seismic hazard models. Frontiers in High Performance Computing 2:1360720. doi:10.3389/fhpcp.2024.1360720",
+  "url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2024.1360720/full",
+  "n": 260
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) P1 paper",
+  "citation": "Lehmann, F., Gatti, F., Bertin, M., Clouteau, D. (2024). Synthetic ground motions in heterogeneous geologies from various sources: the HEMEWS-3D database. Earth Syst. Sci. Data 16, 3949-3972, doi:10.5194/essd-16-3949-2024",
+  "url": "https://essd.copernicus.org/articles/16/3949/2024/",
+  "n": 261
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) P2 preprint",
+  "citation": "Lehmann et al. (2024), ESSD Discussions essd-2023-470, interactive discussion",
+  "url": "https://essd.copernicus.org/articles/16/3949/2024/essd-16-3949-2024-discussion.html",
+  "n": 262
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) P3 preprint",
+  "citation": "Lehmann, F., Gatti, F., Clouteau, D. MIFNO for source-dependent 3D elastodynamics, arXiv:2404.10115; J. Comput. Phys. (2025), doi:10.1016/j.jcp.2025.113813",
+  "url": "https://arxiv.org/abs/2404.10115",
+  "n": 263
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) P4 paper",
+  "citation": "Lehmann et al. (2024). 3D elastic wave propagation with a Factorized Fourier Neural Operator. CMAME 420, 116718, doi:10.1016/j.cma.2023.116718",
+  "url": "https://doi.org/10.1016/j.cma.2023.116718",
+  "n": 264
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) L1 landing_page",
+  "citation": "Lehmann, F. HEMEW^S-3D, Recherche Data Gouv, doi:10.57745/LAI6YU; Dataverse versions API",
+  "url": "https://entrepot.recherche.data.gouv.fr/api/datasets/:persistentId/versions?persistentId=doi:10.57745/LAI6YU",
+  "n": 265
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) L2 landing_page",
+  "citation": "Recherche Data Gouv dataset page for doi:10.57745/LAI6YU",
+  "url": "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/LAI6YU",
+  "n": 266
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) D1 data_card",
+  "citation": "Dataverse dsDescription, doi:10.57745/LAI6YU v2.3",
+  "url": "https://entrepot.recherche.data.gouv.fr/api/datasets/:persistentId/versions?persistentId=doi:10.57745/LAI6YU",
+  "n": 267
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) O1 other",
+  "citation": "lehmannfa/HEMEW3D v1.0, Zenodo, doi:10.5281/zenodo.13625608",
+  "url": "https://zenodo.org/api/records/13625608",
+  "n": 268
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) O3 paper",
+  "citation": "ESSD 16, 3949-3972 (2024) typeset PDF",
+  "url": "https://essd.copernicus.org/articles/16/3949/2024/essd-16-3949-2024.pdf",
+  "n": 269
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) a-1 preprint",
+  "citation": "Lehmann, F., Gatti, F., Clouteau, D. Multiple-Input Fourier Neural Operator (MIFNO) for source-dependent 3D elastodynamics, arXiv:2404.10115v2, full-text HTML",
+  "url": "https://arxiv.org/html/2404.10115",
+  "n": 270
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) r-2 preprint",
+  "citation": "Lehmann, F., Gatti, F., Clouteau, D. MIFNO for source-dependent 3D elastodynamics, arXiv:2404.10115, HTML full text",
+  "url": "https://arxiv.org/html/2404.10115",
+  "n": 271
+ },
+ {
+  "origin": "rubric",
+  "where": "S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) l-1 preprint",
+  "citation": "Lehmann, F., Gatti, F., Clouteau, D. Multiple-Input Fourier Neural Operator (MIFNO) for source-dependent 3D elastodynamics, arXiv:2404.10115v2 (full HTML text); published J. Comput. Phys. 2025",
+  "url": "https://arxiv.org/html/2404.10115",
+  "n": 272
+ },
+ {
+  "origin": "rubric",
+  "where": "S11 (EQGNS: source code and dataset for 'Eart) P1 paper",
+  "citation": "Liu, D. and Becker, T. W. (2025). Earthquake Rupture Dynamics From Graph Neural Networks. JGR Solid Earth 130(12), e2025JB031981",
+  "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025JB031981",
+  "n": 273
+ },
+ {
+  "origin": "rubric",
+  "where": "S11 (EQGNS: source code and dataset for 'Eart) P2 preprint",
+  "citation": "Liu, D. and Becker, T. W. Earthquake rupture dynamics from Graph Neural Networks, ESS Open Archive, doi:10.22541/essoar.174756219.90581027 (v1-v3)",
+  "url": "https://essopenarchive.org/doi/pdf/10.22541/essoar.174756219.90581027/v2",
+  "n": 274
+ },
+ {
+  "origin": "rubric",
+  "where": "S11 (EQGNS: source code and dataset for 'Eart) O2 paper",
+  "citation": "Kumar, K. and Vantassel, J. (2023). GNS: A generalizable Graph Neural Network-based simulator for particulate and fluid modeling. JOSS 8(88), 5025",
+  "url": "https://doi.org/10.21105/joss.05025",
+  "n": 275
+ },
+ {
+  "origin": "rubric",
+  "where": "S11 (EQGNS: source code and dataset for 'Eart) a-1 paper",
+  "citation": "Liu, D. and Becker, T. W. (2025). Earthquake Rupture Dynamics From Graph Neural Networks. JGR Solid Earth 130, e2025JB031981 (text extracted from the published PDF)",
+  "url": "https://doi.org/10.1029/2025JB031981",
+  "n": 276
+ },
+ {
+  "origin": "rubric",
+  "where": "S12 (ClimateBench v1.0) P1 paper",
+  "citation": "Watson-Parris, D., Rao, Y., Olivi\u00e9, D., Seland, \u00d8., et al. (2022). ClimateBench v1.0: A Benchmark for Data-Driven Climate Projections. JAMES, 14(10), e2021MS002954. doi:10.1029/2021MS002954",
+  "url": "https://ora.ox.ac.uk/objects/uuid:ddee9e44-80d5-439d-83f8-69839dedcc8c/files/r1r66j184z",
+  "n": 277
+ },
+ {
+  "origin": "rubric",
+  "where": "S12 (ClimateBench v1.0) P2 paper",
+  "citation": "Watson-Parris et al. (2022) ClimateBench v1.0, author accepted manuscript, UEA eprint 87693",
+  "url": "https://ueaeprints.uea.ac.uk/id/eprint/87693/1/WatsonParris_etal_2022_ClimateBench_AAM.pdf",
+  "n": 278
+ },
+ {
+  "origin": "rubric",
+  "where": "S12 (ClimateBench v1.0) L1 landing_page",
+  "citation": "Watson-Parris, D. ClimateBench (data), Zenodo record 7064308 (v1.0.0 of concept DOI 10.5281/zenodo.5196512)",
+  "url": "https://zenodo.org/api/records/7064308",
+  "n": 279
+ },
+ {
+  "origin": "rubric",
+  "where": "S12 (ClimateBench v1.0) O2 landing_page",
+  "citation": "duncanwp/ClimateBench: v1.0.0, software release on Zenodo, doi:10.5281/zenodo.7064302",
+  "url": "https://zenodo.org/api/records/7064302",
+  "n": 280
+ },
+ {
+  "origin": "rubric",
+  "where": "S13 (ClimateSet (core dataset; Hugging Face r) P1 paper",
+  "citation": "Kaltenborn, J., Lange, C., Ramesh, V., Brouillard, P., Gurwicz, Y., Nagda, C., Runge, J., Nowack, P., Rolnick, D. (2023). ClimateSet: A Large-Scale Climate Model Dataset for Machine Learning. Advances in Neural Information Processing Systems 36 (NeurIPS 2023 Datasets and Benchmarks track), pp. 21757-21792",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/44a6769fe6c695f8dfb347c649f7c9f0-Paper-Datasets_and_Benchmarks.pdf",
+  "n": 281
+ },
+ {
+  "origin": "rubric",
+  "where": "S13 (ClimateSet (core dataset; Hugging Face r) P2 preprint",
+  "citation": "Kaltenborn et al. (2023). ClimateSet: A Large-Scale Climate Model Dataset for Machine Learning. arXiv:2311.03721v1",
+  "url": "https://arxiv.org/abs/2311.03721",
+  "n": 282
+ },
+ {
+  "origin": "rubric",
+  "where": "S14 (ChaosBench (LEAP)) P1 paper",
+  "citation": "Nathaniel J., Qu Y., Nguyen T., Yu S., Busecke J., Grover A., Gentine P. (2024). ChaosBench: A Multi-Channel, Physics-Based Benchmark for Subseasonal-to-Seasonal Climate Prediction. NeurIPS 2024 Datasets and Benchmarks Track (Oral), main paper, DOI 10.52202/079017-1386",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/4d3684dd7926754b48bc6cd99a840232-Paper-Datasets_and_Benchmarks_Track.pdf",
+  "n": 283
+ },
+ {
+  "origin": "rubric",
+  "where": "S14 (ChaosBench (LEAP)) P1S supplement",
+  "citation": "Nathaniel et al. (2024). ChaosBench ... Supplementary Material, NeurIPS 2024 Datasets and Benchmarks Track",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/4d3684dd7926754b48bc6cd99a840232-Supplemental-Datasets_and_Benchmarks_Track.pdf",
+  "n": 284
+ },
+ {
+  "origin": "rubric",
+  "where": "S14 (ChaosBench (LEAP)) P2 preprint",
+  "citation": "Nathaniel et al., ChaosBench, arXiv:2402.00712 (cs.CV), CC BY 4.0",
+  "url": "https://arxiv.org/abs/2402.00712",
+  "n": 285
+ },
+ {
+  "origin": "rubric",
+  "where": "S15 (SuperBench) P1 paper",
+  "citation": "Ren, P., Erichson, N. B., Guo, J., Subramanian, S., San, O., Lukic, Z., Mahoney, M. W. (2025). SuperBench: A Super-Resolution Benchmark Dataset for Scientific Machine Learning. Journal of Data-centric Machine Learning Research (DMLR), vol. 2, paper 8.",
+  "url": "https://data.mlr.press/assets/pdf/v02-8.pdf",
+  "n": 286
+ },
+ {
+  "origin": "rubric",
+  "where": "S15 (SuperBench) P2 preprint",
+  "citation": "Ren et al., SuperBench, arXiv:2306.14070v2 [cs.CV]",
+  "url": "https://arxiv.org/html/2306.14070v2",
+  "n": 287
+ },
+ {
+  "origin": "rubric",
+  "where": "S15 (SuperBench) P3 preprint",
+  "citation": "Ren et al., SuperBench, arXiv:2306.14070v1",
+  "url": "https://arxiv.org/abs/2306.14070v1",
+  "n": 288
+ },
+ {
+  "origin": "rubric",
+  "where": "S16 (U-FNO CO2 storage dataset (Wen et al. 20) P1 preprint",
+  "citation": "Wen G., Li Z., Azizzadenesheli K., Anandkumar A., Benson S. M. (2022). U-FNO - an enhanced Fourier neural operator-based deep-learning model for multiphase flow. arXiv:2109.03697 [physics.geo-ph], author accepted version of Adv. Water Resour. 163, 104180",
+  "url": "https://arxiv.org/pdf/2109.03697",
+  "n": 289
+ },
+ {
+  "origin": "rubric",
+  "where": "S16 (U-FNO CO2 storage dataset (Wen et al. 20) P2 paper",
+  "citation": "Wen G., Li Z., Azizzadenesheli K., Anandkumar A., Benson S. M. (2022). U-FNO\u2014An enhanced Fourier neural operator-based deep-learning model for multiphase flow. Advances in Water Resources 163, 104180. doi:10.1016/j.advwatres.2022.104180",
+  "url": "https://doi.org/10.1016/j.advwatres.2022.104180",
+  "n": 290
+ },
+ {
+  "origin": "rubric",
+  "where": "S17 (FlowersBench v1.0.0 (Rabie, Menke, Doste) P1 preprint",
+  "citation": "Rabie, F., Menke, H., Doster, F., Gough, A., Elsheikh, A. H. (2026). FlowersBench: A FluidFlower-Inspired Dataset for Benchmarking Carbon Storage Surrogates Across Geological Structures. arXiv:2611.33335 [cs.LG]",
+  "url": "https://arxiv.org/pdf/2611.33335v1 (also https://arxiv.org/abs/2611.33335 and https://arxiv.org/html/2611.33335v1)",
+  "n": 291
+ },
+ {
+  "origin": "rubric",
+  "where": "S17 (FlowersBench v1.0.0 (Rabie, Menke, Doste) O1 other",
+  "citation": "Landa-Marb\u00e1n, D., Sandve, T. H. (2025). pyopmspe11: A Python framework using OPM Flow for the SPE11 benchmark project. JOSS 10(105):7357; code at github.com/OPM/pyopmspe11",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.07357 ; https://github.com/OPM/pyopmspe11",
+  "n": 292
+ },
+ {
+  "origin": "rubric",
+  "where": "S17 (FlowersBench v1.0.0 (Rabie, Menke, Doste) O2 paper",
+  "citation": "Nordbotten, J. M., et al. (2024). The 11th Society of Petroleum Engineers comparative solution project: Problem definition. SPE Journal 29(5):2507-2524",
+  "url": "https://doi.org/10.2118/218015-PA",
+  "n": 293
+ },
+ {
+  "origin": "rubric",
+  "where": "S17 (FlowersBench v1.0.0 (Rabie, Menke, Doste) O3 paper",
+  "citation": "Rasmussen, A. F., et al. (2021). The Open Porous Media Flow reservoir simulator. Computers & Mathematics with Applications 81:159-185",
+  "url": "https://doi.org/10.1016/j.camwa.2020.05.014",
+  "n": 294
+ },
+ {
+  "origin": "rubric",
+  "where": "S18 (The Well (Ohana et al., arXiv:2412.00568) P1 preprint",
+  "citation": "Ohana, McCabe, Meyer, Morel, et al. (27 authors), The Well: a Large-Scale Collection of Diverse Physics Simulations for Machine Learning, arXiv:2412.00568 (HTML, includes Datasheet as App. A.1-A.7 with Q1-Q48, App. B How to build the Well, App. C per-dataset descriptions C.1-C.n, App. D, App. E benchmark E.1-E.4)",
+  "url": "https://arxiv.org/html/2412.00568",
+  "n": 295
+ },
+ {
+  "origin": "rubric",
+  "where": "S18 (The Well (Ohana et al., arXiv:2412.00568) P2 paper",
+  "citation": "Ohana et al. (2024), The Well, Advances in Neural Information Processing Systems 37 (Datasets and Benchmarks Track), pp. 44989-45037",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4f9a5acd91ac76569f2fe291b1f4772b-Abstract-Datasets_and_Benchmarks_Track.html",
+  "n": 296
+ },
+ {
+  "origin": "rubric",
+  "where": "S19 (PDEBench (Takamoto et al., arXiv:2210.07) P1 preprint",
+  "citation": "Takamoto M., Praditia T., Leiteritz R., MacKinlay D., Alesiani F., Pfl\u00fcger D., Niepert M. (2022, v7 2024). PDEBench: An Extensive Benchmark for Scientific Machine Learning. arXiv:2210.07182v7",
+  "url": "https://arxiv.org/pdf/2210.07182v7",
+  "n": 297
+ },
+ {
+  "origin": "rubric",
+  "where": "S19 (PDEBench (Takamoto et al., arXiv:2210.07) P2 paper",
+  "citation": "Takamoto et al. (2022). PDEBench. NeurIPS 2022 Datasets and Benchmarks Track, DOI 10.52202/068431-0117; plus Supplemental PDF",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0a9747136d411fb83f0cf81820d44afb-Abstract-Datasets_and_Benchmarks.html",
+  "n": 298
+ },
+ {
+  "origin": "rubric",
+  "where": "S19 (PDEBench (Takamoto et al., arXiv:2210.07) L1 landing_page",
+  "citation": "PDEBench Datasets, DaRUS (University of Stuttgart Dataverse), doi:10.18419/darus-2986",
+  "url": "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/darus-2986",
+  "n": 299
+ },
+ {
+  "origin": "rubric",
+  "where": "S19 (PDEBench (Takamoto et al., arXiv:2210.07) O1 other",
+  "citation": "PDEBench Pretrained Models, DaRUS doi:10.18419/darus-2987",
+  "url": "https://darus.uni-stuttgart.de/api/datasets/:persistentId/?persistentId=doi:10.18419/darus-2987",
+  "n": 300
+ },
+ {
+  "origin": "rubric",
+  "where": "S20 (ClimSim (E3SM-MMF hybrid-physics emulati) P1 preprint",
+  "citation": "Yu, S., Hu, Z., Subramaniam, A., Hannah, W., Peng, L., Lin, J., et al. (2024). ClimSim-Online: A Large Multi-scale Dataset and Framework for Hybrid ML-physics Climate Emulation. arXiv:2306.08754v6 (main text plus Supplementary Information and Datasheet in one document)",
+  "url": "https://arxiv.org/html/2306.08754v6",
+  "n": 301
+ },
+ {
+  "origin": "rubric",
+  "where": "S20 (ClimSim (E3SM-MMF hybrid-physics emulati) P2 paper",
+  "citation": "Yu, S., Hannah, W., Peng, L., Lin, J., ... Pritchard, M. (2023). ClimSim: A large multi-scale dataset for hybrid physics-ML climate emulation. NeurIPS 2023 Datasets and Benchmarks Track",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/45fbcc01349292f5e059a0b8b02c8c3f-Paper-Datasets_and_Benchmarks.pdf",
+  "n": 302
+ },
+ {
+  "origin": "rubric",
+  "where": "S20 (ClimSim (E3SM-MMF hybrid-physics emulati) P3 supplement",
+  "citation": "Yu et al. (2023) NeurIPS 2023 Datasets and Benchmarks supplemental material",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/45fbcc01349292f5e059a0b8b02c8c3f-Supplemental-Datasets_and_Benchmarks.pdf",
+  "n": 303
+ },
+ {
+  "origin": "rubric",
+  "where": "S20 (ClimSim (E3SM-MMF hybrid-physics emulati) O2 other",
+  "citation": "Hu et al. (2024) arXiv:2407.00124 and Zenodo 10.5281/zenodo.12797811",
+  "url": "https://zenodo.org/records/12797811",
+  "n": 304
+ },
+ {
+  "origin": "rubric",
+  "where": "S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) P1 preprint",
+  "citation": "Deng C., Feng S., Wang H., Zhang X., Jin P., Feng Y., Zeng Q., Chen Y., Lin Y. (2021-2023). OpenFWI: Large-Scale Multi-Structural Benchmark Datasets for Seismic Full Waveform Inversion. arXiv:2111.02926v6",
+  "url": "https://arxiv.org/pdf/2111.02926v6",
+  "n": 305
+ },
+ {
+  "origin": "rubric",
+  "where": "S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) P2 paper",
+  "citation": "Deng et al. (2022). OpenFWI. NeurIPS 35 Datasets and Benchmarks Track. DOI 10.52202/068431-0435",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/27d3ef263c7cb8d542c4f9815a49b69b-Paper-Datasets_and_Benchmarks.pdf",
+  "n": 306
+ },
+ {
+  "origin": "rubric",
+  "where": "S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) P3 supplement",
+  "citation": "Deng et al. (2022). OpenFWI Supplemental Material, NeurIPS 2022",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/27d3ef263c7cb8d542c4f9815a49b69b-Supplemental-Datasets_and_Benchmarks.pdf",
+  "n": 307
+ },
+ {
+  "origin": "rubric",
+  "where": "S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) O2 landing_page",
+  "citation": "NETL EDX, Kimberlina 1.2 Velocity Models and Seismic Data, DOI 10.18141/1832899",
+  "url": "https://edx.netl.doe.gov/dataset/kimberlina-1-2-velocity-models",
+  "n": 308
+ },
+ {
+  "origin": "rubric",
+  "where": "S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) O3 paper",
+  "citation": "Alumbaugh D. et al. (2023). The Kimberlina synthetic multiphysics dataset for CO2 monitoring investigations. Geoscience Data Journal, doi:10.1002/gdj3.191",
+  "url": "https://rmets.onlinelibrary.wiley.com/doi/full/10.1002/gdj3.191",
+  "n": 309
+ },
+ {
+  "origin": "rubric",
+  "where": "T9 (Cook Inlet DAS: denoised earthquake data) P1 paper",
+  "citation": "Shi, Q., Denolle, M. A., Ni, Y., Williams, E. F., You, N. (2025). Denoising Offshore Distributed Acoustic Sensing Using Masked Auto-Encoders to Enhance Earthquake Detection. JGR Solid Earth 130(2), e2024JB029728",
+  "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2024JB029728",
+  "n": 310
+ },
+ {
+  "origin": "rubric",
+  "where": "T9 (Cook Inlet DAS: denoised earthquake data) P1-S1 supplement",
+  "citation": "Shi et al. 2025, Supporting Information, file 2024JB029728-sup-0001-Supporting Information SI-S01.pdf",
+  "url": "https://agupubs.onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1029%2F2024JB029728&file=2024JB029728-sup-0001-Supporting+Information+SI-S01.pdf",
+  "n": 311
+ },
+ {
+  "origin": "rubric",
+  "where": "T9 (Cook Inlet DAS: denoised earthquake data) P2 paper",
+  "citation": "Ni, Y., Denolle, M. A., Shi, Q., Lipovsky, B. P., Pan, S., Kutz, J. N. (2024). Wavefield Reconstruction of Distributed Acoustic Sensing: Lossy Compression, Wavefield Separation, and Edge Computing. JGR: Machine Learning and Computation 1(3), e2024JH000247",
+  "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2024JH000247",
+  "n": 312
+ },
+ {
+  "origin": "rubric",
+  "where": "T9 (Cook Inlet DAS: denoised earthquake data) P3 paper",
+  "citation": "Golos, E., Williams, E. F., ... Shi, Q., Ni, Y., ... Denolle, M. A., Lipovsky, B. P., Wilcock, W. (2026). A Multisensor Experiment to Investigate a Slippery Subduction Zone in the Cook Inlet, Alaska. Seismological Research Letters, doi:10.1785/0220260125",
+  "url": "https://pubs.geoscienceworld.org/ssa/srl/article/doi/10.1785/0220260125/785946/A-Multisensor-Experiment-to-Investigate-a-Slippery",
+  "n": 313
+ },
+ {
+  "origin": "rubric",
+  "where": "T9 (Cook Inlet DAS: denoised earthquake data) P4 paper",
+  "citation": "Xiao, H., Tilmann, F., van den Ende, M., Rivet, D., Loureiro, A., Tsuji, T., Ugalde, A., Shi, Q., Denolle, M. A. (2026). DeepSubDAS: An Earthquake Phase Picker from Submarine Distributed Acoustic Sensing Data. Geophysical Journal International 245, ggag061",
+  "url": "https://doi.org/10.1093/gji/ggag061",
+  "n": 314
+ },
+ {
+  "origin": "rubric",
+  "where": "T9 (Cook Inlet DAS: denoised earthquake data) P5 preprint",
+  "citation": "Xiao et al., DeepSubDAS preprint, EarthArXiv, doi:10.31223/X5R75J",
+  "url": "https://eartharxiv.org/repository/object/10667/download/19587/",
+  "n": 315
+ },
+ {
+  "origin": "rubric",
+  "where": "T9 (Cook Inlet DAS: denoised earthquake data) L1 landing_page",
+  "citation": "Shi, Q. (2024). Denoised Earthquake Data of Cook Inlet-DAS and Phase Picks. Zenodo record 11642688, doi:10.5281/zenodo.11642688",
+  "url": "https://zenodo.org/api/records/11642688",
+  "n": 316
+ },
+ {
+  "origin": "rubric",
+  "where": "T9 (Cook Inlet DAS: denoised earthquake data) a-1 paper",
+  "citation": "Local text capture of P1 (Shi et al. 2025, JGR Solid Earth, e2024JB029728) saved from the Wiley article page",
+  "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JB029728",
+  "n": 317
+ }
+]

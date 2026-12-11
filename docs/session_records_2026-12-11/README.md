@@ -20,13 +20,44 @@ web pages the agents read):
 
 ```
 P=~/.claude/projects/<this repository's project folder>
-python analysis/scripts/distill_session.py $P/ef05257c-*.jsonl $P/d4a6dc1d-*.jsonl $P/b0820dc0-*.jsonl \
+python analysis/scripts/distill_session.py $P/ef05257c-*.jsonl $P--claude-worktrees-geo-complexity-176a58/bf4e9536-*.jsonl \
+  $P/d4a6dc1d-*.jsonl $P/b0820dc0-*.jsonl \
   --public docs/session_records_2026-12-11 --private private/session_records_2026-12-11
 ```
 
 Costs are what the tokens would cost at Anthropic API list prices (claude-api skill table, cached 3 November 2026;
 Opus 5.5: input $4, output $20, cache write $8 at the 1-hour rate, cache read $0.20 per million tokens). They are not
 an invoice: on a Claude subscription the same use counts against usage limits.
+
+## Cost breakdown (recounted 11 December 2026, 21:00 UTC)
+
+Main-loop costs are summed from `activity_by_day.csv`, workflow costs from `workflows.csv`, and Message Batches
+costs from the `usd_total` field of each batch's `collect_manifest.json`. All at the list prices above.
+
+| Work | Session or file | Dates | Main loop | Workflows (agents) | Batches | Total |
+|---|---|---|---|---|---|---|
+| Technical report: toolkit, archive readiness, DAS screen | `ef05257c` | 29 to 30 Oct | $64 | | $4.48 (`data/semantic_screen/das_topic_2026-10-29/`) | $68 |
+| Technical report: complexity tables (worktree) | `bf4e9536` | 30 to 31 Oct | $20 | | | $20 |
+| Technical report: rebuild, DAS retest, Eos framing | `d4a6dc1d` | 6 to 10 Nov | $28 | | $4.46 (`docs/das_screen_checks_2026-11-06/second_batch/`) | $32 |
+| Commentary, releases 0.5.0 and 0.6.0, final rubric encoding, report bibliography | `b0820dc0` | 7 to 11 Dec | $255 | $702 (853 agents) | $2.31 (`docs/ai_ready_audit_2026-12-07/screen/`) | $959 |
+| **All** | | | **$367** | **$702** | **$11.25** | **$1,080** |
+
+The 30 workflows of session `b0820dc0`, grouped by purpose (each run id is a row of `workflows.csv`):
+
+| Purpose | Runs | Agents | Cost |
+|---|---|---|---|
+| Rubric coding of the Figure 1 and 2 datasets: `figure1-instrument-recode`, `rubric-documentation.js` (2 runs), `rubric-elements.js`, `calibration-quotes.js` | 5 | 449 | $373 |
+| of which the final element encoding (`wf_dbc72a83-be6`, `wf_eb14ee8c-201`) | 2 | 236 | $276 |
+| Figure data sourcing: `figure1-adversarial-review`, `figure2-archive-volumes`, `figure2-volumes-and-simulations`, `physics-benchmark-alternatives` | 4 | 126 | $101 |
+| Release 0.5.0 and repository layout: `release-0-5-0-review`, `release-prep-0.5.0`, `pre-tag-zenodo-audit`, `manual-check-inventory`, `repo-publication-audit`, `repo-reorg-implement`, `restore-producers`, `close-producer-gaps`, `six-folder-layout`, `model-prompts-verbatim`, `commentary-facts-explicit` | 11 | 91 | $107 |
+| Overleaf bridge plugin (tabled 10 Dec): `overleaf-sync-review`, `review-gaia-overleaf-bridge`, `fix-gaia-overleaf-bridge`, four later rounds | 7 | 67 | $69 |
+| Commentary bibliography: `commentary-bibliography` | 1 | 60 | $17 |
+| Report bibliography with BibTeX: `report-bibliography` (`wf_e4c90cae-03a`) | 1 | 32 | $19 |
+| Repository cleanup audit before 0.6.0: `repo-cleanup-audit` (`wf_210758ec-85b`) | 1 | 28 | $16 |
+
+Not counted: sessions before 29 October 2026 in the predecessor folders (`meta-geoscience`, `metascience-and-AI`),
+whose transcripts are no longer on disk, and any work after this recount. Rerun `distill_session.py` with the four
+session files to refresh the counts; the grouping above is by hand.
 
 ## The instructions in force (distilled, not verbatim)
 

@@ -1,0 +1,361 @@
+agent,agent_id,time,tool,target,error
+resolve:00,a88b6a1e4ba711eef,2026-12-11T20:50:27.020Z,Bash,command=cat <scratch>/bib/batch_00.json,False
+resolve:00,a88b6a1e4ba711eef,2026-12-11T20:50:33.120Z,Bash,"command=mkdir -p <scratch>/bib/b00 && cd <scratch>/bib/b00
+for d in 10.1038/s41598-018-36675-8 10.1126/science.abl5435 10.3133/ofr20081159 10.1038/s41586-023-06185-3 10",False
+resolve:00,a88b6a1e4ba711eef,2026-12-11T20:50:53.911Z,Bash,"command=cd <scratch>/bib/b00
+for d in 10.1038/s41586-023-06185-3 10.1029/2018EO104623 10.1029/2023GL107377 10.1002/eqe.498 10.1175/JPO-D-11-03.1; do echo ""=== $d""; curl",True
+resolve:00,a88b6a1e4ba711eef,2026-12-11T20:51:06.511Z,Bash,"command=curl -s --max-time 30 ""https://api.crossref.org/works?query.bibliographic=Belan%20Cataldo%20steady%20flows%20magma-volatile%20mixtures&rows=3"" | head -c 1500; e",False
+resolve:00,a88b6a1e4ba711eef,2026-12-11T20:51:59.410Z,StructuredOutput,"{""entries"": [{""key"": ""ajofranklin2019distributed"", ""kind"": ""article"", ""doi"": ""10.1038/s41598-018-36675-8"", ""method"": ""doi_content_negotiation"", ""covers"": [0], """,False
+resolve:01,aba96bb101058f678,2026-12-11T20:50:28.206Z,Bash,command=cat <scratch>/bib/batch_01.json,False
+resolve:01,aba96bb101058f678,2026-12-11T20:50:33.668Z,Bash,command=mkdir -p <scratch>/bib/b01; cd <scratch>/bib/b01; for d in 10.1029/2009JB006554 10.1038/s41586-018-0438-y 10.1103/PhysRevE.59.4865 10.1029/2005JB003806 10.1029/,False
+resolve:01,aba96bb101058f678,2026-12-11T20:50:50.932Z,Bash,"command=curl -sL -m 30 -H ""Accept: application/x-bibtex"" ""https://doi.org/10.1103/PhysRevE.59.4865""; echo; curl -s -m 30 ""https://api.crossref.org/works/10.1103/PhysRev",False
+resolve:01,aba96bb101058f678,2026-12-11T20:51:00.291Z,Bash,"command=for u in ""https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation"" ""https://sentiwiki.copernicus.eu/web/s1-mission"" ""https://docs.fdsn.org/projects/",False
+resolve:01,aba96bb101058f678,2026-12-11T20:52:07.438Z,StructuredOutput,"{""entries"": [{""key"": ""deligne2010recurrence"", ""kind"": ""article"", ""doi"": ""10.1029/2009JB006554"", ""method"": ""doi_content_negotiation"", ""covers"": [20], ""note"": """",",False
+resolve:02,a0a79feaed000fd19,2026-12-11T20:50:28.348Z,Bash,command=cat <scratch>/bib/batch_02.json,False
+resolve:02,a0a79feaed000fd19,2026-12-11T20:50:33.808Z,Bash,"command=mkdir -p <scratch>/bib/b02; cd <scratch>/bib/b02
+for d in 10.5194/gmd-6-1299-2013 10.1017/CBO9780511616945 10.1146/annurev.fluid.39.050905.110207 10.13168/AGG.2",False
+resolve:02,a0a79feaed000fd19,2026-12-11T20:50:53.444Z,Bash,"command=cd <scratch>/bib/b02
+for d in 10.1126/science.aam7194 10.1038/s41586-023-06879-8 10.1016/j.tecto.2010.04.034; do echo ""=== $d""; curl -sL -m 40 -H ""Accept: appli",False
+resolve:02,a0a79feaed000fd19,2026-12-11T20:51:02.242Z,Bash,"command=mkdir -p <scratch>/bib/b02/dl && cd <scratch>/bib/b02/dl
+curl -sL -m 40 -o issah.pdf https://wpfiles.mines.edu/wp-content/uploads/cwp/Website/Publications/Repor",False
+resolve:02,a0a79feaed000fd19,2026-12-11T20:52:10.223Z,Bash,"command=curl -s ""https://api.crossref.org/works?query.bibliographic=Errors+incurred+in+lossy+compression+of+seismic+data+Issah+Martin&rows=3"" | python3 -c ""import json,",False
+resolve:02,a0a79feaed000fd19,2026-12-11T20:53:06.149Z,StructuredOutput,"{""entries"": [{""key"": ""gagliardini2013capabilities"", ""kind"": ""article"", ""doi"": ""10.5194/gmd-6-1299-2013"", ""method"": ""doi_content_negotiation"", ""covers"": [40], ""n",False
+resolve:03,aa822a6cfe5784470,2026-12-11T20:50:28.124Z,Bash,command=cat <scratch>/bib/batch_03.json,False
+resolve:03,aa822a6cfe5784470,2026-12-11T20:50:37.003Z,Bash,command=cd <scratch>/bib; mkdir -p b3; for d in 10.1002/2017GL075722 10.1016/j.jhydrol.2005.02.032 10.1126/science.281.5384.1840 10.1002/esp.1064 10.1126/science.156.37,False
+resolve:03,aa822a6cfe5784470,2026-12-11T20:50:54.934Z,Bash,"command=cd <scratch>/bib; for d in 10.1016/j.jhydrol.2005.02.032 10.26443/seismica.v4i2.1738; do curl -sL -m 40 -H ""Accept: application/x-bibtex"" https://doi.org/$d; ec",True
+resolve:03,aa822a6cfe5784470,2026-12-11T20:51:03.626Z,Bash,"command=cd <scratch>/bib; mkdir -p dl3; curl -sL -m 60 -o dl3/m.pdf ""https://www.jackwbaker.com/Publications/Markhvida_et_al_(2020),_Epistemic,_WCEE.pdf""; curl -sL -m 6",False
+resolve:03,aa822a6cfe5784470,2026-12-11T20:51:57.430Z,StructuredOutput,"{""entries"": [{""key"": ""lambert2021seas"", ""kind"": ""report"", ""doi"": """", ""method"": ""constructed_from_page"", ""covers"": [60], ""note"": ""Benchmark description PDF on SC",False
+resolve:04,a2aa90ead7ff901d4,2026-12-11T20:50:28.184Z,Bash,command=cat <scratch>/bib/batch_04.json,False
+resolve:04,a2aa90ead7ff901d4,2026-12-11T20:50:34.750Z,Bash,command=mkdir -p b04 && for d in 10.1038/s41598-018-25286-y 10.1016/s0040-1951\(99\)00065-7 10.1038/s41586-024-08252-9 10.1130/G32528.1 10.1073/pnas.1810286115 10.1785/,False
+resolve:04,a2aa90ead7ff901d4,2026-12-11T20:50:53.453Z,Bash,"command=cd <scratch>/bib; for d in 10.1038/s41586-024-08252-9 10.1785/0320230029 10.1038/s41467-021-26254-3; do echo ""=== $d""; curl -sL -m 40 -H ""Accept: application/x-",False
+resolve:04,a2aa90ead7ff901d4,2026-12-11T20:51:00.629Z,Bash,"command=curl -sL -m 30 ""https://api.crossref.org/works/10.1038/s41467-021-26254-3"" | python3 -c ""import json,sys; m=json.load(sys.stdin)['message']; print(m['title'], [",False
+resolve:04,a2aa90ead7ff901d4,2026-12-11T20:51:51.277Z,StructuredOutput,"{""entries"": [{""key"": ""nipponfoundationgebco2025global"", ""kind"": ""web_resource"", ""doi"": """", ""method"": ""constructed_from_page"", ""covers"": [80], ""note"": ""News arti",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:50:28.158Z,Bash,command=cat <scratch>/bib/batch_05.json,False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:50:36.180Z,Bash,"command=mkdir -p b05 && for d in 10.1177/8755293020944182 10.1073/pnas.2420914122 10.1785/0320210001 10.4294/jpe1952.43.1 ""10.1175/1520-0442(1999)012<1280:EOSDOF>2.0.CO",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:51:03.143Z,Bash,"command=cd <scratch>/bib/b05 && curl -sL -m 30 -H ""Accept: application/x-bibtex"" https://doi.org/10.1073/pnas.2420914122; echo; curl -s ""https://api.crossref.org/works/",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:51:11.348Z,Bash,"command=cd <scratch>/bib/b05 && python3 -I -c 'import re,html;t=re.sub(""<[^>]+>"","" "",open(""sb.html"").read());t=html.unescape(re.sub(r""\s+"","" "",t))
+for k in [""CEED  "",""E",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:51:14.578Z,Bash,"command=cd <scratch>/bib/b05 && python3 -I -c 'import re,html;t=re.sub(""<[^>]+>"","" "",open(""sb.html"").read());t=html.unescape(re.sub(r""\s+"","" "",t))
+for k in [""CEED"",""ETH",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:51:22.272Z,Bash,"command=cd <scratch>/bib/b05 && for d in 10.1073/pnas.2420914122 10.5194/essd-13-5509-2021 10.13127/INSTANCE; do echo ""== $d""; curl -sL -m 40 -H ""Accept: application/x-",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:51:35.620Z,Bash,"command=for q in ""Exploring the Manifold of Seismic Waves Application to the Estimation of Arrival-Times Taylor"" ""California Earthquake Dataset for Machine Learning and",True
+resolve:05,acfd112c3985b78b4,2026-12-11T20:51:48.053Z,Bash,"command=curl -s ""https://api.crossref.org/works?query.bibliographic=De+Lauro+2008+Journal+of+Geophysical+Research+B02302&filter=from-pub-date:2008,until-pub-date:2008&r",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:51:55.077Z,Bash,"command=for d in 10.1029/2006jb004838 10.1002/eqe.70311; do echo ""== $d""; curl -sL -m 40 -H ""Accept: application/x-bibtex"" https://doi.org/$d; echo; done",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:52:00.653Z,Bash,"command=cd <scratch>/bib/b05 && curl -sL -m 40 -o un.pdf ""https://unstats.un.org/sdgs/report/2026/extended-report/Extended-Report-2026_Goal-11.pdf""; file un.pdf; (pdfto",False
+resolve:05,acfd112c3985b78b4,2026-12-11T20:52:57.025Z,StructuredOutput,"{""entries"": [{""key"": ""styron2020gem"", ""kind"": ""article"", ""doi"": ""10.1177/8755293020944182"", ""method"": ""doi_content_negotiation"", ""covers"": [100], ""note"": """", ""b",False
+resolve:06,a461f4b902e2b8055,2026-12-11T20:50:28.116Z,Bash,command=cat <scratch>/bib/batch_06.json,False
+resolve:06,a461f4b902e2b8055,2026-12-11T20:50:39.991Z,Bash,"command=cd <scratch>/bib; for r in 16014744 6344570 15008561 10891137 7064308 15529996 15529786; do curl -s ""https://zenodo.org/api/records/$r"" | python3 -c ""import jso",False
+resolve:06,a461f4b902e2b8055,2026-12-11T20:50:45.119Z,Bash,"command=q(){ curl -s ""https://api.crossref.org/works?query.bibliographic=$(python3 -c ""import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))"" ""$1"")&rows=3"" | p",False
+resolve:06,a461f4b902e2b8055,2026-12-11T20:51:14.909Z,Bash,"command=q(){ curl -s ""https://api.crossref.org/works?query.bibliographic=$(python3 -c ""import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))"" ""$1"")&rows=3"" | p",False
+resolve:06,a461f4b902e2b8055,2026-12-11T20:51:27.869Z,Bash,command=cd <scratch>/bib; mkdir -p b06; for d in 10.26443/seismica.v3i1.1049 10.1785/0220230021 10.57967/hf/0962 10.5281/zenodo.16014744 10.5281/zenodo.6344570 10.5281/,False
+resolve:06,a461f4b902e2b8055,2026-12-11T20:51:58.446Z,Bash,"command=curl -s https://zenodo.org/api/records/15529996 | python3 -c ""import json,sys;d=json.load(sys.stdin);print([c['name'] for c in d['metadata']['creators']])""",False
+resolve:06,a461f4b902e2b8055,2026-12-11T20:52:54.187Z,StructuredOutput,"{""entries"": [{""key"": ""aguilarsuarez2024curated"", ""kind"": ""article"", ""doi"": ""10.26443/seismica.v3i1.1049"", ""method"": ""doi_content_negotiation"", ""covers"": [120], ",False
+resolve:07,a19efcb346618b77c,2026-12-11T20:50:28.861Z,Bash,command=cat <scratch>/bib/batch_07.json,False
+resolve:07,a19efcb346618b77c,2026-12-11T20:50:45.682Z,Bash,"command=cd <scratch>/bib; mkdir -p b07; cd b07
+for d in 10.5281/zenodo.5153305 10.5281/zenodo.17095311 10.5281/zenodo.15187742 10.5281/zenodo.10629581 10.18419/darus-29",False
+resolve:07,a19efcb346618b77c,2026-12-11T20:50:47.743Z,Bash,"command=cd <scratch>/bib/b07
+for a in 2111.02926 2406.09624 2412.00568 2402.12095 2212.07564 2306.08754; do echo ""== $a""; curl -sL -m 30 https://arxiv.org/bibtex/$a; ec",False
+resolve:07,a19efcb346618b77c,2026-12-11T20:51:36.099Z,Bash,"command=cd <scratch>/bib/b07
+curl -sL -m 30 https://raw.githubusercontent.com/mercator-ocean/oceanbench/main/README.md | grep -n -i -A15 -E ""cit|bibtex|doi|arxiv"" | hea",False
+resolve:07,a19efcb346618b77c,2026-12-11T20:51:43.913Z,Bash,"command=cd <scratch>/bib/b07
+for d in 10.57745/LAI6YU 10.1109/igarss53475.2024.10640760; do echo ""== $d""; curl -sL -m 30 -H ""Accept: application/x-bibtex"" https://doi.o",False
+resolve:07,a19efcb346618b77c,2026-12-11T20:52:50.558Z,StructuredOutput,"{""entries"": [{""key"": ""klingler2021lamah"", ""kind"": ""dataset"", ""doi"": ""10.5281/zenodo.5153305"", ""method"": ""datacite"", ""covers"": [140], ""note"": ""Zenodo deposit rea",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:51:53.335Z,Bash,command=cat <scratch>/bib/batch_08.json,False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:51:59.221Z,Bash,"command=cd <scratch>/bib; mkdir -p b08; for d in 10.1093/gji/ggaf322 10.26443/seismica.v4i2.1738; do echo ""== $d""; curl -sL -H ""Accept: application/x-bibtex"" https://do",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:52:09.286Z,Bash,"command=cd <scratch>/bib; curl -sL ""https://gmd.copernicus.org/articles/19/8977/2026/"" | grep -iE 'citation_(title|doi|author|date)' | head -20; echo ===; curl -sL ""htt",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:52:24.147Z,Bash,"command=cd <scratch>/bib; curl -sL -H ""Accept: application/x-bibtex"" https://doi.org/10.5194/gmd-19-8977-2026; echo; curl -sL ""https://arc.ucar.edu/articles/915"" | head",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:52:36.074Z,Bash,"command=cd <scratch>/bib/b08; cat > <scratch>/bib/b08meta.py <<'EOF'
+import sys,re,html
+t=open(sys.argv[1],encoding='utf-8',errors='replace').read()
+m=re.search(r'<titl",True
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:52:41.876Z,Bash,command=cd <scratch>/bib/b08; i=0; for u in 'https://www.earthdata.nasa.gov/about/data-metrics' 'https://www.isprs.org/news/announcements/details.aspx?ID=320' 'https://,False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:04.351Z,Bash,"command=cd <repo>; grep -rIl ""data-metrics\|ggaf322\|isprs.org\|5424\|NOAAArchive\|arco-era5"" --include=*.md --include=*.csv --include=*.json --include=*.tex --include=",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:11.469Z,Bash,"command=cd <scratch>/bib/b08; curl -s ""https://ntrs.nasa.gov/api/citations/20260001965"" | python3 -c ""import json,sys;d=json.load(sys.stdin);print(d.get('title'));print",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:16.636Z,Bash,"command=cd <scratch>/bib/b08; curl -sL -H ""Accept: application/x-bibtex"" https://doi.org/10.64631/FYSV7532; echo; curl -s https://api.datacite.org/dois/10.64631/FYSV753",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:23.708Z,Bash,"command=cd <scratch>/bib/b08; UA=""Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36""; i=20; for u in 'http",True
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:31.394Z,Bash,"command=cd <scratch>/bib/b08; python3 -c ""
+import re
+t=open('p6.html',encoding='utf-8',errors='replace').read()
+i=t.find('A major milestone'); print(re.sub(r'<[^>]+>|\s",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:40.489Z,Bash,"command=cd <scratch>/bib/b08; curl -s ""https://events.ecmwf.int/event/480/contributions/5160/"" | grep -iE 'speaker|author' | sed 's/<[^>]*>//g' | grep -v '^\s*$' | head",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:46.087Z,Bash,"command=cd <scratch>/bib/b08; curl -s https://raw.githubusercontent.com/google-research/arco-era5/main/README.md | sed -n '/^## How to cite this work/,/^## License/p'; ",False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:51.410Z,ToolSearch,query=select:WebFetch,False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:53.428Z,WebFetch,url=https://www.usgs.gov/landsat-missions/news/landsat-celebrates-major-open-data-milestone,False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:54.275Z,WebFetch,url=https://www.earthdata.nasa.gov/about/data-metrics,False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:55.081Z,WebFetch,url=https://www.usgs.gov/centers/ny-water/science/nwis-usgs-data-archive,False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:53:55.827Z,WebFetch,url=https://seismosoc.secure-platform.com/a/solicitations/9/sessiongallery/191/application/5424,False
+resolve:08,a2df03c046ff35ec0,2026-12-11T20:54:49.360Z,StructuredOutput,"{""entries"": [{""key"": ""nasa2026data"", ""kind"": ""web_resource"", ""doi"": """", ""method"": ""constructed_from_page"", ""covers"": [160], ""note"": ""Page returned HTTP 403 on 2",False
+resolve:09,af8b956886d52e162,2026-12-11T20:52:00.380Z,Bash,command=cat <scratch>/bib/batch_09.json,False
+resolve:09,af8b956886d52e162,2026-12-11T20:52:08.657Z,Bash,"command=mkdir -p <scratch>/bib/b09; cd <scratch>/bib/b09
+for d in 10.26443/seismica.v4i2.1738 10.1109/ACCESS.2019.2947848 10.1038/s41467-020-17591-w 10.1038/s41467-023-",False
+resolve:09,af8b956886d52e162,2026-12-11T20:52:29.370Z,Bash,"command=cd <scratch>/bib/b09
+for d in 10.1038/s41467-020-17591-w 10.1038/s41467-023-43355-3 10.1029/2023MS004019; do curl -s -m 30 ""https://api.crossref.org/works/$d"" |",False
+resolve:09,af8b956886d52e162,2026-12-11T20:52:40.259Z,Bash,"command=curl -sL -m 30 https://speakerdeck.com/jbusecke/going-both-far-and-fast-as-a-community-climate-science-with-pangeo | grep -oE '<title>[^<]*</title>|""datePublish",False
+resolve:09,af8b956886d52e162,2026-12-11T20:53:23.043Z,StructuredOutput,"{""entries"": [{""key"": ""carver2023arco"", ""kind"": ""conference"", ""doi"": """", ""method"": ""constructed_from_page"", ""covers"": [180, 181, 182], ""note"": ""No DOI. Citation ",False
+resolve:10,a3d122c903fcd3183,2026-12-11T20:52:02.211Z,Bash,command=cat <scratch>/bib/batch_10.json,False
+resolve:10,a3d122c903fcd3183,2026-12-11T20:52:12.894Z,Bash,"command=mkdir -p <scratch>/bib/b10; cd <scratch>/bib/b10
+for d in 10.1029/2023MS004019 10.24381/cds.bd0915c6 10.24381/cds.adbb2d47 10.1002/qj.3803 10.5194/essd-13-3013-",False
+resolve:10,a3d122c903fcd3183,2026-12-11T20:52:41.325Z,Bash,"command=curl -s ""https://api.crossref.org/works?query.bibliographic=Caravan+MultiMet+Extending+Caravan+Multiple+Weather+Nowcasts+Forecasts&rows=3"" | python3 -c ""import ",False
+resolve:10,a3d122c903fcd3183,2026-12-11T20:53:29.281Z,StructuredOutput,"{""entries"": [{""key"": ""rasp2024weatherbench"", ""kind"": ""article"", ""doi"": ""10.1029/2023MS004019"", ""method"": ""doi_content_negotiation"", ""covers"": [200], ""note"": """",",False
+resolve:11,ac03ff03eeacca0e9,2026-12-11T20:52:09.581Z,Bash,command=cat <scratch>/bib/batch_11.json,False
+resolve:11,ac03ff03eeacca0e9,2026-12-11T20:52:19.411Z,Bash,"command=mkdir -p <scratch>/bib/b11; cd <scratch>/bib/b11
+for d in 10.52202/079017-0016 10.52202/075280-0021 10.21105/joss.02699 10.15468/dl.4ysfh4 10.15468/dl.8wvzqf 10",False
+resolve:11,ac03ff03eeacca0e9,2026-12-11T20:52:44.961Z,Bash,"command=cd <scratch>/bib/b11
+curl -sL -m 30 -H ""Accept: application/x-bibtex"" https://doi.org/10.52202/079017-4023; echo
+curl -s -m 30 ""http://export.arxiv.org/api/quer",False
+resolve:11,ac03ff03eeacca0e9,2026-12-11T20:53:04.139Z,Bash,"command=cd <scratch>/bib/b11
+python3 - <<'E'
+import re
+for f,pid in [(""v3740.html"",'id=""paper-186""'),(""v4038.html"",'id=""paper_234""')]:
+    s=open(f).read(); i=s.find(pi",True
+resolve:11,ac03ff03eeacca0e9,2026-12-11T20:53:08.043Z,Bash,"command=curl -s -m 30 ""https://api.archives-ouvertes.fr/search/?q=halId_s:hal-04503454&fl=title_s,authFullName_s,journalTitle_s,producedDateY_i,doiId_s,arxivId_s"" ; ech",False
+resolve:11,ac03ff03eeacca0e9,2026-12-11T20:53:13.319Z,Bash,"command=curl -s -m 30 ""https://arxiv.org/bibtex/2307.14623""; echo",False
+resolve:11,ac03ff03eeacca0e9,2026-12-11T20:53:57.513Z,StructuredOutput,"{""entries"": [{""key"": ""picek2024geoplant"", ""kind"": ""conference"", ""doi"": ""10.52202/079017-4023"", ""method"": ""doi_content_negotiation"", ""covers"": [220, 221], ""note""",False
+resolve:12,a411c63987ea3b510,2026-12-11T20:52:54.015Z,Bash,command=cat <scratch>/bib/batch_12.json,False
+resolve:12,a411c63987ea3b510,2026-12-11T20:53:04.567Z,Bash,"command=cd <scratch>/bib; mkdir -p b12; cd b12
+for d in 10.5281/zenodo.8039786 10.52202/075280-2830 10.5281/zenodo.10491868 10.82554/sdl-266.264 10.5194/egusphere-egu26",False
+resolve:12,a411c63987ea3b510,2026-12-11T20:53:16.172Z,Bash,"command=cd <scratch>/bib/b12
+for d in 10.52202/075280-0021 10.52202/068431-1705; do echo ""== $d""; curl -sL -m 30 -H ""Accept: application/x-bibtex"" https://doi.org/$d; e",False
+resolve:12,a411c63987ea3b510,2026-12-11T20:53:51.350Z,StructuredOutput,"{""entries"": [{""key"": ""hassan2023bubbleml"", ""kind"": ""conference"", ""doi"": ""10.52202/075280-0021"", ""method"": ""doi_content_negotiation"", ""covers"": [240, 241], ""note",False
+resolve:13,aea7935c8118229f5,2026-12-11T20:52:57.063Z,Bash,command=cat <scratch>/bib/batch_13.json,False
+resolve:13,aea7935c8118229f5,2026-12-11T20:53:03.436Z,Bash,command=cd <scratch>/bib; mkdir -p b13; for d in 10.3389/fhpcp.2024.1360720 10.5194/essd-16-3949-2024 10.1016/j.jcp.2025.113813 10.1016/j.cma.2023.116718 10.57745/LAI6Y,False
+resolve:13,aea7935c8118229f5,2026-12-11T20:53:43.278Z,StructuredOutput,"{""entries"": [{""key"": ""callaghan2024using"", ""kind"": ""article"", ""doi"": ""10.3389/fhpcp.2024.1360720"", ""method"": ""doi_content_negotiation"", ""covers"": [260], ""note"":",False
+resolve:14,a22a5894089a6601a,2026-12-11T20:52:58.967Z,Bash,command=cat <scratch>/bib/batch_14.json,False
+resolve:14,a22a5894089a6601a,2026-12-11T20:53:08.183Z,Bash,"command=cd <scratch>/bib; mkdir -p b14; cd b14
+for d in 10.5281/zenodo.7064302 10.52202/079017-1386 10.1016/j.advwatres.2022.104180 10.21105/joss.07357 10.2118/218015-P",True
+resolve:14,a22a5894089a6601a,2026-12-11T20:53:20.590Z,Bash,"command=for d in 10.52202/075280-0952 10.52202/079017-1430; do curl -sL -m 40 -H ""Accept: application/x-bibtex"" ""https://doi.org/$d""; echo; done
+curl -s -m 30 -G https:",False
+resolve:14,a22a5894089a6601a,2026-12-11T20:53:55.525Z,StructuredOutput,"{""entries"": [{""key"": ""watsonparris2022climatebench"", ""kind"": ""software"", ""doi"": ""10.5281/zenodo.7064302"", ""method"": ""datacite"", ""covers"": [280], ""note"": ""Zenodo",False
+resolve:15,ab6f3d1e39d9a0ea0,2026-12-11T20:53:08.049Z,Bash,command=cat <scratch>/bib/batch_15.json,False
+resolve:15,ab6f3d1e39d9a0ea0,2026-12-11T20:53:20.989Z,Bash,command=cd <scratch>/bib && mkdir -p b15 && cd b15 && for d in 10.18419/darus-2987 10.5281/zenodo.12797811 10.52202/068431-0435 10.18141/1832899 10.1002/gdj3.191 10.102,False
+resolve:15,ab6f3d1e39d9a0ea0,2026-12-11T20:53:37.819Z,Bash,"command=curl -sL -m 40 -H ""Accept: application/x-bibtex"" ""https://doi.org/10.52202/075280-0968""",False
+resolve:15,ab6f3d1e39d9a0ea0,2026-12-11T20:54:19.098Z,StructuredOutput,"{""entries"": [{""key"": ""takamoto2022pdebench"", ""kind"": ""dataset"", ""doi"": ""10.18419/darus-2987"", ""method"": ""datacite"", ""covers"": [300], ""note"": ""DataCite BibTeX vi",False
+verify:00,adf6c124909fbab57,2026-12-11T20:53:45.924Z,Bash,command=cat <scratch>/bib/batch_00.json | head -c 8000,False
+verify:00,adf6c124909fbab57,2026-12-11T20:53:51.636Z,Bash,command=cd <scratch> && for d in 10.1038/s41598-018-36675-8 10.1126/science.abl5435 10.3133/ofr20081159 10.1038/s41586-023-06185-3 10.1029/2018EO104623 10.1029/2023GL10,False
+verify:00,adf6c124909fbab57,2026-12-11T20:54:04.725Z,Bash,"command=cd <scratch> && curl -s ""https://export.arxiv.org/api/query?id_list=1207.4506"" | grep -E ""<title>|<name>|<published>|primary_category|journal_ref|arxiv:doi""; ec",False
+verify:00,adf6c124909fbab57,2026-12-11T20:54:14.619Z,Bash,"command=cd <scratch> && for f in ncgmp.pdf cred.pdf; do echo ""== $f""; pdftotext -l 2 $f - 2>/dev/null | head -40 || python3 -I -c ""print('no pdftotext')""; done; curl -s",False
+verify:00,adf6c124909fbab57,2026-12-11T20:54:20.824Z,Bash,"command=cd <scratch> && pdfinfo ncgmp.pdf | grep -iE ""date|title|author""; pdftotext ncgmp.pdf - | grep -nE ""20[0-9][0-9]|Geoscience Currents|American Geosciences"" | hea",False
+verify:00,adf6c124909fbab57,2026-12-11T20:54:28.792Z,Bash,"command=curl -s ""https://export.arxiv.org/api/query?id_list=1807.01171"" | grep -E ""<title>|<name>|<published>""",False
+verify:00,adf6c124909fbab57,2026-12-11T20:55:23.767Z,StructuredOutput,"{""checks"": [{""key"": ""ajofranklin2019distributed"", ""verdict"": ""correct"", ""doi"": ""10.1038/s41598-018-36675-8"", ""evidence"": ""Crossref: journal-article 'Distributed",False
+verify:01,acfdbd3d231b43e82,2026-12-11T20:53:54.307Z,Bash,"command=python3 -I -c ""
+import json;d=json.load(open('<scratch>/bib/batch_01.json'))
+items=d if isinstance(d,list) else d.get('items',d)
+for i in items:
+  if isinstance",False
+verify:01,acfdbd3d231b43e82,2026-12-11T20:54:01.495Z,Bash,command=mkdir -p <scratch>/bibchk01 && cd <scratch>/bibchk01 && for d in 10.1029/2009JB006554 10.1038/s41586-018-0438-y 10.1103/PhysRevE.59.4865 10.1029/2005JB003806 10,False
+verify:01,acfdbd3d231b43e82,2026-12-11T20:54:16.247Z,Bash,"command=cd <scratch>/bibchk01 && curl -s -A ""bibcheck/1.0"" ""https://api.crossref.org/works/10.1016/j.gloenvcha.2019.05.004"" | python3 -I -c ""
+import json,sys;m=json.loa",False
+verify:01,acfdbd3d231b43e82,2026-12-11T20:55:20.439Z,StructuredOutput,"{""checks"": [{""key"": ""deligne2010recurrence"", ""verdict"": ""correct"", ""doi"": ""10.1029/2009JB006554"", ""evidence"": ""Crossref: 'Recurrence rates of large explosive vo",False
+verify:02,ad7d723af039882be,2026-12-11T20:54:52.794Z,Bash,"command=python3 -I -c ""
+import json;d=json.load(open('<scratch>/bib/batch_02.json'))
+items=d if isinstance(d,list) else d.get('items',d)
+for it in items:
+  if it.get('n",False
+verify:02,ad7d723af039882be,2026-12-11T20:54:59.349Z,Bash,"command=cd <scratch> && cat > <scratch>/cr02.py <<'EOF'
+import json,urllib.request,sys
+dois=sys.argv[1:]
+for d in dois:
+    try:
+        r=json.load(urllib.request.urlo",False
+verify:02,ad7d723af039882be,2026-12-11T20:55:36.250Z,Bash,"command=cd <scratch> && mkdir -p dl02 && for u in ""https://wpfiles.mines.edu/cwp/Website/Publications/Reports/CWP-1027_Issah.pdf"" ""https://wpfiles.mines.edu/wp-content/",False
+verify:02,ad7d723af039882be,2026-12-11T20:55:58.921Z,Bash,command=cd <scratch> && pdfinfo dl02/x.pdf | grep -iE 'date|title|pages'; pdftotext dl02/x.pdf - | grep -oE '\b20(1[5-9]|2[0-6])\b' | sort | uniq -c | tail -5; curl -sL,False
+verify:02,ad7d723af039882be,2026-12-11T20:57:15.331Z,StructuredOutput,"{""checks"": [{""key"": ""gagliardini2013capabilities"", ""verdict"": ""correct"", ""doi"": ""10.5194/gmd-6-1299-2013"", ""evidence"": ""Crossref: 'Capabilities and performance ",False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:53:32.488Z,Bash,"command=cd <scratch>/bib && python3 -c ""
+import json;d=json.load(open('batch_03.json'))
+items=d if isinstance(d,list) else d.get('items',d)
+for it in items:
+  if isinst",False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:53:38.896Z,Bash,"command=cd <scratch>/bib && cat > <scratch>/chk03.py <<'EOF'
+import json,urllib.request,urllib.parse,sys
+dois=[""10.1002/2017GL075722"",""10.1175/1520-0469(1969)026<0636:A",False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:53:52.574Z,Bash,"command=cd <scratch> && for d in ""10.1175%2F1520-0469(1969)026%3C0636%3AAPARBN%3E2.0.CO%3B2""; do curl -s -A bibcheck/1.0 ""https://api.crossref.org/works/$d"" | python3 -",False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:54:04.293Z,Bash,"command=cd <scratch> && curl -sL -H ""Accept: application/vnd.citationstyles.csl+json"" ""https://doi.org/10.1175/1520-0469(1969)026%3C0636:APARBN%3E2.0.CO;2"" | head -c 15",False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:54:14.047Z,Bash,"command=curl -s -o /dev/null -w '%{http_code}\n' ""https://doi.org/10.1175/1520-0469(1969)26%3C636:APARBN%3E2.0.CO;2""; curl -s https://archive.podaac.earthdata.nasa.gov/",False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:54:19.171Z,Bash,command=curl -sL -o <scratch>/dlchk/podaac.txt -w '%{http_code} %{content_type}\n' https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-docs/web-misc/SWOT/Pre-S,False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:54:25.316Z,Bash,"command=curl -s https://api.github.com/repos/microsoft/GlobalMLBuildingFootprints | python3 -c ""import json,sys;r=json.load(sys.stdin);print(r.get('description'),r.get(",False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:54:32.079Z,Bash,"command=curl -s ""https://export.arxiv.org/api/query?id_list=2505.18874"" | grep -E ""<title>|<published>"" ; curl -s -A bibcheck/1.0 https://api.crossref.org/works/10.1093",False
+verify:03,af8c50fc9aa8775ad,2026-12-11T20:55:27.701Z,StructuredOutput,"{""checks"": [{""key"": ""lambert2021seas"", ""verdict"": ""fixed"", ""doi"": """", ""evidence"": ""Opened the PDF at strike.scec.org (HTTP 200). Page 1 reads 'SEAS Benchmark Pr",False
+verify:04,aa7f2c256843fa184,2026-12-11T20:53:25.618Z,Bash,"command=cd <scratch>/bib && python3 -c ""
+import json;d=json.load(open('batch_04.json'))
+for i in d:
+  if i['n'] in range(80,100): print(i['n'],i.get('citation'),i.get('",False
+verify:04,aa7f2c256843fa184,2026-12-11T20:53:31.134Z,Bash,"command=cd <scratch>/bib && mkdir -p chk04 && cat > chk04.py <<'EOF'
+import json,urllib.request,sys
+dois=[""10.1038/s41598-018-25286-y"",""10.1016/s0040-1951(99)00065-7"",""",False
+verify:04,aa7f2c256843fa184,2026-12-11T20:53:44.349Z,Bash,"command=cd <scratch>/bib/chk04 && curl -s ""https://export.arxiv.org/api/query?id_list=2104.08894,2107.12283,1311.6372"" | grep -E ""<title>|<name>|<published>|journal_ref",False
+verify:04,aa7f2c256843fa184,2026-12-11T20:53:55.237Z,Bash,"command=cd <scratch>/bib/chk04 && curl -sL -m 30 ""http://archive.org/wayback/available?url=ngmdb.usgs.gov/Info/reports/geotimes97.html""; echo; curl -sL -m 30 -A ""Mozill",False
+verify:04,aa7f2c256843fa184,2026-12-11T20:53:58.699Z,Bash,"command=cd <scratch>/bib/chk04 && python3 -I -c ""
+import re,html;t=open('p2.html',errors='ignore').read()
+s=html.unescape(re.sub(r'<[^>]+>',' ',t));s=re.sub(r'\s+',' ',",False
+verify:04,aa7f2c256843fa184,2026-12-11T20:54:56.709Z,StructuredOutput,"{""checks"": [{""key"": ""nipponfoundationgebco2026global"", ""verdict"": ""fixed"", ""doi"": """", ""evidence"": ""Opened https://www.hellenicshippingnews.com/?p=1130588 (resol",False
+verify:05,acac159714d55a950,2026-12-11T20:54:21.712Z,Bash,command=cat <scratch>/bib/batch_05.json | head -c 6000,False
+verify:05,acac159714d55a950,2026-12-11T20:54:27.559Z,Bash,command=cd <scratch> && mkdir -p bibchk05 && cd bibchk05 && for d in 10.1177/8755293020944182 10.1073/pnas.2420914122 10.1785/0320210001 10.1029/2006JB004838 10.4294/jp,False
+verify:05,acac159714d55a950,2026-12-11T20:54:52.806Z,Bash,"command=cd <scratch>/bibchk05 && for id in 1007.3553 2610.20519 2605.24284 2502.11500; do curl -s ""https://export.arxiv.org/api/query?id_list=$id"" | python3 -c ""
+import",False
+verify:05,acac159714d55a950,2026-12-11T20:55:15.345Z,Bash,command=mkdir -p <scratch>/bibchk05/un && cd <scratch>/bibchk05/un && curl -s -o g11.pdf https://unstats.un.org/sdgs/report/2026/extended-report/Extended-Report-2026_Go,False
+verify:05,acac159714d55a950,2026-12-11T20:55:22.827Z,Bash,"command=curl -s https://api.crossref.org/works/10.1093/gji/ggy423 | python3 -c ""import json,sys;m=json.load(sys.stdin)['message'];print({k:m.get(k) for k in ['published",False
+verify:05,acac159714d55a950,2026-12-11T20:56:18.544Z,StructuredOutput,"{""checks"": [{""key"": ""styron2020gem"", ""verdict"": ""correct"", ""doi"": ""10.1177/8755293020944182"", ""evidence"": ""Crossref: 'The GEM Global Active Faults Database', St",False
+verify:06,acb24a2d535ae808c,2026-12-11T20:53:59.844Z,Bash,"command=cat <scratch>/bib/batch_06.json | python3 -c ""import json,sys; d=json.load(sys.stdin); [print(x) for x in (d if isinstance(d,list) else d.get('items',d))]"" | he",False
+verify:06,acb24a2d535ae808c,2026-12-11T20:54:04.743Z,Bash,command=mkdir -p chk06 && cd chk06 && for d in 10.26443/seismica.v3i1.1049 10.1785/0220230021 10.1109/cvprw56347.2022.00151 10.1109/igarss53475.2024.10640760 10.1109/cv,False
+verify:06,acb24a2d535ae808c,2026-12-11T20:54:17.570Z,Bash,"command=cd <scratch>/chk06 && curl -s ""https://api.crossref.org/works/10.52202/075280-0968"" | python3 -c ""
+import json,sys;m=json.load(sys.stdin)['message'];print([a.ge",False
+verify:06,acb24a2d535ae808c,2026-12-11T20:54:32.084Z,Bash,"command=curl -s https://zenodo.org/api/records/15529996 | python3 -c ""
+import json,sys;r=json.load(sys.stdin);m=r.get('metadata',{});print(r.get('doi'),r.get('conceptdo",False
+verify:06,acb24a2d535ae808c,2026-12-11T20:54:45.392Z,Bash,"command=curl -s ""https://export.arxiv.org/api/query?id_list=2204.09435,1906.07789,2412.02732"" | grep -E ""<title>"" ",False
+verify:06,acb24a2d535ae808c,2026-12-11T20:55:46.977Z,StructuredOutput,"{""checks"": [{""key"": ""aguilarsuarez2024curated"", ""verdict"": ""correct"", ""doi"": ""10.26443/seismica.v3i1.1049"", ""evidence"": ""Crossref: journal-article 'Curated Regi",False
+verify:07,adb34841f24703812,2026-12-11T20:53:57.508Z,Bash,command=cat <scratch>/bib/batch_07.json,False
+verify:07,adb34841f24703812,2026-12-11T20:54:02.140Z,Bash,"command=cd <scratch>; mkdir -p v7; cd v7
+for d in 10.1029/2024GL114318 10.1109/igarss53475.2024.10640760 10.5194/se-6-701-2015; do echo ""== $d""; curl -s ""https://api.cr",False
+verify:07,adb34841f24703812,2026-12-11T20:54:17.564Z,Bash,"command=cd <scratch>/v7
+curl -s ""https://export.arxiv.org/api/query?id_list=2111.02926,2406.09624,2412.00568,2309.13457,2212.07564,2306.08754,2402.12095&max_results=10""",False
+verify:07,adb34841f24703812,2026-12-11T20:54:25.747Z,Bash,"command=cd <scratch>/v7
+python3 -I -c '
+import xml.etree.ElementTree as E;ns={""a"":""http://www.w3.org/2005/Atom"",""x"":""http://arxiv.org/schemas/atom""}
+for e in E.parse(""a",False
+verify:07,adb34841f24703812,2026-12-11T20:54:32.060Z,Bash,"command=curl -sL https://raw.githubusercontent.com/lehmannfa/HEMEW3D/main/README.md | grep -n -i -E ""doi|version|LAI6YU|recherche"" | head -20
+curl -sL ""https://entrepot",False
+verify:07,adb34841f24703812,2026-12-11T20:55:10.877Z,Bash,"command=curl -s ""https://api2.openreview.net/notes?id=wZGe1Kqs8G"" | python3 -I -c 'import json,sys;n=json.load(sys.stdin)[""notes""][0][""content""];print(n[""title""][""value",False
+verify:07,adb34841f24703812,2026-12-11T20:55:19.269Z,Bash,"command=curl -s ""https://api2.openreview.net/notes?id=wZGe1Kqs8G"" | head -c 300; echo
+curl -s ""https://export.arxiv.org/api/query?search_query=ti:OceanBench&max_results",False
+verify:07,adb34841f24703812,2026-12-11T20:55:23.021Z,Bash,"command=curl -sL https://raw.githubusercontent.com/mercator-ocean/oceanbench/main/README.md | grep -n -i -E -A12 ""cit|openreview|neurips|bibtex"" | head -60; curl -sL ht",False
+verify:07,adb34841f24703812,2026-12-11T20:55:28.521Z,Bash,"command=curl -s ""https://dblp.org/search/publ/api?q=OceanBench%20Global%20Ocean%20Forecasting&format=json"" | python3 -I -c 'import json,sys;h=json.load(sys.stdin)[""resu",False
+verify:07,adb34841f24703812,2026-12-11T20:55:36.197Z,Bash,"command=curl -sL ""https://neurips.cc/virtual/2025/loc/san-diego/poster/121394"" | grep -o -i -E ""van Gennip[^<]{0,20}|Simon[^<]{0,30}"" | head; curl -sL ""https://api.open",False
+verify:07,adb34841f24703812,2026-12-11T20:56:42.959Z,StructuredOutput,"{""checks"": [{""key"": ""klingler2021lamah"", ""verdict"": ""correct"", ""doi"": ""10.5281/zenodo.5153305"", ""evidence"": ""DataCite: 'LamaH-CE: LArge-SaMple DAta for Hydrolog",False
+verify:08,a25661dc66079e601,2026-12-11T20:56:44.982Z,Bash,command=cat <scratch>/bib/batch_08.json | python3 -m json.tool | head -200,False
+verify:08,a25661dc66079e601,2026-12-11T20:56:49.454Z,Bash,"command=cd <scratch>; mkdir -p chk08; cd chk08
+for d in 10.64631/FYSV7532 10.1093/gji/ggaf322 10.5194/gmd-19-8977-2026 10.26443/seismica.v4i2.1738; do
+echo ""== $d""; cur",True
+verify:08,a25661dc66079e601,2026-12-11T20:56:59.030Z,Bash,"command=cd <scratch>/chk08
+UA=""Mozilla/5.0 (Macintosh) bibcheck""
+i=0
+for u in https://www.earthdata.nasa.gov/about/data-metrics https://www.isprs.org/news/announcements",True
+verify:08,a25661dc66079e601,2026-12-11T20:57:05.535Z,Bash,"command=cd <scratch>/chk08
+UA=""Mozilla/5.0 (Macintosh) bibcheck""
+U=(""https://www.earthdata.nasa.gov/about/data-metrics"" ""https://www.isprs.org/news/announcements/detail",False
+verify:08,a25661dc66079e601,2026-12-11T20:57:28.767Z,Bash,"command=cd <scratch>/chk08
+cat > <scratch>/txt.py <<'EOF'
+import sys,re,html
+s=open(sys.argv[1],errors='ignore').read()
+t=re.search(r'<title[^>]*>(.*?)</title>',s,re.S)",False
+verify:08,a25661dc66079e601,2026-12-11T20:57:32.319Z,Bash,"command=cd <scratch>/chk08
+P=<scratch>/txt.py
+python3 -I $P p2.html ""ISPRS SC Webinar Series 2023|Meyer"" | head -5
+for f in p4 p5 p6 p7 p9; do echo ""===== $f""; python3 ",False
+verify:08,a25661dc66079e601,2026-12-11T20:57:39.438Z,Bash,"command=cd <scratch>/chk08
+P=<scratch>/txt.py
+python3 -I $P p4.html ""Release Date|September [0-9]+, 2025|petabyte"" | cut -c1-700
+python3 -I $P p5.html ""September 2026|2",False
+verify:08,a25661dc66079e601,2026-12-11T20:57:45.246Z,Bash,"command=cd <scratch>/chk08
+grep -oiE '(january|february|march|april|may|june|july|august|september|october|november|december) [0-9]{1,2}, 20[0-9]{2}|20[0-9]{2}-[0-9]{2}",False
+verify:08,a25661dc66079e601,2026-12-11T20:57:49.356Z,Bash,"command=cd <scratch>/chk08
+python3 -I <scratch>/txt.py p10.html ""Breadcrumb Science NWIS"" ""2017"" | cut -c1-900
+grep -o 'class=""[^""]*date[^""]*""[^<]*<[^>]*>[^<]*' p10.htm",False
+verify:08,a25661dc66079e601,2026-12-11T20:57:53.576Z,Bash,"command=cd <scratch>/chk08
+P=<scratch>/txt.py
+python3 -I $P p11.html ""petabyte|TB|holdings"" | cut -c1-700
+grep -oE '20[12][0-9]' p11.html | sort | uniq -c
+echo ====; py",False
+verify:08,a25661dc66079e601,2026-12-11T20:57:58.343Z,Bash,"command=cd <scratch>/chk08
+P=<scratch>/txt.py
+python3 -I -c ""
+import re,html
+s=open('p11.html',errors='ignore').read()
+x=re.sub(r'<script.*?</script>|<style.*?</style>'",False
+verify:08,a25661dc66079e601,2026-12-11T20:58:02.918Z,Bash,"command=cd <scratch>/chk08
+grep -oE 'href=""[^""]*""[^>]*>[^<]*Entire NCEDC[^<]*' p11.html | head -3
+echo ===; P=<scratch>/txt.py
+python3 -I $P p13.html ""petabyte|PB"" | cu",False
+verify:08,a25661dc66079e601,2026-12-11T20:58:07.520Z,Bash,"command=cd <scratch>/chk08
+which pdftotext >/dev/null && { pdftotext -l 2 nsf.pdf - | head -40; echo =====; pdftotext -l 2 mars.pdf - | head -40; pdfinfo mars.pdf | hea",False
+verify:08,a25661dc66079e601,2026-12-11T20:58:11.657Z,Bash,"command=curl -sL -m 30 https://events.ecmwf.int/event/480/ | grep -o '<title>[^<]*' ; curl -sL -m 30 https://events.ecmwf.int/event/480/ | grep -oE '[0-9]{1,2}[^<]{0,6}",False
+verify:08,a25661dc66079e601,2026-12-11T20:58:15.289Z,ToolSearch,query=select:WebFetch,False
+verify:08,a25661dc66079e601,2026-12-11T20:58:17.178Z,WebFetch,url=https://www.earthdata.nasa.gov/about/data-metrics,False
+verify:08,a25661dc66079e601,2026-12-11T20:58:21.817Z,Bash,"command=curl -s -m 30 ""https://archive.org/wayback/available?url=earthdata.nasa.gov/about/data-metrics"" ; echo
+cd <scratch>/chk08
+U=$(curl -s -m 30 ""https://archive.org",False
+verify:08,a25661dc66079e601,2026-12-11T20:58:33.067Z,Bash,"command=cd <scratch>/chk08
+python3 -I -c ""
+import re,html
+s=open('p1w.html',errors='ignore').read()
+x=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S); ",False
+verify:08,a25661dc66079e601,2026-12-11T20:58:39.767Z,Bash,"command=cd <scratch>/chk08; pdfinfo nsf.pdf | grep -E ""Title|Date|Author""; pdftotext nsf.pdf - | grep -iE ""budget request|FY 2021 NSF"" | head -5",False
+verify:08,a25661dc66079e601,2026-12-11T20:59:26.363Z,StructuredOutput,"{""checks"": [{""key"": ""nasa2026data"", ""verdict"": ""fixed"", ""doi"": """", ""bibtex"": ""@misc{nasa2026data,\n  author = {{NASA Earthdata}},\n  title = {{ESDS} Data Metric",False
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:54:58.786Z,Bash,command=cat <scratch>/bib/batch_09.json,False
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:55:03.039Z,Bash,command=cd <scratch> && mkdir -p bibchk09 && cd bibchk09 && for d in 10.26443/seismica.v4i2.1738 10.1109/ACCESS.2019.2947848 10.1038/s41467-020-17591-w 10.1038/s41467-0,True
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:55:15.701Z,Bash,"command=cd <scratch> && mkdir -p bibchk09_scripts && cat > bibchk09_scripts/cr.py <<'EOF'
+import json,sys
+m=json.load(sys.stdin)[""message""]
+print(m.get(""DOI""),""|"",m.get",False
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:55:26.071Z,Bash,"command=cd <scratch> && cat > bibchk09_scripts/dc.py <<'EOF'
+import json,sys
+a=json.load(sys.stdin)[""data""][""attributes""]
+print(a.get(""doi""),""|"",[t[""title""] for t in a.",False
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:55:38.921Z,Bash,"command=cd <scratch> && mkdir -p bibchk09_dl && cd bibchk09_dl && curl -sL ""https://ams.confex.com/ams/103ANNUAL/meetingapp.cgi/Paper/415842"" -o ams.html; python3 -I -c",False
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:55:47.386Z,Bash,"command=cd <scratch>/bibchk09_dl && for u in ""https://ams.confex.com/ams/103ANNUAL/webprogram/Paper415842.html"" ""https://ams.confex.com/ams/103ANNUAL/meetingapp.cgi/Pap",False
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:55:55.809Z,Bash,"command=curl -sL ""https://speakerdeck.com/jbusecke/going-both-far-and-fast-as-a-community-climate-science-with-pangeo"" | grep -oE '.{0,200}(Webinar|May 1[0-9], 2022).{0",False
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:55:59.736Z,Bash,"command=curl -sL ""https://speakerdeck.com/jbusecke/going-both-far-and-fast-as-a-community-climate-science-with-pangeo"" | sed 's/<[^>]*>/ /g' | tr -s ' \n' | grep -E 'We",False
+verify:09,aeffe6c349e5f0cd7,2026-12-11T20:56:44.917Z,StructuredOutput,"{""checks"": [{""key"": ""carver2023arco"", ""verdict"": ""correct"", ""doi"": """", ""bibtex"": ""@inproceedings{carver2023arco,\n  author = {Carver, Robert W. and Merose, Alex",False
+verify:10,af0cb630a65c70824,2026-12-11T20:55:23.199Z,Bash,command=cat <scratch>/bib/batch_10.json | head -c 6000,False
+verify:10,af0cb630a65c70824,2026-12-11T20:55:27.732Z,Bash,"command=cd <scratch>/bib; python3 -c ""
+import json;d=json.load(open('batch_10.json'))
+for x in d[19:]: print(x)""
+mkdir -p v10; cd v10
+for d in 10.1029/2023MS004019 10.1",False
+verify:10,af0cb630a65c70824,2026-12-11T20:55:39.133Z,Bash,"command=cd <scratch>/bib/v10
+curl -s ""https://api.crossref.org/works/10.1002/qj.3803"" | python3 -c ""
+import json,sys;m=json.load(sys.stdin)['message'];print([x.get('giv",False
+verify:10,af0cb630a65c70824,2026-12-11T20:55:57.757Z,Bash,"command=curl -sL -o /dev/null -w ""%{http_code} %{content_type}\n"" ""https://proceedings.nips.cc/paper_files/paper/2023/file/f6ccbf94fa57c2ae372ece91b537574d-Paper-Datase",False
+verify:10,af0cb630a65c70824,2026-12-11T20:56:12.956Z,Bash,"command=curl -sL ""https://proceedings.nips.cc/paper_files/paper/2023/hash/f6ccbf94fa57c2ae372ece91b537574d-Abstract-Datasets_and_Benchmarks.html"" | grep -iE ""citation_(",False
+verify:10,af0cb630a65c70824,2026-12-11T20:57:00.932Z,StructuredOutput,"{""checks"": [{""key"": ""rasp2024weatherbench"", ""verdict"": ""correct"", ""doi"": ""10.1029/2023MS004019"", ""evidence"": ""Crossref: 'WeatherBench 2: A Benchmark for the Nex",False
+verify:11,ac0ca9251b658c8a4,2026-12-11T20:56:17.866Z,Bash,"command=cat <scratch>/bib/batch_11.json | python3 -c ""import json,sys; d=json.load(sys.stdin); [print(x) for x in (d if isinstance(d,list) else d.get('items',d))]""",False
+verify:11,ac0ca9251b658c8a4,2026-12-11T20:56:21.739Z,Bash,"command=cd <scratch> && mkdir -p bibchk11 && cd bibchk11
+for d in 10.52202/079017-4023 10.21105/joss.02699 10.52202/079017-0016 10.52202/075280-0021; do
+ echo ""== $d""; ",False
+verify:11,ac0ca9251b658c8a4,2026-12-11T20:56:28.872Z,Bash,"command=cd <scratch>/bibchk11
+for d in 10.15468/dl.4ysfh4 10.15468/dl.8wvzqf 10.58060/qe37-tk48 10.7910/DVN/EEYHUA 10.7910/DVN/OYU2FG 10.7910/DVN/K7PWNJ 10.7910/DVN/PCZ",False
+verify:11,ac0ca9251b658c8a4,2026-12-11T20:56:47.604Z,Bash,"command=cd <scratch>/bibchk11
+for id in 2408.13928 2406.09624 2307.14623; do curl -s ""https://export.arxiv.org/api/query?id_list=$id"" | grep -oE 'arxiv:primary_category",False
+verify:11,ac0ca9251b658c8a4,2026-12-11T20:56:56.002Z,Bash,"command=cd <scratch>/bibchk11
+sed -n 1364,1385p v3740.html | sed 's/<[^>]*>//g' | tr -s ' \n'; echo ---; sed -n 2238,2252p v4038.html | sed 's/<[^>]*>//g' | tr -s ' \n'",True
+verify:11,ac0ca9251b658c8a4,2026-12-11T20:57:02.081Z,Bash,"command=cd <scratch>/bibchk11
+grep -n -i -E 'h1|volTitle|CEURFULLTITLE' v4038.html | sed 's/<[^>]*>//g' | head -5
+curl -s ""https://api.archives-ouvertes.fr/search/?q=ha",False
+verify:11,ac0ca9251b658c8a4,2026-12-11T20:57:53.447Z,StructuredOutput,"{""checks"": [{""key"": ""picek2024geoplant"", ""verdict"": ""correct"", ""doi"": ""10.52202/079017-4023"", ""evidence"": ""Crossref: proceedings-article 'GeoPlant: Spatial Plan",False
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:55:30.186Z,Bash,command=cat <scratch>/bib/batch_12.json | python3 -m json.tool | head -150,False
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:55:36.777Z,Bash,"command=cd <scratch>; mkdir -p bibchk12; cd bibchk12
+for d in 10.52202/075280-0021 10.52202/068431-1705 10.52202/075280-2830 10.20944/preprints202309.1550.v1 10.5194/eg",False
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:55:47.589Z,Bash,"command=cd <scratch>/bibchk12
+curl -s ""https://export.arxiv.org/api/query?id_list=2209.15616,2209.04934,2310.05963,2403.04750,2307.14623,2212.07564,2309.16342&max_resul",False
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:55:52.784Z,Bash,"command=curl -s ""https://api2.openreview.net/notes?id=dPSTDbGtBY"" | python3 -c ""
+import sys,json;d=json.load(sys.stdin);n=d['notes'][0];c=n['content'];print(c.get('titl",False
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:55:56.187Z,Bash,"command=curl -s ""https://api2.openreview.net/notes?id=dPSTDbGtBY"" | head -c 400; echo; curl -s ""https://api.openreview.net/notes?id=dPSTDbGtBY"" | head -c 800",False
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:56:00.886Z,Bash,"command=curl -s ""https://dblp.org/search/publ/api?q=Towards+Multi-spatiotemporal-scale+Generalized+PDE+Modeling&format=json"" | python3 -c ""
+import sys,json;d=json.load(",True
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:56:05.281Z,Bash,"command=curl -sL ""https://api.openalex.org/works?search=Towards%20Multi-spatiotemporal-scale%20Generalized%20PDE%20Modeling&select=id,doi,publication_year,primary_locat",False
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:56:10.316Z,Bash,"command=curl -sL ""https://api.openalex.org/works/doi:10.48550/arxiv.2209.04934?select=id,publication_year,locations"" | python3 -c ""
+import sys,json;w=json.load(sys.stdi",False
+verify:12,a3f3e08c470d0bfcd,2026-12-11T20:56:46.503Z,StructuredOutput,"{""checks"": [{""key"": ""hassan2023bubbleml"", ""verdict"": ""correct"", ""doi"": ""10.52202/075280-0021"", ""evidence"": ""Crossref: proceedings-article 'BubbleML: A Multiphas",False
+verify:13,a7716321591ae9e3c,2026-12-11T20:55:26.278Z,Bash,command=cat <scratch>/bib/batch_13.json | head -c 6000,False
+verify:13,a7716321591ae9e3c,2026-12-11T20:55:31.131Z,Bash,"command=cd <scratch>; python3 -c ""
+import json;d=json.load(open('bib/batch_13.json'))
+for x in d:
+  if x['n']>=277: print(x)
+""
+for doi in 10.3389/fhpcp.2024.1360720 10.",False
+verify:13,a7716321591ae9e3c,2026-12-11T20:55:40.015Z,Bash,"command=for doi in 10.57745/LAI6YU 10.5281/zenodo.13625608 10.5281/zenodo.7064308; do
+curl -s ""https://api.datacite.org/dois/$doi"" | python3 -c ""
+import json,sys;a=json",False
+verify:13,a7716321591ae9e3c,2026-12-11T20:56:15.440Z,StructuredOutput,"{""checks"": [{""key"": ""callaghan2024using"", ""verdict"": ""correct"", ""doi"": ""10.3389/fhpcp.2024.1360720"", ""evidence"": ""Crossref: 'Using open-science workflow tools t",False
+verify:14,a8593615ec1f6ec37,2026-12-11T20:55:49.697Z,Bash,"command=cat <scratch>/bib/batch_14.json | python3 -c ""import json,sys; d=json.load(sys.stdin); [print(i) for i in (d if isinstance(d,list) else d.get('items',d))]"" | he",False
+verify:14,a8593615ec1f6ec37,2026-12-11T20:55:53.847Z,Bash,command=cd <scratch> && for d in 10.52202/075280-0952 10.52202/079017-1386 10.1016/j.advwatres.2022.104180 10.21105/joss.07357 10.2118/218015-PA 10.1016/j.camwa.2020.05,False
+verify:14,a8593615ec1f6ec37,2026-12-11T20:56:03.054Z,Bash,"command=cd <scratch> && for d in 10.5281/zenodo.7064302 10.18419/darus-2986; do echo ""== $d""; curl -s ""https://api.datacite.org/dois/$d"" | python3 -c ""
+import json,sys
+",False
+verify:14,a8593615ec1f6ec37,2026-12-11T20:56:10.983Z,Bash,"command=curl -sL ""https://proceedings.neurips.cc/paper_files/paper/2024/hash/4f9a5acd91ac76569f2fe291b1f4772b-Abstract-Datasets_and_Benchmarks_Track.html"" | grep -iE ""B",False
+verify:14,a8593615ec1f6ec37,2026-12-11T20:56:16.034Z,Bash,command=mkdir -p <scratch>/dl_sb && cd <scratch>/dl_sb && curl -sL -o p.pdf https://data.mlr.press/assets/pdf/v02-8.pdf && (pdftotext -l 1 p.pdf - 2>/dev/null || python,False
+verify:14,a8593615ec1f6ec37,2026-12-11T20:57:03.554Z,StructuredOutput,"{""checks"": [{""key"": ""watsonparris2022climatebench"", ""verdict"": ""correct"", ""doi"": ""10.5281/zenodo.7064302"", ""evidence"": ""DataCite: 'duncanwp/ClimateBench: v1.0.0",False
+verify:15,ac97e066bde3c6099,2026-12-11T20:56:21.420Z,Bash,command=cat <scratch>/bib/batch_15.json,False
+verify:15,ac97e066bde3c6099,2026-12-11T20:56:26.203Z,Bash,command=cd <scratch> && for d in 10.52202/075280-0968 10.52202/068431-0435 10.1002/gdj3.191 10.1029/2024JB029728 10.1029/2024JH000247 10.1785/0220260125 10.1093/gji/gga,False
+verify:15,ac97e066bde3c6099,2026-12-11T20:56:34.800Z,Bash,"command=cd <scratch> && for d in 10.18419/darus-2987 10.5281/zenodo.12797811 10.18141/1832899 10.5281/zenodo.11642688 10.31223/X5R75J; do echo ""== $d""; curl -s ""https:/",False
+verify:15,ac97e066bde3c6099,2026-12-11T20:56:44.716Z,Bash,"command=curl -s ""https://export.arxiv.org/api/query?id_list=2306.08754"" | grep -o ""<name>[^<]*</name>"" | sed 's/<[^>]*>//g' | tr '\n' ';'; echo; curl -s ""https://api.cr",False
+verify:15,ac97e066bde3c6099,2026-12-11T20:57:29.871Z,StructuredOutput,"{""checks"": [{""key"": ""takamoto2022pdebench"", ""verdict"": ""correct"", ""doi"": ""10.18419/darus-2987"", ""evidence"": ""DataCite: Dataset 'PDEBench Pretrained Models' (alt",False

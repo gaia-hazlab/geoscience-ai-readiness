@@ -4,8 +4,8 @@
 Usage: python make_figures.py [--final]
 Reads data/figure1_tasks.csv, the final element codes in data/rubric_elements/ (item_scores.csv for Figure 1,
 dataset_scores.csv for Figure 2; encoding of 11 December 2026), data/figure2_volumes.csv, data/figure2_simulations.csv
-and data/figure2_audit_summary_unvalidated.json (model coding of AI-ready records). The earlier tables
-(figure1_grades.csv, figure1_rubric.csv, figure2_rubric_simulations.csv) are read only for the comparison figures.
+and data/figure2_audit_summary_unvalidated.json (model coding of AI-ready records). With --percent it
+also reads data/figure1_grades.csv, the earlier percent grades, to draw figure1_percent_*.
 Writes, for each figure, a journal version (6.5 in wide, no title: the caption carries it)
 and a 16:9 slide version (title, source line, license), as PDF, SVG and PNG (300 dpi).
 Without --final every export carries a DRAFT stamp.
@@ -124,29 +124,8 @@ def figure1_percent(draft, slide, grades=None, name="figure1_percent"):
     save(fig, f"{name}_slide" if slide else f"{name}_journal", draft)
 
 
-RUBRIC = HERE / "data/figure1_rubric.csv"
 DOC_LEVELS = ("0", "1", "2", "U", "N/A")
 DOC_WORDS = {"0": "missing", "1": "incomplete", "2": "verifiable", "U": "unassessed", "N/A": "not applicable"}
-
-
-def rubric_disk(ax, x, y, doc, color, r):
-    """Documentation as the fill of a disk: 0 empty, 1 half, 2 full; U a dashed ring with a question mark; N/A a dash."""
-    if doc == "N/A":
-        ax.plot([x - r * 0.6, x + r * 0.6], [y, y], color="#B8BCB9", lw=2.0, solid_capstyle="round", zorder=3)
-    elif doc == "U":
-        ax.add_patch(Circle((x, y), r, facecolor=PAPER, edgecolor=color, lw=1.2, ls=(0, (2, 2)), zorder=3))
-        ax.text(x, y, "?", ha="center", va="center", fontsize=r * 22, color=color, zorder=4)
-    else:
-        ax.add_patch(Circle((x, y), r, facecolor=PAPER, edgecolor=color, lw=1.4, zorder=3))
-        if doc == "2":
-            ax.add_patch(Circle((x, y), r, facecolor=color, edgecolor=color, lw=1.4, zorder=4))
-        elif doc == "1":
-            ax.add_patch(Wedge((x, y), r, -90, 90, facecolor=color, edgecolor="none", zorder=4))
-
-
-def read_rubric(path=None):
-    rows = list(csv.DictReader(open(path or RUBRIC)))
-    return {(g["task_id"], g["criterion"]): g["documentation"] for g in rows}
 
 
 ELEMENTS = HERE / "data/rubric_elements"
@@ -174,51 +153,6 @@ def figure1(draft, slide):
     """Figure 1, final encoding: each disk is filled to the share of a rubric item's applicable elements that the
     dataset's documentation states specifically; a dash where no element applies to the stated use."""
     figure1_percent(draft, slide, grades=item_percents(), name="figure1")
-
-
-def figure1_rubric3(draft, slide):
-    """Figure 1 on the rubric's documentation scale: 0/1/2/U/N/A. Adequacy for a use is not shown: the Commentary
-    declares no use for these datasets."""
-    tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
-    cells = read_rubric()
-    crit = list(CRIT_NAMES)
-    w, h, fs = (13.33, 7.5, 19) if slide else (6.5, 4.8, 14)
-    x0, dx, rowh, r = (4.9, 1.30, 1.0, 0.36) if slide else (4.35, 1.0, 1.0, 0.36)
-    fig = plt.figure(figsize=(w, h))
-    ax = fig.add_axes([0.02, 0.05, 0.96, 0.80] if slide else [0, 0, 1, 1])
-    xs, x = {}, x0
-    for c in crit:
-        if c == "B1":
-            x += 0.45
-        xs[c] = x; x += dx
-    top = 3.0
-    ys = [top + k * rowh for k in range(len(tasks))]
-    y_end = ys[-1] + rowh / 2
-    ty = -0.35 if slide else 0.25
-    ax.set_xlim(0, x - dx / 2 + 0.25); ax.set_ylim(y_end + 1.6, ty - 0.35); ax.set_aspect("equal"); ax.axis("off")
-    for c in crit:
-        ink = TEAL if c.startswith("A") else OCHRE
-        ax.text(xs[c], top - 0.78, c, fontsize=fs - 2, color=ink, fontweight="bold", ha="center", va="center")
-        ax.text(xs[c] - 0.12, top - 1.2, CRIT_SHORT[c], fontsize=fs - 4, color=MUTED, ha="left", va="bottom",
-                rotation=38, rotation_mode="anchor")
-    ax.text(xs["A1"] - r, ty, "Analysis ready", fontsize=fs - 2, color=TEAL, fontweight="bold", va="center")
-    ax.text(xs["B1"] - r, ty, "Ready for training", fontsize=fs - 2, color=OCHRE, fontweight="bold", va="center")
-    for yy, t in zip(ys, tasks):
-        ax.text(0.1, yy, t["application"], fontsize=fs, color=INK, va="center")
-        for c in crit:
-            rubric_disk(ax, xs[c], yy, cells[(t["task_id"], c)], TEAL if c.startswith("A") else OCHRE, r)
-    # legend: documentation (fill)
-    ly = y_end + 0.45
-    ax.text(0.1, ly, "Documentation of the criterion", fontsize=fs - 4, color=INK, va="center", fontweight="bold")
-    ly += 0.6
-    doc_x = (0.45, 3.0, 6.35, 9.4, 12.75) if not slide else (0.45, 4.0, 8.0, 11.8, 16.0)
-    for cx, d in zip(doc_x, DOC_LEVELS):
-        rubric_disk(ax, cx, ly, d, MUTED, r * 0.75)
-        ax.text(cx + 0.45, ly, DOC_WORDS[d] if d == "N/A" else f"{d} {DOC_WORDS[d]}", fontsize=fs - 5, color=MUTED, va="center")
-    if slide:
-        fig.text(0.02, 0.95, "Training readiness depends on the task", fontsize=26, fontfamily="DejaVu Serif", color=INK, va="top")
-        fig.text(0.02, 0.012, "Documentation of curated training datasets, graded on the readiness rubric's scale. " + LICENSE, fontsize=9, color=MUTED)
-    save(fig, "figure1_rubric3_slide" if slide else "figure1_rubric3_journal", draft)
 
 
 def audit(draft, slide):
@@ -282,26 +216,7 @@ def audit(draft, slide):
 TRAIN_CRIT = ("B1", "B2", "B3", "B4", "B5", "B6", "B7")
 
 
-def training_score(codes, key):
-    """Mean documentation code (0, 1, 2) over the B criteria that apply to the stated use; N/A and U are left out.
-    A summary for placing a dataset on Figure 2: the cells themselves are in Figure 1 and the rubric tables."""
-    vals = [int(codes[(key, c)]) for c in TRAIN_CRIT if codes.get((key, c)) in ("0", "1", "2")]
-    return sum(vals) / len(vals) if vals else None
-
-
 ANALYSIS_CRIT = ("A1", "A2", "A3", "A4")
-
-
-def analysis_score(codes, key):
-    """Mean documentation code (0, 1, 2) over A1 to A4; N/A and U are left out."""
-    vals = [int(codes[(key, c)]) for c in ANALYSIS_CRIT if codes.get((key, c)) in ("0", "1", "2")]
-    return sum(vals) / len(vals) if vals else None
-
-
-def readiness(codes, key):
-    """(A, B, AI readiness): the analysis and training means, and their average, each group weighted equally."""
-    a, b = analysis_score(codes, key), training_score(codes, key)
-    return a, b, (a + b) / 2
 
 
 def split_disk(ax, x, y, a, b, color, r):
@@ -315,17 +230,6 @@ def split_disk(ax, x, y, a, b, color, r):
         ax.add_patch(fill)
         fill.set_clip_path(half)
     ax.plot([x, x], [y - r, y + r], color=color, lw=0.9, zorder=5)
-
-
-def read_codes():
-    """Documentation codes of every dataset coded on the rubric, keyed (id, criterion), and the curated simulation ids."""
-    codes = {(g["task_id"], g["criterion"]): g["documentation"] for g in csv.DictReader(open(HERE / "data/figure1_rubric.csv"))}
-    curated = set()
-    for g in csv.DictReader(open(HERE / "data/figure2_rubric_simulations.csv")):
-        codes[(g["id"], g["criterion"])] = g["documentation"]
-        if g["curated"] == "yes":
-            curated.add(g["id"])
-    return codes, sorted(curated)
 
 
 VIOLET = "#6A4CE2"      # simulations; passes all-pairs CVD and contrast checks with TEAL and OCHRE on PAPER
@@ -472,8 +376,8 @@ def teaser(draft):
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 16); ax.set_ylim(0, 9); ax.set_aspect("equal"); ax.axis("off")
     fig.text(0.5, 0.93, "Analysis ready is not AI ready", ha="center", va="top", fontsize=34, fontfamily="DejaVu Serif", color=INK)
-    stations = ((2.9, "archive", TEAL, "Archives", "analysis ready: open, documented,\nreadable in the cloud"),
-                (8.0, "datasets", OCHRE, "Curated datasets", "ready for one declared\ntraining task"),
+    stations = ((2.9, "archive", TEAL, "Archives", "analysis ready (A1 to A4):\nopen, documented, readable"),
+                (8.0, "datasets", OCHRE, "Curated datasets", "ready for training (B1 to B7)\nfor one stated use"),
                 (13.1, "model", INK, "Trained models", "tested on how\nthey generalize"))
     yc = 5.15
     for x, icon, col, head, sub in stations:
@@ -494,8 +398,8 @@ def teaser(draft):
         ICONS[icon](ax, x, 1.08, 0.7, OCHRE)
         ax.text(x, 0.52, label, ha="center", va="center", fontsize=11, color=MUTED)
     ax.plot([2.2, 13.8], [1.66, 1.66], color=GRID, lw=1.0)
-    ax.text(8.0, 1.76, "readiness for training depends on the task, in every discipline", ha="center", va="bottom", fontsize=12, color=MUTED)
-    fig.text(0.01, 0.01, "CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation)", ha="left",
+    ax.text(8.0, 1.76, "one rubric, 11 criteria and 72 elements, for every discipline", ha="center", va="bottom", fontsize=12, color=MUTED)
+    fig.text(0.01, 0.01, "GAIA HazLab, University of Washington · CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation)", ha="left",
              va="bottom", fontsize=8, color=MUTED)
     save(fig, "teaser", draft)
 

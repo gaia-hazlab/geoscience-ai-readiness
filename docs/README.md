@@ -17,7 +17,10 @@ The report, the tests, the notebooks and the Commentary name these paths, so the
 | Path | Content |
 |---|---|
 | `index.html`, `.nojekyll` | Pages entry; redirects to the report |
-| `report/ai_readiness_solid_earth.html` | Technical report, dated 6 November 2026, built by `analysis/scripts/build_report.py` |
+| `report/ai_readiness_solid_earth.html` | Technical report of the GAIA HazLab, dated 11 December 2026, built by `analysis/scripts/build_report.py` |
+| `rubric/index.html` | The readiness rubric, every coded element with its quote and source, and weight sliders (`pixi run -e report rubric-page`) |
+| `bibliography_2026-12-11/` | BibTeX for every work the report and the rubric coding analyzed (`references.bib`, 253 entries), with where each was cited |
+| `session_records_2026-12-11/` | Activity, workflow runs and cost of the Claude Code sessions that produced this repository |
 | `commentary_data_availability.md` | Every number in the Commentary mapped to its file and field, with how it was produced |
 | `provenance.md` | Sources, frozen inputs, what was removed and where to find it |
 | [`../workflows/`](../workflows/README.md) | Prompts, Claude Code Workflow scripts and main-session commands of every analysis run by AI agents, indexed by dataset with its human-check status |

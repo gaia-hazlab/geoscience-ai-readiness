@@ -6,13 +6,13 @@ authors:
   - family-names: "Denolle"
     given-names: "Marine"
     affiliation: "University of Washington"
-version: "0.5.0"
-doi: "10.5281/zenodo.24990507"
+version: "0.6.0"
+doi: "10.5281/zenodo.24990506"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24990506"
     description: "Concept DOI: all versions, resolves to the latest"
-date-released: "2026-12-08"
+date-released: "2026-12-11"
 license: "MIT"
 repository-code: "https://github.com/gaia-hazlab/geoscience-ai-readiness"
 keywords:
@@ -24,4 +24,5 @@ keywords:
   - "distributed acoustic sensing"
   - "research data audit"
   - "reproducible figures"
-abstract: "Technical report on the AI readiness of the geosciences, with frozen hash-checked snapshots and query receipts and the scripts that compute its numbers: ML mention rates in the literature, archive volumes against curated benchmarks and whole-record cloud copies, simulation corpora and dataset platforms. Also holds a task-conditioned readiness instrument, an audit of records labeled AI-ready, a semantic screen of distributed acoustic sensing (DAS) abstracts, and the figure code and data of a Commentary in preparation for JGR: Machine Learning and Computation. The model coding of the audit and of the DAS screen is not yet validated by a person."
+  - "data readiness rubric"
+abstract: "Technical report on the AI readiness of the geosciences, with frozen hash-checked snapshots and query receipts and the scripts that compute its numbers: ML mention rates in the literature, archive volumes against curated benchmarks and whole-record cloud copies, simulation corpora and dataset platforms. Also holds a task-conditioned readiness instrument, an audit of records labeled AI-ready, a semantic screen of distributed acoustic sensing (DAS) abstracts, and the figure code and data of a Commentary in preparation for JGR: Machine Learning and Computation. The model coding of the audit, of the DAS screen and of the rubric is not yet validated by a person. Version 0.6.0 adds the final coding of the readiness rubric: 72 elements coded for 30 curated datasets, each specific statement backed by a verbatim quote and its source, with the agent records, a rubric page with adjustable weights, and a bibliography of every work analyzed with BibTeX."

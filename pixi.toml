@@ -1,6 +1,6 @@
 [workspace]
 name = "geoscience-ai-readiness"
-version = "0.5.0"
+version = "0.6.0"
 description = "Measuring the AI readiness of the geosciences: technical report, frozen data, readiness instrument and audit scripts"
 authors = ["Marine Denolle <mdenolle@uw.edu>"]
 channels = ["conda-forge"]
@@ -48,6 +48,7 @@ figures-readiness = { cmd = "python analysis/scripts/archive_readiness_figures.p
 report = { cmd = "python analysis/scripts/build_report.py", description = "Build docs/report/ai_readiness_solid_earth.html", depends-on = ["figures-readiness"] }
 commentary-figures = { cmd = "python paper/jgrmlc_commentary/figures/make_figures.py", description = "Rebuild the Commentary figures and teaser into paper/jgrmlc_commentary/figures/out (add --final to drop the DRAFT stamp)" }
 commentary-figures-check = { cmd = "python paper/jgrmlc_commentary/figures/check_figures.py", description = "Validate the Commentary figure inputs and rebuild every figure into a temporary folder" }
+rubric-page = { cmd = "python analysis/scripts/build_rubric_page.py", description = "Build docs/rubric/index.html from the element codes in paper/jgrmlc_commentary/figures/data/rubric_elements" }
 requery-offline = { cmd = "python analysis/scripts/requery_check.py --offline", description = "Verify frozen-snapshot hashes" }
 requery-live = { cmd = "python analysis/scripts/requery_check.py --out runs/requery_$(date +%Y-%m-%d) --with-hf --publish", description = "Re-query OpenAlex, DataCite, Hugging Face and the DAS series live, compare with frozen counts, write the dated summary to docs/" }
 
@@ -61,6 +62,7 @@ report = { features = ["study", "instrument", "report"], solve-group = "default"
 check = { cmd = "python analysis/scripts/check_offline.py", description = "Run the repository, ai_readiness and literature_study test suites offline" }
 check-snapshot = { cmd = "python analysis/scripts/check_offline.py --with-snapshot", description = "Also run the two analysis/metascience suites (full-text coder snapshot, never run here)" }
 prompts-check = { cmd = "python analysis/scripts/export_model_prompts.py --check", description = "Check that workflows/model_prompts/ equals what the code sends" }
+checksums = { cmd = "python analysis/scripts/update_checksums.py", description = "Rewrite SHA256SUMS.txt from the tracked release files (run before committing)" }
 verify = { cmd = "python analysis/scripts/verify_release.py", description = "Check release-file SHA-256 hashes" }
 readiness-help = "ai-readiness --help"
 instrument = { cmd = "python analysis/instrument/build_readiness_instrument.py", description = "Rebuild the task-conditioned readiness forms (overwrites dated examples)" }

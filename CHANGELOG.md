@@ -1,4 +1,49 @@
-# Unreleased
+# 0.6.0 — 2026-12-11
+
+The final coding of the readiness rubric behind Commentary Figures 1 and 2, the technical report rebuilt around it, and
+the repository reorganization of 9 December 2026 (next section).
+
+Rubric coding (`workflows/rubric_elements_2026-12-11/`, `paper/jgrmlc_commentary/figures/data/rubric_elements/`):
+
+- Each criterion A1 to B7 is split into the elements its wording names, 72 in all (`analysis/instrument/rubric_elements.csv`,
+  approved by M. Denolle on 11 December 2026). Each element of 30 datasets (9 curated observational sets, 21 simulation
+  sets) is coded 1 (stated specifically, with verbatim quote, source and location), 0, N/A or U by 221 Claude Opus 5.5
+  agents (source registry, three coders, resolver, skeptic, quote checker, 11 calibration judges), and the elements
+  calibration raised to 1 were quote-checked again by 15 agents (20 kept, 2 reverted). Final codes: 1124 / 659 / 373 / 4.
+- Criterion share = elements coded 1 / elements coded 1 or 0; A and B are unweighted means of the shares; AI readiness
+  = (A + B) / 2. Figures 1 and 2 are drawn from these shares (Figure 2 axis 40% to 80%; Cook Inlet DAS shown as
+  offshore fiber). Superseded and kept for comparison: the 0/1/2 documentation codes of 10 December 2026
+  (`figure1_rubric.csv`, `figure2_rubric_simulations.csv`) and the percent grades of 7 December 2026.
+- `check_figures.py` checks that every element is coded, every 1 has a quote and a registered source, and the scores
+  recompute from the codes. Distilled agent logs (task text, every URL fetched, tokens, cost) are in
+  `rubric_elements/review/logs_<run>/` (`workflows/distill_agent_transcripts.py`); full transcripts stay off the record.
+- `docs/rubric/index.html` (`pixi run -e report rubric-page`, `analysis/scripts/build_rubric_page.py`): the rubric,
+  every coded element with quote and source, and weight sliders.
+
+Technical report (`docs/report/ai_readiness_solid_earth.html`, dated 11 December 2026):
+
+- New section 7 on the rubric coding (`analysis/scripts/report_rubric.py`): elements, codes, the aggregation with a
+  worked example, the protocol with what each step changed, Figures 13 and 14, all 30 scores, file map. Later sections
+  renumbered; the limitation "the instrument has not been applied" is replaced.
+- Section 12 lists every work analyzed (253 entries) with BibTeX (`analysis/scripts/report_bibliography.py`), from
+  `docs/bibliography_2026-12-11/references.bib`, built by `workflows/report_bibliography_2026-12-11/` (32 agents:
+  each entry resolved from Crossref, DataCite, arXiv or the page, then checked by a second agent; 38 corrected).
+- GAIA HazLab header (logo in `analysis/assets/`) and the Commentary teaser under the title; the teaser names the
+  criteria and the 72 elements. `tests/test_report_transparency.py` expects 14 figures and compares author names
+  without diacritics.
+
+Records and repository:
+
+- `docs/session_records_2026-12-11/`: activity, workflow launches and cost of the four Claude Code sessions
+  (`analysis/scripts/distill_session.py`), with a cost breakdown ($1,080 at API list prices as of 11 December 2026). Verbatim messages are
+  kept only in the ignored `private/` folder.
+- `analysis/scripts/README.md` maps every script to what it produced; reader notes added to `analysis/metascience/`,
+  `analysis/ai_readiness/` and `analysis/instrument/` READMEs; pixi tasks `rubric-page` and `checksums`.
+- Removed: seven unused functions of the 0/1/2 figure in `make_figures.py` (outputs unchanged byte for byte).
+- Version 0.6.0 in `pixi.toml`, `pyproject.toml`, `CITATION.cff`, `citation.bib`, `.zenodo.json`; the citation files
+  point to the concept DOI until Zenodo mints the version DOI.
+
+# Reorganization of 9 December 2026 (released in 0.6.0)
 
 The repository now holds the two deliverables (the JGR: Machine Learning and Computation Commentary and the
 technical report), the code and frozen data behind them, and every script that downloads, ingests or codes

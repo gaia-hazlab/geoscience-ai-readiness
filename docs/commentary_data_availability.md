@@ -270,6 +270,7 @@ elements coded 1 or 0 (`item_scores.csv`); A, B and AI readiness are in `dataset
 | 64 | B7 at 0% | STEAD, Caravan | `item_scores.csv`, B7 |
 | 64 | B4 not applicable | 6 of 9 (STEAD, WeatherBench 2, Caravan, OceanBench, AQ-Bench, Cook Inlet DAS) | `item_scores.csv`, B4, `percent` blank |
 | 66, Figure 1 caption | Elements | 72 | `analysis/instrument/rubric_elements.csv` |
+| 66 | STEAD worked example: A = (71 + 75 + 50 + 100)/4 = 74%, B = (86 + 71 + 75 + 100 + 50 + 0)/6 = 64%, AI readiness 69% | as stated | `item_scores.csv` id T1 (A1 71.4, A2 75.0, A3 50.0, A4 100.0, B1 85.7, B2 71.4, B3 75.0, B4 blank, B5 100.0, B6 50.0, B7 0.0); `dataset_scores.csv` T1 |
 | 80 | Curated benchmarks named, AI readiness | OpenFWI 49.8, PDEBench 56.6, The Well 62.6, HEMEW-3D 71.4, ClimSim 74.4 (written 50% to 74%) | `dataset_scores.csv` S21, S19, S18, S10, S20 |
 | 80, Figure 2 caption | Observational datasets, AI readiness | OceanBench 52.8, QuakeFlow DAS 58.6, Caravan 62.9, Sen1Floods11 63.2, GeoPlant 63.4, WeatherBench 2 65.8, Cook Inlet DAS 66.7, AQ-Bench 67.3, STEAD 68.9 | `dataset_scores.csv` T1 to T9 |
 | 80, Figure 2 caption | SDL rupture scenarios and CyberShake: B over 5 criteria (B4, B5 N/A); AI readiness | B 34.8, 80.8; AI readiness 45.1, 79.3 | `dataset_scores.csv` S08, S09; `item_scores.csv` |

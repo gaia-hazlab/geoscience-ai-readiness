@@ -24,7 +24,7 @@ class ReportTests(unittest.TestCase):
 
     def test_every_figure_follows_a_complete_method_block(self):
         parts = self.html.split("<figure>")
-        self.assertEqual(len(parts) - 1, 12)
+        self.assertEqual(len(parts) - 1, 14)
         for number, before in enumerate(parts[:-1], start=1):
             tail = before.rstrip()
             self.assertTrue(tail.endswith("</dl></div>"), f"figure {number} has no method block directly before it")
@@ -34,7 +34,7 @@ class ReportTests(unittest.TestCase):
                 self.assertIn(f"<dt>{field}</dt>", block, f"figure {number} lacks {field}")
 
     def test_withdrawn_claims_appear_only_in_the_change_log(self):
-        body = self.html.split("10. Changes from the version")[0]
+        body = self.html.split("11. Changes</h2>")[0]
         for claim in ("The readiness gap is volume", "Method uptake is not the bottleneck", "largest untapped", "six orders of magnitude"):
             self.assertNotIn(claim, body)
 
@@ -48,9 +48,13 @@ class ReportTests(unittest.TestCase):
 
     def test_every_author_year_citation_in_the_text_has_a_reference(self):
         import html as h
-        body, refs = self.html.split("11. References and data sources")
+        body, refs = self.html.split("12. References and data sources")
         text = h.unescape(re.sub(r"<[^>]+>", " ", body))
         refs = h.unescape(re.sub(r"<[^>]+>", " ", refs))
+        # Reference entries keep diacritics (Münchmeyer); the text may not. Compare without them.
+        import unicodedata
+        plain = lambda t: "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+        text, refs = plain(text), plain(refs)
         cites = set(re.findall(r"([A-Z][A-Za-z\-']+)(?: et al\.| and [A-Z][A-Za-z\-']+| & [A-Z][A-Za-z\-']+)? \((\d{4})\)", text))
         self.assertGreater(len(cites), 10)
         for surname, year in cites:

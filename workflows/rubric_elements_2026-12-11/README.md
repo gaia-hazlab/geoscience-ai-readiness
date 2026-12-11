@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Produced | `paper/jgrmlc_commentary/figures/data/rubric_elements/`: `element_codes.csv` (30 datasets x 72 elements), `sources.csv`, `item_scores.csv`, `dataset_scores.csv`, `criterion_means.csv`, `review/raw.json`, `review/agents.csv`, `review/tool_calls.csv`, `review/prompts.jsonl.gz` |
+| Produced | `paper/jgrmlc_commentary/figures/data/rubric_elements/`: `element_codes.csv` (30 datasets x 72 elements), `sources.csv`, `item_scores.csv`, `dataset_scores.csv`, `criterion_means.csv`, `review/raw.json`, `review/calibration_quotes.json`, and per run `review/logs_wf_dbc72a83-be6/` and `review/logs_wf_eb14ee8c-201/` (`agents.csv`, `tool_calls.csv`, `prompts.jsonl.gz`) |
 | Supersedes | `workflows/rubric_documentation_2026-12-10/` (three-level 0/1/2 code per criterion), kept as the record of the earlier scale |
 | Approved | M. Denolle, 11 December 2026: the element list, binary element codes, equal weights of rubric items; declared the final encoding |
 | Model | `claude-opus-5-5` for every agent, Claude Code Workflow tool, session `b0820dc0` |

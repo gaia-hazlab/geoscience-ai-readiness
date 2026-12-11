@@ -10,6 +10,12 @@ except that local paths were replaced by `<repo>` (the repository root) or `<scr
 replaced by the workflow name, and one person's name was removed from one script. Whole transcripts are not included. All agents
 ran Claude Opus 5.5 (`claude-opus-5-5`), as recorded in the session and workflow records.
 
+**The final path for the Commentary figures (11 December 2026):**
+`rubric_elements_2026-12-11/build_args.py` → `rubric-elements.js` and `calibration-quotes.js` (Claude Code Workflows) →
+`ingest.py` → `paper/jgrmlc_commentary/figures/make_figures.py`. The earlier encodings (`figure1_adversarial_review_2026-12-07/`,
+`figure1_instrument_recode_2026-12-10/`, `rubric_documentation_2026-12-10/`) are superseded and kept as records.
+**The report bibliography:** `report_bibliography_2026-12-11/make_batches.py` → `report-bibliography.js` → `ingest_bibliography.py`.
+
 The prompts that analysis code sends to Claude through the API (DAS abstract screen, AI-ready audit, and the unrun
 full-text paper coder) are in [`model_prompts/`](model_prompts/README.md), generated from the code.
 
@@ -51,7 +57,8 @@ where they hold logic).
 | `data/figure1_rubric.csv`, `data/figure2_rubric_simulations.csv`, `data/review/rubric_documentation_uses.csv`, `data/review/rubric_documentation_raw.json`, `data/review/rubric_documentation_raw_T9.json` | [`rubric_documentation_2026-12-10/`](rubric_documentation_2026-12-10/) (superseded 11 Dec 2026): workflow (two runs: 29 datasets, then Cook Inlet DAS from `args_cook_inlet.json`), then `ingest.py` with `overrides.csv` | agent workflow + script | none cell by cell; one override rule applied by the main session, flagged for the authors |
 | `data/rubric_elements/` (all files) | [`rubric_elements_2026-12-11/`](rubric_elements_2026-12-11/): `rubric-elements.js` (run `wf_dbc72a83-be6`, 221 agents), `calibration-quotes.js` (run `wf_eb14ee8c-201`, 15 agents), then `ingest.py`; agent logs distilled by [`distill_agent_transcripts.py`](distill_agent_transcripts.py) | agent workflow + script | element list, codes and equal weights approved by M. Denolle, 11 Dec 2026; quotes reopened by agents; none element by element by a person |
 | `data/review/rubric_documentation_logs/` | [`distill_agent_transcripts.py`](distill_agent_transcripts.py) on runs `wf_97f055c8-27d` and `wf_c627d1cb-210` of `rubric_documentation_2026-12-10/` (superseded) | script | not applicable |
-| `docs/rubric/index.html` | `analysis/scripts/build_rubric_page.py` from `data/rubric_elements/` | script | not applicable |
+| `docs/rubric/index.html` | `analysis/scripts/build_rubric_page.py` (`pixi run -e report rubric-page`) from `paper/jgrmlc_commentary/figures/data/rubric_elements/` | script | not applicable |
+| `docs/bibliography_2026-12-11/` (`references.bib`, `entries.csv`, `raw.json`) | [`report_bibliography_2026-12-11/`](report_bibliography_2026-12-11/): `make_batches.py`, `report-bibliography.js` (run `wf_e4c90cae-03a`, 32 agents), `ingest_bibliography.py` | agent workflow + script | each entry checked by a second agent against the DOI registry or the page; none by a person |
 | `docs/session_records_2026-12-11/` | `analysis/scripts/distill_session.py` on the Claude Code session transcript (verbatim messages only in gitignored `private/`) | script | not applicable |
 | `data/review/coder_agreement.json` | same file, agreement step | main session | not applicable |
 | `data/figure2_volume_sourcing.json` | [`figure2_archive_volumes_2026-12-07/`](figure2_archive_volumes_2026-12-07/) | agent workflow | none recorded |
