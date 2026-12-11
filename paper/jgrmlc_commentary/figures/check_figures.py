@@ -3,7 +3,8 @@
 
 Usage: python check_figures.py
 Checks the input tables (every task has a grade for all 11 criteria; percent grades are 0, 25, 50, 75, 100 or blank;
-rubric documentation codes are 0, 1, 2, U or N/A, each with evidence),
+rubric documentation codes are 0, 1, 2, U or N/A, each with evidence and source, for the Figure 1 datasets and for
+every simulation dataset Figure 2 uses; every plotted simulation points to a coded dataset),
 runs make_figures.py into a fresh folder, and confirms that each expected PDF, SVG and PNG exists and is not empty.
 Exit code 0 means the figures are reproducible from the files in this folder.
 """
@@ -30,6 +31,15 @@ rbad = [(g["task_id"], g["criterion"]) for g in rubric
         if g["documentation"] not in ("0", "1", "2", "U", "N/A") or not g["evidence"].strip()]
 if rbad or len(rubric) != len(tasks) * len(CRIT) or rpairs != {(t, c) for t in tasks for c in CRIT}:
     sys.exit(f"rubric table problem: invalid or incomplete cells {rbad}")
+sims = list(csv.DictReader(open(HERE / "data/figure2_rubric_simulations.csv")))
+sids = sorted({g["id"] for g in sims})
+sbad = [(g["id"], g["criterion"]) for g in sims
+        if g["documentation"] not in ("0", "1", "2", "U", "N/A") or not g["evidence"].strip() or not g["source"].strip()]
+if sbad or len(sims) != len(sids) * len(CRIT) or {(g["id"], g["criterion"]) for g in sims} != {(i, c) for i in sids for c in CRIT}:
+    sys.exit(f"simulation rubric table problem: invalid or incomplete cells {sbad}")
+plotted = {s["rubric_id"] for s in csv.DictReader(open(HERE / "data/figure2_simulations.csv"))} - {"curated"}
+if plotted - set(sids):
+    sys.exit(f"Figure 2 plots simulations with no rubric codes: {sorted(plotted - set(sids))}")
 
 with tempfile.TemporaryDirectory() as tmp:
     out = Path(tmp)
@@ -40,4 +50,5 @@ with tempfile.TemporaryDirectory() as tmp:
     empty = [p.name for p in expected if not p.exists() or p.stat().st_size == 0]
     if empty:
         sys.exit(f"missing or empty outputs: {empty}")
-    print(f"ok: {len(tasks)} tasks x {len(CRIT)} criteria coded on the documentation scale; {len(expected)} files rebuilt from scratch")
+    print(f"ok: {len(tasks)} Figure 1 datasets and {len(sids)} simulation datasets x {len(CRIT)} criteria coded on the "
+          f"documentation scale; {len(expected)} files rebuilt from scratch")

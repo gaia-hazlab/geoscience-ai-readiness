@@ -1,9 +1,9 @@
 task_id,application,discipline,dataset,task_detail
-T1,Earthquakes,Seismology,STEAD,Phase picking
-T6,Fiber sensing,Seismology,QuakeFlow DAS,Earthquake detection on fiber-optic cables
+T1,Earthquakes,Seismology,STEAD,"Training and comparing supervised models: detection, phase picking, denoising, classification"
+T6,Fiber sensing,Seismology,QuakeFlow DAS,P and S phase picking on fiber-optic cables (semi-supervised)
 T2,Weather,Atmosphere,WeatherBench 2 (ERA5),Medium-range forecasting
 T7,Air quality,Atmospheric chemistry,AQ-Bench,Ozone metrics at stations from site conditions
 T3,Floods,Radar remote sensing,Sen1Floods11,Flood mapping
-T4,Rivers,Hydrology,Caravan,Streamflow in ungauged basins
-T5,Sea level,Oceanography,OceanBench,Sea-surface height from sparse altimetry
+T4,Rivers,Hydrology,Caravan,Large-sample hydrology: modeling daily streamflow across catchments
+T5,Sea level,Oceanography,OceanBench,Sea-surface height interpolation from sparse altimetry
 T8,Ecology,Biogeography,GeoPlant (GeoLifeCLEF 2024),Plant species distribution in Europe

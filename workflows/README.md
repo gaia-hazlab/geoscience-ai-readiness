@@ -43,15 +43,17 @@ where they hold logic).
 
 | Dataset | Producer | Type | Human check |
 |---|---|---|---|
-| `data/figure1_tasks.csv` | [`commentary_figure_tables_2026-12-07/`](commentary_figure_tables_2026-12-07/) | main session | chosen in the session at M. Denolle's direction |
+| `data/figure1_tasks.csv` | [`commentary_figure_tables_2026-12-07/`](commentary_figure_tables_2026-12-07/); `task_detail` for T1, T4, T5, T6 rewritten on 10 Dec 2026 to the use the dataset's authors state (`review/rubric_documentation_uses.csv`) | main session | datasets chosen in the session at M. Denolle's direction |
 | `data/review/figure1_grades_v1_firstpass.csv` | [`commentary_figure_tables_2026-12-07/main_session_steps.md`](commentary_figure_tables_2026-12-07/main_session_steps.md) | main session (five datasets graded from recall) | none |
 | `data/review/figure1_review_raw.json`, `figure1_grades_reviewed.csv`, `figure1_adversarial_review.md` | [`figure1_adversarial_review_2026-12-07/`](figure1_adversarial_review_2026-12-07/) | agent workflow | see next row |
 | `data/figure1_grades.csv` | adoption step in [`commentary_figure_tables_2026-12-07/main_session_steps.md`](commentary_figure_tables_2026-12-07/main_session_steps.md) | main session | adopted as a whole by M. Denolle, 7 Dec 2026; no per-cell check |
+| `data/review/figure1_rubric_raw.json`, `review/figure1_rubric_first_run_2026-12-10.csv` | [`figure1_instrument_recode_2026-12-10/`](figure1_instrument_recode_2026-12-10/) (superseded) | agent workflow | none |
+| `data/figure1_rubric.csv`, `data/figure2_rubric_simulations.csv`, `data/review/rubric_documentation_uses.csv`, `data/review/rubric_documentation_raw.json` | [`rubric_documentation_2026-12-10/`](rubric_documentation_2026-12-10/): workflow, then `ingest.py` with `overrides.csv` | agent workflow + script | none cell by cell; one override rule applied by the main session, flagged for the authors |
 | `data/review/coder_agreement.json` | same file, agreement step | main session | not applicable |
 | `data/figure2_volume_sourcing.json` | [`figure2_archive_volumes_2026-12-07/`](figure2_archive_volumes_2026-12-07/) | agent workflow | none recorded |
 | `data/figure2_sourcing_round2.json` | [`figure2_volumes_and_simulations_2026-12-07/`](figure2_volumes_and_simulations_2026-12-07/) | agent workflow | none recorded |
 | `data/figure2_simulation_sources.json` | [`physics_benchmark_alternatives_2026-12-07/`](physics_benchmark_alternatives_2026-12-07/) | agent workflow | none recorded |
-| `data/figure2_volumes.csv`, `data/figure2_simulations.csv` | [`commentary_figure_tables_2026-12-07/`](commentary_figure_tables_2026-12-07/), from the three Figure 2 workflows | main session | none recorded; DAS upper end and first river range are M. Denolle's estimates |
+| `data/figure2_volumes.csv`, `data/figure2_simulations.csv` | [`commentary_figure_tables_2026-12-07/`](commentary_figure_tables_2026-12-07/), from the three Figure 2 workflows; on 10 Dec 2026 the main session added `rubric_id` (simulations) and moved label positions (`label_pos`) for the rubric-scored Figure 2 | main session | none recorded; DAS upper end and first river range are M. Denolle's estimates |
 | `data/figure2_audit_summary_unvalidated.json` | `analysis/scripts/ai_ready_audit_summary.py` on the coding of `analysis/ai_readiness/readiness_audit.py`; copied by the main session | script + model | pending: 40-record validation sample, no human code entered |
 
 ### Other Commentary numbers (`docs/commentary_data_availability.md`)

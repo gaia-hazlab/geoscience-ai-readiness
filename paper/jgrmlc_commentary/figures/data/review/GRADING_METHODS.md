@@ -1,6 +1,10 @@
-# How the Figure 1 grades were coded
+# How the Commentary figure grades were coded
 
-Figure 1 shows, for eight curated training datasets, a readiness percentage for each of eleven criteria (A1 to A4 analysis readiness, B1 to B7 readiness for training). Each percentage is a code assigned from the dataset's own public documentation: its paper, data card, README, repository and DOI landing page. Two coders produced the grades. The adopted grades (`../figure1_grades.csv`) come from the second.
+Since 10 December 2026, Figures 1 and 2 are drawn from documentation codes on the scale of the rubric the Commentary
+proposes; the method is in the last section, "Rubric documentation coding". The sections before it describe the
+earlier percent grades (`../figure1_grades.csv`, adopted 7 December 2026), which are kept for comparison.
+
+For eight curated training datasets, each percent grade codes one of eleven criteria (A1 to A4 analysis readiness, B1 to B7 readiness for training) from the dataset's own public documentation: its paper, data card, README, repository and DOI landing page. Two coders produced the percent grades. The adopted grades come from the second.
 
 ## The codes
 
@@ -62,39 +66,70 @@ The first pass was systematically generous. It credited documentation that sits 
 
 Both coders are AI models reading public documents; neither is an independent human coder, so the kappa above measures agreement between two AI procedures, not inter-rater reliability in the usual sense. The review lowers codes when evidence is not found, so a grade can be low because documentation is hard to find rather than absent. Sources that blocked automated access were read through archived copies or not at all; the review report lists them.
 
-## Recoding on the instrument's scales (10 December 2026)
+## Rubric documentation coding: the method behind Figures 1 and 2 (10 December 2026)
 
-The Commentary proposes a rubric that grades documentation and, once a use is declared, adequacy for that use. Figure 1
-now uses its documentation scale. `../figure1_rubric.csv` codes each of the 88 cells on the scales of the task-conditioned instrument
-(`analysis/instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`):
+Since 10 December 2026 both figures use the documentation scale of the rubric the Commentary proposes
+(`analysis/instrument/Task_Conditioned_Data_Readiness_Review_2026-10-23.txt`). The percent grades above remain in
+`../figure1_grades.csv` for comparison and for `make_figures.py --percent`; no figure is drawn from them.
 
-| Scale | Codes |
+**Object of a code.** One dataset, one criterion, for the use the dataset's own authors state, quoted with its source
+in `rubric_documentation_uses.csv`. The stated use is one use among others; it is not a list of the tasks the data can
+serve, and the Commentary does not prescribe tasks. A different use changes which elements are required: for
+self-supervised pretraining, which needs only the data, labels (B5) would be N/A.
+
+**Scale.** Documentation only:
+
+| Code | Meaning |
 |---|---|
-| Documentation | 0 a required element is confirmed missing; 1 incomplete; 2 another team can verify it; U unassessed or insufficient evidence; N/A inapplicable, with a reason |
+| 0 | an element the stated use requires is confirmed missing (looked for where it would be, absent) |
+| 1 | documented, but incompletely: another team could not check it from the public record alone |
+| 2 | another team can verify it from the public record (paper, data card, README, repository, files) |
+| U | the place it would be documented could not be reached or read |
+| N/A | the criterion does not apply to the stated use; reason given |
 
-- Run: workflow `wf_861ce617-e55`, 10 December 2026, 33 AI agents (Claude Opus 5.5), none failed. Three coders per
-  dataset, each with one lens (documentation auditor, task-adequacy assessor, rubric literalist), coded blind to the
-  mapping of the percent grades, from the evidence gathered by the adversarial review and the datasets' own
-  documentation. One resolver per dataset (majority, otherwise the middle documentation code and the more cautious
-  adequacy, unless one coder cited an uncontradicted source). One calibration judge across the eight datasets changed
-  4 cells (Caravan B4, AQ-Bench B4, OceanBench B7, WeatherBench 2 A4). Full record: `figure1_rubric_raw.json`.
-- Not yet adopted by the authors and not checked cell by cell by a person.
+The instrument's second scale, adequacy for a declared use (S, C, N, U), is not coded: the Commentary declares no use.
 
-`../../compare_rubric.py` tests the percent grades against the recoding and writes `rubric_vs_percent.json`. Mapping
-the percent codes by meaning (0 to 0; 25, 50, 75 to 1; 100 to 2):
+**Datasets.** The 8 curated observational datasets of Figure 1, and the 22 simulation datasets Figure 2 uses: 20
+curated benchmarks (WeatherBench 2 among them, coded once as Figure 1's T2) and 2 uncurated releases (Geo-INQUIRE SDL
+rupture scenarios, CyberShake Study 22.12). Selection: `workflows/rubric_documentation_2026-12-10/build_args.py`.
+
+**Procedure** (run `wf_97f055c8-27d`, 173 agents, Claude Opus 5.5, none failed; steps and prompts in
+`workflows/rubric_documentation_2026-12-10/`): an agent records the authors' stated use; three coders code the 11
+criteria independently (documentation auditor, reproducer from another team, rubric literalist), told to ignore the
+earlier percent grades; a resolver takes the majority code (middle code if all differ); a skeptic tries to refute every
+0, 2, U and N/A against the public record; one calibration judge makes equal facts get equal codes across all 29
+datasets. Changes: skeptic 12 cells, calibration 7. One rule was then applied by the main Claude Code session
+(`overrides.csv`): B7 is 0 when the authors state no partition at all, even if identifiers would let a user build one.
+It changed STEAD B7 and Caravan B7 from 1 to 0 and is flagged for the authors.
+
+**Scores.** Codes are not summed in Figure 1. For Figure 2 only, each dataset is placed by its training readiness: the
+mean code (0, 1, 2) over the B criteria (B1 to B7) that apply to its stated use; N/A and U are left out, and the number
+of criteria used is part of the record. The point for simulation archives, "if curated", sits at the mean of the 20
+curated benchmarks' scores. These means summarize; the cell that limits a use can be a single 0 (STEAD and Caravan B7).
+
+**Results** (recounted from the committed tables by `compare_rubric.py` and `make_figures.py`):
 
 | Measure | Value |
 |---|---|
-| Documentation codes, recoding | 73 cells at 1, 13 at 0, 2 at 2, none U or N/A |
-| Exact agreement with the mapped percent grades | 80 of 88 (6 cells 1 to 0, 2 cells 1 to 2) |
-| Cohen's kappa on 0, 1, 2 | 0.60 |
-| Three-coder unanimity, before resolution (81 cells coded by all three) | documentation 68 |
+| Figure 1 codes (88 cells) | 79 at 1; 3 at 0 (Sen1Floods11 A1, STEAD B7, Caravan B7); 1 at 2 (AQ-Bench A4); 5 N/A (B4 for STEAD, WeatherBench 2, AQ-Bench, Caravan, GeoPlant: no augmentation applied or named in the stated use); no U |
+| Simulation codes (21 datasets coded only for Figure 2, 231 cells) | 162 at 1, 48 at 2, 19 N/A, 1 U, 1 at 0 |
+| Training readiness, Figure 1 datasets | 0.83 (STEAD, Caravan); 1.00 (the other six) |
+| Training readiness, curated simulation benchmarks (20) | mean 1.22; range 1.00 to 1.71 |
+| Training readiness, simulations plotted | HEMEW-3D 1.33, SDL rupture scenarios 1.25 (4 criteria apply), The Well 1.17, ClimSim 1.17, OpenFWI 1.00, CyberShake 1.00 (4 criteria apply) |
+| Three coders unanimous before resolution | 78 of 88 (Figure 1); 171 of 231 (simulations) |
+| Agreement with the first recode of the same day | 77 of 88 |
+| Agreement with the 7 December percent grades mapped by meaning (0 to 0; 25, 50, 75 to 1; 100 to 2) | 81 of 88; kappa 0.66 on the 83 cells both code 0, 1 or 2 |
 
-What the test shows: on the instrument's three-level documentation scale almost every cell is "incomplete", so
-documentation alone no longer separates the datasets; the five-step percent scale was resolving degrees of
-incompleteness.
+**Limits.** All coders are AI models reading public documents. Agreement between them is agreement between AI
+procedures, not inter-rater reliability. The three-level scale puts almost every observational cell at 1, so Figure 1
+separates datasets only where an element is missing or verifiable. The 0 versus 1 boundary carries most of the
+weight and is the most rule-dependent call (the B7 override is one example). Not adopted by the authors; not checked
+cell by cell by a person.
 
-Adequacy dropped (10 December 2026). The run above also coded adequacy (S, C, N, U) for a task inferred from each
-dataset's paper. The authors declined it: the Commentary declares no task for these datasets and does not prescribe
-one, so adequacy has no use to be judged against. The adequacy codes remain in `figure1_rubric_raw.json` as a record
-of the run; they were removed from `../figure1_rubric.csv` and are not shown, counted or cited.
+### Superseded: first recode (10 December 2026)
+
+Run `wf_861ce617-e55` (33 agents) coded the 88 Figure 1 cells on documentation and adequacy (S, C, N, U) for a task the
+session had chosen, with one coder working as a task-adequacy assessor. The authors dropped adequacy because the
+Commentary declares no use, and the documentation coding was rerun alone as described above. Record:
+`figure1_rubric_raw.json`, `figure1_rubric_first_run_2026-12-10.csv`,
+`workflows/figure1_instrument_recode_2026-12-10/`.

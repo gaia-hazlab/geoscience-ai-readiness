@@ -6,7 +6,8 @@ Reads data/figure1_grades.csv (five-step percent, adopted 2026-12-07) and data/f
 scale: documentation 0/1/2/U/N/A). Maps each percent grade onto the
 documentation scale by the meaning of its code (0 -> 0 not addressed; 25, 50, 75 -> 1 incomplete; 100 -> 2 another
 team could check it; blank -> N/A) and writes data/review/rubric_vs_percent.json: cross-tabulation, exact agreement,
-and Cohen's kappa on the cells both code 0, 1 or 2.
+and Cohen's kappa on the cells both code 0, 1 or 2. Also compares data/figure1_rubric.csv with the first coding run of the
+same day (data/review/figure1_rubric_first_run_2026-12-10.csv), which coded documentation together with adequacy.
 """
 import csv
 import json
@@ -52,9 +53,14 @@ def main():
         "n_kappa": len(numeric),
         "rubric_documentation_counts": dict(Counter(rub[k]["documentation"] for k in keys)),
     }
+    first = {(g["task_id"], g["criterion"]): g["documentation"]
+             for g in csv.DictReader(open(HERE / "data/review/figure1_rubric_first_run_2026-12-10.csv"))}
+    out["first_run_agreement"] = sum(first[k] == rub[k]["documentation"] for k in keys)
+    out["first_run_changes"] = {f"{a}|{b}": n for (a, b), n in
+                                sorted(Counter((first[k], rub[k]["documentation"]) for k in keys if first[k] != rub[k]["documentation"]).items())}
     (HERE / "data/review/rubric_vs_percent.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("exact_agreement_documentation", "kappa_documentation_0_1_2",
-                                          "rubric_documentation_counts")}))
+                                          "rubric_documentation_counts", "first_run_agreement")}))
 
 
 if __name__ == "__main__":
