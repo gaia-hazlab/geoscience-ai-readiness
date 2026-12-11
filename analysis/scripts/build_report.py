@@ -29,11 +29,27 @@ DASFIG = ROOT / "build/das_semantic"
 CXDOCS = ROOT / "docs/complexity_2026-10-30"
 CXFIG = ROOT / "build/complexity"
 CHECKS = ROOT / "docs/das_screen_checks_2026-11-06/checks.json"
-REPORT_DATE = "6 November 2026"
+REPORT_DATE = "11 December 2026"
 CORE_JOURNALS = ("Seismological Research Letters", "Geophysical Journal International",
                  "Journal of Geophysical Research Solid Earth", "Geophysical Research Letters")
 METHOD_FIELDS = (("question", "Question"), ("inputs", "Inputs"), ("selection", "Selection"), ("calculation", "Calculation"),
                  ("code", "Code and output"), ("checked", "Checked"), ("limits", "Does not show"))
+
+
+BRAND = "#4b2e83"  # UW Husky Purple, the GAIA HazLab brand color; used only for the header band and links
+
+
+def brand_header():
+    logo = base64.b64encode((ROOT / "analysis/assets/gaia-hazlab-logo.png").read_bytes()).decode()
+    return ('<header class="brand"><img alt="GAIA HazLab logo" src="data:image/png;base64,' + logo + '">'
+            '<div><a href="https://gaia-hazlab.github.io/"><b>GAIA HazLab</b></a><span>University of Washington</span></div></header>')
+
+
+def teaser_figure():
+    """The Commentary's teaser, shown under the title; it is a diagram, not data, so it carries no method block."""
+    data = base64.b64encode((ROOT / "paper/jgrmlc_commentary/figures/out/teaser.png").read_bytes()).decode()
+    return ('<div class="teaser"><img alt="Analysis ready is not AI ready: archives, curated datasets and trained models" '
+            f'src="data:image/png;base64,{data}"></div>')
 
 
 def load(name, path):
@@ -81,6 +97,8 @@ def html_table(header, rows):
     return f'<div class="tw"><table class="refs"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+RUBRIC = None  # report_rubric module, loaded in main()
+BIBLIO = None  # report_bibliography module, loaded in main()
 EVIDENCE_TABLES = ("ai_evidence", "coupled_pdes", "dimensionality", "power_laws", "unobserved_drivers")
 # Papers named in the text that are in no evidence table. Each DOI was checked on Crossref on 2026-11-10.
 EXTRA_PAPERS = [{"source": "DeVries, Viégas, Wattenberg & Meade (2018), Nature (named in the text as an exemplar removed from "
@@ -121,7 +139,7 @@ def reference_lists():
 def references_section():
     refs = reference_lists()
     e = html.escape
-    p = ["<h2>11. References and data sources</h2>",
+    p = ["<h2>12. References and data sources</h2>",
          "<p>Built from the source fields of the tables in <code>docs/archive_readiness_2026-10-30/</code> and "
          "<code>docs/complexity_2026-10-30/</code>, so every number above traces to one of these entries. Archive volumes are "
          "as stated by each source on the date given; the quote and a read-in-text flag for each are in the JSON tables. "
@@ -140,14 +158,8 @@ def references_section():
                     [[e(r["name"]), e(r.get("stated") or ""), link(r.get("source_url"))] for r in refs["corpora"]]),
          "<h3>Query services</h3>",
          html_table(["Service", "Used for", "Address"], [[e(n), e(u), link(a)] for n, a, u in SERVICES]),
-         f"<h3>Published papers ({len(refs['papers'])})</h3>",
-         "<p>Every paper behind a row of the complexity and AI-evidence tables, with the row ids that cite it.</p><ol class=\"refs\">"]
-    for r in refs["papers"]:
-        ids = f' <span class="meta">({", ".join(r["rows"])})</span>' if r["rows"] else ""
-        # A few rows record two URLs in one field, separated by " ; ".
-        links = "; ".join(link(u.strip()) for u in r["url"].split(" ; ")) if r["url"] else "no link recorded"
-        p.append(f"<li>{e(r['source'])}. {links}{ids}</li>")
-    p.append("</ol>")
+         ]
+    p.extend(BIBLIO.render())
     return p
 
 
@@ -402,8 +414,8 @@ def complexity_section(cx):
 
 
 CSS = """
-:root{--bg:#fcfcfb;--fg:#0b0b0b;--muted:#52514e;--rule:#e4e3df;--accent:#2a78d6;--card:#f4f3f0}
-@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--fg:#f0efec;--muted:#c3c2b7;--rule:#3a3a37;--accent:#3987e5;--card:#242422}}
+:root{--bg:#fcfcfb;--fg:#0b0b0b;--muted:#52514e;--rule:#e4e3df;--accent:#4b2e83;--card:#f4f3f0}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--fg:#f0efec;--muted:#c3c2b7;--rule:#3a3a37;--accent:#b3a6ec;--card:#242422}}
 html{background:var(--bg)}body{margin:0 auto;max-width:900px;padding:32px 16px 64px;color:var(--fg);background:var(--bg);
 font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 h1{font-size:1.7rem;line-height:1.25;margin:0 0 .3rem}h2{font-size:1.25rem;margin:2.2rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
@@ -413,7 +425,7 @@ th{color:var(--muted);font-weight:600}.method{background:var(--card);border-left
 .method dl{margin:.4rem 0 0;display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .7rem}.method dt{color:var(--muted);font-weight:600}.method dd{margin:0}
 figure{margin:.6rem 0 1.4rem}figure img{max-width:100%;height:auto;background:#fff;border-radius:4px}
 figcaption{color:var(--muted);font-size:.86rem;margin-top:.3rem}code{font-size:.86em;background:var(--card);padding:.05rem .3rem;border-radius:3px}
-a{color:var(--accent)}table.refs td,ol.refs li{overflow-wrap:anywhere}ol.refs{font-size:.9rem;padding-left:1.6rem}pre{background:var(--card);padding:.7rem .9rem;overflow-x:auto;font-size:.82rem;border-radius:4px}li{margin:.2rem 0}
+a{color:var(--accent)}header.brand{display:flex;align-items:center;gap:.8rem;background:linear-gradient(135deg,#4b2e83,#341f63);color:#fff;margin:-32px -16px 1.6rem;padding:.7rem 16px;border-radius:0 0 6px 6px}header.brand img{width:44px;height:44px}header.brand a{color:#fff;text-decoration:none;font-size:1.1rem;letter-spacing:.02em}header.brand span{display:block;color:#c3b8f0;font-size:.82rem}.teaser img{width:100%;height:auto;background:#fff;border-radius:4px;margin:.4rem 0 1rem}details{margin:.6rem 0}summary{cursor:pointer;color:var(--accent)}pre.bib{font-size:.74rem;white-space:pre-wrap;margin:.3rem 0 .6rem}table.refs td,ol.refs li{overflow-wrap:anywhere}ol.refs{font-size:.9rem;padding-left:1.6rem}pre{background:var(--card);padding:.7rem .9rem;overflow-x:auto;font-size:.82rem;border-radius:4px}li{margin:.2rem 0}
 """
 
 
@@ -435,8 +447,9 @@ def build(n):
     screen_inputs = ["data/semantic_screen/das_topic_2026-10-29/screen_semantic.jsonl"]
     das_status = ("Labels have not been checked against human coding: the 130-abstract sample is drawn and uncoded." if not validated else "Validated against human coding.")
 
+    p.append(brand_header())
     p.append("<h1>Measuring the AI readiness of the geosciences: a solid-earth perspective</h1>")
-    p.append(f'<p class="meta">Technical report, rebuilt {REPORT_DATE}; it replaces the version of 30 October 2026 (changes in section 10). Analysis package '
+    p.append(f'<p class="meta">Technical report of the GAIA HazLab, University of Washington, rebuilt {REPORT_DATE}; it replaces the version of 6 November 2026 (changes in section 11). Analysis package '
              '<code>geoscience-ai-readiness</code>; source, data and notebooks at '
              '<a href="https://github.com/gaia-hazlab/geoscience-ai-readiness">github.com/gaia-hazlab/geoscience-ai-readiness</a>. '
              "Contact: Marine Denolle, University of Washington.</p>")
@@ -448,10 +461,13 @@ def build(n):
     p.append(table(["Use", "Intended population", "Quantity that fits", "Where reported"], [
         ["Data mining and pretraining on the whole record", "The archive", "How much of the archive a compute job can read as a whole", "Section 3, whole-record table"],
         ["Training on a curated benchmark", "The archive when the benchmark is meant to represent it; otherwise the task's events, sites and conditions", "Share of the archive packaged; counts of independent events and sites for a specific task", "Section 3, Figure 5 (bytes only)"],
+        ["Training on a curated dataset for its stated use", "The dataset's public documentation", "Share of the rubric's elements stated specifically enough to check", "Section 7"],
         ["Community attention", "Published articles and registered datasets", "Keyword and metadata counts, which do not measure use", "Sections 1, 2, 4 and 5"],
     ]))
+    p.append(teaser_figure())
     sub = n["ml_subfield"]
     p.append("<h2>Summary</h2><ul>")
+    p.append(RUBRIC.summary_item())
     p.append(f"<li><b>ML is mentioned at least as often here as elsewhere.</b> Among OpenAlex articles with an abstract, {pct(n['ml_earth_2025'])} in Earth and environmental sciences "
              f"mention ML, against {pct(n['ml_all_2025'])} in all fields (2025). Geophysics is at {pct(sub['Geophysics'])} for 2023 to 2025. These are keyword counts, not use.</li>")
     se = n["surr_sub"]
@@ -625,8 +641,10 @@ def build(n):
 
     p.extend(complexity_section(n["cx"]))
 
-    # Section 7
-    p.append("<h2>7. Methods</h2>")
+    p.extend(RUBRIC.rubric_section(figure, table, html_table, 13))
+
+    # Section 8
+    p.append("<h2>8. Methods</h2>")
     q = n["queries"]
     p.append(table(["Measure", "Source", "Query or protocol"], [
         ["ML mention rate", "OpenAlex works API, articles with has_abstract:true, group_by year or subfield", q["ml"]],
@@ -653,8 +671,8 @@ def build(n):
              "the abstract only; a missing abstract or a failed answer stays unclear, never negative. Benchmarks are paired only with an archive "
              "they were drawn from.</p>")
 
-    # Section 8
-    p.append("<h2>8. Reproducibility assessment</h2>")
+    # Section 9
+    p.append("<h2>9. Reproducibility assessment</h2>")
     hashes_ok = sum(h["ok"] for h in n["hashes"])
     das = rq["das_series"]
     same = sum(das["live"].get(y) == v for y, v in das["frozen_2026_10_21"].items())
@@ -691,8 +709,8 @@ def build(n):
     p.append("<p>Notebooks: <code>analysis/notebooks/01_das_semantic_screen.ipynb</code>, <code>02_papers_and_platforms.ipynb</code>, "
              "<code>03_archives_simulations_surrogates.ipynb</code>, <code>04_complexity_and_readiness.ipynb</code>.</p>")
 
-    # Section 9
-    p.append("<h2>9. Limitations</h2><ul>"
+    # Section 10
+    p.append("<h2>10. Limitations</h2><ul>"
              "<li>Keyword co-occurrence measures attention, not use.</li>"
              f"<li>The DAS labels are unvalidated. {das_status} Test-retest agreement does not replace it.</li>"
              "<li>Archive volumes mix definitions and dates (2020 to 2026). No cumulative volume was found for DAS experiments, USGS NWIS, CyberShake, Syngine or EQSIM, and no per-mission Sentinel volume was found. "
@@ -702,11 +720,11 @@ def build(n):
              "<li>The complexity and AI-evidence tables are purposive samples of the literature, not a census; successes and limitations "
              "were both sought, but their counts do not measure how often AI succeeds.</li>"
              "<li>Power-law verdicts come from different tests. A uniform refit of open catalogs has not been done.</li>"
-             "<li>The task-conditioned readiness instrument in <code>analysis/instrument/</code> has not been applied to any holding here, so this report gives no task-level readiness judgment.</li>"
+             "<li>The readiness rubric (section 7) was applied by AI agents to 30 curated datasets for the use each dataset's authors state; no archive holding was coded, and no person has checked the codes element by element.</li>"
              "<li>Equation counts depend on the source and dimensionality chosen; they measure model size, not difficulty.</li></ul>")
 
-    # Section 10
-    p.append("<h2>10. Changes from the version of 30 October 2026</h2><ul>"
+    # Section 11
+    p.append("<h2>11. Changes</h2><p><b>11 December 2026.</b> Section 7 added: the readiness rubric split into 72 elements and applied to the 30 datasets of the Commentary's Figures 1 and 2 (Figures 13 and 14). Section 12 adds the works read in that coding and a BibTeX file for every reference. The report carries the GAIA HazLab header and the Commentary's teaser figure. Later sections are renumbered.</p><p><b>6 November 2026</b>, against the version of 30 October 2026:</p><ul>"
              "<li><b>Archive shares.</b> ARCO-ERA5 moved out of the benchmark share into a whole-record table. Seismology now pairs benchmarks from EarthScope, NCEDC and SCEDC with the 1.3 PB those archives supplied to Ni et al. (2025); it was EarthScope alone. "
              "\"Sentinel-1\" and \"Sentinel-2\" rows, whose denominators covered all ASF SAR and all Sentinel missions, are relabeled to say so, and benchmarks are matched to them. The claim that shares differ by six orders of magnitude is withdrawn.</li>"
              "<li><b>ML rate.</b> Numerator and denominator are limited to articles with an abstract.</li>"
@@ -719,7 +737,7 @@ def build(n):
              "added: the papers and archive, benchmark and corpus sources behind the tables, with links.</li></ul>")
     p.extend(references_section())
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            "<title>Geoscience AI Readiness</title><style>" + CSS + "</style></head><body>" + "\n".join(p) + "</body></html>\n")
+            "<title>Measuring the AI readiness of the geosciences · GAIA HazLab</title><style>" + CSS + "</style></head><body>" + "\n".join(p) + "</body></html>\n")
 
 
 def main(argv=None):
@@ -728,6 +746,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     for script in ("archive_readiness_figures.py", "explore_das_semantic.py", "complexity_figures.py"):
         subprocess.run([sys.executable, str(ROOT / "analysis" / "scripts" / script)], check=True, cwd=ROOT, capture_output=True)
+    global RUBRIC, BIBLIO
+    RUBRIC = load("report_rubric", ROOT / "analysis/scripts/report_rubric.py")
+    BIBLIO = load("report_bibliography", ROOT / "analysis/scripts/report_bibliography.py")
     n = compute()
     if not all(h["ok"] for h in n["hashes"]):
         raise SystemExit("A frozen snapshot no longer matches its manifest; refusing to build the report.")

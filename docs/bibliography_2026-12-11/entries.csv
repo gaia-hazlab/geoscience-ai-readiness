@@ -1,0 +1,254 @@
+key,kind,doi,method,verdict,candidates,cited_by
+agi2018geologic,web_resource,,constructed_from_page,fixed,2,report complexity/AI-evidence rows uo-18
+aguilarsuarez2024curated,article,10.26443/seismica.v3i1.1049,doi_content_negotiation,correct,120,report benchmarks
+ai4eps2023quakeflow,dataset,10.57967/hf/0962,datacite,fixed,122 192,T6 (QuakeFlow DAS) L1 landing_page; report benchmarks
+ajofranklin2019distributed,article,10.1038/s41598-018-36675-8,doi_content_negotiation,correct,0,"report complexity/AI-evidence rows dim-08,dim-09"
+allen2022global,article,10.1126/science.abl5435,doi_content_negotiation,correct,1,report complexity/AI-evidence rows uo-28
+alumbaugh2023kimberlina,article,10.1002/gdj3.191,doi_content_negotiation,correct,309,"S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) O3 paper"
+aws2026sentinel,web_resource,,constructed_from_page,correct,185,report copies
+bastani2023satlaspretrain,conference,10.1109/iccv51070.2023.01538,doi_content_negotiation,correct,133,report benchmarks
+baum2008trigrs,report,10.3133/ofr20081159,doi_content_negotiation,correct,3,report complexity/AI-evidence rows pde-14
+belan2012model,preprint,,arxiv_bibtex,correct,4,report complexity/AI-evidence rows pde-09
+betancourt2020aqbench,dataset,10.23728/b2share.30d42b5a87344e82855a486bf2123e9f,datacite,correct,205,T7 (AQ-Bench) L1 landing_page
+betancourt2021aqbench,article,10.5194/essd-13-3013-2021,doi_content_negotiation,correct,203 204,T7 (AQ-Bench) P1 paper; T7 (AQ-Bench) P2 preprint
+betancourt2022global,article,10.5194/gmd-15-4331-2022,doi_content_negotiation,correct,207,T7 (AQ-Bench) O3 paper
+bi2023accurate,article,10.1038/s41586-023-06185-3,doi_content_negotiation,correct,5,report complexity/AI-evidence rows ai-05
+blewitt2018harnessing,article,10.1029/2018eo104623,doi_content_negotiation,correct,6,report complexity/AI-evidence rows dim-23
+bonafilia2020sen1floods11,conference,10.1109/cvprw50498.2020.00113,doi_content_negotiation,correct,128 209 210,T3 (Sen1Floods11) P1 paper; T3 (Sen1Floods11) P2 paper; report benchmarks
+bonavita2024limitations,article,10.1029/2023gl107377,doi_content_negotiation,correct,7,report complexity/AI-evidence rows ai-09
+bonnet2001scaling,article,10.1029/1999rg000074,doi_content_negotiation,correct,8,report complexity/AI-evidence rows pl-15
+bonnet2022airfransa,conference,10.52202/068431-1705,doi_content_negotiation,correct,247 248 249,"S05 (AirfRANS (Bonnet et al., NeurIPS 2022 Da) P1 preprint; S05 (AirfRANS (Bonnet et al., NeurIPS 2022 Da) P2 paper; S05 (AirfRANS (Bonnet et al., NeurIPS 2022 Da) P3 supplement"
+bonnet2022airfransb,conference,,arxiv_bibtex,correct,158,report corpora
+bouffaut2025distributed,dataset,10.5281/zenodo.15008561,doi_content_negotiation,correct,125,report benchmarks
+bountos2022hephaestus,conference,10.1109/cvprw56347.2022.00151,doi_content_negotiation,correct,126,report benchmarks
+bouwer2011disaster,article,10.1175/2010bams3092.1,doi_content_negotiation,correct,9,report complexity/AI-evidence rows uo-01
+boyce2025uaf,web_resource,,constructed_from_page,correct,163,report archives
+brandstetter2023clifford,conference,,arxiv_bibtex,correct,245,"S04 (PDEArena (Gupta and Brandstetter, arXiv ) P3 paper"
+bretherton1999effective,article,10.1175/1520-0442(1999)012<1990:tenosd>2.0.co;2,doi_content_negotiation,correct,10,"report complexity/AI-evidence rows dim-26,dim-27,dim-28,dim-29"
+brun2019wellposedness,article,10.1016/j.jmaa.2018.10.074,doi_content_negotiation,correct,11,report complexity/AI-evidence rows pde-06
+burroughs2005powerlaw,article,10.1007/s00024-004-2603-5,doi_content_negotiation,correct,12,report complexity/AI-evidence rows pl-27
+busecke2022going,web_resource,,constructed_from_page,correct,183,report copies
+c3s2018era5pl,dataset,10.24381/cds.bd0915c6,datacite,correct,201,T2 (WeatherBench 2 (ERA5)) O1 other
+c3s2018era5sl,dataset,10.24381/cds.adbb2d47,datacite,correct,201,T2 (WeatherBench 2 (ERA5)) O1 other
+callaghan2024using,article,10.3389/fhpcp.2024.1360720,doi_content_negotiation,correct,260,S09 (CyberShake Study 22.12 data products (LF) P1 paper
+carver2023arco,conference,,constructed_from_page,correct,180 181 182,report copies
+cdse2026copernicus,web_resource,,constructed_from_page,correct,167,report archives
+chung2023turbulence,conference,,arxiv_bibtex,correct,156,report corpora
+clasen2024bigearthnet,dataset,10.5281/zenodo.10891137,doi_content_negotiation,correct,129,report benchmarks
+clauset2009powerlaw,article,10.1137/070710111,doi_content_negotiation,correct,13,"report complexity/AI-evidence rows pl-01,pl-24,pl-25,pl-29,pl-30,pl-31,pl-32,pl-33,pl-summary-clauset"
+clements2020seismology,conference,,constructed_from_page,correct,178,report archives
+cls2020swot,dataset,10.24400/527896/a01-2020.002,datacite,correct,218,T5 (OceanBench) L1 landing_page
+cls2021observing,dataset,10.24400/527896/a01-2021.005,datacite,correct,219,T5 (OceanBench) L2 landing_page
+cole2023mlaapde,article,10.1785/0220230021,doi_content_negotiation,correct,121,report benchmarks
+coogan2025processing,web_resource,,constructed_from_page,fixed,173,report archives
+copernicus2026era5,web_resource,,constructed_from_page,fixed,15,report complexity/AI-evidence rows dim-04
+corral2019power,article,10.1029/2018ea000479,doi_content_negotiation,correct,16,"report complexity/AI-evidence rows pl-02,pl-03,pl-22,pl-23,pl-26"
+cred2021missing,report,,constructed_from_page,fixed,17,report complexity/AI-evidence rows uo-24
+crowley2005impact,article,10.1002/eqe.498,doi_content_negotiation,correct,18,report complexity/AI-evidence rows uo-03
+daschercousineau2023using,article,10.1029/2023gl103909,doi_content_negotiation,correct,19,report complexity/AI-evidence rows ai-30
+delauro2008model,article,10.1029/2006jb004838,doi_content_negotiation,correct,103,report complexity/AI-evidence rows dim-17
+deligne2010recurrence,article,10.1029/2009jb006554,doi_content_negotiation,correct,20,report complexity/AI-evidence rows pl-20
+deng2022openfwia,conference,10.52202/068431-0435,doi_content_negotiation,correct,305 306 307,"S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) P1 preprint; S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) P2 paper; S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) P3 supplement"
+deng2022openfwib,conference,,arxiv_bibtex,correct,149,report corpora
+devries2018deep,article,10.1038/s41586-018-0438-y,doi_content_negotiation,correct,21,report complexity/AI-evidence rows 
+dheeshjith2025samudra,article,10.1029/2024gl114318,doi_content_negotiation,correct,141,report benchmarks
+dodds1999unified,article,10.1103/physreve.59.4865,doi_content_negotiation,correct,22,"report complexity/AI-evidence rows pl-17,pl-18"
+dong2006spatiotemporal,article,10.1029/2005jb003806,doi_content_negotiation,correct,23,report complexity/AI-evidence rows dim-25
+dussauge2003statistical,article,10.1029/2001jb000650,doi_content_negotiation,correct,24,report complexity/AI-evidence rows pl-13
+ebmeier2016application,article,10.1002/2016jb013765,doi_content_negotiation,correct,25,report complexity/AI-evidence rows dim-22
+ecmwf2026era5,web_resource,,constructed_from_page,correct,26,report complexity/AI-evidence rows dim-03
+ecmwf2026how,web_resource,,constructed_from_page,fixed,171,report archives
+elaouni2025oceanbench,conference,,constructed_from_page,fixed,142,report benchmarks
+elisa2014spatiotemporal,article,10.1016/j.tecto.2013.12.001,doi_content_negotiation,correct,27,report complexity/AI-evidence rows pl-07
+elrefaie2024drivaerneta,conference,10.52202/079017-0016,doi_content_negotiation,correct,230 231,"S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) P1 paper; S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) P2 preprint"
+elrefaie2024drivaernetb,conference,,arxiv_bibtex,correct,153,report corpora
+elrefaie2024drivaernetcfd,dataset,10.7910/dvn/eeyhua,datacite,correct,232,"S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L2 landing_page"
+elrefaie2024drivaernetmeshes,dataset,10.7910/dvn/oyu2fg,datacite,correct,233,"S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L3 landing_page"
+elrefaie2024drivaernetpressure,dataset,10.7910/dvn/k7pwnj,datacite,correct,234,"S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L4 landing_page"
+elrefaie2024drivaernetwss,dataset,10.7910/dvn/pczyl4,datacite,correct,235,"S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L5 landing_page"
+elrefaie2025drivaernetannotations,dataset,10.7910/dvn/cawrxi,datacite,correct,236,"S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L6 landing_page"
+elrefaie2025drivaernetrenderings,dataset,10.7910/dvn/xkw8wi,datacite,correct,238,"S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L8 landing_page"
+elrefaie2025drivaernetsketches,dataset,10.7910/dvn/jrhnax,datacite,correct,237,"S02 (DrivAerNet++ (Elrefaie, Morar, Dai, Ahme) L7 landing_page"
+england2011uncharted,article,10.1038/ngeo1168,doi_content_negotiation,correct,28,report complexity/AI-evidence rows uo-06
+erickson2020community,article,10.1785/0220190248,doi_content_negotiation,correct,29,report complexity/AI-evidence rows pde-01
+erickson2023incorporating,article,10.1785/0120220066,doi_content_negotiation,correct,30,report complexity/AI-evidence rows pde-02
+esa2026sentinel1,web_resource,,constructed_from_page,correct,31,report complexity/AI-evidence rows dim-19
+eva2024project,dataset,10.58060/qe37-tk48,datacite,correct,226,T8 (GeoPlant (GeoLifeCLEF 2024)) O5 landing_page
+eyring2016overview,article,10.5194/gmd-9-1937-2016,doi_content_negotiation,correct,32,report complexity/AI-evidence rows dim-06
+faranda2017dynamical,article,10.1038/srep41278,doi_content_negotiation,correct,33,report complexity/AI-evidence rows dim-33
+faucher2021hawen,software,10.21105/joss.02699,doi_content_negotiation,correct,229,"S01 (WaveBench (Liu, Lara Benitez, Faucher, K) O1 documentation_site"
+fdsn2026source,web_resource,,constructed_from_page,correct,34,report complexity/AI-evidence rows dim-16
+fefferman2006existence,book_or_chapter,,constructed_from_page,correct,35,report complexity/AI-evidence rows pde-18
+field2014uniform,article,10.1785/0120130164,doi_content_negotiation,correct,36,"report complexity/AI-evidence rows uo-10,uo-11,uo-12"
+formetta2019empirical,article,10.1016/j.gloenvcha.2019.05.004,doi_content_negotiation,correct,37,report complexity/AI-evidence rows uo-02
+francis2024major,conference,10.1109/igarss53475.2024.10640760,doi_content_negotiation,correct,127 132 143,report benchmarks
+froude2018global,article,10.5194/nhess-18-2161-2018,doi_content_negotiation,correct,38,report complexity/AI-evidence rows uo-25
+gaddes2018blind,article,10.1029/2018jb016210,doi_content_negotiation,correct,39,"report complexity/AI-evidence rows dim-20,dim-21"
+gagliardini2013capabilities,article,10.5194/gmd-6-1299-2013,doi_content_negotiation,correct,14 40,report complexity/AI-evidence rows pde-11; report complexity/AI-evidence rows pde-13
+gbif2022occurrencea,dataset,10.15468/dl.4ysfh4,datacite,correct,224,T8 (GeoPlant (GeoLifeCLEF 2024)) O3 other
+gbif2022occurrenceb,dataset,10.15468/dl.8wvzqf,datacite,correct,225,T8 (GeoPlant (GeoLifeCLEF 2024)) O4 other
+goedbloed2004principles,book_or_chapter,10.1017/cbo9780511616945,doi_content_negotiation,correct,41,"report complexity/AI-evidence rows pde-19,pde-20"
+golos2026multisensor,article,10.1785/0220260125,doi_content_negotiation,correct,313,T9 (Cook Inlet DAS: denoised earthquake data) P3 paper
+gonnermann2007fluid,article,10.1146/annurev.fluid.39.050905.110207,doi_content_negotiation,correct,42,report complexity/AI-evidence rows pde-10
+google2022arco,software,,constructed_from_page,correct,179,report archives
+gruszczynski2016orthogonal,article,10.13168/agg.2016.0011,doi_content_negotiation,fixed,43,report complexity/AI-evidence rows dim-24
+gupta2023towards,article,,arxiv_bibtex,correct,243 244 246,"S04 (PDEArena (Gupta and Brandstetter, arXiv ) O1 other; S04 (PDEArena (Gupta and Brandstetter, arXiv ) P1 preprint; S04 (PDEArena (Gupta and Brandstetter, arXiv ) P2 paper"
+guzzetti2002power,article,10.1016/s0012-821x(01)00589-1,doi_content_negotiation,correct,44,report complexity/AI-evidence rows pl-11
+hack1957studies,report,10.3133/pp294b,doi_content_negotiation,correct,45,report complexity/AI-evidence rows pl-16
+hamling2017complex,article,10.1126/science.aam7194,doi_content_negotiation,correct,46,report complexity/AI-evidence rows uo-08
+hannah2011large,article,10.1002/hyp.7794,doi_content_negotiation,correct,47,report complexity/AI-evidence rows uo-27
+harbert2021kimberlina,dataset,10.18141/1832899,datacite,correct,308,"S21 (OpenFWI (Deng et al., arXiv:2111.02926v6) O2 landing_page"
+hassan2023bubbleml,conference,10.52202/075280-0021,doi_content_negotiation,correct,239 240 241,"S03 (BubbleML (Hassan et al., NeurIPS 2023 Da) D1 supplement; S03 (BubbleML (Hassan et al., NeurIPS 2023 Da) P1 paper; S03 (BubbleML (Hassan et al., NeurIPS 2023 Da) P2 preprint"
+hassan2023bubbleml_data,dataset,10.5281/zenodo.8039786,datacite,correct,242,"S03 (BubbleML (Hassan et al., NeurIPS 2023 Da) O1 landing_page"
+herfort2023spatio,article,10.1038/s41467-023-39698-6,doi_content_negotiation,correct,48,report complexity/AI-evidence rows uo-19
+hersbach2020era5,article,10.1002/qj.3803,doi_content_negotiation,correct,49 202,"T2 (WeatherBench 2 (ERA5)) O2 other; report complexity/AI-evidence rows dim-01,dim-02"
+hu2024stable,dataset,10.5281/zenodo.12797811,datacite,correct,304,S20 (ClimSim (E3SM-MMF hybrid-physics emulati) O2 other
+huot2022stanford,dataset,10.5281/zenodo.6344570,doi_content_negotiation,correct,124,report benchmarks
+isprs2023isprs,web_resource,,constructed_from_page,correct,162,report archives
+issah2023errors,report,,constructed_from_page,fixed,50,"report complexity/AI-evidence rows dim-11,dim-13"
+jasechko2024rapid,article,10.1038/s41586-023-06879-8,doi_content_negotiation,correct,51,report complexity/AI-evidence rows uo-16
+jenkins2011convectiondriven,article,10.1175/jpo-d-11-03.1,doi_content_negotiation,correct,14 52,report complexity/AI-evidence rows pde-12; report complexity/AI-evidence rows pde-13
+jiang2022community,article,10.1029/2021jb023519,doi_content_negotiation,fixed,53,report complexity/AI-evidence rows pde-03
+johnson2023oceanbench,conference,,arxiv_bibtex,fixed,215 216 217,T5 (OceanBench) P1 paper; T5 (OceanBench) P2 supplement; T5 (OceanBench) P3 preprint
+jones2022human,article,10.1038/s41597-022-01667-x,doi_content_negotiation,correct,54,report complexity/AI-evidence rows uo-23
+juckes2020cmip6,article,10.5194/gmd-13-201-2020,doi_content_negotiation,correct,55,report complexity/AI-evidence rows dim-07
+kagan2010earthquake,article,10.1016/j.tecto.2010.04.034,doi_content_negotiation,correct,56,report complexity/AI-evidence rows pl-04
+kaltenborn2023climateset,conference,10.52202/075280-0952,doi_content_negotiation,correct,281 282,S13 (ClimateSet (core dataset; Hugging Face r) P1 paper; S13 (ClimateSet (core dataset; Hugging Face r) P2 preprint
+klingler2021lamah,dataset,10.5281/zenodo.5153305,datacite,correct,140,report benchmarks
+kochkov2024neural,article,10.1038/s41586-024-07744-y,doi_content_negotiation,correct,57,"report complexity/AI-evidence rows ai-13,ai-14"
+krabbenhoft2022assessing,article,10.1038/s41893-022-00873-0,doi_content_negotiation,correct,58,report complexity/AI-evidence rows uo-26
+kratzert2023caravan,article,10.1038/s41597-023-01975-w,doi_content_negotiation,correct,211 212,T4 (Caravan) P1 paper; T4 (Caravan) P2 preprint
+kratzert2025caravana,dataset,10.5281/zenodo.15529786,doi_content_negotiation,correct,139,report benchmarks
+kratzert2025caravanb,dataset,10.5281/zenodo.6522634,datacite,correct,213,T4 (Caravan) L1 landing_page
+kumar2023gns,article,10.21105/joss.05025,doi_content_negotiation,correct,275,S11 (EQGNS: source code and dataset for 'Eart) O2 paper
+lam2023learning,article,10.1126/science.adi2336,doi_content_negotiation,correct,59,report complexity/AI-evidence rows ai-04
+lambert2021seas,report,,constructed_from_page,fixed,60,report complexity/AI-evidence rows pde-04
+landamarban2025pyopmspe11,article,10.21105/joss.07357,doi_content_negotiation,correct,292,"S17 (FlowersBench v1.0.0 (Rabie, Menke, Doste) O1 other"
+lavoie2026cmip6,article,10.5194/gmd-19-8977-2026,doi_content_negotiation,correct,172,report archives
+lehmann2023physics,dataset,10.57745/lai6yu,datacite,fixed,150 265 266 267,"S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) D1 data_card; S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) L1 landing_page; S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) L2 landing_page; report corpora"
+lehmann2024elastic,article,10.1016/j.cma.2023.116718,doi_content_negotiation,correct,264,"S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) P4 paper"
+lehmann2024hemew3d,software,10.5281/zenodo.13625608,datacite,correct,268,"S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) O1 other"
+lehmann2024synthetic,article,10.5194/essd-16-3949-2024,doi_content_negotiation,correct,261 262 269,"S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) O3 paper; S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) P1 paper; S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) P2 preprint"
+lehmann2025multiple,article,10.1016/j.jcp.2025.113813,doi_content_negotiation,correct,263 270 271 272,"S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) P3 preprint; S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) a-1 preprint; S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) l-1 preprint; S10 (HEMEW^S-3D (HEMEW-3D version 2), Recherc) r-2 preprint"
+levina2005maximum,conference,,constructed_from_page,correct,61,report complexity/AI-evidence rows dim-41
+lindsey2017fiber,article,10.1002/2017gl075722,doi_content_negotiation,correct,62,report complexity/AI-evidence rows dim-12
+liu2024wavebencha,dataset,10.5281/zenodo.10629581,datacite,correct,157,report corpora
+liu2024wavebenchb,article,,constructed_from_page,correct,227 228,"S01 (WaveBench (Liu, Lara Benitez, Faucher, K) P1 paper; S01 (WaveBench (Liu, Lara Benitez, Faucher, K) P2 paper"
+liu2025earthquake,article,10.1029/2025jb031981,doi_content_negotiation,correct,273 274 276,S11 (EQGNS: source code and dataset for 'Eart) P1 paper; S11 (EQGNS: source code and dataset for 'Eart) P2 preprint; S11 (EQGNS: source code and dataset for 'Eart) a-1 paper
+liu2025source,dataset,10.5281/zenodo.17095311,datacite,correct,151,report corpora
+lorenz1969atmospheric,article,10.1175/1520-0469(1969)26<636:aparbn>2.0.co;2,doi_content_negotiation,fixed,63,report complexity/AI-evidence rows dim-34
+lorenz1991dimension,article,10.1038/353241a0,doi_content_negotiation,correct,63,report complexity/AI-evidence rows dim-34
+luo2023cfdbench,preprint,10.20944/preprints202309.1550.v1,doi_content_negotiation,correct,251,"S06 (CFDBench (Luo, Chen, Zhang; arXiv 2310.0) P2 preprint"
+luo2024cfdbench,preprint,,arxiv_bibtex,correct,250,"S06 (CFDBench (Luo, Chen, Zhang; arXiv 2310.0) P1 preprint"
+madden2026earthquake,conference,10.5194/egusphere-egu26-12706,doi_content_negotiation,correct,259,"S08 (Geo-INQUIRE Simulation Data Lake (SDL, h) P1 paper"
+madden2026tacapcosschpc,dataset,10.82554/sdl-266.264,datacite,correct,257 258,"S08 (Geo-INQUIRE Simulation Data Lake (SDL, h) L1 landing_page; S08 (Geo-INQUIRE Simulation Data Lake (SDL, h) O1 other"
+malamud1998forest,article,10.1126/science.281.5384.1840,doi_content_negotiation,correct,65,report complexity/AI-evidence rows pl-21
+malamud2004landslide,article,10.1002/esp.1064,doi_content_negotiation,correct,66,report complexity/AI-evidence rows pl-10
+malamud2006applicability,article,10.1016/j.jhydrol.2005.02.032,doi_content_negotiation,correct,64,report complexity/AI-evidence rows pl-14
+mandelbrot1967long,article,10.1126/science.156.3775.636,doi_content_negotiation,correct,67,report complexity/AI-evidence rows pl-28
+markhvida2020methods,conference,,constructed_from_page,correct,68,report complexity/AI-evidence rows uo-04
+mcguire2022spring,dataset,10.5066/p9nyat5z,datacite,correct,194,T6 (QuakeFlow DAS) O4 landing_page
+mcguire2024arcata,dataset,10.5066/p1v7ckga,datacite,correct,193,T6 (QuakeFlow DAS) O3 landing_page
+mcguire2025gordas,article,10.1785/0220240415,doi_content_negotiation,correct,196,T6 (QuakeFlow DAS) O7 paper
+mckenzie1984generation,article,10.1093/petrology/25.3.713,doi_content_negotiation,correct,69,report complexity/AI-evidence rows pde-08
+merxhani2016introduction,preprint,,arxiv_bibtex,correct,70,report complexity/AI-evidence rows pde-05
+michelini2021instance,article,10.5194/essd-13-5509-2021,doi_content_negotiation,correct,115,report benchmarks
+microsoft2026globalmlbuildingfootprints,software,,constructed_from_page,correct,71,"report complexity/AI-evidence rows ai-25,ai-26"
+mignan2019one,article,10.1038/s41586-019-1582-8,doi_content_negotiation,correct,72,report complexity/AI-evidence rows ai-22
+mitgcm2026mitgcm,web_resource,,constructed_from_page,correct,73 74,"report complexity/AI-evidence rows pde-15,pde-16; report complexity/AI-evidence rows pde-17"
+mousavi2019stead,article,10.1109/access.2019.2947848,doi_content_negotiation,correct,114 186 188,T1 (STEAD) O4 landing_page; T1 (STEAD) P1 paper; report benchmarks
+mousavi2020earthquake,article,10.1038/s41467-020-17591-w,doi_content_negotiation,fixed,75 187,T1 (STEAD) P2 paper; report complexity/AI-evidence rows ai-02
+munchmeyer2021earthquake,article,10.1093/gji/ggab139,doi_content_negotiation,correct,76,report complexity/AI-evidence rows ai-20
+munchmeyer2022which,article,10.1029/2021jb023499,doi_content_negotiation,fixed,77,report complexity/AI-evidence rows ai-28
+murphy2026nasa,report,10.64631/fysv7532,doi_content_negotiation,correct,161,report archives
+nasa2026data,web_resource,,constructed_from_page,fixed,160,report archives
+nathaniel2024chaosbench,conference,10.52202/079017-1386,doi_content_negotiation,correct,283 284 285,S14 (ChaosBench (LEAP)) P1 paper; S14 (ChaosBench (LEAP)) P1S supplement; S14 (ChaosBench (LEAP)) P2 preprint
+ncar2025major,web_resource,,constructed_from_page,correct,168,report archives
+ncedc2024entire,web_resource,,constructed_from_page,fixed,177,report archives
+ncei2021day,web_resource,,constructed_from_page,correct,169,report archives
+newman2022camels,dataset,10.5065/d6mw2f4d,datacite,correct,138,report benchmarks
+ni2023curated,article,10.26443/seismica.v2i1.368,doi_content_negotiation,correct,117,report benchmarks
+ni2024wavefield,article,10.1029/2024jh000247,doi_content_negotiation,correct,312,T9 (Cook Inlet DAS: denoised earthquake data) P2 paper
+ni2025global,article,10.26443/seismica.v4i2.1738,doi_content_negotiation,correct,79 176 184,"report archives; report complexity/AI-evidence rows dim-14,dim-15; report copies"
+ni2025review,article,10.1093/gji/ggaf322,doi_content_negotiation,correct,164,report archives
+nipponfoundationgebco2026global,web_resource,,constructed_from_page,fixed,80,report complexity/AI-evidence rows uo-14
+nordbotten2024society,article,10.2118/218015-pa,doi_content_negotiation,correct,293,"S17 (FlowersBench v1.0.0 (Rabie, Menke, Doste) O2 paper"
+nsf2020fy,report,,constructed_from_page,correct,165,report archives
+ohana2024wella,conference,10.52202/079017-1430,doi_content_negotiation,fixed,295 296,"S18 (The Well (Ohana et al., arXiv:2412.00568) P1 preprint; S18 (The Well (Ohana et al., arXiv:2412.00568) P2 paper"
+ohana2024wellb,conference,,arxiv_bibtex,correct,154,report corpora
+papale2018global,article,10.1038/s41598-018-25286-y,doi_content_negotiation,fixed,81,report complexity/AI-evidence rows pl-19
+picek2024geoplant,conference,10.52202/079017-4023,doi_content_negotiation,correct,220 221,T8 (GeoPlant (GeoLifeCLEF 2024)) P1 paper; T8 (GeoPlant (GeoLifeCLEF 2024)) P2 paper
+picek2024overview,conference,,constructed_from_page,correct,222,T8 (GeoPlant (GeoLifeCLEF 2024)) O1 paper
+picek2025overview,conference,,constructed_from_page,fixed,223,T8 (GeoPlant (GeoLifeCLEF 2024)) O2 paper
+podaac2026presswot,web_resource,,constructed_from_page,fixed,78,report complexity/AI-evidence rows dim-37
+pope2021intrinsic,conference,,arxiv_bibtex,correct,82,"report complexity/AI-evidence rows dim-38,dim-39,dim-40"
+popov1999new,article,10.1016/s0040-1951(99)00065-7,doi_content_negotiation,correct,83,report complexity/AI-evidence rows uo-15
+price2025probabilistic,article,10.1038/s41586-024-08252-9,doi_content_negotiation,correct,84,report complexity/AI-evidence rows ai-06
+quigley2012surface,article,10.1130/g32528.1,doi_content_negotiation,correct,85,report complexity/AI-evidence rows uo-07
+rabie2026flowersbench,preprint,,arxiv_bibtex,correct,291,"S17 (FlowersBench v1.0.0 (Rabie, Menke, Doste) P1 preprint"
+rasmussen2021open,article,10.1016/j.camwa.2020.05.014,doi_content_negotiation,correct,294,"S17 (FlowersBench v1.0.0 (Rabie, Menke, Doste) O3 paper"
+rasp2018deep,article,10.1073/pnas.1810286115,doi_content_negotiation,correct,86,"report complexity/AI-evidence rows ai-11,ai-12"
+rasp2024weatherbench,article,10.1029/2023ms004019,doi_content_negotiation,fixed,135 199 200,T2 (WeatherBench 2 (ERA5)) P1 preprint; T2 (WeatherBench 2 (ERA5)) P2 paper; report benchmarks
+reitman2023rapid,article,10.1785/0320230029,doi_content_negotiation,correct,87,report complexity/AI-evidence rows uo-09
+ren2025superbench,article,,constructed_from_page,fixed,286 287 288,S15 (SuperBench) P1 paper; S15 (SuperBench) P2 preprint; S15 (SuperBench) P3 preprint
+rhebergen2014analysis,article,10.1137/130946678,doi_content_negotiation,correct,88,report complexity/AI-evidence rows pde-07
+romanowicz2023seafoam,article,10.1785/0220230047,doi_content_negotiation,correct,195,T6 (QuakeFlow DAS) O6 paper
+ross2019searching,article,10.1126/science.aaw6888,doi_content_negotiation,correct,89,report complexity/AI-evidence rows ai-01
+rouetleduc2017machine,article,10.1002/2017gl074677,doi_content_negotiation,correct,90,report complexity/AI-evidence rows ai-15
+rouetleduc2021autonomous,article,10.1038/s41467-021-26254-3,constructed_from_page,correct,91,report complexity/AI-evidence rows ai-08
+scec2022cybershake,web_resource,,constructed_from_page,correct,144 145,report corpora
+scec2024cybershake,web_resource,,constructed_from_page,correct,146 147,report corpora
+scedc2013southern,dataset,10.7909/c3wd3xh1,datacite,correct,119,report benchmarks
+schmitt2019sen12ms,article,10.5194/isprs-annals-iv-2-w7-153-2019,doi_content_negotiation,correct,130,report benchmarks
+schultz2017tropospheric,article,10.1525/elementa.244,doi_content_negotiation,correct,206,T7 (AQ-Bench) O2 other
+sdsc2008sdscled,web_resource,,constructed_from_page,correct,92,report complexity/AI-evidence rows dim-36
+selz2023can,article,10.1029/2023gl105747,doi_content_negotiation,fixed,93,report complexity/AI-evidence rows ai-10
+shalev2024caravan,preprint,,arxiv_bibtex,fixed,214,T4 (Caravan) O1 preprint
+shi2024denoised,dataset,10.5281/zenodo.11642688,datacite,correct,316,T9 (Cook Inlet DAS: denoised earthquake data) L1 landing_page
+shi2025denoising,article,10.1029/2024jb029728,doi_content_negotiation,correct,310 311 317,T9 (Cook Inlet DAS: denoised earthquake data) P1 paper; T9 (Cook Inlet DAS: denoised earthquake data) P1-S1 supplement; T9 (Cook Inlet DAS: denoised earthquake data) a-1 paper
+sirko2021continentalscale,preprint,,arxiv_bibtex,correct,94,"report complexity/AI-evidence rows ai-23,ai-24"
+smith2019new,article,10.1038/s41467-019-09282-y,doi_content_negotiation,fixed,95,report complexity/AI-evidence rows uo-22
+soller1997national,article,,constructed_from_page,fixed,96,report complexity/AI-evidence rows uo-17
+sornette1996rankordering,article,10.1029/96jb00177,doi_content_negotiation,correct,97,"report complexity/AI-evidence rows pl-05,pl-06"
+stadtler2022explainable,article,10.3390/make4010008,doi_content_negotiation,correct,208,T7 (AQ-Bench) O4 paper
+stark2001characterization,article,10.1029/2000gl008527,doi_content_negotiation,correct,98,report complexity/AI-evidence rows pl-12
+stockman2023forecasting,article,10.1029/2023ef003777,doi_content_negotiation,fixed,99,report complexity/AI-evidence rows ai-31
+styron2020gem,article,10.1177/8755293020944182,doi_content_negotiation,correct,100,report complexity/AI-evidence rows uo-13
+sun2025can,article,10.1073/pnas.2420914122,doi_content_negotiation,fixed,101,report complexity/AI-evidence rows ai-19
+szwarcman2026prithvi,article,10.1109/tgrs.2025.3642610,doi_content_negotiation,correct,134,report benchmarks
+takamoto2022pdebencha,dataset,10.18419/darus-2986,datacite,correct,155 299,"S19 (PDEBench (Takamoto et al., arXiv:2210.07) L1 landing_page; report corpora"
+takamoto2022pdebenchb,dataset,10.18419/darus-2987,datacite,correct,300,"S19 (PDEBench (Takamoto et al., arXiv:2210.07) O1 other"
+takamoto2022pdebenchc,conference,10.52202/068431-0117,doi_content_negotiation,correct,297 298,"S19 (PDEBench (Takamoto et al., arXiv:2210.07) P1 preprint; S19 (PDEBench (Takamoto et al., arXiv:2210.07) P2 paper"
+tan2021machine,article,10.1785/0320210001,doi_content_negotiation,correct,102,report complexity/AI-evidence rows ai-27
+taylor2010exploring,preprint,,arxiv_bibtex,correct,103,report complexity/AI-evidence rows dim-17
+toshev2023lagrangebench,conference,10.52202/075280-2830,doi_content_negotiation,correct,252 253 254,"S07 (LagrangeBench Datasets (Toshev et al., N) P1 paper; S07 (LagrangeBench Datasets (Toshev et al., N) P2 preprint; S07 (LagrangeBench Datasets (Toshev et al., N) P3 supplement"
+toshev2023lagrangebench_data,dataset,10.5281/zenodo.10491868,datacite,correct,255,"S07 (LagrangeBench Datasets (Toshev et al., N) L1 landing_page"
+toshev2024jax,preprint,,arxiv_bibtex,correct,256,"S07 (LagrangeBench Datasets (Toshev et al., N) O2 preprint"
+unsd2026sustainable,report,,constructed_from_page,fixed,104,report complexity/AI-evidence rows uo-20
+usgs2017nwis,web_resource,,constructed_from_page,fixed,174,report archives
+usgs2025landsat,web_resource,,constructed_from_page,correct,166,report archives
+utsu1995centenary,article,10.4294/jpe1952.43.1,doi_content_negotiation,correct,105,"report complexity/AI-evidence rows pl-08,pl-09"
+vandriel2015instaseis,article,10.5194/se-6-701-2015,doi_content_negotiation,correct,148,report corpora
+vuckovic2025mars,web_resource,,constructed_from_page,correct,170,report archives
+wang1999estimation,article,10.1175/1520-0442(1999)012<1280:eosdof>2.0.co;2,doi_content_negotiation,correct,106,"report complexity/AI-evidence rows dim-30,dim-31,dim-32"
+wang2023ssl4eo,article,10.1109/mgrs.2023.3281651,doi_content_negotiation,correct,131,report benchmarks
+wang2024datasets,dataset,10.5281/zenodo.15187742,datacite,fixed,152,report corpora
+watsonparris2021climatebench,dataset,10.5281/zenodo.7064308,doi_content_negotiation,correct,137 279,S12 (ClimateBench v1.0) L1 landing_page; report benchmarks
+watsonparris2022climatebencha,article,10.1029/2021ms002954,doi_content_negotiation,correct,277 278,S12 (ClimateBench v1.0) P1 paper; S12 (ClimateBench v1.0) P2 paper
+watsonparris2022climatebenchb,software,10.5281/zenodo.7064302,datacite,correct,280,S12 (ClimateBench v1.0) O2 landing_page
+wen2022ufno,article,10.1016/j.advwatres.2022.104180,doi_content_negotiation,correct,289 290,S16 (U-FNO CO2 storage dataset (Wen et al. 20) P1 preprint; S16 (U-FNO CO2 storage dataset (Wen et al. 20) P2 paper
+wessel2026probabilistic,preprint,,arxiv_bibtex,correct,107,report complexity/AI-evidence rows ai-18
+wilcock2023distributed,article,10.1121/10.0017104,doi_content_negotiation,fixed,108,report complexity/AI-evidence rows dim-10
+woollam2022seisbench,article,10.1785/0220210324,doi_content_negotiation,correct,116,report benchmarks
+xiao2025deepsubdas,dataset,10.5281/zenodo.16014744,doi_content_negotiation,correct,123,report benchmarks
+xiao2026deepsubdas,article,10.1093/gji/ggag061,doi_content_negotiation,correct,314 315,T9 (Cook Inlet DAS: denoised earthquake data) P4 paper; T9 (Cook Inlet DAS: denoised earthquake data) P5 preprint
+yepesestrada2023global,article,10.1177/87552930231194048,doi_content_negotiation,correct,109,report complexity/AI-evidence rows uo-21
+yu2023climsima,conference,10.52202/075280-0968,doi_content_negotiation,correct,136 302 303,S20 (ClimSim (E3SM-MMF hybrid-physics emulati) P2 paper; S20 (ClimSim (E3SM-MMF hybrid-physics emulati) P3 supplement; report benchmarks
+yu2023climsimb,conference,,arxiv_bibtex,fixed,159,report corpora
+yu2024climsim,preprint,,arxiv_bibtex,correct,301,S20 (ClimSim (E3SM-MMF hybrid-physics emulati) P1 preprint
+zhang2026physics,article,10.1126/sciadv.aec1433,doi_content_negotiation,fixed,110,report complexity/AI-evidence rows ai-17
+zhao2026scalable,article,10.1002/eqe.70311,doi_content_negotiation,correct,111,report complexity/AI-evidence rows dim-35
+zhu2019phasenet,article,10.1093/gji/ggy423,doi_content_negotiation,correct,112,report complexity/AI-evidence rows ai-03
+zhu2023ai4eps,software,10.5281/zenodo.10043122,datacite,correct,198,T6 (QuakeFlow DAS) c-zenodo-eqnet-2023 other
+zhu2023seismic,article,10.1038/s41467-023-43355-3,doi_content_negotiation,fixed,113 189 190 191 197,T6 (QuakeFlow DAS) O1 supplement; T6 (QuakeFlow DAS) O8 paper; T6 (QuakeFlow DAS) P1 paper; T6 (QuakeFlow DAS) P2 preprint; report complexity/AI-evidence rows ai-07
+zhu2025california,preprint,,arxiv_bibtex,correct,118,report benchmarks

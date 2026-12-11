@@ -1,0 +1,466 @@
+{
+ "repo": "<repo>",
+ "run_date": "2026-12-11",
+ "scratch": "<scratch>/elements_dl",
+ "element_ids": [
+  "A1.1",
+  "A1.2",
+  "A1.3",
+  "A1.4",
+  "A1.5",
+  "A1.6",
+  "A1.7",
+  "A2.1",
+  "A2.2",
+  "A2.3",
+  "A2.4",
+  "A2.5",
+  "A2.6",
+  "A2.7",
+  "A2.8",
+  "A3.1",
+  "A3.2",
+  "A3.3",
+  "A3.4",
+  "A3.5",
+  "A3.6",
+  "A4.1",
+  "A4.2",
+  "A4.3",
+  "A4.4",
+  "A4.5",
+  "A4.6",
+  "B1.1",
+  "B1.2",
+  "B1.3",
+  "B1.4",
+  "B1.5",
+  "B1.6",
+  "B1.7",
+  "B1.8",
+  "B2.1",
+  "B2.2",
+  "B2.3",
+  "B2.4",
+  "B2.5",
+  "B2.6",
+  "B2.7",
+  "B2.8",
+  "B3.1",
+  "B3.2",
+  "B3.3",
+  "B3.4",
+  "B4.1",
+  "B4.2",
+  "B4.3",
+  "B5.1",
+  "B5.2",
+  "B5.3",
+  "B5.4",
+  "B5.5",
+  "B5.6",
+  "B5.7",
+  "B5.8",
+  "B5.9",
+  "B5.10",
+  "B6.1",
+  "B6.2",
+  "B6.3",
+  "B6.4",
+  "B6.5",
+  "B6.6",
+  "B7.1",
+  "B7.2",
+  "B7.3",
+  "B7.4",
+  "B7.5",
+  "B7.6"
+ ],
+ "datasets": [
+  {
+   "id": "T1",
+   "figure": "1",
+   "name": "STEAD",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for STEAD)",
+    "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T1)",
+    "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T1)",
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T1: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry T1: three coders, resolver, skeptic)"
+   ],
+   "regime": "supervised (labeled benchmark). The abstract says \"labeled data sets, are the es"
+  },
+  {
+   "id": "T6",
+   "figure": "1",
+   "name": "QuakeFlow DAS",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for QuakeFlow DAS)",
+    "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T6)",
+    "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T6)",
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T6: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry T6: three coders, resolver, skeptic)"
+   ],
+   "regime": "Semi-supervised, as the authors put it: a pretrained PhaseNet teacher makes nois"
+  },
+  {
+   "id": "T2",
+   "figure": "1",
+   "name": "WeatherBench 2 (ERA5)",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for WeatherBench 2 (ERA5))",
+    "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T2)",
+    "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T2)",
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T2: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry T2: three coders, resolver, skeptic)"
+   ],
+   "regime": "Forecasting (data-driven weather prediction). Training is supervised next-state "
+  },
+  {
+   "id": "T7",
+   "figure": "1",
+   "name": "AQ-Bench",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for AQ-Bench)",
+    "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T7)",
+    "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T7)",
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T7: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry T7: three coders, resolver, skeptic)"
+   ],
+   "regime": "supervised (regression from static site metadata to station ozone metrics; bench"
+  },
+  {
+   "id": "T3",
+   "figure": "1",
+   "name": "Sen1Floods11",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for Sen1Floods11)",
+    "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T3)",
+    "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T3)",
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T3: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry T3: three coders, resolver, skeptic)"
+   ],
+   "regime": "supervised (semantic segmentation). The labels come in two kinds: 446 hand-label"
+  },
+  {
+   "id": "T4",
+   "figure": "1",
+   "name": "Caravan",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for Caravan)",
+    "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T4)",
+    "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T4)",
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T4: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry T4: three coders, resolver, skeptic)"
+   ],
+   "regime": "The authors name no regime. They say \"training models\" and give \"developing gene"
+  },
+  {
+   "id": "T5",
+   "figure": "1",
+   "name": "OceanBench",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for OceanBench)",
+    "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T5)",
+    "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T5)",
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T5: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry T5: three coders, resolver, skeptic)"
+   ],
+   "regime": "The abstract does not name a regime; it calls the task \"SSH interpolation\" and \""
+  },
+  {
+   "id": "T8",
+   "figure": "1",
+   "name": "GeoPlant (GeoLifeCLEF 2024)",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for GeoPlant (GeoLifeCLEF 2024))",
+    "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T8)",
+    "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T8)",
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T8: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry T8: three coders, resolver, skeptic)"
+   ],
+   "regime": "supervised (multi-label species prediction). The labels are 90k presence-absence"
+  },
+  {
+   "id": "S01",
+   "figure": "2",
+   "name": "WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",
+   "curated": "yes",
+   "source_url": "https://zenodo.org/records/10629581",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[0]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S01: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S01: three coders, resolver, skeptic)"
+   ],
+   "regime": "supervised (surrogate or emulation): paired input-to-target operator learning, w"
+  },
+  {
+   "id": "S02",
+   "figure": "2",
+   "name": "DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",
+   "curated": "yes",
+   "source_url": "https://github.com/Mohamedelrefaie/DrivAerNet ; https://arxiv.org/abs/2406.09624 ; https://dataverse.harvard.edu/dataverse/DrivAerNet",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[2]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S02: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S02: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate (supervised regression of CFD outputs from geometry); the"
+  },
+  {
+   "id": "S03",
+   "figure": "2",
+   "name": "BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",
+   "curated": "yes",
+   "source_url": "https://github.com/HPCForge/BubbleML/blob/main/bubbleml_data/README.md",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[4]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S03: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S03: three coders, resolver, skeptic)"
+   ],
+   "regime": "Emulation or surrogate: supervised neural PDE/operator surrogates trained on sim"
+  },
+  {
+   "id": "S04",
+   "figure": "2",
+   "name": "PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",
+   "curated": "yes",
+   "source_url": "https://huggingface.co/pdearena",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[5]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S04: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S04: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate (supervised training of autoregressive solver surrogates "
+  },
+  {
+   "id": "S05",
+   "figure": "2",
+   "name": "AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",
+   "curated": "yes",
+   "source_url": "https://data.isir.upmc.fr/extrality/NeurIPS_2022/Dataset.zip",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[6]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S05: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S05: three coders, resolver, skeptic)"
+   ],
+   "regime": "Emulation or surrogate. Supervised regression from simulation inputs to simulate"
+  },
+  {
+   "id": "S06",
+   "figure": "2",
+   "name": "CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",
+   "curated": "yes",
+   "source_url": "https://github.com/luo-yining/CFDBench ; https://huggingface.co/datasets/chen-yingfa/CFDBench ; https://huggingface.co/datasets/chen-yingfa/CFDBench-raw ; https://arxiv.org/abs/2310.05963",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[7]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S06: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S06: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate (supervised regression on simulator output: the targets a"
+  },
+  {
+   "id": "S07",
+   "figure": "2",
+   "name": "LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",
+   "curated": "yes",
+   "source_url": "https://zenodo.org/records/10491868",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[8]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S07: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S07: three coders, resolver, skeptic)"
+   ],
+   "regime": "Emulation or surrogate. The authors call it learned PDE solvers or surrogates, f"
+  },
+  {
+   "id": "S08",
+   "figure": "2",
+   "name": "Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",
+   "curated": "no",
+   "source_url": "https://sdl.hpc.cineca.it/api/experiments/266/versions/1.0.0?format=application/json",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[10]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S08: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S08: three coders, resolver, skeptic)"
+   ],
+   "regime": "other: none stated. Neither the deposit nor the abstract mentions machine learni"
+  },
+  {
+   "id": "S09",
+   "figure": "2",
+   "name": "CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",
+   "curated": "no",
+   "source_url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2024.1360720/full",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[14]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S09: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S09: three coders, resolver, skeptic)"
+   ],
+   "regime": "other: no machine-learning use stated; this is a physics-based simulation (recip"
+  },
+  {
+   "id": "S10",
+   "figure": "2",
+   "name": "HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",
+   "curated": "yes",
+   "source_url": "https://entrepot.recherche.data.gouv.fr/api/datasets/:persistentId/versions?persistentId=doi:10.57745/LAI6YU ; https://essd.copernicus.org/articles/16/3949/2024/ ; https://github.com/lehmannfa/HEMEW3D",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[15]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S10: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S10: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate (supervised regression of simulator output from simulator"
+  },
+  {
+   "id": "S11",
+   "figure": "2",
+   "name": "EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",
+   "curated": "yes",
+   "source_url": "https://zenodo.org/records/17095311",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[16]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S11: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S11: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate: supervised autoregressive one-step prediction against hi"
+  },
+  {
+   "id": "S12",
+   "figure": "2",
+   "name": "ClimateBench v1.0",
+   "curated": "yes",
+   "source_url": "https://zenodo.org/records/7064308",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[23]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S12: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S12: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate (supervised regression from forcings to simulated climate"
+  },
+  {
+   "id": "S13",
+   "figure": "2",
+   "name": "ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",
+   "curated": "yes",
+   "source_url": "https://huggingface.co/api/datasets/climateset/causalpaca/treesize/main",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[24]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S13: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S13: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate (supervised regression from forcings to climate-model out"
+  },
+  {
+   "id": "S14",
+   "figure": "2",
+   "name": "ChaosBench (LEAP)",
+   "curated": "yes",
+   "source_url": "https://huggingface.co/datasets/LEAP/ChaosBench",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[26]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S14: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S14: three coders, resolver, skeptic)"
+   ],
+   "regime": "forecasting (supervised next-state emulation of reanalysis; direct and autoregre"
+  },
+  {
+   "id": "S15",
+   "figure": "2",
+   "name": "SuperBench",
+   "curated": "yes",
+   "source_url": "https://portal.nersc.gov/project/dasrepo/superbench/",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[28]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S15: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S15: three coders, resolver, skeptic)"
+   ],
+   "regime": "supervised (paired LR-input/HR-target super-resolution, run as a benchmark for c"
+  },
+  {
+   "id": "S16",
+   "figure": "2",
+   "name": "U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",
+   "curated": "yes",
+   "source_url": "https://github.com/gegewen/ufno ; data https://drive.google.com/drive/folders/1fZQfMn_vsjKUXAfRV0q_gswtl8JEkVGo ; paper https://arxiv.org/abs/2109.03697 (Adv. Water Resour. 2022, 104180)",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[37]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S16: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S16: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate (supervised regression on numerical-simulation input-outp"
+  },
+  {
+   "id": "S17",
+   "figure": "2",
+   "name": "FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",
+   "curated": "yes",
+   "source_url": "https://zenodo.org/records/24380327",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[38]: domain, physics, reason, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S17: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S17: three coders, resolver, skeptic)"
+   ],
+   "regime": "emulation or surrogate (supervised regression of simulator output fields); basel"
+  },
+  {
+   "id": "S18",
+   "figure": "2",
+   "name": "The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",
+   "curated": "yes",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_sourcing_round2.json (simulations[0]: summary, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S18: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S18: three coders, resolver, skeptic)"
+   ],
+   "regime": "Emulation or surrogate. The authors call it surrogate modeling: autoregressive n"
+  },
+  {
+   "id": "S19",
+   "figure": "2",
+   "name": "PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",
+   "curated": "yes",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_sourcing_round2.json (simulations[1]: summary, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S19: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S19: three coders, resolver, skeptic)"
+   ],
+   "regime": "Emulation or surrogate: supervised learning of the forward propagator on solver "
+  },
+  {
+   "id": "S20",
+   "figure": "2",
+   "name": "ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",
+   "curated": "yes",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_sourcing_round2.json (simulations[2]: summary, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S20: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S20: three coders, resolver, skeptic)"
+   ],
+   "regime": "Emulation or surrogate, trained supervised on paired input/output vectors (E3SM-"
+  },
+  {
+   "id": "S21",
+   "figure": "2",
+   "name": "OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",
+   "curated": "yes",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure2_sourcing_round2.json (simulations[3]: summary, grades evidence)",
+    "paper/jgrmlc_commentary/figures/data/figure2_rubric_simulations.csv (rows for S21: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw.json (datasets entry S21: three coders, resolver, skeptic)"
+   ],
+   "regime": "Supervised (paired gathers-to-velocity regression) as primary; authors also benc"
+  },
+  {
+   "id": "T9",
+   "figure": "1",
+   "name": "Cook Inlet DAS: denoised earthquake data and phase picks (Shi 2024, Zenodo 10.5281/zenodo.11642688, CC BY 4.0)",
+   "source_url": "https://zenodo.org/records/11642688 ; Cook Inlet DAS data page https://dasway.ess.washington.edu/gci/index.html ; MAE denoiser code https://doi.org/10.5281/zenodo.13984656",
+   "papers": "Shi, Denolle, Ni, Williams, You 2025, JGR Solid Earth 130, e2024JB029728, doi:10.1029/2024JB029728 (the method that produced the denoised data and picks); Golos et al. 2026, Seismological Research Letters, doi:10.1785/0220260125 (the Cook Inlet experiment); Xiao et al. 2026, Geophysical Journal International 245, ggag061, doi:10.1093/gji/ggag061 (DeepSubDAS; whether it reuses these picks is not confirmed); Ni et al. 2024, JGR: Machine Learning and Computation 1, e2024JH000247, doi:10.1029/2024JH000247",
+   "evidence": [
+    "paper/jgrmlc_commentary/figures/data/figure1_rubric.csv (rows for T9: cell evidence and sources from the 10 Dec 2026 coding)",
+    "paper/jgrmlc_commentary/figures/data/review/rubric_documentation_raw_T9.json (datasets entry T9: three coders, resolver, skeptic)"
+   ],
+   "regime": "Other: a data product of model inference. The denoiser that produced it is self-"
+  }
+ ]
+}

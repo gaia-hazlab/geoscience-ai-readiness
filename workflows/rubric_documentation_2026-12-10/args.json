@@ -1,0 +1,304 @@
+[
+ {
+  "id": "T1",
+  "figure": "1",
+  "name": "STEAD",
+  "label": "Earthquakes",
+  "use_label": "Phase picking",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for STEAD)",
+   "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T1)",
+   "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T1)"
+  ]
+ },
+ {
+  "id": "T6",
+  "figure": "1",
+  "name": "QuakeFlow DAS",
+  "label": "Fiber sensing",
+  "use_label": "Earthquake detection on fiber-optic cables",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for QuakeFlow DAS)",
+   "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T6)",
+   "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T6)"
+  ]
+ },
+ {
+  "id": "T2",
+  "figure": "1",
+  "name": "WeatherBench 2 (ERA5)",
+  "label": "Weather",
+  "use_label": "Medium-range forecasting",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for WeatherBench 2 (ERA5))",
+   "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T2)",
+   "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T2)"
+  ]
+ },
+ {
+  "id": "T7",
+  "figure": "1",
+  "name": "AQ-Bench",
+  "label": "Air quality",
+  "use_label": "Ozone metrics at stations from site conditions",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for AQ-Bench)",
+   "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T7)",
+   "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T7)"
+  ]
+ },
+ {
+  "id": "T3",
+  "figure": "1",
+  "name": "Sen1Floods11",
+  "label": "Floods",
+  "use_label": "Flood mapping",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for Sen1Floods11)",
+   "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T3)",
+   "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T3)"
+  ]
+ },
+ {
+  "id": "T4",
+  "figure": "1",
+  "name": "Caravan",
+  "label": "Rivers",
+  "use_label": "Streamflow in ungauged basins",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for Caravan)",
+   "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T4)",
+   "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T4)"
+  ]
+ },
+ {
+  "id": "T5",
+  "figure": "1",
+  "name": "OceanBench",
+  "label": "Sea level",
+  "use_label": "Sea-surface height from sparse altimetry",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for OceanBench)",
+   "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T5)",
+   "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T5)"
+  ]
+ },
+ {
+  "id": "T8",
+  "figure": "1",
+  "name": "GeoPlant (GeoLifeCLEF 2024)",
+  "label": "Ecology",
+  "use_label": "Plant species distribution in Europe",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/review/figure1_adversarial_review.md (section for GeoPlant (GeoLifeCLEF 2024))",
+   "paper/jgrmlc_commentary/figures/data/review/figure1_review_raw.json (resolved_grades entry T8)",
+   "paper/jgrmlc_commentary/figures/data/figure1_grades.csv (basis column, rows T8)"
+  ]
+ },
+ {
+  "id": "S01",
+  "figure": "2",
+  "name": "WaveBench (Liu, Lara Benitez, Faucher, Khorashadizadeh, de Hoop, Dokmanic; TMLR 2024)",
+  "curated": "yes",
+  "source_url": "https://zenodo.org/records/10629581",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[0]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S02",
+  "figure": "2",
+  "name": "DrivAerNet++ (Elrefaie, Morar, Dai, Ahmed; NeurIPS 2024 Datasets and Benchmarks, arXiv 2406.09624)",
+  "curated": "yes",
+  "source_url": "https://github.com/Mohamedelrefaie/DrivAerNet ; https://arxiv.org/abs/2406.09624 ; https://dataverse.harvard.edu/dataverse/DrivAerNet",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[2]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S03",
+  "figure": "2",
+  "name": "BubbleML (Hassan et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2307.14623)",
+  "curated": "yes",
+  "source_url": "https://github.com/HPCForge/BubbleML/blob/main/bubbleml_data/README.md",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[4]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S04",
+  "figure": "2",
+  "name": "PDEArena (Gupta and Brandstetter, arXiv 2209.15616; TMLR 2023)",
+  "curated": "yes",
+  "source_url": "https://huggingface.co/pdearena",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[5]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S05",
+  "figure": "2",
+  "name": "AirfRANS (Bonnet et al., NeurIPS 2022 Datasets and Benchmarks)",
+  "curated": "yes",
+  "source_url": "https://data.isir.upmc.fr/extrality/NeurIPS_2022/Dataset.zip",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[6]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S06",
+  "figure": "2",
+  "name": "CFDBench (Luo, Chen, Zhang; arXiv 2310.05963v2, 23 Feb 2024)",
+  "curated": "yes",
+  "source_url": "https://github.com/luo-yining/CFDBench ; https://huggingface.co/datasets/chen-yingfa/CFDBench ; https://huggingface.co/datasets/chen-yingfa/CFDBench-raw ; https://arxiv.org/abs/2310.05963",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[7]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S07",
+  "figure": "2",
+  "name": "LagrangeBench Datasets (Toshev et al., NeurIPS 2023 Datasets and Benchmarks), Zenodo record 10491868, version 2024-01-11",
+  "curated": "yes",
+  "source_url": "https://zenodo.org/records/10491868",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[8]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S08",
+  "figure": "2",
+  "name": "Geo-INQUIRE Simulation Data Lake (SDL, hosted at CINECA), experiment 266 v1.0.0 'TA_CapCosSC-HPC' (doi:10.82554/sdl-266.264)",
+  "curated": "no",
+  "source_url": "https://sdl.hpc.cineca.it/api/experiments/266/versions/1.0.0?format=application/json",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[10]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S09",
+  "figure": "2",
+  "name": "CyberShake Study 22.12 data products (LF and BB), accessed via SCECcode/cs-data-tools",
+  "curated": "no",
+  "source_url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2024.1360720/full",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[14]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S10",
+  "figure": "2",
+  "name": "HEMEW^S-3D (HEMEW-3D version 2), Recherche Data Gouv doi:10.57745/LAI6YU",
+  "curated": "yes",
+  "source_url": "https://entrepot.recherche.data.gouv.fr/api/datasets/:persistentId/versions?persistentId=doi:10.57745/LAI6YU ; https://essd.copernicus.org/articles/16/3949/2024/ ; https://github.com/lehmannfa/HEMEW3D",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[15]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S11",
+  "figure": "2",
+  "name": "EQGNS: source code and dataset for 'Earthquake rupture dynamics from Graph Neural Networks' (Liu and Becker, Zenodo 17095311)",
+  "curated": "yes",
+  "source_url": "https://zenodo.org/records/17095311",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[16]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S12",
+  "figure": "2",
+  "name": "ClimateBench v1.0",
+  "curated": "yes",
+  "source_url": "https://zenodo.org/records/7064308",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[23]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S13",
+  "figure": "2",
+  "name": "ClimateSet (core dataset; Hugging Face repo climateset/causalpaca, renamed climateset/climateset)",
+  "curated": "yes",
+  "source_url": "https://huggingface.co/api/datasets/climateset/causalpaca/treesize/main",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[24]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S14",
+  "figure": "2",
+  "name": "ChaosBench (LEAP)",
+  "curated": "yes",
+  "source_url": "https://huggingface.co/datasets/LEAP/ChaosBench",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[26]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S15",
+  "figure": "2",
+  "name": "SuperBench",
+  "curated": "yes",
+  "source_url": "https://portal.nersc.gov/project/dasrepo/superbench/",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[28]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S16",
+  "figure": "2",
+  "name": "U-FNO CO2 storage dataset (Wen et al. 2022, Advances in Water Resources)",
+  "curated": "yes",
+  "source_url": "https://github.com/gegewen/ufno ; data https://drive.google.com/drive/folders/1fZQfMn_vsjKUXAfRV0q_gswtl8JEkVGo ; paper https://arxiv.org/abs/2109.03697 (Adv. Water Resour. 2022, 104180)",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[37]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S17",
+  "figure": "2",
+  "name": "FlowersBench v1.0.0 (Rabie, Menke, Doster, Gough, Elsheikh; arXiv:2611.33335; Zenodo 10.5281/zenodo.24380327)",
+  "curated": "yes",
+  "source_url": "https://zenodo.org/records/24380327",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_simulation_sources.json (records[38]: domain, physics, reason, grades evidence)"
+  ]
+ },
+ {
+  "id": "S18",
+  "figure": "2",
+  "name": "The Well (Ohana et al., arXiv:2412.00568, PolymathicAI)",
+  "curated": "yes",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_sourcing_round2.json (simulations[0]: summary, grades evidence)"
+  ]
+ },
+ {
+  "id": "S19",
+  "figure": "2",
+  "name": "PDEBench (Takamoto et al., arXiv:2210.07182v7; data DaRUS doi:10.18419/darus-2986)",
+  "curated": "yes",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_sourcing_round2.json (simulations[1]: summary, grades evidence)"
+  ]
+ },
+ {
+  "id": "S20",
+  "figure": "2",
+  "name": "ClimSim (E3SM-MMF hybrid-physics emulation dataset, arXiv:2306.08754v6, leap-stc/ClimSim)",
+  "curated": "yes",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_sourcing_round2.json (simulations[2]: summary, grades evidence)"
+  ]
+ },
+ {
+  "id": "S21",
+  "figure": "2",
+  "name": "OpenFWI (Deng et al., arXiv:2111.02926v6, NeurIPS 2022 Datasets and Benchmarks; github.com/lanl/OpenFWI; openfwi-lanl.github.io)",
+  "curated": "yes",
+  "evidence": [
+   "paper/jgrmlc_commentary/figures/data/figure2_sourcing_round2.json (simulations[3]: summary, grades evidence)"
+  ]
+ }
+]

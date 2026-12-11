@@ -10,6 +10,11 @@ objective, evaluation and deployment. Do not sum a universal score. Self-supervi
 pretraining, supervised target quality and pseudo-label self-training differ.
 Community maturity is a separate evidence profile.
 
+`rubric_elements.csv` splits criteria A1 to B7 into the 72 elements their wording names (written by hand from the TXT form,
+approved by M. Denolle on 11 December 2026). It is the element list the Commentary's Figures 1 and 2 are coded on
+(`workflows/rubric_elements_2026-12-11/`) and the list `analysis/scripts/build_rubric_page.py` shows. Keep its path: the
+committed agent logs cite it.
+
 Run the builder with `pixi run instrument`, or install the root `instrument` extra (`pip install '.[instrument]'`). It writes the dated DOCX
 and TXT beside itself, overwriting example files; work on copies when annotating.
 The Word form was previously rendered and reviewed. No private completed form is

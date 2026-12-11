@@ -1,0 +1,12 @@
+session,time,skill
+ef05257c,2026-10-29T18:40:22.142Z,plain-voice
+ef05257c,2026-10-29T20:10:15.568Z,claude-api
+ef05257c,2026-10-29T23:40:07.354Z,dataviz
+bf4e9536,2026-10-30T14:27:43.362Z,dataviz
+bf4e9536,2026-10-31T15:04:25.890Z,plain-voice
+d4a6dc1d,2026-11-06T12:34:55.868Z,plain-voice
+d4a6dc1d,2026-11-10T13:39:45.491Z,anthropic-skills:google-workspace
+b0820dc0,2026-12-07T22:00:49.555Z,plain-voice
+b0820dc0,2026-12-08T00:35:26.639Z,plain-voice
+b0820dc0,2026-12-08T00:55:05.154Z,dataviz
+b0820dc0,2026-12-11T14:09:03.103Z,claude-api

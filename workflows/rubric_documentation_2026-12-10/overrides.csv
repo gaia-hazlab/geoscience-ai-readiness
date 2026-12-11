@@ -1,0 +1,3 @@
+id,criterion,documentation,reason
+T1,B7,0,"Rule applied after the run (main session, 10 December 2026): B7 is 0 when the authors state no partition at all (no split files, no split rule, no split used in their own experiments). Identifiers that would let users build a split (source_id, receiver_code) are evidence for B1, not a partition. The three coders voted 0/0/0; the calibration judge raised it to 1 by analogy with Caravan and offered this revert as the alternative."
+T4,B7,0,"Same rule: Caravan states no split; the skeptic raised 0 to 1 because gauge_id would let users build one. The three coders' resolved code was 0."

@@ -1,0 +1,26 @@
+{
+ "mapping": "percent 0 -> 0; 25, 50, 75 -> 1; 100 -> 2; blank -> N/A",
+ "cells": 88,
+ "exact_agreement_documentation": 81,
+ "cross_tab_percent_mapped_by_rubric_documentation": {
+  "0|0": 2,
+  "0|N/A": 5,
+  "1|0": 1,
+  "1|1": 79,
+  "1|2": 1
+ },
+ "kappa_documentation_0_1_2": 0.657,
+ "n_kappa": 83,
+ "rubric_documentation_counts": {
+  "1": 79,
+  "N/A": 5,
+  "0": 3,
+  "2": 1
+ },
+ "first_run_agreement": 77,
+ "first_run_changes": {
+  "0|1": 5,
+  "0|N/A": 5,
+  "2|1": 1
+ }
+}

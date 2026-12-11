@@ -2,8 +2,10 @@
 """Figures 1 and 2 of the JGR: Machine Learning and Computation Commentary.
 
 Usage: python make_figures.py [--final]
-Reads data/figure1_tasks.csv and data/figure1_grades.csv (readiness per criterion for training tasks and one deployment) and
-data/figure2_audit_summary_unvalidated.json (model coding of AI-ready records).
+Reads data/figure1_tasks.csv, the final element codes in data/rubric_elements/ (item_scores.csv for Figure 1,
+dataset_scores.csv for Figure 2; encoding of 11 December 2026), data/figure2_volumes.csv, data/figure2_simulations.csv
+and data/figure2_audit_summary_unvalidated.json (model coding of AI-ready records). With --percent it
+also reads data/figure1_grades.csv, the earlier percent grades, to draw figure1_percent_*.
 Writes, for each figure, a journal version (6.5 in wide, no title: the caption carries it)
 and a 16:9 slide version (title, source line, license), as PDF, SVG and PNG (300 dpi).
 Without --final every export carries a DRAFT stamp.
@@ -36,9 +38,6 @@ TEAL, OCHRE = "#00809A", "#BB542F"
 TEAL_LIGHT, OCHRE_LIGHT = "#A9D3DC", "#E9C2B2"
 TEAL_BAND, OCHRE_BAND = "#EAF4F6", "#F8EDE8"
 PAPER, INK, MUTED, GRID = "#FFFFFF", "#243C40", "#586663", "#DCE2DB"
-# adequacy is a state, so it wears status colors, always with its word beside it
-STATUS = {"S": ("#2E7D32", "supported"), "C": ("#B7791F", "conditional"), "N": ("#B23A3A", "not supported"),
-          "U": ("#8A8F8C", "unresolved"), "NA": ("#B8BCB9", "not applicable")}
 LICENSE = "CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation) · github.com/gaia-hazlab/geoscience-ai-readiness"
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "svg.fonttype": "none", "pdf.fonttype": 42,
@@ -74,10 +73,14 @@ def disk(ax, x, y, pct, color, r):
         ax.add_patch(Wedge((x, y), r, 90 - 3.6 * pct, 90, facecolor=color, edgecolor="none", zorder=4))
 
 
-def figure1(draft, slide):
+def figure1_percent(draft, slide, grades=None, name="figure1_percent"):
+    """Figure 1 as percent disks. Default: the earlier five-step percent grades (data/figure1_grades.csv), kept for
+    comparison (--percent). figure1() passes the element-level percents of the final encoding."""
     tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
-    grades = {(g["task_id"], g["criterion"]): (float(g["readiness_percent"]) if g["readiness_percent"] else None)
-              for g in csv.DictReader(open(GRADES))}
+    if grades is None:
+        grades = {(g["task_id"], g["criterion"]): (float(g["readiness_percent"]) if g["readiness_percent"] else None)
+                  for g in csv.DictReader(open(GRADES))}
+    tasks = [t for t in tasks if (t["task_id"], "A1") in grades]   # datasets added later have rubric codes only
     crit = list(CRIT_NAMES)
     # rows: applications trained on curated datasets; columns: criteria
     # Journal: printed at 6.5 in wide, so the smallest text is about 10 pt and row labels 14 pt.
@@ -117,8 +120,39 @@ def figure1(draft, slide):
     ax.text(cx + 0.42, ly, "not applicable", fontsize=fs - 4, color=MUTED, va="center")
     if slide:
         fig.text(0.02, 0.95, "Training readiness depends on the task", fontsize=26, fontfamily="DejaVu Serif", color=INK, va="top")
-        fig.text(0.02, 0.012, "Curated training datasets graded under the task-conditioned readiness rubric. " + LICENSE, fontsize=9, color=MUTED)
-    save(fig, "figure1_slide" if slide else "figure1_journal", draft)
+        fig.text(0.02, 0.012, ("Share of each rubric item's elements that the documentation states specifically. " if name == "figure1" else "Curated training datasets graded under the task-conditioned readiness rubric. ") + LICENSE, fontsize=9, color=MUTED)
+    save(fig, f"{name}_slide" if slide else f"{name}_journal", draft)
+
+
+DOC_LEVELS = ("0", "1", "2", "U", "N/A")
+DOC_WORDS = {"0": "missing", "1": "incomplete", "2": "verifiable", "U": "unassessed", "N/A": "not applicable"}
+
+
+ELEMENTS = HERE / "data/rubric_elements"
+
+
+def item_percents():
+    """Final encoding (11 Dec 2026): per dataset and rubric item, the percent of applicable elements stated specifically
+    (data/rubric_elements/item_scores.csv); None where no element applies."""
+    return {(g["id"], g["criterion"]): (float(g["percent"]) if g["percent"] != "" else None)
+            for g in csv.DictReader(open(ELEMENTS / "item_scores.csv"))}
+
+
+def read_scores():
+    """Final encoding: (A, B, AI readiness) in percent per dataset, and the ids of the 20 curated benchmarks
+    (19 curated simulation sets plus WeatherBench 2, coded once as T2)."""
+    scores, curated = {}, []
+    for g in csv.DictReader(open(ELEMENTS / "dataset_scores.csv")):
+        scores[g["id"]] = tuple(float(g[k]) for k in ("A_percent", "B_percent", "ai_readiness_percent"))
+        if g["curated"] == "yes" or g["id"] == "T2":
+            curated.append(g["id"])
+    return scores, curated
+
+
+def figure1(draft, slide):
+    """Figure 1, final encoding: each disk is filled to the share of a rubric item's applicable elements that the
+    dataset's documentation states specifically; a dash where no element applies to the stated use."""
+    figure1_percent(draft, slide, grades=item_percents(), name="figure1")
 
 
 def audit(draft, slide):
@@ -179,13 +213,23 @@ def audit(draft, slide):
     save(fig, "audit_slide" if slide else "audit_journal", draft)
 
 
-TRAIN_CRIT = ("B1", "B2", "B3", "B5", "B6", "B7")   # B4 (augmentation) left out: a modeling choice, graded 0 or NA
+TRAIN_CRIT = ("B1", "B2", "B3", "B4", "B5", "B6", "B7")
 
 
-def training_score(grades, task_id):
-    """Mean readiness over the training criteria that apply; None if none apply."""
-    vals = [grades[(task_id, c)] for c in TRAIN_CRIT if grades.get((task_id, c)) is not None]
-    return sum(vals) / len(vals) if vals else None
+ANALYSIS_CRIT = ("A1", "A2", "A3", "A4")
+
+
+def split_disk(ax, x, y, a, b, color, r):
+    """A disk in two halves filled from the bottom: left = analysis score A, right = training score B, in percent."""
+    from matplotlib.patches import Rectangle
+    ax.add_patch(Circle((x, y), r, facecolor=PAPER, edgecolor=color, lw=1.4, zorder=3))
+    for frac, (t0, t1), x0 in ((a / 100, (90, 270), x - r), (b / 100, (-90, 90), x)):
+        half = Wedge((x, y), r, t0, t1, facecolor="none", edgecolor="none")
+        ax.add_patch(half)
+        fill = Rectangle((x0, y - r), r, 2 * r * frac, facecolor=color, edgecolor="none", zorder=4)
+        ax.add_patch(fill)
+        fill.set_clip_path(half)
+    ax.plot([x, x], [y - r, y + r], color=color, lw=0.9, zorder=5)
 
 
 VIOLET = "#6A4CE2"      # simulations; passes all-pairs CVD and contrast checks with TEAL and OCHRE on PAPER
@@ -194,10 +238,12 @@ VIOLET = "#6A4CE2"      # simulations; passes all-pairs CVD and contrast checks 
 def figure2(draft, slide):
     import math
     tasks = list(csv.DictReader(open(HERE / "data/figure1_tasks.csv")))
-    grades = {(g["task_id"], g["criterion"]): (float(g["readiness_percent"]) if g["readiness_percent"] else None)
-              for g in csv.DictReader(open(GRADES))}
-    vols = {v["task_id"]: v for v in csv.DictReader(open(HERE / "data/figure2_volumes.csv"))}
     sims = list(csv.DictReader(open(HERE / "data/figure2_simulations.csv")))
+    scores, curated = read_scores()
+    sim_score = {sm["rubric_id"]: scores[sm["rubric_id"]] for sm in sims if sm["rubric_id"] != "curated"}
+    cur = [scores[i] for i in curated]          # simulation archives "if curated": mean of the curated benchmarks
+    sim_score["curated"] = tuple(sum(v[k] for v in cur) / len(cur) for k in range(3))
+    vols = {v["task_id"]: v for v in csv.DictReader(open(HERE / "data/figure2_volumes.csv"))}
     # Text sizes in points. Journal: printed at about 6.5 in wide (scale 0.93), so 12 pt prints near 11 pt.
     T = (dict(tick=16, label=15, legend=15, title=22, note=13) if slide else
          dict(tick=13, label=13, legend=12, title=15, note=10.5))
@@ -206,41 +252,44 @@ def figure2(draft, slide):
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0.0, 0.06, 1.0, 0.80] if slide else [0.0, 0.0, 1.0, 1.0])
     lx = lambda b: math.log10(float(b)) - 12          # 0 = 1 TB ... 6 = 1 EB
-    ymap = lambda pct: (pct - 25) / 12.5               # y axis spans 25 % to 75 % readiness
+    ymap = lambda m: (m - 40) / 10                     # y axis spans AI readiness 40% to 80%
     gx = -1.0                                          # column for fields whose volume is not sourced yet
-    ax.set_xlim(gx - 2.3, 6.3); ax.set_ylim(-1.0, 4.65 if slide else 4.08); ax.set_aspect("equal"); ax.axis("off")
-    for k in range(5):
-        ax.plot([-1, 6], [k, k], color=GRID, lw=0.8, zorder=1)
-        if k % 2 == 0:
-            ax.text(-1.12, k, f"{25 + 12.5 * k:.0f}%", ha="right", va="center", fontsize=T["tick"], color=MUTED)
+    ax.set_xlim(gx - 2.3, 6.3); ax.set_ylim(-1.0, 4.95 if slide else 4.08); ax.set_aspect("equal"); ax.axis("off")
+    for v in (40, 50, 60, 70, 80):
+        ax.plot([-1, 6], [ymap(v), ymap(v)], color=GRID, lw=0.8, zorder=1)
+        ax.text(-1.12, ymap(v), f"{v:g}%", ha="right", va="center", fontsize=T["tick"], color=MUTED)
     for k, lab in enumerate(("100 GB", "1 TB", "10 TB", "100 TB", "1 PB", "10 PB", "100 PB", "1 EB"), start=-1):
         ax.plot([k, k], [0, 4], color=GRID, lw=0.8, zorder=1)
         ax.text(k, -0.16, lab, ha="center", va="top", fontsize=T["tick"], color=MUTED)
     ax.text(2.5, -0.52, "Archive volume", ha="center", va="top", fontsize=T["title"], color=TEAL, fontweight="bold")
-    ax.text(-1.55 if slide else -0.92, 4.42 if slide else 3.8, "Training readiness", ha="left", va="center",
+    ax.text(-1.55 if slide else -0.92, 4.72 if slide else 3.8, "AI readiness", ha="left", va="center",
             fontsize=T["title"], color=OCHRE, fontweight="bold")   # journal: inside the empty top of the plot
     r = 0.15
     placed, gutter, pts = [], [], []
     for t in tasks:
-        score = training_score(grades, t["task_id"])
+        a, b, score = scores[t["task_id"]]
         v = vols.get(t["task_id"], {})
         y = ymap(score) if score is not None else 0
         if v.get("bytes_low"):
             x0 = lx(v["bytes_low"]); x1 = lx(v["bytes_high"]) if v.get("bytes_high") else None
             xp = lx(v["bytes_point"]) if v.get("bytes_point") else ((x0 + x1) / 2 if x1 else x0)
-            pts.append((xp, ymap(score), score, v, t, x0, x1, OCHRE, v.get("label_pos", "above")))
+            pts.append((xp, ymap(score), (a, b), v, t, x0, x1, OCHRE, v.get("label_pos", "above")))
         else:
-            gutter.append((y, score, t))
+            gutter.append((y, (a, b), t))
     for sm in sims:
-        if not sm["readiness_percent"]:
-            continue                                   # drawn once graded
+        a, b, score = sim_score[sm["rubric_id"]]
         x0 = lx(sm["bytes_low"]); x1 = lx(sm["bytes_high"]) if sm.get("bytes_high") else None
         xp = lx(sm["bytes_point"]) if sm.get("bytes_point") else ((x0 + x1) / 2 if x1 else x0)
-        pts.append((xp, ymap(float(sm["readiness_percent"])), float(sm["readiness_percent"]),
+        pts.append((xp, ymap(score), (a, b),
                     {"status": "sim_unreleased" if sm["name"] == "Simulation archives" else "sim"}, {"application": sm["label"]}, x0, x1, VIOLET,
                     sm.get("label_pos", "above")))
     def label(x, y, text, color, where, arrow, x_end=None):
         gap = r + 0.08
+        if where.startswith("callout"):   # "callout:tx:ty": text at (tx, ty) in axis units, joined to the disk by a leader
+            _, tx, ty = where.split(":"); tx, ty = float(tx), float(ty)
+            ax.plot([x, tx], [y + (r if ty > y else -r), ty - (0.06 if ty > y else -0.06)], color=MUTED, lw=0.7, zorder=2)
+            ax.text(tx, ty, text, ha="center", va="bottom" if ty > y else "top", fontsize=T["label"], color=color)
+            return
         spec = {"above": (x, y + gap, "center", "bottom"), "below": (x, y - gap, "center", "top"),
                 "left": (x - gap, y, "right", "center"), "right": (x + gap + (0.5 if arrow else 0), y, "left", "center"),
                 "end": ((x_end if x_end is not None else x) + 0.12, y, "left", "center")}[where]   # past the range bar
@@ -248,12 +297,14 @@ def figure2(draft, slide):
     for x, y, score, v, t, x0, x1, col, where in sorted(pts, key=lambda p: -p[1]):
         if x1:
             ax.plot([x0, x1], [y, y], color=TEAL if col == OCHRE else col, lw=5, alpha=0.35, solid_capstyle="round", zorder=2)
-        disk(ax, x, y, score, col, r)
+        split_disk(ax, x, y, *score, col, r)
         if v["status"] == "sim_unreleased":
             ax.add_patch(Circle((x, y), r + 0.05, facecolor="none", edgecolor=col, lw=1.2, ls=(0, (2, 2)), zorder=5))
         if v["status"].startswith("lower_bound"):
             ax.annotate("", xy=(x + 0.45, y), xytext=(x + r + 0.02, y), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.6))
-        label(x, y, t["application"], INK if col == OCHRE else col, where, v["status"].startswith("lower_bound"), x1)
+        if where != "hidden":   # "hidden": drawn at the same place as another dataset, which carries the label
+            label(x, y, v.get("figure2_label") or t["application"], INK if col == OCHRE else col, where,
+                  v["status"].startswith("lower_bound"), x1)
     if gutter:   # fields whose volume is not sourced yet sit in a labeled side column
         ax.text(gx - 0.5, 4.42, "volume\nnot sourced", ha="center", va="center", fontsize=T["note"], color=MUTED, linespacing=1.0)
         ax.plot([gx + 0.3, gx + 0.3], [0, 4], color=GRID, lw=1.0, ls=(0, (2, 3)))
@@ -264,15 +315,15 @@ def figure2(draft, slide):
         if last is not None and last - y < 0.45:
             y = last - 0.45
         last = y
-        disk(ax, gx, y, score, MUTED, r * 0.85)
+        split_disk(ax, gx, y, *score, MUTED, r * 0.85)
         ax.text(gx - 0.25, y, t["application"], ha="right", va="center", fontsize=T["label"], color=MUTED)
     # legend row: observations, simulations, estimate range, lower bound
     if slide:     # legend in the band above the plot
-        ly, ly2 = 4.42, 4.04
+        ly, ly2 = 4.72, 4.36
         x0, s1 = 2.75, 2.3
         x2, a2, c2 = -0.9, 2.6, 4.4
         for k, (col, lab) in enumerate(((OCHRE, "observations"), (VIOLET, "simulations"))):
-            disk(ax, x0 + k * s1, ly, 75, col, r * 0.7)
+            split_disk(ax, x0 + k * s1, ly, 75, 50, col, r * 0.7)
             ax.text(x0 + 0.2 + k * s1, ly, lab, va="center", fontsize=T["legend"], color=MUTED)
         ax.plot([x2, x2 + 0.4], [ly2, ly2], color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
         ax.text(x2 + 0.5, ly2, "estimated range", va="center", fontsize=T["legend"], color=MUTED)
@@ -289,7 +340,9 @@ def figure2(draft, slide):
             return inv.transform((bb.x1, 0))[0] - inv.transform((bb.x0, 0))[0]
         def glyph(kind, x, y):
             if kind in ("obs", "sim"):
-                disk(ax, x + 0.15, y, 75, OCHRE if kind == "obs" else VIOLET, r * 0.7)
+                split_disk(ax, x + 0.15, y, 75, 50, OCHRE if kind == "obs" else VIOLET, r * 0.7)
+            elif kind == "ab":
+                split_disk(ax, x + 0.15, y, 100, 50, MUTED, r * 0.7)
             elif kind == "range":
                 ax.plot([x, x + 0.3], [y, y], color=TEAL, lw=5, alpha=0.35, solid_capstyle="round")
             elif kind == "least":
@@ -297,7 +350,7 @@ def figure2(draft, slide):
             else:
                 ax.add_patch(Circle((x + 0.15, y), r * 0.75, facecolor="none", edgecolor=VIOLET, lw=1.2, ls=(0, (2, 2))))
         rows = ((-1.02, (("obs", "observations"), ("sim", "simulations"), ("curated", "if curated"))),
-                (-1.34, (("range", "estimated range"), ("least", "at least"))))
+                (-1.34, (("ab", "fill: analysis (left), training (right)"), ("range", "estimated range"), ("least", "at least"))))
         gl, gap, cx = 0.42, 0.4, 2.5                      # glyph width, gap between entries, row center
         for y, items in rows:
             texts = [ax.text(0, y, lab, va="center", fontsize=T["legend"], color=MUTED) for _, lab in items]
@@ -309,9 +362,10 @@ def figure2(draft, slide):
                 x += gl + wd + gap
         ax.set_ylim(-1.5, 4.08)
     if slide:
-        fig.text(0.02, 0.97, "Where the data are, and how ready they are for training", fontsize=30, fontfamily="DejaVu Serif",
+        fig.text(0.02, 0.97, "Where the data are, and how ready they are for AI", fontsize=30, fontfamily="DejaVu Serif",
                  color=INK, va="top")
-        fig.text(0.02, 0.012, "Disk = mean readiness over training criteria B1-B3, B5-B7. " + LICENSE, fontsize=10, color=MUTED)
+        fig.text(0.02, 0.012, "Height = AI readiness, the mean of A (analysis, A1-A4) and B (training, B1-B7): the share of each rubric item's elements stated specifically.\n"
+                 "Disk: left half filled to A, right half to B. " + LICENSE, fontsize=10, color=MUTED)
     save(fig, "figure2_slide" if slide else "figure2_journal", draft)
 
 
@@ -322,8 +376,8 @@ def teaser(draft):
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 16); ax.set_ylim(0, 9); ax.set_aspect("equal"); ax.axis("off")
     fig.text(0.5, 0.93, "Analysis ready is not AI ready", ha="center", va="top", fontsize=34, fontfamily="DejaVu Serif", color=INK)
-    stations = ((2.9, "archive", TEAL, "Archives", "analysis ready: open, documented,\nreadable in the cloud"),
-                (8.0, "datasets", OCHRE, "Curated datasets", "ready for one declared\ntraining task"),
+    stations = ((2.9, "archive", TEAL, "Archives", "analysis ready (A1 to A4):\nopen, documented, readable"),
+                (8.0, "datasets", OCHRE, "Curated datasets", "ready for training (B1 to B7)\nfor one stated use"),
                 (13.1, "model", INK, "Trained models", "tested on how\nthey generalize"))
     yc = 5.15
     for x, icon, col, head, sub in stations:
@@ -344,8 +398,8 @@ def teaser(draft):
         ICONS[icon](ax, x, 1.08, 0.7, OCHRE)
         ax.text(x, 0.52, label, ha="center", va="center", fontsize=11, color=MUTED)
     ax.plot([2.2, 13.8], [1.66, 1.66], color=GRID, lw=1.0)
-    ax.text(8.0, 1.76, "readiness for training depends on the task, in every discipline", ha="center", va="bottom", fontsize=12, color=MUTED)
-    fig.text(0.01, 0.01, "CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation)", ha="left",
+    ax.text(8.0, 1.76, "one rubric, 11 criteria and 72 elements, for every discipline", ha="center", va="bottom", fontsize=12, color=MUTED)
+    fig.text(0.01, 0.01, "GAIA HazLab, University of Washington · CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation)", ha="left",
              va="bottom", fontsize=8, color=MUTED)
     save(fig, "teaser", draft)
 
@@ -354,11 +408,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--final", action="store_true", help="omit the DRAFT stamp")
     p.add_argument("--out", type=Path, default=OUT, help="output folder (default: figures/out)")
-    p.add_argument("--grades", type=Path, default=GRADES, help="grade table (default: data/figure1_grades.csv)")
+    p.add_argument("--grades", type=Path, default=GRADES, help="percent grade table for --percent (default: data/figure1_grades.csv)")
+    p.add_argument("--percent", action="store_true", help="also draw the earlier five-step percent Figure 1 (figure1_percent_*)")
     args = p.parse_args()
     OUT, GRADES = args.out, args.grades
     for slide in (False, True):
         figure1(not args.final, slide)
+        if args.percent:
+            figure1_percent(not args.final, slide)
         figure2(not args.final, slide)
         audit(not args.final, slide)
     teaser(not args.final)

@@ -1,5 +1,10 @@
 # Optional metascience acquisition and semantic support
 
+**For a reader reproducing the report or the Commentary:** nothing here was run in this repository, and no number in
+either deliverable comes from it. It is kept because it is the paper download and full-text coding code of the wider
+metascience project. Its only output here is the exported prompt text in
+`workflows/model_prompts/metascience_paper_coding/`, which `pixi run prompts-check` compares with the code.
+
 Prepared October 29, 2026. This is a compact source snapshot (Python code unchanged; three historical directory examples generalized; on 8 December 2026 a workflow run id in the version history of `agents/coder/CODEBOOK.md` was replaced, see `SOURCE_MANIFEST.json`) from
 `Denolle-Lab/metascience-and-AI`, commit
 `dc19d45b0bfd2eb98ffb8ad4bbd26f2e87f2ba6f`.

@@ -1,5 +1,8 @@
 # Version 0.5.0 release
 
+*Note added 11 December 2026: paths below such as `scripts/build_release.py` are the 0.5.0 layout; since the
+reorganization of 9 December 2026 these scripts are in `analysis/scripts/` (see `CHANGELOG.md`).*
+
 Prepared 8 December 2026. Archived on Zenodo on 9 December 2026 (UTC): https://doi.org/10.5281/zenodo.24990507
 (concept DOI https://doi.org/10.5281/zenodo.24990506).
 
