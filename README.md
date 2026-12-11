@@ -162,17 +162,17 @@ folders. The API steps run only with `--execute` in the `semantic` environment a
 
 ## Citation
 
-`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.6.0; its version DOI is added once Zenodo mints it. Each GitHub release is archived
+`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.6.0. Each GitHub release is archived
 on Zenodo in the gaia-hazlab community.
 
 | | DOI |
 |---|---|
-| Version 0.6.0 | minted by Zenodo at release |
+| Version 0.6.0 | https://doi.org/10.5281/zenodo.25106843 |
 | Version 0.5.0 | https://doi.org/10.5281/zenodo.24990507 |
 | All versions (concept DOI, resolves to the latest) | https://doi.org/10.5281/zenodo.24990506 |
 
 > Denolle, M. (2026). *Measuring the AI readiness of the geosciences: technical report, data and
-> toolkit* (Version 0.6.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24990506
+> toolkit* (Version 0.6.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25106843
 
 Cite OpenAlex separately for the literature counts.
 
