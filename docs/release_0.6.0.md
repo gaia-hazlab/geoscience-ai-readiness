@@ -1,7 +1,7 @@
 # Version 0.6.0 release
 
-Prepared 11 December 2026. Concept DOI (all versions): https://doi.org/10.5281/zenodo.24990506. The version DOI is
-added to `CITATION.cff`, `citation.bib` and `README.md` after Zenodo mints it.
+Prepared 11 December 2026. Released 11 December 2026 (tag `v0.6.0`); archived on Zenodo as https://doi.org/10.5281/zenodo.25106843
+(concept DOI, all versions: https://doi.org/10.5281/zenodo.24990506).
 
 ## What is new
 

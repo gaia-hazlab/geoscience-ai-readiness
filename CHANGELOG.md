@@ -40,8 +40,8 @@ Records and repository:
 - `analysis/scripts/README.md` maps every script to what it produced; reader notes added to `analysis/metascience/`,
   `analysis/ai_readiness/` and `analysis/instrument/` READMEs; pixi tasks `rubric-page` and `checksums`.
 - Removed: seven unused functions of the 0/1/2 figure in `make_figures.py` (outputs unchanged byte for byte).
-- Version 0.6.0 in `pixi.toml`, `pyproject.toml`, `CITATION.cff`, `citation.bib`, `.zenodo.json`; the citation files
-  point to the concept DOI until Zenodo mints the version DOI.
+- Version 0.6.0 in `pixi.toml`, `pyproject.toml`, `CITATION.cff`, `citation.bib`, `.zenodo.json`. Released 11 December
+  2026; Zenodo version DOI 10.5281/zenodo.25106843, added to the citation files, the README and the Commentary after the release.
 
 # Reorganization of 9 December 2026 (released in 0.6.0)
 
