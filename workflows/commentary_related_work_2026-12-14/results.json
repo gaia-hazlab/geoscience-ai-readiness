@@ -1,0 +1,284 @@
+[
+ {
+  "claims": [
+   {
+    "claim": "S1: Weigel et al. is a 2026 preprint",
+    "verdict": "supported",
+    "evidence_quote": "arXiv:2611.27313v1 [cs.DL] 20 Nov 2026",
+    "fix": ""
+   },
+   {
+    "claim": "S1: Weigel et al. set out 25 criteria in five groups (data preparation, quality, documentation, access and targets)",
+    "verdict": "supported",
+    "evidence_quote": "The framework identifies 25 criteria covering data preparation, data quality, documentation, access, and supervised learning targets. (Abstract; Table 1 lists P 6, Q 4, D 7, A 5, T 3 = 25)",
+    "fix": ""
+   },
+   {
+    "claim": "S1: Weigel et al. argue that readiness depends on the use case",
+    "verdict": "supported",
+    "evidence_quote": "The table consequently supports the central premise of the framework: AI-readiness is use-case-dependent, while transparency about data properties allows users to determine fitness for purpose. (Sec. 4)",
+    "fix": ""
+   },
+   {
+    "claim": "S1: they rate how much each criterion matters for six case studies",
+    "verdict": "supported",
+    "evidence_quote": "The GroundwaterMonitoring use case is represented twice in the table as there are two consecutive studies with evolving requirements. (Sec. 4; Table 2 has six use cases, seven rated rows)",
+    "fix": "Optional precision: 'for six use cases (seven studies)'."
+   },
+   {
+    "claim": "S1: they rate importance rather than score datasets",
+    "verdict": "overstated",
+    "evidence_quote": "In conclusion, the ratings should not be aggregated into a single readiness score. (Sec. 4) ... The framework can be used for case specific self-assessment, while future work could establish independent certification. (Sec. 3)",
+    "fix": "'...rate how much each criterion matters for six case studies and advise against collapsing a dataset into a single readiness score.' The paper does keep a separate 'scale of fulfillment' for datasets and proposes self-assessment and certification."
+   },
+   {
+    "claim": "S2: Kuznetsov et al. extend FAIR to AWARE",
+    "verdict": "not_about_this_paper",
+    "evidence_quote": "N/A: AWARE and Kuznetsov et al. are not mentioned in Weigel et al.",
+    "fix": ""
+   },
+   {
+    "claim": "S3: Weigel et al. describe how the data object is prepared, documented, licensed, formatted and loaded",
+    "verdict": "supported",
+    "evidence_quote": "D-3 The loading scripts are available and documented. ... A-1.1 The data are accompanied by a clear data usage license. ... A-3.2 The data file format affords ease of use and efficiency in ML workflows. (Table 1)",
+    "fix": ""
+   },
+   {
+    "claim": "S3: this is what the Commentary calls analysis readiness (A1 to A4)",
+    "verdict": "overstated",
+    "evidence_quote": "AI-readiness transcends the more general readiness of data for analysis by emphasizing several elements that are characteristic for ML workflows. These include the dedicated capture of knowledge about targets for supervised learning (Introduction)",
+    "fix": "Keep the mapping as the Commentary's reading, but acknowledge that Weigel et al. position their criteria as going beyond analysis readiness, e.g. 'Most of their criteria describe what we call analysis readiness (A1 to A4), although the authors present targets, bias and uncertainty as going beyond it.'"
+   },
+   {
+    "claim": "S3: Weigel et al. also ask for bias sources, uncertainty and how targets were made",
+    "verdict": "supported",
+    "evidence_quote": "Q-1.2 The sources of bias are identified, assessed, and documented ... Q-2 The metadata contains quantitative measures of uncertainty. ... T-1.2 ... the process for generating targets is documented. (Table 1)",
+    "fix": ""
+   },
+   {
+    "claim": "S4: Weigel et al. do not ask how samples are distributed relative to the intended use",
+    "verdict": "overstated",
+    "evidence_quote": "Q-1.1 ... Does the dataset cover the intended domain without critical omissions? ... Omitting data on intransparent criteria can introduce bias and reduce representativeness. (Appendix A, Table A1)",
+    "fix": "'...ask whether a dataset covers its intended domain and document bias, but no criterion asks for the input or target distribution against a stated reference population, its rare conditions or known shifts.' Also Q-3 asks whether resolution and extent suit 'the intended analytical use', and T-1.2 lists 'class-balance representativeness' as a pitfall."
+   },
+   {
+    "claim": "S4: Weigel et al. do not ask how the data are partitioned to test generalization",
+    "verdict": "overstated",
+    "evidence_quote": "Bias analyses are conducted, and mitigation techniques are applied and documented. This applies to the full processing workflow: e.g. pre-split training and test sets may inherit or mitigate biases, and these decisions must be documented. (Appendix A, Q-1.2 Methods)",
+    "fix": "'...no criterion defines a train/validation/test split, the grouping unit, leakage protection or the test type; pre-split sets appear only as an example under bias documentation (Q-1.2).' The AqQua use case also mentions 'preventing train-test-leakage' through duplicate flagging (Appendix C5.2)."
+   },
+   {
+    "claim": "S4: Kuznetsov et al. report that generalization limits appear in 8% of 4,041 data papers",
+    "verdict": "not_about_this_paper",
+    "evidence_quote": "N/A: this statistic is not in Weigel et al.",
+    "fix": ""
+   }
+  ],
+  "missed_overlap": "Read the arXiv HTML main text and the PDF appendices A to D. The HTML did not render Table A1 or Appendices B to D, so those came from the PDF, https://arxiv.org/pdf/2611.27313v1. Quotes below are verbatim. Words hyphenated across PDF lines are rejoined.\n\nDISTRIBUTION / REPRESENTATIVENESS\n- Table A1, Q-1.1 Question: \"Does the dataset cover the intended domain without critical omissions?\" Purpose: \"Omitting data on intransparent criteria can introduce bias and reduce representativeness.\" Methods: \"Coverage metrics are calculated and gaps are documented, along with mitigation strategies where applicable.\"\n- Table A1, Q-3 Question: \"Are the dataset resolution and extent appropriate for the intended analytical use?\" This overlaps B1 (coverage) and B6 (sample resolution).\n- Table A1, Q-2 Methods: \"distribution statistics of a known true distribution from which the data is drawn\". Purpose: \"Some ML algorithms exploit uncertainty values to better represent real-world distributions.\"\n- Table A1, P-1.1 Purpose: \"(e.g. if data are missing systematically as sensors fail under extreme conditions). Undocumented imputation can distort distributions\". This touches B2 rare conditions.\n- Table A1, P-1.2 Purpose: \"data points not representative of the general distribution\". P-1.3 Purpose: \"Duplicates can skew distributions and lead to overfitting\".\n- Table A1, T-1.2 Methods, pitfalls: \"class-balance representativeness.\"\n- Introduction: \"their practical application often requires an understanding of the properties of the data, such as biases, over-/under-sampling, noise, errors and gaps.\"\n- Appendix C4.2 (Sinkholes): \"Assessing unequal pixel counts across classes, i.e. imbalanced classes, and possible labeling biases is also essential (Q-1.2).\"\n- Appendix C3.2 (jSDM): \"In polar fieldwork these gaps are non-random: casts abandoned in ice or bad weather remove the extreme conditions that are most informative about environmental response\".\n- Appendix D3 (survey): \"metadata about labels must be made available (e.g., quantity, biases, representativeness, procedures used to generate labels)\".\n\nPARTITION / LEAKAGE / GENERALIZATION\n- Table A1, Q-1.2 Methods: \"This applies to the full processing workflow: e.g. pre-split training and test sets may inherit or mitigate biases, and these decisions must be documented.\" This is the only place a criterion mentions splits.\n- Appendix C5.2 (AqQua): \"corrupt values and duplicate entries must be programmatically flagged to avoid corrupting the self-supervised embedding space - i.e., preventing train-test-leakage\".\n- Appendix C3 (jSDM): \"the output is inferential, not predictive, so held-out performance cannot catch a spurious association or a misattributed variance component.\"\n- Appendix C4 (Sinkholes) and C6 (Groundwater) describe transfer from drone to satellite imagery and from model to observations, evaluated against \"2,569 European groundwater monitoring wells\". These are use-case narratives, not criteria.\n\nNOISE\n- Q-2 Methods: \"signal-to-noise, (auto-)correlation, uniformity\".\n- P-1.2 Purpose: \"failing to find optimal solutions due to irrelevant noise\".\n\nLABELS\n- T-1.1 to T-1.3 cover target format, QA/QC, generation provenance and controlled vocabulary.\n- T-1.2: \"Generation details (how many annotators, their background, conditions)\".\n- C4.2 (Sinkholes) proposes \"probabilistic labels as future work\". This overlaps B5.\n\nNet reading: no criterion defines a split, a grouping unit, a test type, or a within-domain vs transfer evaluation. No criterion asks for the input or target distribution against a reference population or sampling policy. Coverage, representativeness, class balance and pre-split bias do appear, as documentation items under Q-1.1, Q-1.2, Q-3 and T-1.2. \"Neither asks\" is therefore too absolute for this paper.",
+  "read_completely": true
+ },
+ {
+  "claims": [
+   {
+    "claim": "S1: Kuznetsov et al. is one of two 2026 preprints that propose definitions (of data readiness)",
+    "verdict": "supported",
+    "evidence_quote": "arXiv:2611.25209v1 [physics.ao-ph] 18 Nov 2026 ... Three notions of data readiness must be distinguished: FAIR , AI/ML-ready and agent-ready ; the third is the least developed. (header; Section 3)",
+    "fix": "Optional: say the paper is a Perspective that defines 'agent-ready' data, so the reader knows the target user is an autonomous agent, not a training pipeline."
+   },
+   {
+    "claim": "S1: Weigel et al. set out 25 criteria in five groups, argue readiness is use-case dependent, rate criterion importance for six case studies",
+    "verdict": "not_about_this_paper",
+    "evidence_quote": "N/A: this claim concerns Weigel et al., not Kuznetsov et al. 2611.25209v1.",
+    "fix": ""
+   },
+   {
+    "claim": "S2: Kuznetsov et al. extend FAIR to AWARE",
+    "verdict": "supported",
+    "evidence_quote": "an agent-specific requirements layer that extends FAIR (Abstract); AWARE does not replace FAIR: FAIR sets general principles, and AWARE adds the agent-specific requirements a domain must specify (Section 3)",
+    "fix": ""
+   },
+   {
+    "claim": "S2: AWARE expands to actionable, well-described, auditable, recipe-equipped and epistemically labelled",
+    "verdict": "supported",
+    "evidence_quote": "We propose that Earth-science data become AWARE (Actionable, Well-described, Auditable, Recipe-equipped, Epistemically labelled) (Abstract)",
+    "fix": ""
+   },
+   {
+    "claim": "S2: the purpose of AWARE is that AI agents can load and compare archived data without consulting its creators",
+    "verdict": "overstated",
+    "evidence_quote": "A fully autonomous agent is the limiting case of the “distant reuser” ... it has no way to consult the data creator. (Section 2); necessary part of any architecture for autonomous use, though not sufficient on their own (Section 3)",
+    "fix": "Kuznetsov et al. extend FAIR to AWARE (...) so that autonomous AI agents can load, handle and validly compare archived data without consulting its creators. The 'without consulting its creators' part is supported; 'load and compare' leaves out the valid-use limits, auditing and guardrails, and the paper says AWARE is necessary but not sufficient (it is one of three pillars, with bounded tools and layered validation)."
+   },
+   {
+    "claim": "S3: Kuznetsov et al. describe the data object: how it is documented, licensed, formatted and loaded",
+    "verdict": "supported",
+    "evidence_quote": "a deterministic, executable recipe for loading and correctly handling the data ships with the data itself (Section 3, R); licences and access are machine-negotiable (Section 3, A)",
+    "fix": ""
+   },
+   {
+    "claim": "S3: Kuznetsov et al. describe how the data are 'prepared'",
+    "verdict": "overstated",
+    "evidence_quote": "Draft an AWARE pilot contract for one dataset. Apply Box 1 to a single reference dataset: write the executable load recipe, enforce grid, unit and calendar semantics (Section 6.1, stage 2)",
+    "fix": "The paper covers handling recipes and checked semantics, not data preparation in the sense of curation or sample construction. Drop 'prepared' for Kuznetsov et al., or attribute it to Weigel et al. only."
+   },
+   {
+    "claim": "S3: Kuznetsov et al.'s framework amounts to what the Commentary calls analysis readiness (A1 to A4)",
+    "verdict": "overstated",
+    "evidence_quote": "Epistemic class label (Epistemically labelled) : ... with ensemble semantics, declared uncertainty information, the classes of question the dataset can support, and flags for non-independent validation and invalid cross-comparison. (Box 1)",
+    "fix": "Most of AWARE maps onto A1 to A4 (Auditable to A1, Well-described to A2/A3, Recipe-equipped to A4, licence to A1). The epistemic label and valid-use record go further: they state fitness for a question class. Suggested wording: 'Both frameworks mostly describe the data object ... (A1 to A4); Kuznetsov et al. add machine-readable valid-use and epistemic labels, and Weigel et al. ask for bias sources, uncertainty and how targets were made.'"
+   },
+   {
+    "claim": "S3 (by contrast, via 'also'): only Weigel et al. ask for bias sources and uncertainty; Kuznetsov et al. do not",
+    "verdict": "wrong",
+    "evidence_quote": "Known-artefacts register (Well-described) : drift, spin-up shocks, instrument degradation, errata as structured flags with temporal/spatial bounds and corrective actions, not prose. (Box 1); declared uncertainty information (Box 1)",
+    "fix": "AWARE asks for declared uncertainty information and a register of known artefacts, which are bias sources in practice. Keep 'how targets were made' as Weigel-specific; do not set uncertainty or bias sources against Kuznetsov et al."
+   },
+   {
+    "claim": "S4: Kuznetsov et al. do not ask how the data are partitioned to test generalization (B7)",
+    "verdict": "supported",
+    "evidence_quote": "AI/ML-ready adds what a training pipeline needs: the Croissant format makes datasets directly loadable into ML frameworks (Section 3)",
+    "fix": "Supported: the paper never discusses train/validation/test splits; its only 'held-out tasks' are for evaluating agents. Consider saying this is outside its scope by design: AWARE targets agents that act on data, not models trained on it."
+   },
+   {
+    "claim": "S4: Kuznetsov et al. do not ask how samples are distributed relative to the intended use (B1/B2)",
+    "verdict": "overstated",
+    "evidence_quote": "Fitness for purpose also has a statistical dimension that current metadata rarely states: monthly means cannot support daily-exceedance metrics, and small single-realization ensembles may be underpowered to resolve scenario differences in regional extremes (Section 3)",
+    "fix": "AWARE asks whether a dataset supports a question class, including statistical power, coverage and completeness, and Box 1 includes intended and discouraged uses. It does not ask for sample, input or target distributions, imbalance or a reference population. Suggested wording: 'Neither asks how the samples are distributed relative to a training target, or how the data are partitioned to test generalization ...'"
+   },
+   {
+    "claim": "S4: Kuznetsov et al. report that generalization limits appear in 8% of 4,041 data papers",
+    "verdict": "overstated",
+    "evidence_quote": "in a survey of 4,041 data papers, collection and source information was commonly documented, while generalization limits appeared in 8% of papers and maintenance policies in under 1% (Section 3)",
+    "fix": "The figure comes from Giner-Miguelez, Gómez & Cabot (2025, Scientific Data 12, 61), reference [64], which Kuznetsov et al. cite; it is not their own finding. Cite the original: 'and generalization limits are stated in only 8% of 4,041 data papers (Giner-Miguelez et al., 2025).'"
+   }
+  ],
+  "missed_overlap": "Kuznetsov et al. touch several training-readiness themes, but always as fitness for an agent's analysis, never as sample distribution or partitioning. Locations and verbatim quotes:\n\n(1) Statistical fitness for purpose and signal-to-noise, close to B2/B3 (Section 3): \"Fitness for purpose also has a statistical dimension that current metadata rarely states\" and \"the dependence runs through the signal-to-noise ratio: the same single realization that answers a question about the mean state may be useless for regional extremes.\" Proposed remedy: \"a workable contract will start from the few classes of question that recur (means, trends, extremes)\".\n\n(2) Intended use and valid comparison, close to B1/B2 intended population (Box 1): \"Valid-use & licence (Actionable) : machine-readable intended/discouraged uses\". Also \"the classes of question the dataset can support, and flags for non-independent validation and invalid cross-comparison.\" Treating non-independent validation as a flag is the nearest thing in the paper to B7 leakage, but it concerns comparing against references, not data splits.\n\n(3) Reference truth and label-like provenance, close to B5 (Section 2): \"a reanalysis blends a model with observations, so it is neither ground truth nor independent of models and carries assimilation artefacts and its own uncertainty.\" Table 1 row: \"validates a model against ERA5 as ground truth\".\n\n(4) Coverage as a checkable facet, close to B1 (Supplementary Note 2, incidents A2, A4, A5, B3): \"Motivates: Well-described (spatial coverage as a first-class, machine-checkable facet)\"; \"Motivates: Well-described (temporal coverage as a checkable facet)\"; \"Motivates: Epistemically labelled (coverage and completeness declared)\".\n\n(5) Resolution class, close to B6 (incident D8): \"Epistemically labelled (resolution class as part of dataset identity)\".\n\n(6) Noise and uncertainty (Box 1 epistemic label): \"declared uncertainty information\". Incident D4 ties a reported number to its noise floor: \"marking the metric as noise. Review prescribed attaching “n=3, single-member, box-mean, no bias correction” to every projected number.\"\n\n(7) Generalization, cited from Giner-Miguelez et al. 2025, not the authors' own result (Section 3): \"generalization limits appeared in 8% of papers\".\n\n(8) Held-out evaluation, applied to agents and not to data partitioning (Section 6.3): \"compare a FAIR baseline with an AWARE-enriched version on held-out tasks, and measure task success, silent-error rate, abstention quality\".\n\n(9) Explicit split between agent readiness and ML or training readiness (Section 3): \"AI/ML-ready adds what a training pipeline needs: the Croissant format makes datasets directly loadable into ML frameworks\". Section 6.3 places AWARE next to \"emerging AI-readiness frameworks [ 99 , 100 ]\" (Majithia et al. 2026, AI Magazine; Nature Machine Intelligence 2026 editorial), not Weigel et al.\n\nNet for the framing: the paper does not address train/validation/test splits, sample or target distributions, class imbalance, augmentation or label definition. It does treat fitness for purpose, coverage and uncertainty as dataset attributes. 'Neither asks' therefore holds for B7, B4 and B5 target construction, but needs qualifying for B1 to B3.",
+  "read_completely": true
+ },
+ {
+  "claims": [
+   {
+    "claim": "S1: Weigel et al. set out 25 criteria",
+    "verdict": "supported",
+    "evidence_quote": "\"The framework identifies 25 criteria covering data preparation, data quality, documentation, access,\" (Abstract; Table 1 lists 6 P, 4 Q, 7 D, 5 A, 3 T)",
+    "fix": ""
+   },
+   {
+    "claim": "S1: in five groups (data preparation, quality, documentation, access and targets)",
+    "verdict": "supported",
+    "evidence_quote": "Table 1 group headings: \"Data preparation (P)\", \"Quality (Q)\", \"Documentation (D)\", \"Access (A)\", \"Targets (T)\"",
+    "fix": ""
+   },
+   {
+    "claim": "S1: they argue that readiness depends on the use case",
+    "verdict": "supported",
+    "evidence_quote": "\"AI-readiness is use-case-dependent\" (Section 4); \"the relevance of individual criteria varies depending on the application.\" (Abstract)",
+    "fix": ""
+   },
+   {
+    "claim": "S1: they rate how much each criterion matters for six case studies",
+    "verdict": "supported",
+    "evidence_quote": "\"Table 2 reports the importance of each criterion to the AI component of the individual use case,\" (Section 4); \"The GroundwaterMonitoring use case is represented twice in the table\" (Section 4)",
+    "fix": "Optional precision: six use cases, seven columns in Table 2 (GroundwaterMonitoring EU and cUS), rated by the scientists who ran each case study."
+   },
+   {
+    "claim": "S1: ... rather than score datasets",
+    "verdict": "overstated",
+    "evidence_quote": "\"the ratings should not be aggregated into a single readiness score.\" (Section 4); \"in practice, the extent to which they are or can be fulfilled will be the main scale\" (Section 3); \"The framework can be used for case specific self-assessment,\" (Section 3)",
+    "fix": "\"...rather than combine them into a single readiness score\" (they do intend datasets to be self-assessed by degree of fulfillment of each criterion)."
+   },
+   {
+    "claim": "S2: Kuznetsov et al. extend FAIR to AWARE ...",
+    "verdict": "not_about_this_paper",
+    "evidence_quote": "\"The FAIR principles provide a widely adopted foundation.\" (Section 2, Weigel et al.; AWARE is not from this paper)",
+    "fix": ""
+   },
+   {
+    "claim": "S3: Weigel et al. describe how the data object is prepared, documented, licensed, formatted and loaded",
+    "verdict": "supported",
+    "evidence_quote": "A-1.1 \"The data are accompanied by a clear data usage license.\"; A-3.1 \"available in at least one open, non-proprietary file format.\"; D-3 \"The loading scripts are available and documented.\" (Table 1)",
+    "fix": ""
+   },
+   {
+    "claim": "S3: Weigel et al. also ask for bias sources, uncertainty and how targets were made",
+    "verdict": "supported",
+    "evidence_quote": "Q-1.2 \"The sources of bias are identified, assessed, and documented, along with potential mitigation strategies.\"; Q-2 \"The metadata contains quantitative measures of uncertainty.\"; T-1.2 \"the process for generating targets is documented.\"",
+    "fix": ""
+   },
+   {
+    "claim": "S3 (implied): Weigel et al.'s framework is what we call analysis readiness (A1 to A4)",
+    "verdict": "overstated",
+    "evidence_quote": "Q-3 \"The metadata contains quantitative information of data resolution and extent in space and time.\"; T-1.3 \"The labels follow a controlled vocabulary or ontology.\" (Table 1)",
+    "fix": "\"Most of both frameworks describes the data object ... (A1 to A4); Weigel et al. also ask for bias sources, uncertainty, resolution and extent, and how targets were made, which touch B5 and B6.\""
+   },
+   {
+    "claim": "S4: Weigel et al. do not ask how the data are partitioned to test generalization",
+    "verdict": "supported",
+    "evidence_quote": "No occurrence of split, partition, validation/test set, generalization or out-of-distribution in any section or Table 1; closest is \"potential transfer to other research domains\" (Conclusions), which concerns the framework, not data.",
+    "fix": ""
+   },
+   {
+    "claim": "S4: Weigel et al. do not ask how the samples are distributed relative to the intended use",
+    "verdict": "overstated",
+    "evidence_quote": "Q-1.1 \"The data include all relevant available data points,\" \"and any excluded data are documented along with the reasons for their exclusion.\"; Q-1.2 \"The sources of bias are identified, assessed, and documented\"",
+    "fix": "\"Neither asks for the sample distribution against a stated reference population, beyond documenting bias sources, exclusions and spatiotemporal extent, nor how the data are partitioned to test generalization (B1 to B7 ...)\""
+   },
+   {
+    "claim": "S4: Kuznetsov et al. report generalization limits appear in 8% of 4,041 data papers",
+    "verdict": "not_about_this_paper",
+    "evidence_quote": "Weigel et al. survey: \"a representative group of experts has investigated AI-readiness of data.\" (Section 1/2); no 4,041-paper corpus in this paper",
+    "fix": ""
+   }
+  ],
+  "missed_overlap": "Partial overlap with the training-readiness group (B), no partition/generalization content. (1) Distribution/coverage (B1/B2): Q-1.1 \"The data include all relevant available data points,\" \"and any excluded data are documented along with the reasons for their exclusion.\" (Table 1); Q-1.2 \"The sources of bias are identified, assessed, and documented, along with potential mitigation strategies.\" (Table 1); Section 4 jSDM case: \"making covariate completeness, bias documentation, and standardized sample metadata particularly important\". Section 5: \"such measures may themselves introduce biases that affect downstream models\" (about imputation/cleaning). (2) Resolution/extent (B6, part of B1 coverage): Q-3 \"The metadata contains quantitative information of data resolution and extent in space and time.\" (3) Noise/uncertainty (B3): Q-2 \"The metadata contains quantitative measures of uncertainty.\"; P-1.2 \"Outliers and corrupt values are detected, quantified, and documented.\" (4) Labels (B5): T-1.1 \"If targets are available, they are provided in an open format.\"; T-1.2 \"The targets were subject to a documented QA/QC process and the process for generating targets is documented.\"; T-1.3 \"The labels follow a controlled vocabulary or ontology.\"; Section 5: \"the quality and provenance of expert-generated labels\" and \"documentation, quality-control and curation procedures should also be extended to instance labeling tasks\". (5) Data partitioning / train-val-test splits, out-of-domain testing, generalization: NONE found; only \"potential transfer to other research domains\" (Conclusions), which refers to transferring the framework, not model generalization. Also note A-2 \"The metadata provides information on the consent of data creators to allow AI-based exploitation.\" which maps to the Commentary's A1 (permission). Appendix A in the arXiv HTML shows only header columns (Criterion, Question, Purpose, Users, Methods) with no rows rendered, so the detailed appendix content could not be checked.",
+  "read_completely": false
+ },
+ {
+  "claims": [
+   {
+    "claim": "S2: Kuznetsov et al. extend FAIR to AWARE (actionable, well-described, auditable, recipe-equipped and epistemically labelled)",
+    "verdict": "supported",
+    "evidence_quote": "We propose that Earth-science data become AWARE (Actionable, Well-described, Auditable, Recipe-equipped, Epistemically labelled), an agent-specific requirements layer that extends FAIR (Abstract)",
+    "fix": ""
+   },
+   {
+    "claim": "S2: the purpose is that AI agents can load and compare archived data without consulting its creators",
+    "verdict": "supported",
+    "evidence_quote": "it has no way to consult the data creator. (Sec. 2); Recipe-equipped: a deterministic, executable recipe for loading and correctly handling the data ships with the data itself (Sec. 3)",
+    "fix": "Optional: 'load, handle and compare' since recipes cover handling, and epistemic labels state 'what it may validly be compared against'."
+   },
+   {
+    "claim": "S3: AWARE describes the data object, how it is prepared, documented, licensed, formatted and loaded, i.e. analysis readiness (A1 to A4)",
+    "verdict": "supported",
+    "evidence_quote": "Epistemically labelled: the dataset declares what it (free-running model output, assimilated reanalysis, satellite retrieval, in-situ observation) and what it may validly be compared against; (Sec. 3)",
+    "fix": "Mostly accurate, but AWARE also carries valid-use and comparison rules (epistemic labels) that go beyond the data object. Consider 'and what it may validly be compared against' so the reader does not think AWARE is purely structural."
+   },
+   {
+    "claim": "S4: Kuznetsov et al. do not ask how samples are distributed relative to the intended use",
+    "verdict": "overstated",
+    "evidence_quote": "monthly means cannot support daily-exceedance metrics, and small single-realization ensembles may be underpowered to resolve scenario differences in regional extremes, yet nothing warns an agent (Sec. 3)",
+    "fix": "They do ask datasets to declare which question classes (means, trends, extremes) the sampling can support. Reword to: 'Kuznetsov et al. ask datasets to declare which classes of question they can answer, but neither framework asks for the input and target distribution relative to a reference population, or for a partition that tests generalization.'"
+   },
+   {
+    "claim": "S4: Kuznetsov et al. do not ask how the data are partitioned to test generalization (B7)",
+    "verdict": "supported",
+    "evidence_quote": "AI/ML-ready adds what a training pipeline needs: the Croissant format makes datasets directly loadable into ML frameworks [60], FAIR-for-AI extends the principles to models and benchmarks [61], (Sec. 3)",
+    "fix": "No train/validation/test, spatial or temporal hold-out, or imbalance discussion in the text; they defer training needs to Croissant and FAIR-for-AI. The only 'held-out' is for testing AWARE itself ('compare a FAIR baseline with an AWARE-enriched version on held-out tasks', Sec. 6.3), and leakage appears only as 'evaluation leakage' in audits of AI scientist systems."
+   },
+   {
+    "claim": "S4: Kuznetsov et al. report that generalization limits appear in 8% of 4,041 data papers",
+    "verdict": "overstated",
+    "evidence_quote": "Such context is rarely recorded: in a survey of 4,041 data papers, collection and source information was commonly documented, while generalization limits appeared in 8% of papers and maintenance policies in under 1% [64]. (Sec. 3)",
+    "fix": "The number comes from a survey that Kuznetsov et al. cite (ref. [64], Giner-Miguelez, Gomez and Cabot, Scientific Data 2025), not one they ran. Write 'Kuznetsov et al. cite a survey of 4,041 data papers (Giner-Miguelez et al., 2025) in which generalization limits appear in 8%', or cite Giner-Miguelez et al. directly."
+   },
+   {
+    "claim": "S1 and S3 (Weigel et al. 25 criteria, five groups, six case studies, bias sources, targets)",
+    "verdict": "not_about_this_paper",
+    "evidence_quote": "FAIR-for-AI extends the principles to models and benchmarks [61], (Sec. 3)",
+    "fix": ""
+   }
+  ],
+  "missed_overlap": "Partial overlap on distribution and representativeness, none on partitioning. (1) Sec. 3 fitness for purpose: \"Fitness for purpose also has a statistical dimension that current metadata rarely states:\" ... \"monthly means cannot support daily-exceedance metrics, and small single-realization ensembles may be underpowered\" ... \"which class of question a dataset can answer; the dependence runs through the signal-to-noise ratio:\" ... \"a workable contract will start from the few classes of question that recur (means, trends, extremes)\". This touches B1, B2 and B3: whether the sampling and signal-to-noise ratio fit the intended use. (2) Sec. 3 Epistemically labelled: \"and what it may validly be compared against;\" (valid-use constraint). Also \"Valid-use constraints must therefore travel with the data\". (3) Limitations: \"consuming agents should be instructed to only use the datasets for the intended uses and strictly follow the available processing recipes.\" (4) Sec. 3 defers training needs to other frameworks: \"AI/ML-ready adds what a training pipeline needs: the Croissant format makes datasets directly loadable into ML frameworks [60]\". (5) Bias appears only as model-versus-reanalysis bias (\"That difference, however, also contains the model's systematic bias with respect to the reanalysis;\"), not as sampling bias. (6) Held-out and leakage: \"compare a FAIR baseline with an AWARE-enriched version on held-out tasks\" (Sec. 6.3, testing AWARE itself); \"evaluation leakage\" appears only in a list of failures found in audits of AI scientist systems. (7) Supplementary Note 2 says its failure catalogue incidents \"are not a frequency sample\". (8) The 8% / 4,041 figure is cited from ref. [64], Giner-Miguelez et al. 2025. The paper has no train/validation/test splits, spatial or temporal hold-out, class imbalance, label provenance or out-of-domain data tests.",
+  "read_completely": true
+ }
+]

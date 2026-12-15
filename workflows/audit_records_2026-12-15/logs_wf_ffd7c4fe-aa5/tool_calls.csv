@@ -1,0 +1,32 @@
+agent,agent_id,time,tool,target,error
+sample1,ad646441c007afb60,2026-12-15T22:06:23.904Z,Bash,"command=cd <scratch> && python3 -c ""
+import json;d=json.load(open('verify_entries_r2.json'));print(d.keys() if isinstance(d,dict) else '')
+for i,e in enumerate(d['sampl",False
+sample1,ad646441c007afb60,2026-12-15T22:06:27.957Z,Bash,command=mkdir -p <scratch>/reg && cd <scratch>/reg && for d in 10.52202/078376-0045 10.3389/fsufs.2026.1847041 10.5194/egusphere-egu25-13208 10.5194/essd-18-1995-2026 1,False
+sample1,ad646441c007afb60,2026-12-15T22:06:39.079Z,Bash,"command=cd <scratch>/reg && cat > <scratch>/show.py <<'EOF'
+import json,sys,glob
+for f in sorted(glob.glob(sys.argv[1]+'/cr_*.json')):
+    m=json.load(open(f))['message",False
+sample1,ad646441c007afb60,2026-12-15T22:06:48.783Z,Bash,command=cd <scratch>/reg && for u in https://api.figshare.com/v2/articles/33942475/versions/2 https://zenodo.org/api/records/21773439 https://zenodo.org/api/records/208,False
+sample1,ad646441c007afb60,2026-12-15T22:07:07.040Z,StructuredOutput,"{""entries"": [{""record_id"": ""10.5281/zenodo.21773438"", ""same_work"": true, ""problems"": [], ""corrected_fields"": """", ""checked_against"": ""https://api.datacite.org/do",False
+sample2,aa8e22573f48594bc,2026-12-15T22:06:24.809Z,Bash,"command=python3 -I -c ""
+import json;d=json.load(open('<scratch>/verify_entries_r2.json'));s=d['sample'];print(len(s));print(json.dumps(s[10:20],indent=1))""",False
+sample2,aa8e22573f48594bc,2026-12-15T22:06:28.607Z,Bash,"command=mkdir -p <scratch>/v2b && cd <scratch>/v2b
+for d in 10.5281/zenodo.20287299 10.48550/arxiv.2605.20132 10.5281/zenodo.18307919 10.48550/arxiv.2609.01777 10.5281/",False
+sample2,aa8e22573f48594bc,2026-12-15T22:06:40.249Z,Bash,"command=cd <scratch>/v2b
+cat > <scratch>/show2b.py <<'EOF'
+import json,sys,glob
+for f in sorted(glob.glob(sys.argv[1]+'/dc_*.json')):
+    a=json.load(open(f))['data']['",False
+sample2,aa8e22573f48594bc,2026-12-15T22:06:48.414Z,Bash,"command=cd <scratch>/v2b
+for id in 2605.20132 2609.01777; do echo ""== $id""; curl -s -m 30 -L ""https://arxiv.org/abs/$id"" | grep -E 'citation_(title|author|date)' | head",False
+sample2,aa8e22573f48594bc,2026-12-15T22:06:56.915Z,Bash,"command=for d in 10.1145/3770855.3817534 10.1038/s41597-026-06839-7 10.33619/2414-2948/128/04 10.1038/s41597-023-02455-x 10.52202/079017-3324; do echo ""$d -> $(curl -s ",False
+sample2,aa8e22573f48594bc,2026-12-15T22:07:08.026Z,StructuredOutput,"{""entries"": [{""record_id"": ""10.5281/zenodo.20287299"", ""same_work"": true, ""problems"": [], ""corrected_fields"": """", ""checked_against"": ""https://api.datacite.org/do",False
+sample3,a349015ec588b878d,2026-12-15T22:06:24.835Z,Bash,"command=cd <scratch> && python3 -I -c ""
+import json;d=json.load(open('verify_entries_r2.json'));s=d['sample'][20:30]
+print(len(d['sample']))
+for e in s: print(json.dump",False
+sample3,a349015ec588b878d,2026-12-15T22:06:32.813Z,Bash,command=mkdir -p <scratch>/reg3 && cd <scratch>/reg3 && for d in 10.6084/m9.figshare.33020075 10.13023/kgs.data.05.01.2025 10.5281/zenodo.21284966 10.34730/0045c0d40416,False
+sample3,a349015ec588b878d,2026-12-15T22:06:52.300Z,Bash,"command=cd <scratch>/reg3 && for d in 10.5281/zenodo.21285006 10.5281/zenodo.21284967; do curl -s -m 30 ""https://api.datacite.org/dois/$d"" | python3 -I -c ""import json,",False
+sample3,a349015ec588b878d,2026-12-15T22:07:05.605Z,Bash,"command=cd <scratch>/reg3 && curl -sL -m 30 ""https://b2share.fz-juelich.de/api/records/0045c0d4041641f4afc92c3f99cd8a02"" | python3 -I -c ""import json,sys;m=json.load(sy",False
+sample3,a349015ec588b878d,2026-12-15T22:07:33.059Z,StructuredOutput,"{""entries"": [{""record_id"": ""https://doi.org/10.6084/m9.figshare.33020075"", ""same_work"": true, ""problems"": [""Citation omits the [Dataset] type tag that the other",False

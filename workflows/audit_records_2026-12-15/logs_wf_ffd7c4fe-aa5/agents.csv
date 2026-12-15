@@ -1,0 +1,4 @@
+label,phase,agent_id,model,start,end,minutes,turns,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,cost_usd_api_rates,web_fetch,web_search,read,bash,other_tools
+sample1,Check,ad646441c007afb60,claude-opus-5-5,2026-12-15T22:06:21.626Z,2026-12-15T22:07:07.051Z,0.8,5,10,4160,51228,173624,0.528,0,0,0,4,0
+sample2,Check,aa8e22573f48594bc,claude-opus-5-5,2026-12-15T22:06:22.616Z,2026-12-15T22:07:08.041Z,0.8,6,12,3984,40991,240992,0.456,0,0,0,5,0
+sample3,Check,a349015ec588b878d,claude-opus-5-5,2026-12-15T22:06:22.620Z,2026-12-15T22:07:33.077Z,1.2,5,10,6133,44968,195673,0.522,0,0,0,4,0

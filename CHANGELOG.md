@@ -1,3 +1,18 @@
+# Unreleased
+
+- Audit of records labeled AI-ready: every record of the frame is now public with a full citation
+  (`docs/ai_ready_audit_2026-12-07/records.csv`, `records.bib`; `analysis/scripts/ai_ready_audit_records.py`):
+  253 records, 184 coded in scope, each with DOI or URL, the registration agency's citation (243 by DOI content
+  negotiation, 10 from OpenAlex) and the in-scope label. Abstracts and per-criterion codes stay unpublished until the
+  human validation. `tests/test_audit_records.py` checks that the list reproduces the published counts. Agents
+  checked 70 citations in two rounds (`workflows/audit_records_2026-12-15/`): all resolved to the audited work;
+  systematic citation errors were fixed for all records and 41 single corrections, each sourced, are in
+  `records_overrides.csv`.
+- Workflow record of the check of the Commentary's draft sentences on Weigel et al. and Kuznetsov et al.
+  (`workflows/commentary_related_work_2026-12-14/`).
+- Technical report (dated 15 December 2026): section 12 lists these records and links both files.
+- Commentary references: the draft NOAA Data Strategy web page and Giner-Miguelez et al. (2025).
+
 # 0.6.0 — 2026-12-11
 
 The final coding of the readiness rubric behind Commentary Figures 1 and 2, the technical report rebuilt around it, and

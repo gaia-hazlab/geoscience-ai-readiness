@@ -1,0 +1,389 @@
+[
+ {
+  "entries": [
+   {
+    "record_id": "https://doi.org/10.1038/s41598-023-44918-6",
+    "same_work": true,
+    "problems": [
+     "Crossref article-number 19999 is missing from both the BibTeX (no pages/eid) and the APA citation (should read Scientific Reports, 13(1), 19999)."
+    ],
+    "corrected_fields": "pages = {19999}",
+    "checked_against": "https://api.crossref.org/works/10.1038/s41598-023-44918-6"
+   },
+   {
+    "record_id": "https://doi.org/10.48550/arxiv.2609.22217",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.48550/arxiv.2609.22217; https://doi.org/10.48550/arxiv.2609.22217 -> https://arxiv.org/abs/2609.22217 (citation_* meta tags match authors, title, date 2026/09/02)"
+   },
+   {
+    "record_id": "https://doi.org/10.1088/1742-6596/3302/1/012123",
+    "same_work": true,
+    "problems": [
+     "APA citation gives the article number as 12123; Crossref page is 012123 (leading zero dropped). BibTeX is correct."
+    ],
+    "corrected_fields": "pages = {012123}",
+    "checked_against": "https://api.crossref.org/works/10.1088/1742-6596/3302/1/012123"
+   },
+   {
+    "record_id": "10.2905/jrc.enfkdwg",
+    "same_work": true,
+    "problems": [
+     "Year inconsistent: BibTeX says 2026 (DataCite publicationYear), APA citation says 2022 (DataCite Issued date 2022-05-16). Pick one; the dataset was issued 2022-05-16 and the 2026 publicationYear reflects a later metadata version.",
+     "APA citation reads '(Versions 6c7cd1eeff09416b89f6ea9c8912f74e)'; plural 'Versions' is wrong and the value is an internal hash from the DataCite version field, not a human version label.",
+     "BibTeX lacks a type marker for a dataset (DataCite resourceTypeGeneral = Dataset); consider @misc with howpublished/note 'Dataset' or @dataset for biblatex."
+    ],
+    "corrected_fields": "year = {2022}",
+    "checked_against": "https://api.datacite.org/dois/10.2905/jrc.enfkdwg; https://doi.org/10.2905/jrc.enfkdwg -> https://data.jrc.ec.europa.eu/dataset/0e79ce5d-e4c8-4721-8773-59a4acf2c9c9 (HTTP 200)"
+   },
+   {
+    "record_id": "https://doi.org/10.1109/icdmw69685.2025.00015",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.1109/icdmw69685.2025.00015"
+   },
+   {
+    "record_id": "10.5281/zenodo.18911603",
+    "same_work": true,
+    "problems": [
+     "10.5281/zenodo.18911603 is the Zenodo concept DOI (DataCite relatedIdentifiers: HasVersion 10.5281/zenodo.18911604); the entry cites the concept rather than the specific version audited. Not wrong as such, but the version DOI 10.5281/zenodo.18911604 is the fixed record if a specific version was audited.",
+     "Landing page zenodo.org returned HTTP 403 to automated fetch; title, author, publisher, year verified from DataCite only."
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.18911603; https://doi.org/10.5281/zenodo.18911603 (403 at zenodo.org)"
+   },
+   {
+    "record_id": "https://doi.org/10.3390/rs18132152",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.3390/rs18132152"
+   },
+   {
+    "record_id": "https://doi.org/10.1038/s41597-023-01966-x",
+    "same_work": true,
+    "problems": [
+     "Crossref article-number 77 is missing from both the BibTeX and the APA citation (should read Scientific Data, 10(1), 77)."
+    ],
+    "corrected_fields": "pages = {77}",
+    "checked_against": "https://api.crossref.org/works/10.1038/s41597-023-01966-x"
+   },
+   {
+    "record_id": "https://doi.org/10.3847/25c2cfeb.2f4e60a3",
+    "same_work": true,
+    "problems": [
+     "No volume or issue in the BibTeX or APA citation; Crossref record carries none either, but the DOI resolves to https://baas.aas.org/pub/2023n3i325, indicating BAAS 2023 issue 3 (landing page returned 403, so volume not confirmed). Citation is incomplete rather than wrong."
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.3847/25c2cfeb.2f4e60a3; https://doi.org/10.3847/25c2cfeb.2f4e60a3 -> https://baas.aas.org/pub/2023n3i325 (403)"
+   },
+   {
+    "record_id": "https://doi.org/10.13016/qtyq-tgve",
+    "same_work": true,
+    "problems": [
+     "BibTeX author is double-braced {{Wang, Zhihao}}, which makes BibTeX treat it as a corporate name; it will print 'Wang, Zhihao' literally and cannot abbreviate. Should be a personal name.",
+     "APA citation gives 'Wang, Zhihao.'; APA form is 'Wang, Z.'",
+     "school = 'Digital Repository at the University of Maryland' is the repository (DataCite publisher), not the degree-granting institution; the thesis type (PhD vs other) is also not confirmed by the registry (DataCite resourceType = Dissertation). APA bracket '[Digital Repository at the University of Maryland]' should be '[Doctoral dissertation, <institution>]' form."
+    ],
+    "corrected_fields": "author = {Wang, Zhihao}",
+    "checked_against": "https://api.datacite.org/dois/10.13016/qtyq-tgve; https://doi.org/10.13016/qtyq-tgve -> https://drum.lib.umd.edu/items/9ac2b7ee-f126-4b77-83e5-50947df7d96f; https://drum.lib.umd.edu/handle/1903/35954 (citation_author Wang, Zhihao; date 2026)"
+   }
+  ]
+ },
+ {
+  "entries": [
+   {
+    "record_id": "https://doi.org/10.52202/075280-3422",
+    "same_work": true,
+    "problems": [
+     "Author 'Sommer, Julien Le' (APA 'Sommer, J. L.') splits the surname particle: Crossref stores given='Julien Le', family='Sommer', but the proceedings.com landing page lists the author as 'Julien Le Sommer'; surname is Le Sommer, so BibTeX should read '{Le Sommer}, Julien' and APA 'Le Sommer, J.'"
+    ],
+    "corrected_fields": "author = {Johnson, J. Emmanuel and Febvre, Quentin and Gorbunova, Anastasiia and Metref, Sam and Ballarotta, Maxime and {Le Sommer}, Julien and Fablet, Ronan}",
+    "checked_against": "https://api.crossref.org/works/10.52202/075280-3422 ; https://www.proceedings.com/075280-3422.html"
+   },
+   {
+    "record_id": "https://doi.org/10.5194/ems2026-598",
+    "same_work": true,
+    "problems": [
+     "Type/venue: this is a conference abstract (EMS Annual Meeting 2026, Utrecht, abstract EMS2026-598, publisher Copernicus Meetings per landing page); BibTeX gives only howpublished = {Copernicus GmbH} and the APA citation names no venue at all"
+    ],
+    "corrected_fields": "howpublished = {EMS Annual Meeting 2026, Utrecht, Netherlands, EMS2026-598}\npublisher = {Copernicus Meetings}",
+    "checked_against": "https://api.crossref.org/works/10.5194/ems2026-598 ; https://meetingorganizer.copernicus.org/EMS2026/EMS2026-598.html"
+   },
+   {
+    "record_id": "10.5281/zenodo.21027888",
+    "same_work": true,
+    "problems": [
+     "DataCite lists relatedIdentifier HasVersion 10.5281/zenodo.21027889, so 10.5281/zenodo.21027888 is the Zenodo concept DOI; the APA citation pairs '(Version 1.0)' with the concept DOI rather than the version DOI (minor). Zenodo landing page returned HTTP 403, not checked."
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.21027888 ; https://zenodo.org/doi/10.5281/zenodo.21027888 (403)"
+   },
+   {
+    "record_id": "10.5285/7a952870-9880-415d-a8ab-194fedf01a26",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5285/7a952870-9880-415d-a8ab-194fedf01a26 ; https://data.bas.ac.uk/full-record.php?id=GB/NERC/BAS/PDC/02202"
+   },
+   {
+    "record_id": "https://doi.org/10.31223/x5q50n",
+    "same_work": true,
+    "problems": [
+     "Venue: Crossref type posted-content/subtype preprint, landing page DC.Publisher = EarthArXiv; BibTeX howpublished = {California Digital Library (CDL)} names the DOI registrant member, not the preprint server, and the APA citation omits 'EarthArXiv' and the [Preprint] marker"
+    ],
+    "corrected_fields": "howpublished = {EarthArXiv preprint}\npublisher = {EarthArXiv}\nurl = {https://eartharxiv.org/repository/view/14141/}",
+    "checked_against": "https://api.crossref.org/works/10.31223/x5q50n ; https://eartharxiv.org/repository/view/14141/"
+   },
+   {
+    "record_id": "https://doi.org/10.32782/2413-9971/2025-58-16",
+    "same_work": true,
+    "problems": [
+     "Author list corrupted: Crossref tags the affiliation 'Educational and Scientific Institute of Economic and Business Management ... Interregional Academy of Personnel Management' as two nameless authors, producing BibTeX author = {and Serbina, Tetiana and Kutashev, Ihor and} (empty names, invalid BibTeX) and the APA string ', Serbina, T., Kutashev, I., & . (2025)'. The article PDF lists only two authors: Serbina Tetiana and Kutashev Ihor.",
+     "BibTeX key 'andserbina2025strategy' derives from the empty author.",
+     "Article text is in Ukrainian (PDF title 'СТРАТЕГІЯ ЗАСТОСУВАННЯ ШТУЧНОГО ІНТЕЛЕКТУ...'); the English title is the registered translation, no language note given (minor)."
+    ],
+    "corrected_fields": "author = {Serbina, Tetiana and Kutashev, Ihor}\nAPA: Serbina, T., & Kutashev, I. (2025). Strategy for the application of artificial intelligence in industrial enterprises: EU experience. Herald UNU. International Economic Relations and World Economy, (58). https://doi.org/10.32782/2413-9971/2025-58-16",
+    "checked_against": "https://api.crossref.org/works/10.32782/2413-9971/2025-58-16 ; http://visnyk-econom.uzhnu.uz.ua/archive/58_2025ua/18.pdf"
+   },
+   {
+    "record_id": "https://doi.org/10.5194/ems2025-526",
+    "same_work": true,
+    "problems": [
+     "Type/venue: conference abstract at EMS Annual Meeting 2025 (Ljubljana, EMS2025-526, publisher Copernicus Meetings per landing page); BibTeX gives only howpublished = {Copernicus GmbH} and the APA citation names no venue",
+     "Month: BibTeX month = July follows Crossref (2025-07-16); landing page citation_publication_date is 2025-06-30 (minor discrepancy between sources)"
+    ],
+    "corrected_fields": "howpublished = {EMS Annual Meeting 2025, Ljubljana, Slovenia, EMS2025-526}\npublisher = {Copernicus Meetings}",
+    "checked_against": "https://api.crossref.org/works/10.5194/ems2025-526 ; https://meetingorganizer.copernicus.org/EMS2025/EMS2025-526.html"
+   },
+   {
+    "record_id": "https://doi.org/10.48550/arxiv.2606.09094",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.48550/arxiv.2606.09094 ; https://arxiv.org/abs/2606.09094"
+   },
+   {
+    "record_id": "https://doi.org/10.5194/egusphere-egu26-9855",
+    "same_work": true,
+    "problems": [
+     "Type/venue: conference abstract at EGU General Assembly 2026 (Vienna, EGU26-9855, publisher Copernicus Meetings per landing page); BibTeX gives only howpublished = {Copernicus GmbH} and the APA citation names no venue"
+    ],
+    "corrected_fields": "howpublished = {EGU General Assembly 2026, Vienna, Austria, EGU26-9855}\npublisher = {Copernicus Meetings}",
+    "checked_against": "https://api.crossref.org/works/10.5194/egusphere-egu26-9855 ; https://meetingorganizer.copernicus.org/EGU26/EGU26-9855.html"
+   },
+   {
+    "record_id": "https://doi.org/10.3390/inventions11030060",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.3390/inventions11030060 ; https://www.mdpi.com/2411-5134/11/3/60"
+   }
+  ]
+ },
+ {
+  "entries": [
+   {
+    "record_id": "10.5281/zenodo.21988652",
+    "same_work": true,
+    "problems": [
+     "10.5281/zenodo.21988652 is the Zenodo concept DOI (Zenodo API: conceptrecid 21988652; DataCite HasVersion 10.5281/zenodo.21988653). The '(Version v1.0)' in the APA citation belongs to version DOI 10.5281/zenodo.21988653, not to the concept DOI that is cited",
+     "Title says 'Anthony et al. 2026' while the first author is 'Antony'; this typo is in the registry and Zenodo record itself, so it is reproduced correctly, not an extraction error"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.21988652; https://zenodo.org/api/records/21988652 (redirects to 21988653)"
+   },
+   {
+    "record_id": "10.25584/2004956",
+    "same_work": true,
+    "problems": [
+     "The publisher 'Pacific Northwest National Laboratory 2' is copied word for word from DataCite and from the OSTI 'Research Organization' field, so it is not an extraction error, but the trailing '2' reads like a mistake in a public citation",
+     "The OSTI landing page's own BibTeX gives url = https://www.osti.gov/biblio/2004956 and month = 09. The entry instead uses the purl servlet URL and has no month",
+     "OSTI also lists a Technical Report with the same title (OSTI ID 2007850). The audited record is the Dataset (OSTI ID 2004956), and the @misc/[Dataset] typing matches it"
+    ],
+    "corrected_fields": "url = {https://www.osti.gov/biblio/2004956}\nmonth = {09}",
+    "checked_against": "https://api.datacite.org/dois/10.25584/2004956; https://www.osti.gov/biblio/2004956"
+   },
+   {
+    "record_id": "10.5281/zenodo.14884819",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.14884819; https://zenodo.org/api/records/14884819"
+   },
+   {
+    "record_id": "https://doi.org/10.23919/iceaa69870.2026.11724904",
+    "same_work": true,
+    "problems": [
+     "The author 'First A. Engell' looks like the IEEE paper-template placeholder ('First A. Author') left in the deposited metadata. Crossref and OpenAlex both carry it (affiliation: NextGen Federal Systems, Bozeman, Montana), so the BibTeX and the APA citation ('Engell, F. A.') repeat it. The real given name could not be checked: the IEEE Xplore landing page returned an empty response and the IEEE REST metadata request was blocked",
+     "Registry month is 2026-09; event Toyama, Japan, 14-18 Sept 2026. Pages 0865-0869 match Crossref"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.23919/iceaa69870.2026.11724904; https://api.openalex.org/works/doi:10.23919/iceaa69870.2026.11724904; https://ieeexplore.ieee.org/document/11724904/ (empty response)"
+   },
+   {
+    "record_id": "10.25919/7d5h-yp05",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.25919/7d5h-yp05"
+   },
+   {
+    "record_id": "10.5281/zenodo.24741199",
+    "same_work": true,
+    "problems": [
+     "DataCite and Zenodo give this record two titles: 'ReSEML v1.0: Residual stacking ensemble for coastal sea level reconstruction' (main) and 'DEN-SURGE: A machine-learning-reconstructed multi-decadal high-frequency storm surge dataset for Denmark' (additional). The audited_title joins the two with no separator. The BibTeX and APA citation keep only the ReSEML (software framework) title, so the DEN-SURGE dataset, presumably the part that matters to the audit, is not named",
+     "Zenodo types the record as Dataset, although the description lists both 'Software: ReSEML v1.0' and 'Dataset: DEN-SURGE v1.0'. The record has no version field, even though the title says v1.0. It is a version DOI (concept DOI 10.5281/zenodo.21719178)"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.24741199; https://zenodo.org/api/records/24741199"
+   },
+   {
+    "record_id": "https://doi.org/10.48550/arxiv.2109.08770",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.48550/arxiv.2109.08770"
+   },
+   {
+    "record_id": "https://doi.org/10.48550/arxiv.2511.06185",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.48550/arxiv.2511.06185"
+   },
+   {
+    "record_id": "https://doi.org/10.1109/tgrs.2025.3552629",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.1109/tgrs.2025.3552629"
+   },
+   {
+    "record_id": "https://doi.org/10.5194/egusphere-egu26-11348",
+    "same_work": true,
+    "problems": [
+     "Crossref types this as posted-content: an EGU General Assembly 2026 abstract, session ESSI2.6. The BibTeX gives only howpublished = {Copernicus GmbH} and does not name the meeting or the abstract number",
+     "The APA citation gives no venue at all. The landing page's 'How to cite' adds 'EGU General Assembly 2026, Vienna, Austria, 3–8 May 2026, EGU26-11348'",
+     "Month Mar (issued 2026-03-14) is the Crossref registration date, not the meeting date (May 2026)"
+    ],
+    "corrected_fields": "howpublished = {EGU General Assembly 2026, Vienna, Austria, 3--8 May 2026, EGU26-11348}\npublisher = {Copernicus GmbH}\nurl = {https://doi.org/10.5194/egusphere-egu26-11348}",
+    "checked_against": "https://api.crossref.org/works/10.5194/egusphere-egu26-11348; https://meetingorganizer.copernicus.org/EGU26/EGU26-11348.html"
+   }
+  ]
+ },
+ {
+  "entries": [
+   {
+    "record_id": "https://openalex.org/W7238929233",
+    "same_work": true,
+    "problems": [
+     "Venue missing: the JuSER OAI-PMH record gives this as a conference contribution (info:eu-repo/semantics/conferenceObject) at 'CANVAS 2026, Portland, USA, 2026-11-04', not just a JuSER deposit; howpublished names only the repository",
+     "Closed-access record (dc:rights closedAccess); no DOI found in Crossref or DataCite title searches"
+    ],
+    "corrected_fields": "howpublished = {CANVAS 2026, Portland, USA, 2026-11-04 (conference contribution; deposited in JuSER, Forschungszentrum J\\\"ulich, FZJ-2026-05024)}",
+    "checked_against": "https://api.openalex.org/works/W7238929233; https://juser.fz-juelich.de/oai2d?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:juser.fz-juelich.de:1063383 (HTML landing page is behind a JS bot challenge); api.crossref.org and api.datacite.org title queries"
+   },
+   {
+    "record_id": "https://openalex.org/W7225489820",
+    "same_work": true,
+    "problems": [
+     "Venue missing: elib metadata gives event 'ESA Living Planet Symposium 2025', Vienna, Austria, 2025-06-23 to 2025-06-27, presentation type keynote; howpublished names only the repository",
+     "url points to the PDF file rather than the elib landing page https://elib.dlr.de/228863/",
+     "elib states has_doi = FALSE; no DOI found in Crossref"
+    ],
+    "corrected_fields": "howpublished = {ESA Living Planet Symposium 2025, Vienna, Austria, 23--27 June 2025 (keynote presentation; elib, German Aerospace Center)}\nurl = {https://elib.dlr.de/228863/}",
+    "checked_against": "https://api.openalex.org/works/W7225489820; https://elib.dlr.de/228863/; api.crossref.org title query"
+   },
+   {
+    "record_id": "https://openalex.org/W7233664179",
+    "same_work": true,
+    "problems": [
+     "Type: ROSA P lists Resource Type 'Tech Report', Publication/Report Number 'cmr 26-002', Corporate Publisher 'Missouri. Department of Transportation'; entry is @misc with howpublished 'ROSA P' (repository, not publisher)",
+     "Author name: landing page lists 'Duarte, Jorge'; 'Jorge A. Duarte' is the OpenAlex disambiguated display name and is inconsistent with the companion summary entry (reeves2026creationb), which uses 'Jorge Duarte'",
+     "No DOI found in Crossref (closest hit 10.5194/egusphere-egu25-13769 is a different EGU 2025 abstract)"
+    ],
+    "corrected_fields": "author = {Heather D. Reeves and Andrew A. Rosenow and Jorge Duarte}\ninstitution = {Missouri Department of Transportation}\nnumber = {cmr 26-002}\ntype = {Tech Report}",
+    "checked_against": "https://api.openalex.org/works/W7233664179; https://rosap.ntl.bts.gov/view/dot/89400 (read in browser; curl gets 403); api.crossref.org title query"
+   },
+   {
+    "record_id": "https://openalex.org/W7233668222",
+    "same_work": true,
+    "problems": [
+     "Type: ROSA P lists Resource Type 'Brief', Edition 'Research Summary', Corporate Publisher 'Missouri. Department of Transportation'; howpublished 'ROSA P' names the repository, not the publisher",
+     "Middle initial: landing page gives 'Reeves, Heather D.'; 'Heather Dawn Reeves' is the OpenAlex display name (minor)"
+    ],
+    "corrected_fields": "author = {Heather D. Reeves and Andrew A. Rosenow and Jorge Duarte}\nhowpublished = {Research Summary (Brief), Missouri Department of Transportation; ROSA P}",
+    "checked_against": "https://api.openalex.org/works/W7233668222; https://rosap.ntl.bts.gov/view/dot/89401 (read in browser)"
+   },
+   {
+    "record_id": "https://openalex.org/W7203658915",
+    "same_work": true,
+    "problems": [
+     "Type: NORA lists monograph_type project_report, series 'OR/26/004', publisher 'UKRI', ispublished 'unpub', date completed 2026-01-04; entry is @misc with only the repository as howpublished",
+     "Author forms: NORA gives 'Blair, Gordon' and 'Darroch, Louise'; the middle initials 'Gordon S.' and 'Louise J.' come from OpenAlex author disambiguation, not the record (minor)",
+     "No DOI found in Crossref"
+    ],
+    "corrected_fields": "institution = {UKRI}\nnumber = {OR/26/004}\ntype = {Project report (unpublished)}",
+    "checked_against": "https://api.openalex.org/works/W7203658915; https://nora.nerc.ac.uk/id/eprint/542149/; api.crossref.org title query"
+   },
+   {
+    "record_id": "https://openalex.org/W7214135132",
+    "same_work": true,
+    "problems": [
+     "Type: repository record type is 'Project' (NonPeerReviewed), the COST Action CA25121 description; OpenAlex labels it conference-abstract. Neither is a paper; howpublished should say what it is",
+     "url points to the PDF; landing page is https://eprints.ugd.edu.mk/39083/",
+     "No DOI found in Crossref"
+    ],
+    "corrected_fields": "howpublished = {Project [COST Action CA25121], UGD Academic Repository, Goce Del\\v{c}ev University of \\v{S}tip}\nurl = {https://eprints.ugd.edu.mk/39083/}",
+    "checked_against": "https://api.openalex.org/works/W7214135132; https://eprints.ugd.edu.mk/39083/; api.crossref.org title query"
+   },
+   {
+    "record_id": "https://openalex.org/W7110555530",
+    "same_work": true,
+    "problems": [
+     "W7110555530 (audit record) has been merged in OpenAlex into W3096726229; the bib note cites W3096726229 while the audit row cites W7110555530, and the audited year is 2022 but the bib year is 2019",
+     "Type/venue wrong: osf.io/mw5bv is an OSF project node (category 'project', preprint = false; api.osf.io/v2/preprints/mw5bv returns Not found), not an OSF Preprints item; howpublished 'OSF Preprints (OSF Preprints)' is incorrect",
+     "Year: OSF node created 2019-09-25, last modified 2022-02-17; 2019 is the defensible creation year, 2022 (the audited year) matches only the modification date",
+     "Author list incomplete: OSF lists 8 bibliographic contributors; the entry omits Kristina Riemer and Jessica Guo. OSF full name of first author is 'P. Bryan Heidorn'",
+     "No DOI: OSF identifiers list is empty; Crossref and DataCite have no match"
+    ],
+    "corrected_fields": "author = {P. Bryan Heidorn and Tyson Swetnam and David Shaner LeBauer and Ryan Bartelme and Monica Munoz-Torres and Emily Jean Cain and Kristina Riemer and Jessica Guo}\nhowpublished = {OSF project}\nyear = {2019}\nnote = {OpenAlex W3096726229 (merged from W7110555530); Audit record https://openalex.org/W7110555530}",
+    "checked_against": "https://api.openalex.org/works/W7110555530 (returns W3096726229); https://api.openalex.org/works/W3096726229; https://api.osf.io/v2/nodes/mw5bv/ and /contributors/; https://api.osf.io/v2/preprints/mw5bv/; api.crossref.org and api.datacite.org title queries"
+   },
+   {
+    "record_id": "https://openalex.org/W7235830209",
+    "same_work": true,
+    "problems": [
+     "Type: OpenAlex types this as a dissertation (2025-12-15, UWSpace, University of Waterloo); a thesis should not be @misc. Degree level (PhD vs master's) could not be confirmed because the UWSpace landing page sits behind an Anubis bot check, so the entry type is unverified",
+     "No DOI found in Crossref or DataCite"
+    ],
+    "corrected_fields": "school = {University of Waterloo}",
+    "checked_against": "https://api.openalex.org/works/W7235830209; https://hdl.handle.net/10012/22764 (blocked by bot check, not bypassed); api.crossref.org and api.datacite.org title queries"
+   },
+   {
+    "record_id": "https://openalex.org/W7238566632",
+    "same_work": true,
+    "problems": [
+     "A DOI exists and should be used: the KAUST record is an arXiv preprint (dc.publisher arXiv, dc.identifier.arxivid 2510.16822); DataCite DOI 10.48550/arXiv.2510.16822. howpublished names the KAUST repository instead of arXiv",
+     "Version: the audited title matches arXiv v1 (2025-10-19) only; the current arXiv version (v5) is retitled 'ReefNet: A Large-Scale Dataset and Benchmark for Fine-Grained Coral Reef Recognition' with 19 authors, so the citation must pin v1",
+     "Author forms: KAUST and arXiv v1 list 'Marchese, Fabio' and 'Jones, Burton'; 'Fabio M. Marchese' and 'Burton H. Jones' come from OpenAlex disambiguation (minor)"
+    ],
+    "corrected_fields": "doi = {10.48550/arXiv.2510.16822}\neprint = {2510.16822v1}\narchivePrefix = {arXiv}\nhowpublished = {arXiv preprint arXiv:2510.16822v1}\nauthor = {Yahia Battach and Abdulwahab Felemban and Faizan Khan and Yousef A. Radwan and Xiang Li and Fabio Marchese and Sara Beery and Burton Jones and Francesca Benzoni and Mohamed Elhoseiny}",
+    "checked_against": "https://api.openalex.org/works/W7238566632; https://repository.kaust.edu.sa/server/api/pid/find?id=hdl:10754/706647 (browser); https://export.arxiv.org/api/query?id_list=2510.16822v1 and search ti:ReefNet; https://api.datacite.org/dois?query=titles.title:ReefNet"
+   },
+   {
+    "record_id": "https://openalex.org/W7198017022",
+    "same_work": true,
+    "problems": [
+     "Type/publisher: CGSpace lists Type 'Working Paper' with citation 'Accra (Ghana): International Center for Tropical Agriculture (CIAT). 16 p.', date issued 2026-03; entry is @misc with the repository as howpublished",
+     "No DOI found in Crossref"
+    ],
+    "corrected_fields": "institution = {International Center for Tropical Agriculture (CIAT)}\naddress = {Accra, Ghana}\ntype = {Working Paper}\nmonth = {mar}",
+    "checked_against": "https://api.openalex.org/works/W7198017022; https://hdl.handle.net/10568/182688 (resolves to cgspace.cgiar.org/items/5c3dd513-6d00-4a52-a276-af346f18f06c); api.crossref.org title query"
+   }
+  ]
+ }
+]
