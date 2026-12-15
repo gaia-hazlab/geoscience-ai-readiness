@@ -36,8 +36,10 @@ DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"<>]+", re.I)
 
 
 def records():
-    frame = [json.loads(l) for l in open(RUN / "frame.jsonl")]
-    screen = {s["record_id"]: s for s in (json.loads(l) for l in open(RUN / "screen" / "screen.jsonl"))}
+    with open(RUN / "frame.jsonl", encoding="utf-8") as fh:
+        frame = [json.loads(l) for l in fh]
+    with open(RUN / "screen" / "screen.jsonl", encoding="utf-8") as fh:
+        screen = {s["record_id"]: s for s in (json.loads(l) for l in fh)}
     assert len(frame) == len(screen) == 253, (len(frame), len(screen))
     out = []
     for r in frame:
@@ -263,8 +265,9 @@ def load_overrides():
     out = {}
     path = OUT / "records_overrides.csv"
     if path.exists():
-        for row in csv.DictReader(open(path, encoding="utf-8")):
-            out.setdefault(row["record_id"], []).append(row)
+        with open(path, encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                out.setdefault(row["record_id"], []).append(row)
     return out
 
 

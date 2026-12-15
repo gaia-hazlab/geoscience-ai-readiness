@@ -117,7 +117,8 @@ def render_audit_records():
     path = AUDIT / "records.csv"
     if not path.exists():
         return []
-    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    with open(path, encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
     groups = [("yes", "In scope"), ("no", "Out of scope"), ("unclear", "Scope unclear")]
     n = {k: sum(r["in_scope"] == k for r in rows) for k, _ in groups}
     p = [f"<h3>Records of the audit of AI-ready labels ({len(rows)}; {n['yes']} in scope)</h3>",
