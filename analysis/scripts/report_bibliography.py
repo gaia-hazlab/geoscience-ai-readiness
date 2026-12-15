@@ -106,3 +106,36 @@ def render():
                  + f'<details><summary>BibTeX</summary><pre class="bib">{e(it["bib"])}</pre></details></li>')
     p.append("</ol>")
     return p
+
+
+AUDIT = ROOT / "docs/ai_ready_audit_2026-12-07"
+
+
+def render_audit_records():
+    """The records of the audit of records labeled AI-ready (docs/ai_ready_audit_2026-12-07/records.csv)."""
+    e = html.escape
+    path = AUDIT / "records.csv"
+    if not path.exists():
+        return []
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    groups = [("yes", "In scope"), ("no", "Out of scope"), ("unclear", "Scope unclear")]
+    n = {k: sum(r["in_scope"] == k for r in rows) for k, _ in groups}
+    p = [f"<h3>Records of the audit of AI-ready labels ({len(rows)}; {n['yes']} in scope)</h3>",
+         f"<p>Every record in the frame of the 7 December 2026 audit of records labeled AI-ready (DataCite datasets and OpenAlex works whose "
+         f"title or description carries the label and a geoscience term), from which the Commentary's audit numbers are computed: "
+         f"{n['yes']} records the model screen coded in scope, {n['no']} out of scope and {n['unclear']} unclear. "
+         "Citations are the registration agency's own record, taken by DOI content negotiation, or the OpenAlex work record for the "
+         "10 works without a DOI. The list gives the in-scope label only; the per-criterion codes stay unpublished until the blind "
+         "human validation is done. Method and counts: <code>docs/ai_ready_audit_2026-12-07/README.md</code>. "
+         '<a href="../ai_ready_audit_2026-12-07/records.csv" download>Download the list (CSV)</a> · '
+         '<a href="../ai_ready_audit_2026-12-07/records.bib" download>Download all entries as BibTeX</a>.</p>']
+    for key, name in groups:
+        sel = sorted((r for r in rows if r["in_scope"] == key), key=lambda r: unicodedata.normalize("NFKD", r["citation"]).lower())
+        p.append(f"<details{' open' if key == 'yes' else ''}><summary>{name}: {len(sel)} records</summary><ol class=\"refs\">")
+        for r in sel:
+            link = ("https://doi.org/" + r["doi"]) if r["doi"] else r["url"]
+            p.append(f"<li>{e(r['citation'])} <span class=\"meta\">{e(r['unit'])}, {e(r['source'])}"
+                     + (f", <a href=\"{e(link, quote=True)}\">{e(('doi:' + r['doi']) if r['doi'] else link)}</a>" if link else "")
+                     + "</span></li>")
+        p.append("</ol></details>")
+    return p

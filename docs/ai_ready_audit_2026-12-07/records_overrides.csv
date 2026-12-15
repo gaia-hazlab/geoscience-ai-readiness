@@ -1,0 +1,42 @@
+record_id,field,value,source,reason
+https://openalex.org/W7238929233,howpublished,"Conference contribution, CANVAS 2026, Portland, USA, 4 November 2026; JuSER, Forschungszentrum J{\""u}lich, FZJ-2026-05024",https://juser.fz-juelich.de/oai2d?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:juser.fz-juelich.de:1063383,repository record names the event
+https://openalex.org/W7225489820,howpublished,"Keynote presentation, ESA Living Planet Symposium 2025, Vienna, Austria, 23--27 June 2025; elib, German Aerospace Center (DLR)",https://elib.dlr.de/228863/,repository record names the event
+https://openalex.org/W7225489820,url,https://elib.dlr.de/228863/,https://elib.dlr.de/228863/,landing page instead of the PDF
+https://openalex.org/W7233664179,type,techreport,https://rosap.ntl.bts.gov/view/dot/89400,resource type Tech Report
+https://openalex.org/W7233664179,author,"Reeves, Heather D. and Rosenow, Andrew A. and Duarte, Jorge",https://rosap.ntl.bts.gov/view/dot/89400,author names as on the landing page
+https://openalex.org/W7233664179,institution,Missouri Department of Transportation,https://rosap.ntl.bts.gov/view/dot/89400,corporate publisher
+https://openalex.org/W7233664179,number,cmr 26-002,https://rosap.ntl.bts.gov/view/dot/89400,report number
+https://openalex.org/W7233664179,howpublished,,https://rosap.ntl.bts.gov/view/dot/89400,repository name replaced by institution
+https://openalex.org/W7233668222,author,"Reeves, Heather D. and Rosenow, Andrew A. and Duarte, Jorge",https://rosap.ntl.bts.gov/view/dot/89401,author names as on the landing page
+https://openalex.org/W7233668222,howpublished,"Research summary (brief), Missouri Department of Transportation; ROSA P",https://rosap.ntl.bts.gov/view/dot/89401,resource type and corporate publisher
+https://openalex.org/W7203658915,type,techreport,https://nora.nerc.ac.uk/id/eprint/542149/,monograph type project report
+https://openalex.org/W7203658915,institution,UKRI,https://nora.nerc.ac.uk/id/eprint/542149/,publisher
+https://openalex.org/W7203658915,number,OR/26/004,https://nora.nerc.ac.uk/id/eprint/542149/,series number
+https://openalex.org/W7203658915,howpublished,,https://nora.nerc.ac.uk/id/eprint/542149/,repository name replaced by institution
+https://openalex.org/W7214135132,howpublished,"Project description, COST Action CA25121; UGD Academic Repository, Goce Del{\v{c}}ev University of {\v{S}}tip",https://eprints.ugd.edu.mk/39083/,repository record type Project
+https://openalex.org/W7214135132,url,https://eprints.ugd.edu.mk/39083/,https://eprints.ugd.edu.mk/39083/,landing page instead of the PDF
+https://openalex.org/W7110555530,author,"Heidorn, P. Bryan and Swetnam, Tyson and LeBauer, David Shaner and Bartelme, Ryan and Munoz-Torres, Monica and Cain, Emily Jean and Riemer, Kristina and Guo, Jessica",https://api.osf.io/v2/nodes/mw5bv/contributors/,all eight bibliographic contributors
+https://openalex.org/W7110555530,howpublished,OSF project,https://api.osf.io/v2/nodes/mw5bv/,"an OSF project node, not a preprint"
+https://openalex.org/W7110555530,year,2019,https://api.osf.io/v2/nodes/mw5bv/,"node created 25 September 2019 (last modified 2022, the year the audit frame carries)"
+https://openalex.org/W7110555530,note,OpenAlex W3096726229 (merged from W7110555530),https://api.openalex.org/works/W7110555530,OpenAlex merged the audited work id
+https://openalex.org/W7235830209,school,University of Waterloo,https://api.openalex.org/works/W7235830209,OpenAlex types it as a dissertation in UWSpace; degree level not confirmed
+https://openalex.org/W7235830209,howpublished,"Thesis, UWSpace, University of Waterloo",https://api.openalex.org/works/W7235830209,dissertation
+https://openalex.org/W7238566632,doi,10.48550/arXiv.2510.16822,https://arxiv.org/abs/2510.16822v1,the KAUST record is the arXiv preprint; the audited title is that of version 1
+https://openalex.org/W7238566632,howpublished,arXiv preprint arXiv:2510.16822v1,https://arxiv.org/abs/2510.16822v1,preprint server
+https://openalex.org/W7238566632,url,https://arxiv.org/abs/2510.16822v1,https://arxiv.org/abs/2510.16822v1,version 1 carries the audited title
+https://openalex.org/W7238566632,author,"Battach, Yahia and Felemban, Abdulwahab and Khan, Faizan and Radwan, Yousef A. and Li, Xiang and Marchese, Fabio and Beery, Sara and Jones, Burton and Benzoni, Francesca and Elhoseiny, Mohamed",https://arxiv.org/abs/2510.16822v1,author list of version 1
+https://openalex.org/W7198017022,type,techreport,https://hdl.handle.net/10568/182688,CGSpace type Working Paper
+https://openalex.org/W7198017022,institution,International Center for Tropical Agriculture (CIAT),https://hdl.handle.net/10568/182688,publisher of the working paper (CGSpace)
+https://openalex.org/W7198017022,address,"Accra, Ghana",https://hdl.handle.net/10568/182688,place of publication (CGSpace)
+https://openalex.org/W7198017022,howpublished,,https://hdl.handle.net/10568/182688,repository name replaced by institution
+https://doi.org/10.52202/075280-3422,author,"Johnson, J. Emmanuel and Febvre, Quentin and Gorbunova, Anastasiia and Metref, Sam and Ballarotta, Maxime and {Le Sommer}, Julien and Fablet, Ronan",https://www.proceedings.com/075280-3422.html,surname is Le Sommer (Crossref splits the particle)
+https://doi.org/10.13016/qtyq-tgve,author,"Wang, Zhihao",https://drum.lib.umd.edu/handle/1903/35954,"personal name, not a corporate one"
+10.25584/2004956,url,https://www.osti.gov/biblio/2004956,https://www.osti.gov/biblio/2004956,OSTI landing page
+https://doi.org/10.34734/fzj-2026-03446,type,misc,https://api.datacite.org/dois/10.34734/fzj-2026-03446,DataCite resource type Conference Abstract
+https://doi.org/10.34734/fzj-2026-03446,howpublished,"Conference abstract, AI for Science Workshop at NeurIPS 2025",https://api.datacite.org/dois/10.34734/fzj-2026-03446,the DataCite container is the workshop
+https://doi.org/10.34734/fzj-2026-03446,journal,,https://api.datacite.org/dois/10.34734/fzj-2026-03446,not a journal
+https://doi.org/10.34734/fzj-2026-03446,volume,,https://api.datacite.org/dois/10.34734/fzj-2026-03446,"DataCite container field holds the event name, not a volume"
+https://doi.org/10.34734/fzj-2026-03446,pages,,https://api.datacite.org/dois/10.34734/fzj-2026-03446,"DataCite container field holds the event dates, not pages"
+https://doi.org/10.5194/egusphere-egu25-13208,author,"Strollo, Angelo and Cotton, Fabrice and Litwin Prestes, Mateus and T{\""u}rker, Elif and Weege, Stefanie and Folch, Arnau and Freda, Carmela and Giuliacci, Kety and Martinez, Enoc and Maslo, Aljaz and Mosbacher, Klaus Tobias and N{\""a}sholm, Sven Peter and Puillat, Ingrid and {Geo-INQUIRE project management board}",https://api.crossref.org/works/10.5194/egusphere-egu25-13208,the Crossref record lists a group author the content-negotiation BibTeX drops
+10.34730/0045c0d4041641f4afc92c3f99cd8a02,author,"Hinz, Carsten and Griessbach, Sabine and Hoffmann, Lars and Krespha, Enxhi and Modali, Kameswar and Peters-von Gehlen, Karsten and Rushchanskii, Konstantin and Saini, Rajveer and Stein, Olaf and Schultz, Martin",https://api.datacite.org/dois/10.34730/0045c0d4041641f4afc92c3f99cd8a02,registry writes 'Peters-von Gehlen. Karsten' with a period for the comma
+https://doi.org/10.34734/fzj-2026-04350,author,"Hinz, Carsten and Danovo, Emanuele and Kratz, Kai and Kremer, Tobias and Kreshpa, Enxhi and Rao Modali, Kameswar and Peters-von Gehlen, Karsten and Saini, Rajveer and Schultz, Martin",https://api.datacite.org/dois/10.34734/fzj-2026-04350,registry splits the surname 'Peters-von Gehlen'; written as in the same authors' other records

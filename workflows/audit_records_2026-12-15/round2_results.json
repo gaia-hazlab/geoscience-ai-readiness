@@ -1,0 +1,256 @@
+[
+ {
+  "entries": [
+   {
+    "record_id": "10.5281/zenodo.21773438",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.21773438; https://zenodo.org/api/records/21773439"
+   },
+   {
+    "record_id": "https://doi.org/10.52202/078376-0045",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.52202/078376-0045"
+   },
+   {
+    "record_id": "https://doi.org/10.3389/fsufs.2026.1847041",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.3389/fsufs.2026.1847041"
+   },
+   {
+    "record_id": "https://doi.org/10.5194/egusphere-egu25-13208",
+    "same_work": true,
+    "problems": [
+     "Author list omits the group author 'Geo-INQUIRE project management board', listed as the 14th author in the Crossref record"
+    ],
+    "corrected_fields": "author = {Strollo, Angelo and Cotton, Fabrice and Litwin Prestes, Mateus and Türker, Elif and Weege, Stefanie and Folch, Arnau and Freda, Carmela and Giuliacci, Kety and Martinez, Enoc and Maslo, Aljaz and Mosbacher, Klaus Tobias and Näsholm, Sven Peter and Puillat, Ingrid and {Geo-INQUIRE project management board}}",
+    "checked_against": "https://api.crossref.org/works/10.5194/egusphere-egu25-13208"
+   },
+   {
+    "record_id": "10.6084/m9.figshare.33942475.v2",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.6084/m9.figshare.33942475.v2; https://api.figshare.com/v2/articles/33942475/versions/2"
+   },
+   {
+    "record_id": "https://doi.org/10.5194/essd-18-1995-2026",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.5194/essd-18-1995-2026"
+   },
+   {
+    "record_id": "https://doi.org/10.63929/22020586.2026.1.086",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.63929/22020586.2026.1.086"
+   },
+   {
+    "record_id": "10.5281/zenodo.21420114",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.21420114; https://zenodo.org/api/records/21420115"
+   },
+   {
+    "record_id": "10.5281/zenodo.20823041",
+    "same_work": true,
+    "problems": [
+     "10.5281/zenodo.20823041 is a Zenodo concept DOI (DataCite HasVersion 10.5281/zenodo.20823042). Its title follows the latest version (v1.14.1 now). The version record 20823042 is titled 'GlycoMSP v1.10' and dated 2026-06-28, so the cited title and version can drift from whatever was audited. Not an error in the current registry data."
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.20823041; https://zenodo.org/api/records/20823042"
+   },
+   {
+    "record_id": "https://doi.org/10.34734/fzj-2026-03446",
+    "same_work": true,
+    "problems": [
+     "Type is wrong: DataCite resourceType is 'Conference Abstract' (resourceTypeGeneral Text), but the BibTeX uses @article with journal = the workshop name",
+     "volume = {NeurIPS 2025} and pages = {30 Nov 2025-5 Dec 2025} copy DataCite container fields that hold the workshop dates, not pages. The citation string therefore shows ', NeurIPS 2025, 30 Nov 2025-5 Dec 2025' as volume and pages"
+    ],
+    "corrected_fields": "@misc (conference abstract); howpublished = {AI for Science Workshop at NeurIPS 2025}; publisher = {Forschungzentrum Jülich}; drop volume and pages",
+    "checked_against": "https://api.datacite.org/dois/10.34734/fzj-2026-03446; https://juser.fz-juelich.de/record/1059564 (fetched, no usable metadata parsed)"
+   }
+  ]
+ },
+ {
+  "entries": [
+   {
+    "record_id": "10.5281/zenodo.20287299",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.20287299; https://zenodo.org/api/records/20287299"
+   },
+   {
+    "record_id": "https://doi.org/10.48550/arxiv.2605.20132",
+    "same_work": true,
+    "problems": [
+     "Author 'Guo, Xaingyu' matches DataCite and arXiv metadata exactly; probably a source-side misspelling of 'Xiangyu', but the registry has no correction, so leave it as is"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.48550/arxiv.2605.20132; https://arxiv.org/abs/2605.20132"
+   },
+   {
+    "record_id": "https://doi.org/10.5281/zenodo.18307919",
+    "same_work": true,
+    "problems": [
+     "DataCite and Zenodo give the resource type as Software, but the citation string has no type label, while the Zenodo dataset entries carry '[Dataset]'. Expected '[Computer software]' for consistency",
+     "Year 2025 matches the registry publication_date 2025-01-19. Zenodo shows the deposit was created 2026-01-20, so the depositor's date may be a typo; it is kept as registered",
+     "The DOI is the concept DOI (latest version 10.5281/zenodo.18307920, v1.24). That is acceptable but not versioned"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.18307919; https://zenodo.org/api/records/18307919"
+   },
+   {
+    "record_id": "https://doi.org/10.1145/3770855.3817534",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.1145/3770855.3817534; https://doi.org/10.1145/3770855.3817534 (redirects to dl.acm.org)"
+   },
+   {
+    "record_id": "https://doi.org/10.48550/arxiv.2609.01777",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.48550/arxiv.2609.01777; https://arxiv.org/abs/2609.01777"
+   },
+   {
+    "record_id": "https://doi.org/10.1038/s41597-026-06839-7",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.1038/s41597-026-06839-7; https://doi.org/10.1038/s41597-026-06839-7 (redirects to nature.com)"
+   },
+   {
+    "record_id": "https://doi.org/10.33619/2414-2948/128/04",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.33619/2414-2948/128/04; https://doi.org/10.33619/2414-2948/128/04 (redirects to bulletennauki.ru PDF)"
+   },
+   {
+    "record_id": "https://doi.org/10.1038/s41597-023-02455-x",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.1038/s41597-023-02455-x; https://doi.org/10.1038/s41597-023-02455-x (redirects to nature.com)"
+   },
+   {
+    "record_id": "https://doi.org/10.52202/079017-3324",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.52202/079017-3324; https://doi.org/10.52202/079017-3324 (redirects to proceedings.com)"
+   },
+   {
+    "record_id": "10.5281/zenodo.21499883",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.21499883; https://zenodo.org/api/records/21499883"
+   }
+  ]
+ },
+ {
+  "entries": [
+   {
+    "record_id": "https://doi.org/10.6084/m9.figshare.33020075",
+    "same_work": true,
+    "problems": [
+     "Citation omits the [Dataset] type tag that the other dataset entries carry; DataCite resourceTypeGeneral = Dataset and figshare defined_type = dataset"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.6084/m9.figshare.33020075; https://api.figshare.com/v2/articles/33020075"
+   },
+   {
+    "record_id": "10.13023/kgs.data.05.01.2025",
+    "same_work": true,
+    "problems": [
+     "Minor: landing page (bepress meta) gives title 'EarthScape AI Dataset v1.1' and author 'Imran, Abdullah-Al-Zubaer' (hyphenated); DataCite gives 'EarthScape AI Dataset' and 'Imran, Abdullah Al Zubaer'. BibTeX follows the registry, so no change is strictly required"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.13023/kgs.data.05.01.2025; https://doi.org/10.13023/kgs.data.05.01.2025 -> https://uknowledge.uky.edu/kgs_data/16/"
+   },
+   {
+    "record_id": "10.5281/zenodo.21284966",
+    "same_work": true,
+    "problems": [
+     "Minor: 10.5281/zenodo.21284966 is the Zenodo concept DOI; it resolves to version record 21285006 (same title, author, 2026). Not an error for citation"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.21284966; https://doi.org/10.5281/zenodo.21284966 -> https://zenodo.org/records/21285006; https://zenodo.org/api/records/21285006"
+   },
+   {
+    "record_id": "10.34730/0045c0d4041641f4afc92c3f99cd8a02",
+    "same_work": true,
+    "problems": [
+     "Author 6 is malformed in the registry ('Peters-von Gehlen. Karsten', period instead of comma, no givenName) and the BibTeX copies it; the citation then renders it wrongly as 'Karsten, P. G.' instead of 'Peters-von Gehlen, K.'",
+     "Type: DataCite says Dataset, but the B2SHARE record holds a single file CHinz_Dataspace_WarmWorld_MeteoCloud_JSC_EGU26.pdf and lists alternate identifier 10.5194/egusphere-egu26-19486 (EGU26 abstract), so the work is a conference presentation, not a dataset; '[Dataset]' tag is misleading",
+     "Publisher 'https://b2share.eudat.eu' is the registry string verbatim (a URL); the hosting repository is B2SHARE at FZ Juelich (b2share.fz-juelich.de)"
+    ],
+    "corrected_fields": "author = {Hinz, Carsten and Griessbach, Sabine and Hoffmann, Lars and Krespha, Enxhi and Modali, Kameswar and Peters-von Gehlen, Karsten and Rushchanskii, Konstantin and Saini, Rajveer and Stein, Olaf and Schultz, Martin}",
+    "checked_against": "https://api.datacite.org/dois/10.34730/0045c0d4041641f4afc92c3f99cd8a02; https://b2share.fz-juelich.de/api/records/0045c0d4041641f4afc92c3f99cd8a02"
+   },
+   {
+    "record_id": "10.5281/zenodo.21270614",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.21270614; https://zenodo.org/api/records/21270614"
+   },
+   {
+    "record_id": "https://doi.org/10.5281/zenodo.21806422",
+    "same_work": true,
+    "problems": [
+     "Minor: work is a project deliverable (DataCite resourceTypeGeneral Text, resourceType 'Project deliverable'; Zenodo type publication/deliverable); citation carries no type tag, and @misc could be @techreport. DOI is the concept DOI, resolving to record 21806423 (same metadata)"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.21806422; https://doi.org/10.5281/zenodo.21806422 -> https://zenodo.org/records/21806423; https://zenodo.org/api/records/21806423"
+   },
+   {
+    "record_id": "10.5281/zenodo.10593151",
+    "same_work": true,
+    "problems": [
+     "Minor: concept DOI; resolves to version record 10593152 (v1, issued 2024-01-30, same title and authors). Registry also lists IsContinuedBy 10.5281/zenodo.10722953"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.10593151; https://doi.org/10.5281/zenodo.10593151 -> https://zenodo.org/records/10593152; https://zenodo.org/api/records/10593152"
+   },
+   {
+    "record_id": "https://doi.org/10.5194/essd-18-9159-2026",
+    "same_work": true,
+    "problems": [
+     "Citation renders Ching-Yao Lai as 'Lai, C.'; hyphenated given name should give 'Lai, C.-Y.'"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.5194/essd-18-9159-2026"
+   },
+   {
+    "record_id": "https://doi.org/10.31223/x58n26",
+    "same_work": true,
+    "problems": [
+     "Citation renders Ching-Yao Lai as 'Lai, C.'; should be 'Lai, C.-Y.'",
+     "Not an error but worth noting: this EarthArXiv preprint and the ESSD article 10.5194/essd-18-9159-2026 are the same work under the same title, so the audit list holds two records for one paper"
+    ],
+    "corrected_fields": "",
+    "checked_against": "https://api.crossref.org/works/10.31223/x58n26 (DataCite returns 404, as expected for a Crossref DOI)"
+   },
+   {
+    "record_id": "10.5281/zenodo.24192202",
+    "same_work": true,
+    "problems": [],
+    "corrected_fields": "",
+    "checked_against": "https://api.datacite.org/dois/10.5281/zenodo.24192202; https://zenodo.org/api/records/24192202"
+   }
+  ]
+ }
+]

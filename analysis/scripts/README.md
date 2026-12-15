@@ -32,7 +32,7 @@ reads it (see the repository README). Run the pixi task where there is one.
 
 | Script | Produced |
 |---|---|
-| `ai_ready_audit_harvest.py`, `ai_ready_audit_frame.py`, `ai_ready_audit_summary.py`, `ai_ready_audit_validation_sheet.py` | The audit of records labeled AI-ready, `docs/ai_ready_audit_2026-12-07/` (coding by `analysis/ai_readiness/readiness_audit.py`) |
+| `ai_ready_audit_harvest.py`, `ai_ready_audit_frame.py`, `ai_ready_audit_summary.py`, `ai_ready_audit_validation_sheet.py`, `ai_ready_audit_records.py` | The audit of records labeled AI-ready, `docs/ai_ready_audit_2026-12-07/` (coding by `analysis/ai_readiness/readiness_audit.py`); `ai_ready_audit_records.py` writes the public list of all 253 records with citations (`records.csv`, `records.bib`) |
 | `build_rubric_page.py` | `docs/rubric/index.html`, the rubric page with reweighting (`pixi run -e report rubric-page`) |
 
 The Commentary figures themselves are built by `paper/jgrmlc_commentary/figures/make_figures.py`.
