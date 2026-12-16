@@ -1,7 +1,8 @@
 # 0.7.0 — 2026-12-16
 
 The public list of every record of the audit of records labeled AI-ready, with citations; the report rebuilt on
-15 December 2026; two new Commentary references.
+15 December 2026; two new Commentary references. Zenodo version DOI 10.5281/zenodo.25295562, added to the citation files, the
+README and the Commentary after the release.
 
 
 - Audit of records labeled AI-ready: every record of the frame is now public with a full citation
