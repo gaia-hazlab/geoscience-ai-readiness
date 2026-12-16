@@ -1,6 +1,6 @@
 # Measuring the AI readiness of the geosciences: technical report, data and toolkit
 
-**Version 0.6.0 · December 11, 2026** · Marine Denolle, University of Washington.
+**Version 0.7.0 · December 16, 2026** · Marine Denolle, University of Washington.
 
 This repository holds the code, frozen data and agent records behind a Commentary on AI readiness in the
 geosciences and its companion technical report. Every number in both traces to a file here.
@@ -162,17 +162,18 @@ folders. The API steps run only with `--execute` in the `semantic` environment a
 
 ## Citation
 
-`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.6.0. Each GitHub release is archived
+`CITATION.cff`, `citation.bib` and `.zenodo.json` describe version 0.7.0. Each GitHub release is archived
 on Zenodo in the gaia-hazlab community.
 
 | | DOI |
 |---|---|
+| Version 0.7.0 | minted when the GitHub release is published |
 | Version 0.6.0 | https://doi.org/10.5281/zenodo.25106843 |
 | Version 0.5.0 | https://doi.org/10.5281/zenodo.24990507 |
 | All versions (concept DOI, resolves to the latest) | https://doi.org/10.5281/zenodo.24990506 |
 
 > Denolle, M. (2026). *Measuring the AI readiness of the geosciences: technical report, data and
-> toolkit* (Version 0.6.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25106843
+> toolkit* (Version 0.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24990506
 
 Cite OpenAlex separately for the literature counts.
 

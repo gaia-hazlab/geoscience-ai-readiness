@@ -1,4 +1,8 @@
-# Unreleased
+# 0.7.0 — 2026-12-16
+
+The public list of every record of the audit of records labeled AI-ready, with citations; the report rebuilt on
+15 December 2026; two new Commentary references.
+
 
 - Audit of records labeled AI-ready: every record of the frame is now public with a full citation
   (`docs/ai_ready_audit_2026-12-07/records.csv`, `records.bib`; `analysis/scripts/ai_ready_audit_records.py`):
