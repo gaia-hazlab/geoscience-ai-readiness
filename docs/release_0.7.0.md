@@ -1,7 +1,7 @@
 # Version 0.7.0 release
 
-Prepared 16 December 2026. To be archived on Zenodo when the GitHub release `v0.7.0` is published; until then the
-citation files point to the concept DOI https://doi.org/10.5281/zenodo.24990506 (all versions).
+Prepared 16 December 2026. Released 16 December 2026 (tag `v0.7.0`); archived on Zenodo as https://doi.org/10.5281/zenodo.25295562
+(concept DOI, all versions: https://doi.org/10.5281/zenodo.24990506).
 
 ## What is new
 

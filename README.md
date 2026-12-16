@@ -167,13 +167,13 @@ on Zenodo in the gaia-hazlab community.
 
 | | DOI |
 |---|---|
-| Version 0.7.0 | minted when the GitHub release is published |
+| Version 0.7.0 | https://doi.org/10.5281/zenodo.25295562 |
 | Version 0.6.0 | https://doi.org/10.5281/zenodo.25106843 |
 | Version 0.5.0 | https://doi.org/10.5281/zenodo.24990507 |
 | All versions (concept DOI, resolves to the latest) | https://doi.org/10.5281/zenodo.24990506 |
 
 > Denolle, M. (2026). *Measuring the AI readiness of the geosciences: technical report, data and
-> toolkit* (Version 0.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24990506
+> toolkit* (Version 0.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25295562
 
 Cite OpenAlex separately for the literature counts.
 
