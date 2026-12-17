@@ -140,10 +140,11 @@ def find_sync_point(clone, branch, remote, limit=3000):
     """Newest Overleaf commit whose files equal this folder at some commit reachable from HEAD."""
     fps = folder_fingerprints()
     recorded = state_dir(remote) / "last_synced"
-    candidates = []
+    # Newest Overleaf commit first: when this folder already holds a later Overleaf state (for example after taking
+    # Overleaf's folder as is to resolve a conflict), that later commit is the sync point, not the one recorded last.
+    candidates = git("rev-list", f"--max-count={limit}", f"origin/{branch}", cwd=clone).split()
     if recorded.exists():
         candidates.append(recorded.read_text().split()[0])
-    candidates += git("rev-list", f"--max-count={limit}", f"origin/{branch}", cwd=clone).split()
     for c in candidates:
         r = run_git("ls-tree", "-r", "-z", c, cwd=clone, check=False)
         if r.returncode == 0 and fingerprint(r.stdout) in fps:
