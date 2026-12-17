@@ -1,3 +1,14 @@
+# Unreleased
+
+- Rubric: element A1.5 (permission for model training) folded into A1.4, now "Access terms or license, including any
+  limit on model training or redistribution" (decision of M. Denolle, 17 December 2026: for open data the license
+  answers it; the two had the same code for 29 of 30 datasets). 71 elements. `workflows/rubric_elements_2026-12-11/merge_a1_5.py`
+  removes A1.5 and rescores from the existing codes; the 30 removed codes are kept in
+  `rubric_elements/review/element_codes_A1.5_merged_2026-12-17.csv`. AI readiness moves by at most 1.2 points
+  (STEAD 68.9 to 68.3; observational range now 52 to 68%). Figures, rubric page, report and Commentary numbers updated.
+- README and report open with the rubric: the 11 criteria, the coding rule, the scores, and a comparison with Croissant,
+  its Responsible AI extension and GeoCroissant 1.0 (`analysis/instrument/rubric_geocroissant_map.csv`).
+
 # 0.7.0 — 2026-12-16
 
 The public list of every record of the audit of records labeled AI-ready, with citations; the report rebuilt on

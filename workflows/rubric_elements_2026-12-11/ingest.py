@@ -15,7 +15,8 @@ Writes, under paper/jgrmlc_commentary/figures/data/rubric_elements/:
                       (19 curated simulation sets plus WeatherBench 2)
   review/raw.json     the full workflow result (every agent's structured output), local paths replaced
 Scoring (approved by M. Denolle, 11 December 2026): element codes 1 / 0 / N/A / U; item percent = elements coded 1 /
-elements coded 1 or 0 (N/A and U left out; U counted and reported); items weigh equally within A and within B.
+elements coded 1 or 0 (N/A and U left out; U counted and reported); items weigh equally within A and within B; A, B and
+the means average the unrounded item shares (function score(), shared with merge_a1_5.py; changed 17 December 2026).
 Applying order: resolved majority -> skeptic -> quote check (absent -> 0, unreachable -> U, corrected -> new quote)
 -> calibration judges (one per rubric item) -> quote check of the codes calibration raised to 1.
 """
@@ -46,6 +47,48 @@ def write(path, rows, fields):
         w.writeheader()
         w.writerows(rows)
 
+
+
+def score(codes, elements):
+    """Write item_scores.csv, dataset_scores.csv and criterion_means.csv from the element codes.
+
+    Item percent = elements coded 1 / elements coded 1 or 0 (N/A and U left out), written rounded to 0.1. A, B and the
+    criterion means average the unrounded shares (check_figures.py recomputes them that way); AI readiness = (A + B) / 2.
+    Also used by merge_a1_5.py, so there is one scoring rule."""
+    items, by = [], defaultdict(list)
+    for r in codes:
+        by[(r["id"], r["criterion"])].append(r["code"])
+    meta = {r["id"]: r for r in codes}
+    exact = {}
+    for (i, c), cs in sorted(by.items()):
+        n1, n0 = cs.count("1"), cs.count("0")
+        if n1 + n0:
+            exact[(i, c)] = 100 * n1 / (n1 + n0)
+        items.append({"id": i, "dataset": meta[i]["dataset"], "figure": meta[i]["figure"], "curated": meta[i]["curated"],
+                      "criterion": c, "coded_1": n1, "applicable": n1 + n0, "U": cs.count("U"), "N/A": cs.count("N/A"),
+                      "percent": round(exact[(i, c)], 1) if n1 + n0 else ""})
+    write(OUT / "item_scores.csv", items, list(items[0]))
+    ds = []
+    for i in dict.fromkeys(r["id"] for r in codes):
+        pa = [v for (j, c), v in exact.items() if j == i and c[0] == "A"]
+        pb = [v for (j, c), v in exact.items() if j == i and c[0] == "B"]
+        a = sum(pa) / len(pa) if pa else None
+        b = sum(pb) / len(pb) if pb else None
+        ds.append({"id": i, "dataset": meta[i]["dataset"], "figure": meta[i]["figure"], "curated": meta[i]["curated"],
+                   "A_percent": round(a, 1) if a is not None else "", "A_items": len(pa),
+                   "B_percent": round(b, 1) if b is not None else "", "B_items": len(pb),
+                   "ai_readiness_percent": round((a + b) / 2, 1) if a is not None and b is not None else ""})
+    write(OUT / "dataset_scores.csv", ds, list(ds[0]))
+    cm = []
+    for c in dict.fromkeys(e["criterion"] for e in elements):
+        row = {"criterion": c}
+        for name, sel in (("figure1", lambda i: meta[i]["figure"] == "1"),
+                          ("curated_benchmarks", lambda i: meta[i]["curated"] == "yes" or i in ALSO_CURATED)):
+            v = [x for (i, cc), x in exact.items() if cc == c and sel(i)]
+            row[f"{name}_mean_percent"] = round(sum(v) / len(v), 1) if v else ""
+            row[f"{name}_datasets"] = len(v)
+        cm.append(row)
+    write(OUT / "criterion_means.csv", cm, list(cm[0]))
 
 def main(path, calq_path=None):
     res = json.loads(scrub(open(path).read()))
@@ -119,38 +162,7 @@ def main(path, calq_path=None):
               "skeptic_changed_from", "quote_check", "code_before_calibration", "calibration_changed_from", "calibration_reason", "calibration_quote_check"]
     write(OUT / "element_codes.csv", codes, fields)
     write(OUT / "sources.csv", sources, ["id", "source_id", "kind", "citation", "url", "version", "reached", "note", "cited", "accessed"])
-    # scores
-    items, by = [], defaultdict(list)
-    for r in codes:
-        by[(r["id"], r["criterion"])].append(r["code"])
-    meta = {r["id"]: r for r in codes}
-    for (i, c), cs in sorted(by.items()):
-        n1, n0 = cs.count("1"), cs.count("0")
-        items.append({"id": i, "dataset": meta[i]["dataset"], "figure": meta[i]["figure"], "curated": meta[i]["curated"],
-                      "criterion": c, "coded_1": n1, "applicable": n1 + n0, "U": cs.count("U"), "N/A": cs.count("N/A"),
-                      "percent": round(100 * n1 / (n1 + n0), 1) if n1 + n0 else ""})
-    write(OUT / "item_scores.csv", items, list(items[0]))
-    ds = []
-    for i in dict.fromkeys(r["id"] for r in codes):
-        pa = [x["percent"] for x in items if x["id"] == i and x["criterion"][0] == "A" and x["percent"] != ""]
-        pb = [x["percent"] for x in items if x["id"] == i and x["criterion"][0] == "B" and x["percent"] != ""]
-        a = sum(pa) / len(pa) if pa else None
-        b = sum(pb) / len(pb) if pb else None
-        ds.append({"id": i, "dataset": meta[i]["dataset"], "figure": meta[i]["figure"], "curated": meta[i]["curated"],
-                   "A_percent": round(a, 1) if a is not None else "", "A_items": len(pa),
-                   "B_percent": round(b, 1) if b is not None else "", "B_items": len(pb),
-                   "ai_readiness_percent": round((a + b) / 2, 1) if a is not None and b is not None else ""})
-    write(OUT / "dataset_scores.csv", ds, list(ds[0]))
-    cm = []
-    for c in dict.fromkeys(e["criterion"] for e in elements):
-        row = {"criterion": c}
-        for name, sel in (("figure1", lambda x: x["figure"] == "1"),
-                          ("curated_benchmarks", lambda x: x["curated"] == "yes" or x["id"] in ALSO_CURATED)):
-            v = [x["percent"] for x in items if x["criterion"] == c and sel(x) and x["percent"] != ""]
-            row[f"{name}_mean_percent"] = round(sum(v) / len(v), 1) if v else ""
-            row[f"{name}_datasets"] = len(v)
-        cm.append(row)
-    write(OUT / "criterion_means.csv", cm, list(cm[0]))
+    score(codes, elements)
     json.dump(res, open(OUT / "review/raw.json", "w"), indent=1)
     if calq_path:
         json.dump(cq, open(OUT / "review/calibration_quotes.json", "w"), indent=1)

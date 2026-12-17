@@ -2,8 +2,7 @@ element_id,criterion,element,applies_when
 A1.1,A1,"Source named (network, mission, model or archive)",always; N/A with a reason if the stated use excludes it
 A1.2,A1,Version or retrieval date,always; N/A with a reason if the stated use excludes it
 A1.3,A1,Citable identifier for the dataset (DOI or reference),always; N/A with a reason if the stated use excludes it
-A1.4,A1,Access terms or license,always; N/A with a reason if the stated use excludes it
-A1.5,A1,"Permission for model training (stated, or covered by the license)",always; N/A with a reason if the stated use excludes it
+A1.4,A1,"Access terms or license, including any limit on model training or redistribution",always; N/A with a reason if the stated use excludes it
 A1.6,A1,"Redistribution rights, including those of upstream sources",always; N/A with a reason if the stated use excludes it
 A1.7,A1,"Derived records traced to processing code, version and parameters",always; N/A with a reason if the stated use excludes it
 A2.1,A2,Units of every variable,always; N/A with a reason if the stated use excludes it

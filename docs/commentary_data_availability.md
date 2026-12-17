@@ -269,12 +269,12 @@ elements coded 1 or 0 (`item_scores.csv`); A, B and AI readiness are in `dataset
 | 64 | B7.3 coded 1 | 2 of 9 (Sen1Floods11, Cook Inlet DAS) | `element_codes.csv`, `element_id` B7.3 |
 | 64 | B7 at 0% | STEAD, Caravan | `item_scores.csv`, B7 |
 | 64 | B4 not applicable | 6 of 9 (STEAD, WeatherBench 2, Caravan, OceanBench, AQ-Bench, Cook Inlet DAS) | `item_scores.csv`, B4, `percent` blank |
-| 66, Figure 1 caption | Elements | 72 | `analysis/instrument/rubric_elements.csv` |
-| 66 | STEAD worked example: A = (71 + 75 + 50 + 100)/4 = 74%, B = (86 + 71 + 75 + 100 + 50 + 0)/6 = 64%, AI readiness 69% | as stated | `item_scores.csv` id T1 (A1 71.4, A2 75.0, A3 50.0, A4 100.0, B1 85.7, B2 71.4, B3 75.0, B4 blank, B5 100.0, B6 50.0, B7 0.0); `dataset_scores.csv` T1 |
-| 80 | Curated benchmarks named, AI readiness | OpenFWI 49.8, PDEBench 56.6, The Well 62.6, HEMEW-3D 71.4, ClimSim 74.4 (written 50% to 74%) | `dataset_scores.csv` S21, S19, S18, S10, S20 |
-| 80, Figure 2 caption | Observational datasets, AI readiness | OceanBench 52.8, QuakeFlow DAS 58.6, Caravan 62.9, Sen1Floods11 63.2, GeoPlant 63.4, WeatherBench 2 65.8, Cook Inlet DAS 66.7, AQ-Bench 67.3, STEAD 68.9 | `dataset_scores.csv` T1 to T9 |
-| 80, Figure 2 caption | SDL rupture scenarios and CyberShake: B over 5 criteria (B4, B5 N/A); AI readiness | B 34.8, 80.8; AI readiness 45.1, 79.3 | `dataset_scores.csv` S08, S09; `item_scores.csv` |
-| Figure 2 caption | Simulation archives point; range of curated benchmarks | 61.0, mean of 20 (19 curated simulation sets plus WeatherBench 2); 46.4 (WaveBench) to 75.2 (FlowersBench) | `dataset_scores.csv`, `curated` = yes, plus T2 |
+| 104, Figure 1 caption | Elements | 71 (72 until A1.5 was folded into A1.4 on 17 December 2026) | `analysis/instrument/rubric_elements.csv` |
+| 73 | STEAD worked example: A = (67 + 75 + 50 + 100)/4 = 73%, B = (86 + 71 + 75 + 100 + 50 + 0)/6 = 64%, AI readiness 68% (71 elements, 17 December 2026) | as stated | `item_scores.csv` id T1 (A1 66.7, A2 75.0, A3 50.0, A4 100.0, B1 85.7, B2 71.4, B3 75.0, B4 blank, B5 100.0, B6 50.0, B7 0.0); `dataset_scores.csv` T1 |
+| 80 | Curated benchmarks named, AI readiness | OpenFWI 49.2, PDEBench 56.6, The Well 62.0, HEMEW-3D 71.4, ClimSim 74.1 (written 49% to 74%; 71 elements) | `dataset_scores.csv` S21, S19, S18, S10, S20 |
+| 80, Figure 2 caption | Observational datasets, AI readiness | OceanBench 52.2, QuakeFlow DAS 57.7, Sen1Floods11 62.3, Caravan 62.9, GeoPlant 62.9, WeatherBench 2 65.3, Cook Inlet DAS 66.4, AQ-Bench 66.8, STEAD 68.3 (71 elements) | `dataset_scores.csv` T1 to T9 |
+| 80, Figure 2 caption | SDL rupture scenarios and CyberShake: B over 5 criteria (B4, B5 N/A); AI readiness | B 34.8, 80.8; AI readiness 44.5, 80.5 (written 45%, 81%; 71 elements) | `dataset_scores.csv` S08, S09; `item_scores.csv` |
+| Figure 2 caption | Simulation archives point; range of curated benchmarks | 60.7, mean of 20 (19 curated simulation sets plus WeatherBench 2); 45.8 (WaveBench) to 74.9 (FlowersBench) (71 elements) | `dataset_scores.csv`, `curated` = yes, plus T2 |
 | Figure 1 caption | Agents, date | 221, then 15 for the second quote check, 11 December 2026 | `rubric_elements/review/logs_wf_dbc72a83-be6/agents.csv`, `logs_wf_eb14ee8c-201/agents.csv` |
 | Figure 1 caption | Three-coder unanimity, Figure 1 datasets | 574 of 648 elements | `element_codes.csv`, ids T1 to T9, `code_auditor` = `code_reproducer` = `code_literalist` |
 | AI-use statement | Agents in the element coding | 236 (221 + 15) | same |

@@ -1,0 +1,23 @@
+criterion,elements,croissant_fields,specification,coverage,gap
+A1,"A1.1, A1.2, A1.3",name; version; citeAs; sameAs,Croissant core (schema.org),yes,
+A1,A1.4,license,Croissant core (schema.org),yes,A license field exists; limits on model training are stated only in its text
+A1,A1.6,,,no,No field for redistribution rights of upstream sources
+A1,A1.7,rai:dataPreprocessingProtocol,Croissant RAI,partial,"Free text; no field linking records to code, version and parameters"
+A2,"A2.1, A2.3, A2.5",field (dataType); geocr:coordinateReferenceSystem; geocr:spatialResolution,Croissant core; GeoCroissant,yes,
+A2,A2.2,geocr:temporalResolution; geocr:timeSeriesIndex,GeoCroissant,partial,Cadence and ordering; no time standard or timestamp convention
+A2,A2.4,geocr:instrument; geocr:observatory; geocr:bandConfiguration; geocr:spectralBandMetadata,GeoCroissant,partial,Instrument and bands named; no instrument response or changes over the record
+A2,"A2.6, A2.7, A2.8",rai:dataPreprocessingProtocol; rai:dataCollection,Croissant RAI,partial,Free text; no uncertainty field
+A3,A3.2,rai:dataCollectionMissingData,Croissant RAI,yes,Free text
+A3,"A3.1, A3.3, A3.4, A3.5, A3.6",rai:dataImputationProtocol; rai:dataPreprocessingProtocol,Croissant RAI,partial,"No field for quality flags, fill values or detection limits"
+A4,A4.1 to A4.6,"recordSet; field; distribution (FileObject, FileSet); key; source",Croissant core,yes,Machine-readable structure and loading are Croissant's purpose
+B1,"B1.3, B1.4",spatialCoverage; temporalCoverage; rai:dataCollectionTimeframe,schema.org; Croissant RAI,yes,
+B1,"B1.1, B1.2, B1.5, B1.6, B1.7, B1.8",geocr:spatialBias; rai:dataLimitations,GeoCroissant; Croissant RAI,partial,"No field for independent events, sites or dependence between samples"
+B2,B2.6,geocr:samplingStrategy,GeoCroissant,yes,Free text
+B2,"B2.1 to B2.5, B2.7, B2.8",rai:dataBiases; geocr:spatialBias,Croissant RAI; GeoCroissant,partial,"No field for input or target distributions, imbalance or known shifts"
+B3,B3.1 to B3.4,,,no,No field for noise or what counts as signal for the use
+B4,B4.1 to B4.3,,,no,No field for augmentation
+B5,B5.1 to B5.4,rai:dataAnnotationProtocol; rai:dataAnnotationAnalysis; rai:machineAnnotationTools; rai:annotationsPerItem,Croissant RAI,partial,Label provenance and disagreement as text; no label-uncertainty field
+B5,B5.5 to B5.10,,,no,"No fields for negatives, self-supervised pairing or pseudo-label teachers"
+B6,"B6.1, B6.2",field (shape); geocr:spatialResolution; geocr:temporalResolution,Croissant core; GeoCroissant,yes,
+B6,B6.3 to B6.6,,,no,"No field for independent samples, reduction or compute at scale"
+B7,B7.1 to B7.6,,,no,"No split or partition field; Training, Validation and Testing appear only as example values of rai:dataUseCases"

@@ -84,7 +84,11 @@ def rubric_section(figure, table, html_table, first_figure):
          f"<p>A first coding on the rubric's own scale (0 missing, 1 incomplete, 2 verifiable; 10 December 2026) gave a 1 to nearly every "
          "criterion of every dataset, so it could not separate datasets. Each criterion was therefore split into the elements its wording names: "
          f"{len(n['elements'])} in all ({', '.join(f'{c} {k}' for c, k in sorted(n['per_criterion'].items()))}), listed in "
-         "<code>analysis/instrument/rubric_elements.csv</code> and approved by Marine Denolle on 11 December 2026. Each element is coded on its own.</p>",
+         "<code>analysis/instrument/rubric_elements.csv</code> and approved by Marine Denolle on 11 December 2026. Each element is coded on its own. "
+         "The coding used 72 elements; on 17 December 2026 element A1.5 (permission for model training) was folded into A1.4 (license), "
+         "because for open data the license answers it and the two had the same code for 29 of the 30 datasets "
+         "(<code>workflows/rubric_elements_2026-12-11/merge_a1_5.py</code>; the removed codes are kept in "
+         "<code>rubric_elements/review/element_codes_A1.5_merged_2026-12-17.csv</code>).</p>",
          table(["Code", "Meaning", "Recorded with it"], [
              ["1", "Stated specifically enough that another team could check it: a value, a count, a file, a rule, a named standard, or a method with its parameters", "verbatim quote, source id, location"],
              ["0", "Not found, or mentioned only in general terms (flagged mentioned_only)", "where the coder looked"],
@@ -93,7 +97,7 @@ def rubric_section(figure, table, html_table, first_figure):
          "<p>Some elements are N/A by rule, the same for every dataset: B1.5 for observations; B2.2 when the stated use has no targets; the three "
          "augmentation elements (B4) when no augmentation is applied or named; the labels elements (B5) by learning regime (supervised B5.1 to B5.5, "
          "self-supervised B5.6 to B5.8, pseudo-labels all ten); B6.4 and B6.5 when no dimensionality reduction is applied or named.</p>",
-         "<details><summary>The 72 elements</summary>",
+         f"<details><summary>The {len(n['elements'])} elements</summary>",
          table(["Element", "Criterion", "What must be stated", "Applies"],
                [[r["element_id"], f"{r['criterion']} {NAMES[r['criterion']]}", r["element"], r["applies_when"]] for r in n["elements"]]),
          "</details>",
@@ -111,14 +115,14 @@ def rubric_section(figure, table, html_table, first_figure):
          "<h3>7.3 Who coded, and what each step changed</h3>",
          f"<p>Two Claude Code workflows on 11 December 2026, every agent Claude Opus 5.5 (prompts and scripts in "
          f"<code>workflows/rubric_elements_2026-12-11/</code>). The main run, <code>{RUNS[0][0]}</code>, used {count[RUNS[0][0]]} agents. Per dataset: "
-         "one agent registers every public source with its version and date; three agents code all 72 elements independently, each with a lens "
+         "one agent registers every public source with its version and date; three agents code all 72 elements (as the rubric stood then) independently, each with a lens "
          "(an auditor who finds the statement, a reproducer from another team who tries to check it, a literalist who holds to the element's wording); a "
          "resolver takes the majority; a skeptic retests every element that is not a unanimous 1; a quote checker reopens the source of every 1. "
          "Then eleven calibration judges, one per criterion, align codes across datasets so that equal documentary facts get equal codes. "
          f"Calibration compared datasets without rereading sources, so a second run, <code>{RUNS[1][0]}</code> ({count[RUNS[1][0]]} agents), reopened the "
          "source of every element calibration raised to 1: a verified quote kept the 1, otherwise the element returned to its earlier code.</p>",
          table(["Step", "Elements"], [
-             ["Coded (30 datasets x 72 elements)", len(n["codes"])],
+             [f"Coded (30 datasets x {len(n['elements'])} elements, after the A1.5 merge)", len(n["codes"])],
              ["Three coders unanimous", n["unanimous"]],
              ["Three coders unanimous, Figure 1 datasets", f"{n['unanimous_fig1']} of {n['fig1_elements']}"],
              ["Changed by the skeptic", n["skeptic"]],
@@ -143,7 +147,7 @@ def rubric_section(figure, table, html_table, first_figure):
                      "selection": "The nine curated observational training datasets of the Commentary (T1 to T9), each for the use its authors state.",
                      "calculation": "Share = elements coded 1 / elements coded 1 or 0, per dataset and criterion (step 1 above); the disk is filled to the share.",
                      "code": "paper/jgrmlc_commentary/figures/make_figures.py (figure1), rubric_elements/ingest.py for the shares.",
-                     "checked": "check_figures.py: every dataset has all 72 elements, every 1 has a quote and a registered source, shares recompute from the codes.",
+                     "checked": "check_figures.py: every dataset has every element, every 1 has a quote and a registered source, shares recompute from the codes.",
                      "limits": "AI coders read the documents; no person has checked the codes element by element. Documents change: codes describe them as read on 11 December 2026."}))
     p.append(figure(FIGS / "figure2_journal.png", f2,
                     f"Archive volume against AI readiness. Ochre: the nine observational datasets placed at the volume of their field's archive; violet: "
@@ -203,3 +207,50 @@ def summary_item():
             f"benchmarks {min(v(cur)):.0f}% to {max(v(cur)):.0f}% (mean {sum(v(cur)) / len(cur):.0f}%). For the nine, the least documented criteria are "
             + ", ".join(f"{m['criterion']} {NAMES[m['criterion']].lower()} ({float(m['figure1_mean_percent']):.0f}%, {m['figure1_datasets']} datasets)" for m in low)
             + f", and {len(b7)} of the nine state no partition at all (section 7).</li>")
+
+
+GEO_MAP = ROOT / "analysis/instrument/rubric_geocroissant_map.csv"
+STATES = {"A1": "source, version, identifier, license (including any limit on training), redistribution, processing trace",
+          "A2": "units, time base, coordinates, instrument response, resolution, uncertainty, transformations, origin",
+          "A3": "quality flags, gaps, fill values, detection limits, exclusions, effect of cleaning",
+          "A4": "data dictionary, axes, units in files, keys, manifest, loader",
+          "B1": "independent events, sites, regions, time span, dependence, coverage",
+          "B2": "input and target distributions, rare conditions, imbalance, sampling policy, shifts",
+          "B3": "measurement and processing uncertainty, what counts as signal and noise for the use",
+          "B4": "each transformation, its justification, a test that targets survive",
+          "B5": "target definition, label provenance, consistency, uncertainty, negatives; self-supervised and pseudo-label items",
+          "B6": "sample shape, resolution, independent samples, reduction, compute at scale",
+          "B7": "the split, its grouping unit, leakage protection, test type, within-domain versus transfer results"}
+
+
+def glance(table):
+    """Unnumbered opening section: the 11 criteria, the coding rule, the scores, and the Croissant / GeoCroissant mapping."""
+    elements = rows(ELEMENTS)
+    count = {c: sum(e["criterion"] == c for e in elements) for c in NAMES}
+    geo = rows(GEO_MAP)
+    cover = {}
+    for r in geo:
+        cover.setdefault(r["criterion"], []).append(r["coverage"])
+    word = lambda cs: "yes" if set(cs) == {"yes"} else ("no" if set(cs) == {"no"} else "partly")
+    p = ["<h2>The rubric at a glance</h2>",
+         "<p>Two questions for any dataset: is it ready for analysis (A1 to A4, for any use), and is it ready for training a model "
+         f"for the use its authors state (B1 to B7)? Each criterion splits into elements, {len(elements)} in all. The last column says whether "
+         "the Croissant metadata format, its Responsible AI extension and GeoCroissant 1.0 have fields for the criterion "
+         "(specifications read 17 December 2026).</p>",
+         table(["", "Criterion", "The documentation states", "Elements", "Croissant / GeoCroissant field"],
+               [[c, NAMES[c], STATES[c], count[c], word(cover.get(c, ["no"]))] for c in NAMES]),
+         "<p>Each element is coded 1 (stated specifically enough that another team could check it, with a verbatim quote and its "
+         "source), 0 (absent or only mentioned), N/A (does not apply to the stated use) or U (source unreachable). A criterion's score "
+         "is the share of its applicable elements coded 1; A and B are the means of their criteria; AI readiness = (A + B) / 2, with "
+         'equal weights that the <a href="../rubric/index.html">rubric page</a> lets you change. Section 7 gives the method and the scores.</p>',
+         f"<details><summary>All {len(elements)} elements</summary>",
+         table(["Element", "Criterion", "What must be stated", "Applies"],
+               [[e["element_id"], e["criterion"], e["element"], e["applies_when"]] for e in elements]),
+         "</details>",
+         "<details open><summary>The rubric against Croissant and GeoCroissant, element by element</summary>",
+         table(["Criterion", "Elements", "Croissant / GeoCroissant fields", "Specification", "Coverage", "Gap"],
+               [[r["criterion"], r["elements"], r["croissant_fields"], r["specification"], r["coverage"], r["gap"]] for r in geo]),
+         "<p>Metadata standards cover analysis readiness well. Noise (B3), augmentation (B4) and the domain partition (B7) have no "
+         "field: Training, Validation and Testing appear only as example values of <code>rai:dataUseCases</code>. Mapping: "
+         "<code>analysis/instrument/rubric_geocroissant_map.csv</code>.</p></details>"]
+    return p
