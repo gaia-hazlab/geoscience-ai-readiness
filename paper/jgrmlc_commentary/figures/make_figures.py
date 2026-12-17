@@ -398,7 +398,7 @@ def teaser(draft):
         ICONS[icon](ax, x, 1.08, 0.7, OCHRE)
         ax.text(x, 0.52, label, ha="center", va="center", fontsize=11, color=MUTED)
     ax.plot([2.2, 13.8], [1.66, 1.66], color=GRID, lw=1.0)
-    ax.text(8.0, 1.76, "one rubric, 11 criteria and 71 elements, for every discipline", ha="center", va="bottom", fontsize=12, color=MUTED)
+    ax.text(8.0, 1.76, "one rubric, 11 criteria and 72 elements, for every discipline", ha="center", va="bottom", fontsize=12, color=MUTED)
     fig.text(0.01, 0.01, "GAIA HazLab, University of Washington · CC BY 4.0 · Denolle et al., JGR: Machine Learning and Computation (in preparation)", ha="left",
              va="bottom", fontsize=8, color=MUTED)
     save(fig, "teaser", draft)
