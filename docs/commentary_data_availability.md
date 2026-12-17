@@ -269,7 +269,7 @@ elements coded 1 or 0 (`item_scores.csv`); A, B and AI readiness are in `dataset
 | 64 | B7.3 coded 1 | 2 of 9 (Sen1Floods11, Cook Inlet DAS) | `element_codes.csv`, `element_id` B7.3 |
 | 64 | B7 at 0% | STEAD, Caravan | `item_scores.csv`, B7 |
 | 64 | B4 not applicable | 6 of 9 (STEAD, WeatherBench 2, Caravan, OceanBench, AQ-Bench, Cook Inlet DAS) | `item_scores.csv`, B4, `percent` blank |
-| 66, Figure 1 caption | Elements | 72 | `analysis/instrument/rubric_elements.csv` |
+| 104, Figure 1 caption | Elements | 71 (72 until A1.5 was folded into A1.4 on 17 December 2026) | `analysis/instrument/rubric_elements.csv` |
 | 73 | STEAD worked example: A = (67 + 75 + 50 + 100)/4 = 73%, B = (86 + 71 + 75 + 100 + 50 + 0)/6 = 64%, AI readiness 68% (71 elements, 17 December 2026) | as stated | `item_scores.csv` id T1 (A1 66.7, A2 75.0, A3 50.0, A4 100.0, B1 85.7, B2 71.4, B3 75.0, B4 blank, B5 100.0, B6 50.0, B7 0.0); `dataset_scores.csv` T1 |
 | 80 | Curated benchmarks named, AI readiness | OpenFWI 49.2, PDEBench 56.6, The Well 62.0, HEMEW-3D 71.4, ClimSim 74.1 (written 49% to 74%; 71 elements) | `dataset_scores.csv` S21, S19, S18, S10, S20 |
 | 80, Figure 2 caption | Observational datasets, AI readiness | OceanBench 52.2, QuakeFlow DAS 57.7, Sen1Floods11 62.3, Caravan 62.9, GeoPlant 62.9, WeatherBench 2 65.3, Cook Inlet DAS 66.4, AQ-Bench 66.8, STEAD 68.3 (71 elements) | `dataset_scores.csv` T1 to T9 |

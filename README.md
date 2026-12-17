@@ -42,7 +42,7 @@ These metadata standards cover analysis readiness well; noise, augmentation and 
   provide, from readiness for a declared learning task, and proposes a shared rubric. Its two figures are
   built here. The manuscript is mirrored from Overleaf and left out of the release archive.
   [docs/commentary_data_availability.md](docs/commentary_data_availability.md) maps each number to a file and field.
-- **The technical report**, dated 15 December 2026, at <https://gaia-hazlab.github.io/geoscience-ai-readiness/>
+- **The technical report**, dated 17 December 2026, at <https://gaia-hazlab.github.io/geoscience-ai-readiness/>
   (source: [docs/report/ai_readiness_solid_earth.html](docs/report/ai_readiness_solid_earth.html)). It
   measures how often geoscience papers mention machine learning (ML), how much of each raw archive is
   packaged as curated ML benchmarks or whole-record cloud copies, how simulation output is published, how
