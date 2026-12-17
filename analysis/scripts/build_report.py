@@ -29,7 +29,7 @@ DASFIG = ROOT / "build/das_semantic"
 CXDOCS = ROOT / "docs/complexity_2026-10-30"
 CXFIG = ROOT / "build/complexity"
 CHECKS = ROOT / "docs/das_screen_checks_2026-11-06/checks.json"
-REPORT_DATE = "15 December 2026"
+REPORT_DATE = "17 December 2026"
 CORE_JOURNALS = ("Seismological Research Letters", "Geophysical Journal International",
                  "Journal of Geophysical Research Solid Earth", "Geophysical Research Letters")
 METHOD_FIELDS = (("question", "Question"), ("inputs", "Inputs"), ("selection", "Selection"), ("calculation", "Calculation"),
@@ -450,7 +450,7 @@ def build(n):
 
     p.append(brand_header())
     p.append("<h1>Measuring the AI readiness of the geosciences: a solid-earth perspective</h1>")
-    p.append(f'<p class="meta">Technical report of the GAIA HazLab, University of Washington, rebuilt {REPORT_DATE}; it replaces the version of 11 December 2026 (changes in section 11). Analysis package '
+    p.append(f'<p class="meta">Technical report of the GAIA HazLab, University of Washington, rebuilt {REPORT_DATE}; it replaces the version of 15 December 2026 (changes in section 11). Analysis package '
              '<code>geoscience-ai-readiness</code>; source, data and notebooks at '
              '<a href="https://github.com/gaia-hazlab/geoscience-ai-readiness">github.com/gaia-hazlab/geoscience-ai-readiness</a>. '
              "Contact: Marine Denolle, University of Washington.</p>")
@@ -506,6 +506,7 @@ def build(n):
         "checked": live_check + within("ml_share_abstract") + ". " + rate_check + ".",
         "limits": "Attention, not use. OpenAlex field labels are content based and move AI-heavy papers into Computer Science. Recent years are still being indexed.",
     }
+    p.extend(RUBRIC.glance(table))
     p.append("<h2>1. Do geoscientists use ML?</h2>")
     p.append("<p>The first version of this report divided title-or-abstract matches by all articles, including articles with no abstract to search. Earth and environmental articles have abstracts slightly less often, "
              "so that denominator did not match its numerator. The rates now use articles with an abstract. The difference between fields narrows but keeps its sign.</p>")
@@ -725,7 +726,7 @@ def build(n):
              "<li>Equation counts depend on the source and dimensionality chosen; they measure model size, not difficulty.</li></ul>")
 
     # Section 11
-    p.append("<h2>11. Changes</h2><p><b>15 December 2026.</b> Section 12 lists every record of the audit of AI-ready labels behind the Commentary's audit numbers (253 in the frame, 184 in scope), with a citation, DOI or URL for each and a BibTeX file.</p><p><b>11 December 2026.</b> Section 7 added: the readiness rubric split into 72 elements and applied to the 30 datasets of the Commentary's Figures 1 and 2 (Figures 13 and 14). Section 12 adds the works read in that coding and a BibTeX file for every reference. The report carries the GAIA HazLab header and the Commentary's teaser figure. Later sections are renumbered.</p><p><b>6 November 2026</b>, against the version of 30 October 2026:</p><ul>"
+    p.append("<h2>11. Changes</h2><p><b>17 December 2026.</b> A new opening section, The rubric at a glance, gives the 11 criteria, the coding rule and a comparison with Croissant and GeoCroissant. Element A1.5 (permission for model training) is folded into A1.4 (license); the rubric has 71 elements and scores move by at most 1.2 points.</p><p><b>15 December 2026.</b> Section 12 lists every record of the audit of AI-ready labels behind the Commentary's audit numbers (253 in the frame, 184 in scope), with a citation, DOI or URL for each and a BibTeX file.</p><p><b>11 December 2026.</b> Section 7 added: the readiness rubric split into 72 elements and applied to the 30 datasets of the Commentary's Figures 1 and 2 (Figures 13 and 14). Section 12 adds the works read in that coding and a BibTeX file for every reference. The report carries the GAIA HazLab header and the Commentary's teaser figure. Later sections are renumbered.</p><p><b>6 November 2026</b>, against the version of 30 October 2026:</p><ul>"
              "<li><b>Archive shares.</b> ARCO-ERA5 moved out of the benchmark share into a whole-record table. Seismology now pairs benchmarks from EarthScope, NCEDC and SCEDC with the 1.3 PB those archives supplied to Ni et al. (2025); it was EarthScope alone. "
              "\"Sentinel-1\" and \"Sentinel-2\" rows, whose denominators covered all ASF SAR and all Sentinel missions, are relabeled to say so, and benchmarks are matched to them. The claim that shares differ by six orders of magnitude is withdrawn.</li>"
              "<li><b>ML rate.</b> Numerator and denominator are limited to articles with an abstract.</li>"

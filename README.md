@@ -5,6 +5,36 @@
 This repository holds the code, frozen data and agent records behind a Commentary on AI readiness in the
 geosciences and its companion technical report. Every number in both traces to a file here.
 
+## The rubric
+
+Two questions for any dataset: is it **ready for analysis** (A1 to A4, for any use), and is it **ready for training a
+model** for the use its authors state (B1 to B7)? Each criterion splits into elements, 71 in all
+([analysis/instrument/rubric_elements.csv](analysis/instrument/rubric_elements.csv)); the
+[rubric page](https://gaia-hazlab.github.io/geoscience-ai-readiness/rubric/) lists them with every coded dataset.
+
+| | Criterion | The documentation states | Elements | Croissant / GeoCroissant field |
+|---|---|---|---|---|
+| A1 | Provenance and permission | source, version, identifier, license (including any limit on training), redistribution, processing trace | 6 | mostly (license, version, citation); none for upstream redistribution |
+| A2 | Comparability | units, time base, coordinates, instrument response, resolution, uncertainty, transformations, origin | 8 | partly (CRS, resolution, instrument) |
+| A3 | Quality and gaps | quality flags, gaps, fill values, detection limits, exclusions, effect of cleaning | 6 | partly (missing data) |
+| A4 | Structure and access | data dictionary, axes, units in files, keys, manifest, loader | 6 | yes (Croissant's purpose) |
+| B1 | Diversity and independence | independent events, sites, regions, time span, dependence, coverage | 8 | partly (spatial and temporal coverage) |
+| B2 | Distribution | input and target distributions, rare conditions, imbalance, sampling policy, shifts | 8 | partly (sampling strategy, biases) |
+| B3 | Noise | measurement and processing uncertainty, what counts as signal and noise for the use | 4 | **no** |
+| B4 | Augmentation | each transformation, its justification, a test that targets survive | 3 | **no** |
+| B5 | Labels or learning structure | target definition, label provenance, consistency, uncertainty, negatives; self-supervised and pseudo-label items | 10 | partly (annotation protocol) |
+| B6 | Dimensionality and scale | sample shape, resolution, independent samples, reduction, compute at scale | 6 | partly (shape, resolution) |
+| B7 | Domain partition | the split, its grouping unit, leakage protection, test type, within-domain versus transfer results | 6 | **no** |
+
+Each element is coded **1** (stated specifically enough that another team could check it, with a verbatim quote and its
+source), **0** (absent or only mentioned), **N/A** (does not apply to the stated use) or **U** (source unreachable). A
+criterion's score is the share of its applicable elements coded 1; A and B are the means of their criteria; AI readiness
+= (A + B) / 2, with equal weights that the rubric page lets you change. The last column compares the rubric with
+[Croissant](https://docs.mlcommons.org/croissant/docs/croissant-spec.html), its Responsible AI extension and
+[GeoCroissant 1.0](https://docs.mlcommons.org/croissant/docs/croissant-geo-spec.html) (read 17 December 2026); the
+element-by-element mapping is [analysis/instrument/rubric_geocroissant_map.csv](analysis/instrument/rubric_geocroissant_map.csv).
+These metadata standards cover analysis readiness well; noise, augmentation and the domain partition have no field.
+
 ## Deliverables
 
 - **The Commentary** "Assessing AI-readiness in Geosciences", in preparation for JGR: Machine Learning
@@ -12,7 +42,7 @@ geosciences and its companion technical report. Every number in both traces to a
   provide, from readiness for a declared learning task, and proposes a shared rubric. Its two figures are
   built here. The manuscript is mirrored from Overleaf and left out of the release archive.
   [docs/commentary_data_availability.md](docs/commentary_data_availability.md) maps each number to a file and field.
-- **The technical report**, dated 6 November 2026, at <https://gaia-hazlab.github.io/geoscience-ai-readiness/>
+- **The technical report**, dated 15 December 2026, at <https://gaia-hazlab.github.io/geoscience-ai-readiness/>
   (source: [docs/report/ai_readiness_solid_earth.html](docs/report/ai_readiness_solid_earth.html)). It
   measures how often geoscience papers mention machine learning (ML), how much of each raw archive is
   packaged as curated ML benchmarks or whole-record cloud copies, how simulation output is published, how
@@ -145,7 +175,7 @@ full-text coder in `analysis/metascience/`. The latest validation receipt is
 |---|---|---|---|---|
 | DAS abstract screen (report) | `claude-opus-5-5` | API, Message Batches, 29 Oct 2026; retest 6 Nov | 1,264 abstracts | pending |
 | AI-ready audit (Commentary 3.4) | `claude-opus-5-5` | API, Message Batches, 7 Dec 2026 | 253 records | pending |
-| Figures 1 and 2 element codes (final) | `claude-opus-5-5` | Claude Code Workflows, 221 + 15 agents, 11 Dec 2026 | 30 datasets x 72 elements | quotes reopened by agents; no person yet |
+| Figures 1 and 2 element codes (final) | `claude-opus-5-5` | Claude Code Workflows, 221 + 15 agents, 11 Dec 2026 | 30 datasets x 72 elements (71 since A1.5 was merged into A1.4, 17 Dec) | quotes reopened by agents; no person yet |
 | Documentation codes 0/1/2 (superseded) | `claude-opus-5-5` | Claude Code Workflow, 173 + 7 agents, 10 Dec 2026 | 30 datasets | none |
 | Earlier percent grades (Figure 1 until 10 Dec) | `claude-opus-5-5` | Claude Code Workflow, 34 agents | 8 datasets | adopted as a whole |
 | Figure 2 sourcing | `claude-opus-5-5` | 3 Claude Code Workflows, 16 + 32 + 44 agents | volumes, simulations | none |

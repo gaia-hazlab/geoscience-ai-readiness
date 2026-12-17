@@ -81,7 +81,7 @@ Data, code and agent records: <a href="https://github.com/gaia-hazlab/geoscience
 
 <p>The rubric asks two questions of a dataset. Is it ready for analysis (criteria A1 to A4)? Is it ready for training a
 model for the use its authors state (criteria B1 to B7)? Each criterion is split into the elements its wording names,
-72 in all, and each element is coded from the dataset's public documentation.</p>
+71 in all, and each element is coded from the dataset's public documentation.</p>
 
 <h2>How an element is coded</h2>
 <table>
@@ -106,7 +106,7 @@ the sliders below let you choose other weights.</p>
 <p>Open a dataset to read each element's code, the quote it rests on and where the quote is.</p>
 <div id="evidence"></div>
 
-<h2>The 72 elements</h2>
+<h2>The 71 elements</h2>
 <table><tr><th>Element</th><th>What it asks for</th><th>Applies when</th></tr>
 __ELEMENT_ROWS__
 </table>

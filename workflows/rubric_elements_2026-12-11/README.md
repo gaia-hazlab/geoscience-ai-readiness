@@ -23,6 +23,13 @@ criterion into the elements its own wording names: 72 elements (A1 7, A2 8, A3 6
 B6 6, B7 6). One element was worded with the instrument's "reproducible loader or partial read" (A4.6); none was added
 from outside the instrument.
 
+**Change of 17 December 2026.** A1.5 (permission for model training) was folded into A1.4, now "Access terms or
+license, including any limit on model training or redistribution" (decision of M. Denolle: for open data the license
+answers it; the two had the same code for 29 of 30 datasets). `merge_a1_5.py` removed A1.5 from the element list and
+the codes (the 30 rows are kept in `rubric_elements/review/element_codes_A1.5_merged_2026-12-17.csv`) and rescored; no
+element was recoded. The rubric has 71 elements; AI readiness moved by at most 1.2 points. The counts below describe
+the run of 11 December, with 72 elements.
+
 ## How a partial grade is encoded
 
 Each element of each dataset gets one code, for the use the dataset's own authors state
